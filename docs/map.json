@@ -1,0 +1,221 @@
+{
+  "version": "0.1.0",
+  "stages": [
+    "plan",
+    "design",
+    "build",
+    "test",
+    "deploy",
+    "maintain",
+    "anytime"
+  ],
+  "nodes": [
+    {
+      "id": "core.playbook.change-with-evidence",
+      "type": "playbook",
+      "scope": "core",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "build",
+      "category": "change",
+      "title": "Change with evidence",
+      "depends_on": [
+        "core.practice.provenance-and-controls"
+      ],
+      "related": [
+        "core.skill.destack-mode"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "implements": [],
+      "triggers": [
+        "a reusable practice or skill changes"
+      ],
+      "exclusions": [
+        "a conversational question with no artifact"
+      ],
+      "owner": "Nicolás",
+      "normativity": "SHOULD",
+      "sources": [
+        {
+          "kind": "inspired-by",
+          "project": "Pstack",
+          "url": "https://github.com/cursor/plugins/tree/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack",
+          "commit": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
+          "locator": "authoring-a-skill and eval playbooks",
+          "adaptation": "DEStack-specific, harness-independent procedure."
+        }
+      ],
+      "path": "catalog/core/playbooks/change-with-evidence"
+    },
+    {
+      "id": "core.practice.provenance-and-controls",
+      "type": "practice",
+      "scope": "core",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "anytime",
+      "category": "catalogue",
+      "title": "Provenance and controls",
+      "depends_on": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "implements": [],
+      "owner": "Nicolás",
+      "normativity": "MUST",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "bootstrap §4.2",
+          "adaptation": "Structured source records and validation are a DEStack design."
+        }
+      ],
+      "path": "catalog/core/practices/provenance-and-controls"
+    },
+    {
+      "id": "core.principle.evidence-before-assertion",
+      "type": "principle",
+      "scope": "core",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "anytime",
+      "category": "assurance",
+      "title": "Evidence before assertion",
+      "depends_on": [],
+      "related": [
+        "core.practice.provenance-and-controls"
+      ],
+      "principles": [],
+      "implements": [],
+      "owner": "Nicolás",
+      "normativity": "SHOULD",
+      "sources": [
+        {
+          "kind": "inspired-by",
+          "project": "Pstack",
+          "url": "https://github.com/cursor/plugins/tree/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack",
+          "commit": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
+          "locator": "README and prove-it-works principle",
+          "adaptation": "Own concise principle; no text copied."
+        }
+      ],
+      "path": "catalog/core/principles/evidence-before-assertion"
+    },
+    {
+      "id": "core.skill.destack-mode",
+      "type": "skill",
+      "scope": "core",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "plan",
+      "category": "routing",
+      "depends_on": [
+        "core.playbook.change-with-evidence"
+      ],
+      "related": [
+        "data-engineering.skill.data-replay-lab"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "implements": [
+        "core.playbook.change-with-evidence"
+      ],
+      "triggers": [
+        "explicit DEStack routing request",
+        "task asks which DEStack workflow applies"
+      ],
+      "exclusions": [
+        "simple answer with no reusable artifact",
+        "automatic global skill installation"
+      ],
+      "owner": "Nicolás",
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "bootstrap §4.1",
+          "adaptation": "Explicit router procedure; it does not claim automatic harness routing."
+        }
+      ],
+      "path": "catalog/core/skills/destack-mode"
+    },
+    {
+      "id": "data-engineering.practice.idempotent-replay",
+      "type": "practice",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "draft",
+      "stage": "design",
+      "category": "reliability",
+      "title": "Idempotent replay",
+      "depends_on": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.skill.data-replay-lab"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "implements": [],
+      "owner": "Nicolás",
+      "normativity": "SHOULD",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "bootstrap §8",
+          "adaptation": "Draft fixture-only candidate; not approved engineering policy."
+        }
+      ],
+      "path": "catalog/data-engineering/practices/idempotent-replay"
+    },
+    {
+      "id": "data-engineering.skill.data-replay-lab",
+      "type": "skill",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "test",
+      "category": "laboratory",
+      "depends_on": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.practice.idempotent-replay"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "implements": [
+        "data-engineering.practice.idempotent-replay"
+      ],
+      "triggers": [
+        "synthetic replay or idempotency learning exercise"
+      ],
+      "exclusions": [
+        "production pipeline changes",
+        "real customer data"
+      ],
+      "owner": "Nicolás",
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "bootstrap §4.5 and §8",
+          "adaptation": "Isolated teaching skill using only synthetic fixtures."
+        }
+      ],
+      "path": "catalog/data-engineering/skills/data-replay-lab"
+    }
+  ]
+}

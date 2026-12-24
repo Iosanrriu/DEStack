@@ -1,0 +1,7 @@
+{
+  "consulted_on": "2026-12-24",
+  "upstreams": [
+    {"name":"Super Board","url":"https://github.com/EricTechPro/super-board","local_path":"references/super-board","commit":"d0b7d5a6850614ca809477c1af43d5d7da408726","license":"MIT","status":"clean at inspection","relevant_paths":["diagrams/_shared/README.md","diagrams/_sample-sdlc/map.json","diagrams/_shared/build_skillmap.py","diagrams/_shared/layout_sdlc.py"],"adoption":"inspired-by data-only staged map contract; no source copied"},
+    {"name":"cursor/plugins Pstack","url":"https://github.com/cursor/plugins/tree/main/pstack","local_path":"../references/cursor-plugins","commit":"b4dd22336193349fc85f21956cda8abb8e7ae0cb","license":"MIT (pstack/LICENSE)","status":"clean at inspection","relevant_paths":["pstack/skills/principle-prove-it-works/SKILL.md","pstack/skills/poteto-mode/playbooks/authoring-a-skill.md","pstack/skills/poteto-mode/playbooks/eval.md"],"adoption":"inspired-by routing and separated skill concepts; no content copied"}
+  ]
+}

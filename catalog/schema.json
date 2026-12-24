@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "required": ["id", "type", "scope", "version", "status", "stage", "category", "sources"],
+  "types": ["principle", "practice", "playbook", "skill"],
+  "scopes": ["core", "data-engineering"],
+  "statuses": ["draft", "pilot", "approved", "deprecated"],
+  "stages": ["plan", "design", "build", "test", "deploy", "maintain", "anytime"]
+}

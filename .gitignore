@@ -1,0 +1,13 @@
+# Local upstream checkout; it is a read-only reference, never a DEStack artifact.
+/references/super-board/
+/references/*.png
+
+# Coordinator records may contain local operational detail.
+/.local/
+
+# Python and generated local preview by-products.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/labs/routing-decisions.jsonl
+/labs/consumer/.destack/

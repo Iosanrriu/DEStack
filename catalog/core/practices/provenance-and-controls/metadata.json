@@ -1,0 +1,3 @@
+{
+  "id": "core.practice.provenance-and-controls", "type": "practice", "scope": "core", "version": "0.1.0", "status": "pilot", "stage": "anytime", "category": "catalogue", "title": "Provenance and controls", "depends_on": ["core.principle.evidence-before-assertion"], "related": [], "principles": ["core.principle.evidence-before-assertion"], "implements": [], "owner": "Nicolás", "normativity": "MUST", "sources": [{"kind": "own-proposal", "project": "DEStack", "locator": "bootstrap §4.2", "adaptation": "Structured source records and validation are a DEStack design."}]
+}

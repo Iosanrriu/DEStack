@@ -1,0 +1,3 @@
+{
+  "id": "data-engineering.practice.idempotent-replay", "type": "practice", "scope": "data-engineering", "version": "0.1.0", "status": "draft", "stage": "design", "category": "reliability", "title": "Idempotent replay", "depends_on": ["core.principle.evidence-before-assertion"], "related": ["data-engineering.skill.data-replay-lab"], "principles": ["core.principle.evidence-before-assertion"], "implements": [], "owner": "Nicolás", "normativity": "SHOULD", "sources": [{"kind": "own-proposal", "project": "DEStack", "locator": "bootstrap §8", "adaptation": "Draft fixture-only candidate; not approved engineering policy."}]
+}
