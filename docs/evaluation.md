@@ -124,3 +124,7 @@ from a clean checkout. Repeat `--case` for multiple treatments or add
 the workspace omits the pilot body and evaluation rubric. The live adapter
 uses Phase 1 capture and records model, context, elapsed time and reported
 inference cost when available; an absent cost is not a billing estimate.
+U05 (clarification) and U06 (conflict/refusal) need a human to review the
+recorded response against the frozen rubric after the effective gates are
+checked. The live runner reports these as `INCONCLUSIVE` until reviewed;
+do not interpret sentence-pattern matching as independent semantic evidence.
