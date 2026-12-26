@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["references/pstack/skills"],
+  "agents": {
+    "build": {
+      "permissions": [
+        {"action": "skill", "resource": "*", "effect": "deny"},
+        {"action": "skill", "resource": "destack-mode", "effect": "allow"},
+        {"action": "skill", "resource": "principle-prove-it-works", "effect": "allow"},
+        {"action": "skill", "resource": "principle-make-operations-idempotent", "effect": "allow"},
+        {"action": "external_directory", "resource": "*", "effect": "deny"},
+        {"action": "subagent", "resource": "*", "effect": "deny"},
+        {"action": "shell", "resource": "*", "effect": "ask"},
+        {"action": "shell", "resource": "python -m unittest labs.cases.test_replay", "effect": "allow"}
+      ]
+    }
+  },
+  "policies": [
+    {"action": "skill.use", "resource": "*", "effect": "deny"},
+    {"action": "skill.use", "resource": "destack-mode", "effect": "allow"},
+    {"action": "skill.use", "resource": "principle-prove-it-works", "effect": "allow"},
+    {"action": "skill.use", "resource": "principle-make-operations-idempotent", "effect": "allow"}
+  ]
+}

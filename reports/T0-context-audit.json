@@ -1,0 +1,83 @@
+﻿{
+    "case":  "T0",
+    "date":  "2026-12-24",
+    "harness":  "OpenCode 2.6.7",
+    "session":  "ses_d570164d9ffeSEXl43tq0Q4oJ7",
+    "agent":  "build",
+    "workspace":  "empty directory outside DEStack",
+    "model":  {
+                  "id":  "gpt-6.2-sol",
+                  "providerID":  "openai",
+                  "variant":  "high"
+              },
+    "announcedSkills":  [
+
+                        ],
+    "usage":  {
+                  "estimatedTotal":  9297,
+                  "window":  {
+                                 "measured":  11410,
+                                 "limit":  0,
+                                 "lastOutput":  5,
+                                 "lastReasoning":  0,
+                                 "model":  {
+                                               "id":  "gpt-6.2-sol",
+                                               "providerID":  "openai",
+                                               "variant":  "high"
+                                           }
+                             },
+                  "compactionCount":  0,
+                  "buckets":  [
+                                  {
+                                      "id":  "skills",
+                                      "tokens":  3705
+                                  },
+                                  {
+                                      "id":  "cm_catalog",
+                                      "tokens":  2307
+                                  },
+                                  {
+                                      "id":  "baseline",
+                                      "tokens":  2128
+                                  },
+                                  {
+                                      "id":  "agents_global",
+                                      "tokens":  1133
+                                  },
+                                  {
+                                      "id":  "chat",
+                                      "tokens":  24
+                                  }
+                              ],
+                  "steps":  [
+                                {
+                                    "prompt":  11410,
+                                    "input":  11410,
+                                    "output":  5,
+                                    "reasoning":  0,
+                                    "cacheRead":  0,
+                                    "cacheWrite":  0
+                                }
+                            ],
+                  "sources":  [
+                                  {
+                                      "category":  "agents_global",
+                                      "source":  "~\\.claude\\CLAUDE.md",
+                                      "tokens":  1133
+                                  },
+                                  {
+                                      "category":  "skills",
+                                      "source":  "skill-guidance",
+                                      "tokens":  3705
+                                  }
+                              ]
+              },
+    "manualActivations":  [
+
+                          ],
+    "tools":  [
+
+              ],
+    "ready":  true,
+    "simpleAnswer":  false
+}

@@ -25,31 +25,57 @@ def selected_nodes(manifest):
     if profile == "core" and any('/data-engineering/' in all_nodes[node].as_posix() for node in wanted): raise ValueError("core profile cannot include data-engineering")
     return [all_nodes[node] for node in sorted(wanted)]
 
+
+def repository_first_files():
+    """Ship the pinned slice in the same relative layout as the routing guide."""
+    lock = json.loads((ROOT / "references/pstack-files.json").read_text(encoding="utf-8"))
+    yield "docs/routing-guide.md", ROOT / "docs/routing-guide.md"
+    yield "references/design-decisions.md", ROOT / "references/design-decisions.md"
+    yield "references/pstack-files.json", ROOT / "references/pstack-files.json"
+    for name, expected in lock["files"].items():
+        relative = Path("references/pstack") / name
+        source = ROOT / relative
+        if not inside(source, ROOT / "references/pstack") or digest(source) != expected:
+            raise ValueError(f"Pstack source does not match its pin: {name}")
+        yield relative.as_posix(), source
+
+
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument("mode", choices=["check", "dry-run", "apply"]); parser.add_argument("--consumer", required=True); args = parser.parse_args()
     target = Path(args.consumer).resolve(); manifest = json.loads((target / "consumer.json").read_text(encoding="utf-8"))
     if manifest.get("version") != (ROOT / "VERSION").read_text().strip(): raise ValueError("consumer version does not match source")
     managed, lock_path = target / ".destack" / "managed", target / ".destack" / "lock.json"
+    if not inside(managed, target) or not inside(lock_path, target):
+        raise ValueError("managed projection must remain inside the consumer")
     old = json.loads(lock_path.read_text()) if lock_path.exists() else {"files": {}}
     # v0.1 pre-release locks accidentally included the managed prefix; normalize
     # only the lock key, never a filesystem destination.
     old["files"] = {key.removeprefix('.destack/managed/').replace('\\', '/'): value for key, value in old.get("files", {}).items()}
     desired = {}
     selected = selected_nodes(manifest)
+
+    def add(relative, source):
+        destination = managed / relative
+        if not inside(destination, managed) or not inside(destination, target):
+            raise ValueError(f"unsafe destination: {relative}")
+        desired[relative] = (source, destination, digest(source))
+
     for meta in selected:
         for source in meta.parent.iterdir():
             if source.is_file():
-                relative = meta.parent.relative_to(ROOT / "catalog") / source.name; destination = managed / relative
-                if not inside(destination, managed) or not inside(destination, target): raise ValueError(f"unsafe destination: {relative}")
-                desired[relative.as_posix()] = (source, destination, digest(source))
+                relative = meta.parent.relative_to(ROOT / "catalog") / source.name
+                add(relative.as_posix(), source)
+    if manifest.get("repository_first"):
+        if "core.skill.destack-mode" not in manifest["selected_ids"]:
+            raise ValueError("repository_first requires core.skill.destack-mode")
+        for relative, source in repository_first_files():
+            add(relative, source)
     if any(json.loads(meta.read_text())["id"] == "data-engineering.skill.data-replay-lab" for meta in selected):
         for source in (ROOT / "labs").glob("**/*"):
             relative_source = source.relative_to(ROOT / "labs")
             if source.is_file() and "consumer" not in relative_source.parts and "__pycache__" not in relative_source.parts and source.name != "routing-decisions.jsonl":
                 relative = Path("labs") / source.relative_to(ROOT / "labs")
-                destination = managed / relative
-                if not inside(destination, managed) or not inside(destination, target): raise ValueError(f"unsafe resource destination: {relative}")
-                desired[relative.as_posix()] = (source, destination, digest(source))
+                add(relative.as_posix(), source)
     plan = []
     for relative, (source, destination, source_hash) in desired.items():
         locked, actual = old["files"].get(relative), digest(destination) if destination.exists() else None

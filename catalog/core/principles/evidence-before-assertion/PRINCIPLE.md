@@ -1,4 +1,5 @@
 # Evidence before assertion
 
-Prefer a reproducible command, artifact, or bounded observation to an
-unqualified claim that work is complete. State unknowns explicitly.
+This existing catalogue ID points to Pstack's canonical `prove-it-works`
+principle: `references/pstack/skills/principle-prove-it-works/SKILL.md` in a
+DEStack checkout. See the routing guide for when to apply it.

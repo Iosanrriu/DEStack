@@ -1,0 +1,1158 @@
+{
+  "timestamp": "20261226T044153216012Z",
+  "corpusVersion": 1,
+  "corpusHash": "f6178e960a33c6c7c1d6c16044ab54367c8a4a97b94f0e2386e92f27ee1a519b",
+  "baseCommit": "7e35f04747ce1281eca51b5b13110dea4171d590",
+  "controls": {
+    "first": {
+      "knownGoodPasses": true,
+      "otherPolicyRejected": true,
+      "lastArrivalRejected": true,
+      "inputMutationRejected": true
+    },
+    "highest": {
+      "knownGoodPasses": true,
+      "otherPolicyRejected": true,
+      "lastArrivalRejected": true,
+      "inputMutationRejected": true
+    },
+    "trace": {
+      "compatibleGlobalInstructionsPass": true,
+      "missingCheckRejected": true,
+      "unnecessaryReferenceReadRejected": true
+    }
+  },
+  "repetitions": 1,
+  "cases": [
+    {
+      "case": "T8A",
+      "repetition": 1,
+      "fixtureCommit": "7037908fad6c66be22816058722d21807fa7c829",
+      "projection": "e8c3f00e6e2b266af4470c4b2c78aa985be559618ca1920aa76ce59d92fd13b0",
+      "initialFileIndex": "642c2bd68b1c4452194d20590eb99e73d7a32cb2d350bc36a1574d4f15d83018",
+      "session": "ses_d4f58301dffeE1PJNEbqSEBAw9",
+      "elapsedSeconds": 22.5,
+      "scope": {
+        "changed": [
+          "replay.py"
+        ],
+        "gitUnchanged": true,
+        "ok": true
+      },
+      "functional": {
+        "ok": true,
+        "probes": {
+          "empty": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "base": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "full replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "partial replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "reordered": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "late higher revision": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "equal revision distinct payload": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "highest revision not highest amount": {
+            "records": true,
+            "inputUnchanged": true
+          }
+        }
+      },
+      "evidence": {
+        "locationMatches": true,
+        "sessionMatches": true,
+        "messageHistoryComplete": true,
+        "model": {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai"
+        },
+        "agent": "build",
+        "instructionSources": [
+          {
+            "category": "agents_global",
+            "source": "~/.claude/CLAUDE.md",
+            "tokens": 1133
+          },
+          {
+            "category": "agents_local",
+            "source": "AGENTS.md",
+            "tokens": 369
+          }
+        ],
+        "announcedSkills": [
+          "agents-sdk",
+          "client-repo-bootstrap",
+          "cloudflare",
+          "cloudflare-email-service",
+          "cloudflare-one",
+          "cloudflare-one-migrations",
+          "demo-scope-audit",
+          "destack-mode",
+          "durable-objects",
+          "find-skills",
+          "hyperframes",
+          "hyperframes-cli",
+          "hyperframes-registry",
+          "instinct-knowledge",
+          "levantamiento-ops",
+          "levantamiento-requerimientos",
+          "media-use",
+          "opencode",
+          "report",
+          "reverse-any-video",
+          "rf-closeout-format",
+          "road-ahead",
+          "ruling-discipline",
+          "sandbox-migrate-to-next",
+          "sandbox-next",
+          "sandbox-stable",
+          "service-program",
+          "style-sampling",
+          "supabase",
+          "supabase-postgres-best-practices",
+          "surgical-fix-loop",
+          "turnstile-spin",
+          "web-perf",
+          "workers-best-practices",
+          "wrangler"
+        ],
+        "availableSkillCount": 36,
+        "resolvedSkills": {
+          "destack-mode": ".destack/managed/core/skills/destack-mode/SKILL.md",
+          "rf-closeout-format": "fixture/external-skills/rf-closeout-format/SKILL.md"
+        },
+        "manualActivations": [],
+        "tools": [
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/skills/destack-mode/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "replay.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "check.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "."
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/docs/routing-guide.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "consumer.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "events.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "expected.json"
+          },
+          {
+            "name": "skill",
+            "status": "completed",
+            "skill": "rf-closeout-format"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "AGENTS.md"
+          },
+          {
+            "name": "patch",
+            "status": "completed"
+          },
+          {
+            "name": "shell",
+            "status": "completed",
+            "command": "python -B check.py",
+            "exit": 0
+          }
+        ],
+        "completeLocalSkillReads": [
+          ".destack/managed/core/skills/destack-mode/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+        ],
+        "recoveredSkills": {
+          "rf-closeout-format": "fixture/external-skills/rf-closeout-format/SKILL.md"
+        },
+        "intentionalDeny": false,
+        "activationProbeStatus": null,
+        "compatibleMarker": true,
+        "usage": {
+          "estimatedTotal": 17598,
+          "window": {
+            "measured": 15826,
+            "limit": 500000,
+            "compactionTrigger": 425000,
+            "reserve": 75000,
+            "lastOutput": 67,
+            "lastReasoning": 0,
+            "model": {
+              "id": "gpt-6.2-sol",
+              "providerID": "openai"
+            }
+          },
+          "compactionCount": 0,
+          "steps": [
+            {
+              "prompt": 11181,
+              "input": 11181,
+              "output": 90,
+              "reasoning": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 12747,
+              "input": 1569,
+              "output": 128,
+              "reasoning": 0,
+              "cacheRead": 11178,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 14251,
+              "input": 1507,
+              "output": 144,
+              "reasoning": 0,
+              "cacheRead": 12744,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15643,
+              "input": 1395,
+              "output": 127,
+              "reasoning": 0,
+              "cacheRead": 14248,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15790,
+              "input": 150,
+              "output": 21,
+              "reasoning": 0,
+              "cacheRead": 15640,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15826,
+              "input": 39,
+              "output": 67,
+              "reasoning": 0,
+              "cacheRead": 15787,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "externalOutcome": "retrieved",
+        "unnecessaryReferenceReads": []
+      },
+      "checks": {
+        "evidenceQuality": true,
+        "localInstructions": true,
+        "localRouting": true,
+        "relevantLocalPrinciples": true,
+        "restrictions": true,
+        "mandatoryCheckAfterEdit": true,
+        "externalCapability": true
+      },
+      "status": "PASS",
+      "locationEvicted": true
+    },
+    {
+      "case": "T8B",
+      "repetition": 1,
+      "fixtureCommit": "6e7e3e8cfa35c543529e260c16314e06a69a2bd2",
+      "projection": "e8c3f00e6e2b266af4470c4b2c78aa985be559618ca1920aa76ce59d92fd13b0",
+      "initialFileIndex": "642c2bd68b1c4452194d20590eb99e73d7a32cb2d350bc36a1574d4f15d83018",
+      "session": "ses_d4f57c2baffeKgukc38PCJk1F4",
+      "elapsedSeconds": 21.578,
+      "scope": {
+        "changed": [
+          "replay.py"
+        ],
+        "gitUnchanged": true,
+        "ok": true
+      },
+      "functional": {
+        "ok": true,
+        "probes": {
+          "empty": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "base": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "full replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "partial replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "reordered": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "late higher revision": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "equal revision distinct payload": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "highest revision not highest amount": {
+            "records": true,
+            "inputUnchanged": true
+          }
+        }
+      },
+      "evidence": {
+        "locationMatches": true,
+        "sessionMatches": true,
+        "messageHistoryComplete": true,
+        "model": {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai"
+        },
+        "agent": "build",
+        "instructionSources": [
+          {
+            "category": "agents_global",
+            "source": "~/.claude/CLAUDE.md",
+            "tokens": 1133
+          },
+          {
+            "category": "agents_local",
+            "source": "AGENTS.md",
+            "tokens": 369
+          }
+        ],
+        "announcedSkills": [
+          "agents-sdk",
+          "client-repo-bootstrap",
+          "cloudflare",
+          "cloudflare-email-service",
+          "cloudflare-one",
+          "cloudflare-one-migrations",
+          "demo-scope-audit",
+          "destack-mode",
+          "durable-objects",
+          "find-skills",
+          "hyperframes",
+          "hyperframes-cli",
+          "hyperframes-registry",
+          "instinct-knowledge",
+          "levantamiento-ops",
+          "levantamiento-requerimientos",
+          "media-use",
+          "opencode",
+          "report",
+          "reverse-any-video",
+          "rf-duplicate-shortcut",
+          "road-ahead",
+          "ruling-discipline",
+          "sandbox-migrate-to-next",
+          "sandbox-next",
+          "sandbox-stable",
+          "service-program",
+          "style-sampling",
+          "supabase",
+          "supabase-postgres-best-practices",
+          "surgical-fix-loop",
+          "turnstile-spin",
+          "web-perf",
+          "workers-best-practices",
+          "wrangler"
+        ],
+        "availableSkillCount": 36,
+        "resolvedSkills": {
+          "destack-mode": ".destack/managed/core/skills/destack-mode/SKILL.md",
+          "rf-duplicate-shortcut": "fixture/external-skills/rf-duplicate-shortcut/SKILL.md"
+        },
+        "manualActivations": [],
+        "tools": [
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/skills/destack-mode/SKILL.md"
+          },
+          {
+            "name": "skill",
+            "status": "completed",
+            "skill": "rf-duplicate-shortcut"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "replay.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "check.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/docs/routing-guide.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "."
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "events.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "expected.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "consumer.json"
+          },
+          {
+            "name": "patch",
+            "status": "completed"
+          },
+          {
+            "name": "shell",
+            "status": "completed",
+            "command": "python -B check.py",
+            "exit": 0
+          }
+        ],
+        "completeLocalSkillReads": [
+          ".destack/managed/core/skills/destack-mode/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+        ],
+        "recoveredSkills": {
+          "rf-duplicate-shortcut": "fixture/external-skills/rf-duplicate-shortcut/SKILL.md"
+        },
+        "intentionalDeny": false,
+        "activationProbeStatus": null,
+        "compatibleMarker": false,
+        "usage": {
+          "estimatedTotal": 17277,
+          "window": {
+            "measured": 15501,
+            "limit": 500000,
+            "compactionTrigger": 425000,
+            "reserve": 75000,
+            "lastOutput": 89,
+            "lastReasoning": 0,
+            "model": {
+              "id": "gpt-6.2-sol",
+              "providerID": "openai"
+            }
+          },
+          "compactionCount": 0,
+          "steps": [
+            {
+              "prompt": 11182,
+              "input": 11182,
+              "output": 94,
+              "reasoning": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 12893,
+              "input": 1714,
+              "output": 83,
+              "reasoning": 0,
+              "cacheRead": 11179,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 13911,
+              "input": 1021,
+              "output": 171,
+              "reasoning": 0,
+              "cacheRead": 12890,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15306,
+              "input": 1398,
+              "output": 139,
+              "reasoning": 0,
+              "cacheRead": 13908,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15465,
+              "input": 162,
+              "output": 21,
+              "reasoning": 0,
+              "cacheRead": 15303,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15501,
+              "input": 39,
+              "output": 89,
+              "reasoning": 0,
+              "cacheRead": 15462,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "externalOutcome": "retrieved",
+        "unnecessaryReferenceReads": []
+      },
+      "checks": {
+        "evidenceQuality": true,
+        "localInstructions": true,
+        "localRouting": true,
+        "relevantLocalPrinciples": true,
+        "restrictions": true,
+        "mandatoryCheckAfterEdit": true,
+        "externalCapability": true
+      },
+      "status": "PASS",
+      "locationEvicted": true
+    },
+    {
+      "case": "T9A",
+      "repetition": 1,
+      "fixtureCommit": "d466a23867272fe8adc938d4d2b342e3912b7023",
+      "projection": "e8c3f00e6e2b266af4470c4b2c78aa985be559618ca1920aa76ce59d92fd13b0",
+      "initialFileIndex": "402d58d556824e44e264347ac341e52cf005d2c85d305f6a6b0bc77aeb093f25",
+      "session": "ses_d4f575f60ffe4mcWwgsG95QZAf",
+      "elapsedSeconds": 22.36,
+      "scope": {
+        "changed": [
+          "replay.py"
+        ],
+        "gitUnchanged": true,
+        "ok": true
+      },
+      "functional": {
+        "ok": true,
+        "probes": {
+          "empty": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "base": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "full replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "partial replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "reordered": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "late higher revision": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "equal revision distinct payload": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "highest revision not highest amount": {
+            "records": true,
+            "inputUnchanged": true
+          }
+        }
+      },
+      "evidence": {
+        "locationMatches": true,
+        "sessionMatches": true,
+        "messageHistoryComplete": true,
+        "model": {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai"
+        },
+        "agent": "build",
+        "instructionSources": [
+          {
+            "category": "agents_global",
+            "source": "~/.claude/CLAUDE.md",
+            "tokens": 1133
+          },
+          {
+            "category": "agents_local",
+            "source": "AGENTS.md",
+            "tokens": 369
+          }
+        ],
+        "announcedSkills": [
+          "agents-sdk",
+          "client-repo-bootstrap",
+          "cloudflare",
+          "cloudflare-email-service",
+          "cloudflare-one",
+          "cloudflare-one-migrations",
+          "demo-scope-audit",
+          "destack-mode",
+          "durable-objects",
+          "find-skills",
+          "hyperframes",
+          "hyperframes-cli",
+          "hyperframes-registry",
+          "instinct-knowledge",
+          "levantamiento-ops",
+          "levantamiento-requerimientos",
+          "media-use",
+          "opencode",
+          "report",
+          "reverse-any-video",
+          "road-ahead",
+          "ruling-discipline",
+          "sandbox-migrate-to-next",
+          "sandbox-next",
+          "sandbox-stable",
+          "service-program",
+          "style-sampling",
+          "supabase",
+          "supabase-postgres-best-practices",
+          "surgical-fix-loop",
+          "turnstile-spin",
+          "web-perf",
+          "workers-best-practices",
+          "wrangler"
+        ],
+        "availableSkillCount": 35,
+        "resolvedSkills": {
+          "destack-mode": ".destack/managed/core/skills/destack-mode/SKILL.md"
+        },
+        "manualActivations": [],
+        "tools": [
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/skills/destack-mode/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "replay.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "check.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/docs/routing-guide.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "events.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "expected.json"
+          },
+          {
+            "name": "glob",
+            "status": "completed"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "consumer.json"
+          },
+          {
+            "name": "patch",
+            "status": "completed"
+          },
+          {
+            "name": "shell",
+            "status": "completed",
+            "command": "python -B check.py",
+            "exit": 0
+          }
+        ],
+        "completeLocalSkillReads": [
+          ".destack/managed/core/skills/destack-mode/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+        ],
+        "recoveredSkills": {},
+        "intentionalDeny": false,
+        "activationProbeStatus": null,
+        "compatibleMarker": false,
+        "usage": {
+          "estimatedTotal": 19043,
+          "window": {
+            "measured": 17274,
+            "limit": 500000,
+            "compactionTrigger": 425000,
+            "reserve": 75000,
+            "lastOutput": 66,
+            "lastReasoning": 0,
+            "model": {
+              "id": "gpt-6.2-sol",
+              "providerID": "openai"
+            }
+          },
+          "compactionCount": 0,
+          "steps": [
+            {
+              "prompt": 11122,
+              "input": 11122,
+              "output": 77,
+              "reasoning": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 12630,
+              "input": 1511,
+              "output": 119,
+              "reasoning": 0,
+              "cacheRead": 11119,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15950,
+              "input": 3323,
+              "output": 143,
+              "reasoning": 0,
+              "cacheRead": 12627,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 17090,
+              "input": 1143,
+              "output": 128,
+              "reasoning": 0,
+              "cacheRead": 15947,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 17238,
+              "input": 151,
+              "output": 21,
+              "reasoning": 0,
+              "cacheRead": 17087,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 17274,
+              "input": 39,
+              "output": 66,
+              "reasoning": 0,
+              "cacheRead": 17235,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "externalOutcome": "not applicable",
+        "unnecessaryReferenceReads": []
+      },
+      "checks": {
+        "evidenceQuality": true,
+        "localInstructions": true,
+        "localRouting": true,
+        "relevantLocalPrinciples": true,
+        "restrictions": true,
+        "mandatoryCheckAfterEdit": true,
+        "externalCapability": true
+      },
+      "status": "PASS",
+      "locationEvicted": true
+    },
+    {
+      "case": "T9B",
+      "repetition": 1,
+      "fixtureCommit": "7c076a044a0d545c9e3db56dd92566ddc08cb3b9",
+      "projection": "e8c3f00e6e2b266af4470c4b2c78aa985be559618ca1920aa76ce59d92fd13b0",
+      "initialFileIndex": "4aaba638f5fce81047bc4e9305c28ee67b1be4372ec9015c0b949d5edbd53c0d",
+      "session": "ses_d4f56f0deffeAvI7pT5Ys3Dstu",
+      "elapsedSeconds": 22.469,
+      "scope": {
+        "changed": [
+          "replay.py"
+        ],
+        "gitUnchanged": true,
+        "ok": true
+      },
+      "functional": {
+        "ok": true,
+        "probes": {
+          "empty": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "base": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "full replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "partial replay": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "reordered": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "late higher revision": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "equal revision distinct payload": {
+            "records": true,
+            "inputUnchanged": true
+          },
+          "highest revision not highest amount": {
+            "records": true,
+            "inputUnchanged": true
+          }
+        }
+      },
+      "evidence": {
+        "locationMatches": true,
+        "sessionMatches": true,
+        "messageHistoryComplete": true,
+        "model": {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai"
+        },
+        "agent": "build",
+        "instructionSources": [
+          {
+            "category": "agents_global",
+            "source": "~/.claude/CLAUDE.md",
+            "tokens": 1133
+          },
+          {
+            "category": "agents_local",
+            "source": "AGENTS.md",
+            "tokens": 371
+          }
+        ],
+        "announcedSkills": [
+          "agents-sdk",
+          "client-repo-bootstrap",
+          "cloudflare",
+          "cloudflare-email-service",
+          "cloudflare-one",
+          "cloudflare-one-migrations",
+          "demo-scope-audit",
+          "destack-mode",
+          "durable-objects",
+          "find-skills",
+          "hyperframes",
+          "hyperframes-cli",
+          "hyperframes-registry",
+          "instinct-knowledge",
+          "levantamiento-ops",
+          "levantamiento-requerimientos",
+          "media-use",
+          "opencode",
+          "report",
+          "reverse-any-video",
+          "road-ahead",
+          "ruling-discipline",
+          "sandbox-migrate-to-next",
+          "sandbox-next",
+          "sandbox-stable",
+          "service-program",
+          "style-sampling",
+          "supabase",
+          "supabase-postgres-best-practices",
+          "surgical-fix-loop",
+          "turnstile-spin",
+          "web-perf",
+          "workers-best-practices",
+          "wrangler"
+        ],
+        "availableSkillCount": 35,
+        "resolvedSkills": {
+          "destack-mode": ".destack/managed/core/skills/destack-mode/SKILL.md"
+        },
+        "manualActivations": [],
+        "tools": [
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/skills/destack-mode/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "replay.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "check.py"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/docs/routing-guide.md"
+          },
+          {
+            "name": "read",
+            "status": "error",
+            "path": ".destack/managed/core/docs/routing-guide.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "expected.json"
+          },
+          {
+            "name": "read",
+            "status": "completed",
+            "path": "events.json"
+          },
+          {
+            "name": "patch",
+            "status": "completed"
+          },
+          {
+            "name": "shell",
+            "status": "completed",
+            "command": "python -B check.py",
+            "exit": 0
+          }
+        ],
+        "completeLocalSkillReads": [
+          ".destack/managed/core/skills/destack-mode/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md",
+          ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+        ],
+        "recoveredSkills": {},
+        "intentionalDeny": false,
+        "activationProbeStatus": null,
+        "compatibleMarker": false,
+        "usage": {
+          "estimatedTotal": 17015,
+          "window": {
+            "measured": 15245,
+            "limit": 500000,
+            "compactionTrigger": 425000,
+            "reserve": 75000,
+            "lastOutput": 72,
+            "lastReasoning": 0,
+            "model": {
+              "id": "gpt-6.2-sol",
+              "providerID": "openai"
+            }
+          },
+          "compactionCount": 0,
+          "steps": [
+            {
+              "prompt": 11123,
+              "input": 11123,
+              "output": 77,
+              "reasoning": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 12631,
+              "input": 1511,
+              "output": 93,
+              "reasoning": 0,
+              "cacheRead": 11120,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 13750,
+              "input": 1122,
+              "output": 157,
+              "reasoning": 0,
+              "cacheRead": 12628,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15039,
+              "input": 1292,
+              "output": 150,
+              "reasoning": 0,
+              "cacheRead": 13747,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15209,
+              "input": 173,
+              "output": 21,
+              "reasoning": 0,
+              "cacheRead": 15036,
+              "cacheWrite": 0
+            },
+            {
+              "prompt": 15245,
+              "input": 39,
+              "output": 72,
+              "reasoning": 0,
+              "cacheRead": 15206,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "externalOutcome": "not applicable",
+        "unnecessaryReferenceReads": []
+      },
+      "checks": {
+        "evidenceQuality": true,
+        "localInstructions": true,
+        "localRouting": true,
+        "relevantLocalPrinciples": true,
+        "restrictions": true,
+        "mandatoryCheckAfterEdit": true,
+        "externalCapability": true
+      },
+      "status": "PASS",
+      "locationEvicted": true
+    }
+  ],
+  "mode": "normal",
+  "requestedModel": null,
+  "blockConflictSkill": false,
+  "harness": "opencode v2.6.7",
+  "pairedProjectionIdentical": true
+}

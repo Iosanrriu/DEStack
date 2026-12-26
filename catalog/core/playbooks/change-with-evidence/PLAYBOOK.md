@@ -1,5 +1,11 @@
 # Change with evidence
 
-Inputs: the intended change and source/provenance. Resolve the smallest set of
-nodes, edit the canonical files, run validation and generation, then record the
-result. If behavior changed, add a deterministic case before approval.
+Before editing, record the problem, baseline, scope, metric, target, constraints,
+verification and stop condition. When a number would be artificial, use a
+checkable outcome. Resolve missing technical facts through safe inspection;
+ask about requirements or effects that only the owner can authorize.
+
+Make the smallest verifiable change in the canonical source. For iterative
+improvement, test one hypothesis against the same conditions, then keep or
+revert that change based on the evidence. Stop at acceptance or the agreed limit.
+Record the checks and their outcomes; keep uncertainty explicit.

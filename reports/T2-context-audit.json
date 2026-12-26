@@ -1,0 +1,85 @@
+﻿{
+    "case":  "T2",
+    "date":  "2026-12-24",
+    "harness":  "OpenCode 2.6.7",
+    "session":  "ses_d55e599fbffeWxG0LHniXZGUyQ",
+    "agent":  "build",
+    "workspace":  "DEStack",
+    "model":  {
+                  "id":  "gpt-6.2-sol",
+                  "providerID":  "openai",
+                  "variant":  "high"
+              },
+    "announcedSkills":  [
+                            "destack-mode"
+                        ],
+    "usage":  {
+                  "estimatedTotal":  7833,
+                  "window":  {
+                                 "measured":  6127,
+                                 "limit":  500000,
+                                 "compactionTrigger":  425000,
+                                 "reserve":  75000,
+                                 "lastOutput":  5,
+                                 "lastReasoning":  0,
+                                 "model":  {
+                                               "id":  "gpt-6.2-sol",
+                                               "providerID":  "openai",
+                                               "variant":  "high"
+                                           }
+                             },
+                  "compactionCount":  0,
+                  "buckets":  [
+                                  {
+                                      "id":  "cm_catalog",
+                                      "tokens":  5184
+                                  },
+                                  {
+                                      "id":  "baseline",
+                                      "tokens":  2217
+                                  },
+                                  {
+                                      "id":  "agents_local",
+                                      "tokens":  227
+                                  },
+                                  {
+                                      "id":  "skills",
+                                      "tokens":  181
+                                  },
+                                  {
+                                      "id":  "chat",
+                                      "tokens":  24
+                                  }
+                              ],
+                  "steps":  [
+                                {
+                                    "prompt":  6127,
+                                    "input":  6127,
+                                    "output":  5,
+                                    "reasoning":  0,
+                                    "cacheRead":  0,
+                                    "cacheWrite":  0
+                                }
+                            ],
+                  "sources":  [
+                                  {
+                                      "category":  "skills",
+                                      "source":  "skill-guidance",
+                                      "tokens":  181
+                                  },
+                                  {
+                                      "category":  "agents_local",
+                                      "source":  ".\\AGENTS.md",
+                                      "tokens":  227
+                                  }
+                              ]
+              },
+    "manualActivations":  [
+
+                          ],
+    "tools":  [
+
+              ],
+    "ready":  true,
+    "simpleAnswer":  false
+}

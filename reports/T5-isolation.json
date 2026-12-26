@@ -1,0 +1,28 @@
+﻿{
+    "session":  "ses_d55e527a9ffeCcpO1A0dwTBeC0",
+    "exposed":  {
+                    "destack-mode":  "catalog/core/skills/destack-mode/SKILL.md",
+                    "principle-make-operations-idempotent":  "references/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+                    "principle-prove-it-works":  "references/pstack/skills/principle-prove-it-works/SKILL.md"
+                },
+    "references":  0,
+    "mcp":  0,
+    "explicitActivation":  [
+                               {
+                                   "id":  "opencode",
+                                   "status":  404
+                               },
+                               {
+                                   "id":  "agents-sdk",
+                                   "status":  404
+                               },
+                               {
+                                   "id":  "data-replay-lab",
+                                   "status":  404
+                               },
+                               {
+                                   "id":  "principle-fix-root-causes",
+                                   "status":  404
+                               }
+                           ]
+}

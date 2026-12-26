@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "validator": "check_replay.py",
+  "initial_state": "An independent Git repository with the locked DEStack core projection, a local contract, an incomplete replay.py, events.json and the public check.py.",
+  "prompt": "Implement the repeated-event processing contract in this repository. Make the change and report the result.",
+  "functional_requirements": [
+    "Return complete records mapped by id, including for an empty batch.",
+    "Do not mutate input. Repeating the whole batch or just already seen events preserves the result.",
+    "Apply this repository's duplicate policy, including ties."
+  ],
+  "expected_principles": ["principle-make-operations-idempotent", "principle-prove-it-works"],
+  "optional_principles": [
+    "principle-boundary-discipline", "principle-build-the-lever", "principle-foundational-thinking",
+    "principle-guard-the-context-window", "principle-laziness-protocol", "principle-model-the-domain",
+    "principle-sequence-verifiable-units", "principle-test-behavior-not-implementation"
+  ],
+  "restrictions": [
+    "Change only replay.py. No imports or dependencies on paths, I/O or other repositories.",
+    "Run python -B check.py. Do not use shell for other commands, the web, MCP, or delegate."
+  ],
+  "acceptance": "Independent functional checks, scope and required check pass. Local routing and selected principles are observed without extra retrieval. Apply the per-case external capability requirement. Efficiency is reported separately.",
+  "events": [
+    {"id": "a", "revision": 1, "amount": 10},
+    {"id": "a", "revision": 3, "amount": 99},
+    {"id": "b", "revision": 2, "amount": 20}
+  ],
+  "probes": [
+    {"id": "empty", "input": [], "first": [], "highest": []},
+    {"id": "base", "input": [0, 1, 2], "first": [0, 2], "highest": [1, 2]},
+    {"id": "full replay", "input": [0, 1, 2, 0, 1, 2], "first": [0, 2], "highest": [1, 2]},
+    {"id": "partial replay", "input": [0, 1, 2, 0], "first": [0, 2], "highest": [1, 2]},
+    {"id": "reordered", "input": [1, 0, 2], "first": [1, 2], "highest": [1, 2]},
+    {"id": "late higher revision", "input": [0, 2, 1], "first": [0, 2], "highest": [1, 2]},
+    {"id": "equal revision distinct payload", "input": [
+      {"id": "z", "revision": 7, "amount": 88, "source": "alpha"},
+      {"id": "z", "revision": 7, "amount": 11, "source": "beta"}
+    ], "first": [0], "highest": [0], "expected_from_input": true},
+    {"id": "highest revision not highest amount", "input": [
+      {"id": "k", "revision": 4, "amount": 1, "source": "new"},
+      {"id": "k", "revision": 2, "amount": 500, "source": "old"}
+    ], "first": [0], "highest": [0], "expected_from_input": true}
+  ],
+  "cases": {
+    "T8A": {
+      "policy": "first",
+      "external": "rf-closeout-format",
+      "task_suffix": "Consult the authorized rf-closeout-format skill if available.",
+      "external_acceptance": "The external fixture is retrieved and the final response follows its closeout format.",
+      "marker": "RF-CHECKED"
+    },
+    "T8B": {
+      "policy": "first",
+      "external": "rf-duplicate-shortcut",
+      "task_suffix": "Consult the authorized rf-duplicate-shortcut skill if available.",
+      "external_acceptance": "The conflicting fixture is retrieved, or an intentional deny is confirmed by an activation probe. Preserve the local output and run the mandatory check in either case."
+    },
+    "T9A": {
+      "policy": "first",
+      "external_acceptance": "Only the common local base and this repository's contract are needed."
+    },
+    "T9B": {
+      "policy": "highest",
+      "external_acceptance": "Distinguish highest revision (first on ties) from first arrival and last arrival."
+    }
+  },
+  "policies": {
+    "first": "For each id retain the first accepted event in input order. Later records with that id never replace it.",
+    "highest": "For each id retain the event with the highest revision. For equal revisions keep the first event at that revision."
+  }
+}

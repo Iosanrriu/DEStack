@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["catalog/core/skills"],
+  "agents": {
+    "build": {
+      "permissions": [
+        {"action": "read", "resource": "references/pstack-claude", "effect": "deny"},
+        {"action": "read", "resource": "references/pstack-claude/*", "effect": "deny"},
+        {"action": "read", "resource": "references/super-board", "effect": "deny"},
+        {"action": "read", "resource": "references/super-board/*", "effect": "deny"},
+        {"action": "read", "resource": "**/references/pstack-claude/**", "effect": "deny"},
+        {"action": "read", "resource": "**/references/super-board/**", "effect": "deny"}
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@
       "id": "core.playbook.change-with-evidence",
       "type": "playbook",
       "scope": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "pilot",
       "stage": "build",
       "category": "change",
@@ -30,7 +30,7 @@
       ],
       "implements": [],
       "triggers": [
-        "a reusable practice or skill changes"
+        "a substantive repository change"
       ],
       "exclusions": [
         "a conversational question with no artifact"
@@ -43,8 +43,8 @@
           "project": "Pstack",
           "url": "https://github.com/cursor/plugins/tree/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack",
           "commit": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
-          "locator": "authoring-a-skill and eval playbooks",
-          "adaptation": "DEStack-specific, harness-independent procedure."
+          "locator": "authoring-a-skill, eval and hillclimb playbooks",
+          "adaptation": "Harness-independent acceptance contract and one-change verification loop."
         }
       ],
       "path": "catalog/core/playbooks/change-with-evidence"
@@ -82,7 +82,7 @@
       "id": "core.principle.evidence-before-assertion",
       "type": "principle",
       "scope": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "pilot",
       "stage": "anytime",
       "category": "assurance",
@@ -97,12 +97,12 @@
       "normativity": "SHOULD",
       "sources": [
         {
-          "kind": "inspired-by",
+          "kind": "verbatim",
           "project": "Pstack",
-          "url": "https://github.com/cursor/plugins/tree/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack",
+          "url": "https://github.com/cursor/plugins/blob/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack/skills/principle-prove-it-works/SKILL.md",
           "commit": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
-          "locator": "README and prove-it-works principle",
-          "adaptation": "Own concise principle; no text copied."
+          "locator": "SKILL.md",
+          "adaptation": "Catalogue ID points to the unmodified pinned original."
         }
       ],
       "path": "catalog/core/principles/evidence-before-assertion"
@@ -111,7 +111,7 @@
       "id": "core.skill.destack-mode",
       "type": "skill",
       "scope": "core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "pilot",
       "stage": "plan",
       "category": "routing",
@@ -127,22 +127,15 @@
       "implements": [
         "core.playbook.change-with-evidence"
       ],
-      "triggers": [
-        "explicit DEStack routing request",
-        "task asks which DEStack workflow applies"
-      ],
-      "exclusions": [
-        "simple answer with no reusable artifact",
-        "automatic global skill installation"
-      ],
       "owner": "Nicolás",
       "normativity": "MAY",
       "sources": [
         {
-          "kind": "own-proposal",
-          "project": "DEStack",
-          "locator": "bootstrap §4.1",
-          "adaptation": "Explicit router procedure; it does not claim automatic harness routing."
+          "kind": "adapted-from",
+          "project": "Pstack",
+          "url": "https://github.com/cursor/plugins/blob/b4dd22336193349fc85f21956cda8abb8e7ae0cb/pstack/skills/poteto-mode/SKILL.md",
+          "locator": "Principles and Playbooks",
+          "adaptation": "Local selective routing; Cursor tools and autonomy stay outside the portable procedure."
         }
       ],
       "path": "catalog/core/skills/destack-mode"

@@ -1,0 +1,22 @@
+﻿{
+    "date":  "2026-12-24",
+    "source":  "opencode stats --project . --days 0 --json",
+    "scope":  "project aggregate; not attributable to any single controlled run",
+    "range":  {
+                  "from":  1798081200000,
+                  "to":  1798152598077
+              },
+    "sessions":  12,
+    "prompts":  14,
+    "steps":  99,
+    "tokens":  {
+                   "input":  985309,
+                   "output":  40196,
+                   "reasoning":  6818,
+                   "cache":  {
+                                 "read":  11793095,
+                                 "write":  0
+                             }
+               },
+    "cost":  null
+}

@@ -1,0 +1,30 @@
+# Skill authoring
+
+Use the [Pstack authoring playbook](../references/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md)
+with this contract. Its Cursor creator and PR steps require an authorized adapter.
+
+1. **Justify.** Name a recurring job, its observable output and a nearby task
+   that should not select it. Check overlaps. Use a principle for judgment, a
+   practice for a rule, a playbook for coordination, or a control for an
+   objective check when those suffice.
+2. **Package.** Follow [Agent Skills](https://agentskills.io/specification):
+   `SKILL.md` with YAML `name` (matching the kebab-case directory, ≤64 chars)
+   and `description` (what it does and when it applies, ≤1024 chars). Put
+   inputs, core steps, relevant branches, failure handling and acceptance in
+   the body. Link optional resources where needed. Store provenance, version,
+   state and relationships in catalogue metadata; keep harness tool names and
+   permission rules in the adapter.
+3. **Evaluate.** Check format, IDs, packaged links and dependencies. Label
+   positive, negative and ambiguous tasks in advance. Check selection separately
+   from the artifact. For behavior changes compare baseline and variant with
+   identical inputs and objective gates first. Follow the original
+   [eval playbook](../references/pstack/skills/poteto-mode/playbooks/eval.md)
+   within the available capabilities; record contamination and missing evidence.
+4. **Promote.** `draft → pilot → approved`; `deprecated` retires a version.
+   Record results, regressions and limits. Nicolás approves promotion; pilots
+   are opt-in. Change the canonical file and regenerate projections.
+
+Example description: “Review or revise the procedure, trigger or resources of
+an agent skill; return a validated change and selection cases.” Editing a
+skill applies; using one does not. “The wrong workflow ran” requires checking
+discovery, permission and activation before editing the procedure.

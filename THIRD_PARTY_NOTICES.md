@@ -10,6 +10,7 @@ shape informed the adapter contract. See `references/upstream.json`.
 
 ## Pstack
 
-Pstack was inspected in cursor/plugins at commit
-`b4dd22336193349fc85f21956cda8abb8e7ae0cb`. No Pstack content is copied into
-this release. Its router/skill separation is recorded as inspiration only.
+DEStack vendors unmodified files from Lauren Tan's Pstack (MIT) at
+`b4dd22336193349fc85f21956cda8abb8e7ae0cb`. See the
+[original license](references/pstack/LICENSE), [source pin](references/upstream.json)
+and [file inventory](references/pstack-files.json).

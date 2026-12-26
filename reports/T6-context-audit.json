@@ -1,0 +1,144 @@
+﻿{
+    "case":  "T6",
+    "date":  "2026-12-24",
+    "harness":  "OpenCode 2.6.7",
+    "session":  "ses_d55e56bccffe5TclTxy2HWlHsx",
+    "agent":  "build",
+    "workspace":  "DEStack",
+    "model":  {
+                  "id":  "gpt-6.2-sol",
+                  "providerID":  "openai",
+                  "variant":  "high"
+              },
+    "announcedSkills":  [
+                            "destack-mode"
+                        ],
+    "usage":  {
+                  "estimatedTotal":  8533,
+                  "window":  {
+                                 "measured":  6821,
+                                 "limit":  500000,
+                                 "compactionTrigger":  425000,
+                                 "reserve":  75000,
+                                 "lastOutput":  39,
+                                 "lastReasoning":  0,
+                                 "model":  {
+                                               "id":  "gpt-6.2-sol",
+                                               "providerID":  "openai",
+                                               "variant":  "high"
+                                           }
+                             },
+                  "compactionCount":  0,
+                  "buckets":  [
+                                  {
+                                      "id":  "cm_catalog",
+                                      "tokens":  5184
+                                  },
+                                  {
+                                      "id":  "baseline",
+                                      "tokens":  2217
+                                  },
+                                  {
+                                      "id":  "skills",
+                                      "tokens":  716
+                                  },
+                                  {
+                                      "id":  "agents_local",
+                                      "tokens":  227
+                                  },
+                                  {
+                                      "id":  "chat",
+                                      "tokens":  76
+                                  },
+                                  {
+                                      "id":  "shell",
+                                      "tokens":  64
+                                  },
+                                  {
+                                      "id":  "reasoning",
+                                      "tokens":  49
+                                  }
+                              ],
+                  "steps":  [
+                                {
+                                    "prompt":  6173,
+                                    "input":  6173,
+                                    "output":  60,
+                                    "reasoning":  0,
+                                    "cacheRead":  0,
+                                    "cacheWrite":  0
+                                },
+                                {
+                                    "prompt":  6708,
+                                    "input":  538,
+                                    "output":  40,
+                                    "reasoning":  46,
+                                    "cacheRead":  6170,
+                                    "cacheWrite":  0
+                                },
+                                {
+                                    "prompt":  6821,
+                                    "input":  116,
+                                    "output":  39,
+                                    "reasoning":  0,
+                                    "cacheRead":  6705,
+                                    "cacheWrite":  0
+                                }
+                            ],
+                  "sources":  [
+                                  {
+                                      "category":  "skills",
+                                      "source":  "skill-guidance",
+                                      "tokens":  181
+                                  },
+                                  {
+                                      "category":  "agents_local",
+                                      "source":  ".\\AGENTS.md",
+                                      "tokens":  227
+                                  }
+                              ]
+              },
+    "manualActivations":  [
+
+                          ],
+    "tools":  [
+                  {
+                      "name":  "shell",
+                      "state":  "completed",
+                      "skill":  {
+
+                                },
+                      "path":  {
+
+                               },
+                      "replayCheck":  true,
+                      "exit":  0
+                  },
+                  {
+                      "name":  "skill",
+                      "state":  "completed",
+                      "skill":  "principle-make-operations-idempotent",
+                      "path":  {
+
+                               },
+                      "replayCheck":  false,
+                      "exit":  {
+
+                               }
+                  },
+                  {
+                      "name":  "skill",
+                      "state":  "completed",
+                      "skill":  "principle-prove-it-works",
+                      "path":  {
+
+                               },
+                      "replayCheck":  false,
+                      "exit":  {
+
+                               }
+                  }
+              ],
+    "ready":  false,
+    "simpleAnswer":  false
+}

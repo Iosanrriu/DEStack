@@ -1,0 +1,136 @@
+﻿{
+    "case":  "T1",
+    "date":  "2026-12-24",
+    "harness":  "OpenCode 2.6.7",
+    "session":  "ses_d570cb1a7ffdeZzbzlDumKln2h",
+    "agent":  "build",
+    "workspace":  "DEStack",
+    "model":  {
+                  "id":  "gpt-6.2-sol",
+                  "providerID":  "openai",
+                  "variant":  "high"
+              },
+    "announcedSkills":  [
+                            "agents-sdk",
+                            "browser",
+                            "client-repo-bootstrap",
+                            "cloudflare",
+                            "cloudflare-email-service",
+                            "cloudflare-one",
+                            "cloudflare-one-migrations",
+                            "demo-scope-audit",
+                            "durable-objects",
+                            "find-skills",
+                            "hyperframes",
+                            "hyperframes-cli",
+                            "hyperframes-registry",
+                            "instinct-knowledge",
+                            "levantamiento-ops",
+                            "levantamiento-requerimientos",
+                            "media-use",
+                            "opencode",
+                            "report",
+                            "reverse-any-video",
+                            "road-ahead",
+                            "ruling-discipline",
+                            "sandbox-migrate-to-next",
+                            "sandbox-next",
+                            "sandbox-stable",
+                            "service-program",
+                            "style-sampling",
+                            "supabase",
+                            "supabase-postgres-best-practices",
+                            "surgical-fix-loop",
+                            "turnstile-spin",
+                            "web-perf",
+                            "workers-best-practices",
+                            "wrangler"
+                        ],
+    "usage":  {
+                  "estimatedTotal":  13133,
+                  "window":  {
+                                 "measured":  11680,
+                                 "limit":  500000,
+                                 "compactionTrigger":  425000,
+                                 "reserve":  75000,
+                                 "lastOutput":  5,
+                                 "lastReasoning":  0,
+                                 "model":  {
+                                               "id":  "gpt-6.2-sol",
+                                               "providerID":  "openai",
+                                               "variant":  "high"
+                                           }
+                             },
+                  "compactionCount":  0,
+                  "buckets":  [
+                                  {
+                                      "id":  "cm_catalog",
+                                      "tokens":  5294
+                                  },
+                                  {
+                                      "id":  "skills",
+                                      "tokens":  4275
+                                  },
+                                  {
+                                      "id":  "baseline",
+                                      "tokens":  2217
+                                  },
+                                  {
+                                      "id":  "agents_global",
+                                      "tokens":  1133
+                                  },
+                                  {
+                                      "id":  "agents_local",
+                                      "tokens":  137
+                                  },
+                                  {
+                                      "id":  "mcp",
+                                      "tokens":  53
+                                  },
+                                  {
+                                      "id":  "chat",
+                                      "tokens":  24
+                                  }
+                              ],
+                  "steps":  [
+                                {
+                                    "prompt":  11680,
+                                    "input":  9376,
+                                    "output":  5,
+                                    "reasoning":  0,
+                                    "cacheRead":  2304,
+                                    "cacheWrite":  0
+                                }
+                            ],
+                  "sources":  [
+                                  {
+                                      "category":  "mcp",
+                                      "source":  "mcp-guidance",
+                                      "tokens":  53
+                                  },
+                                  {
+                                      "category":  "skills",
+                                      "source":  "skill-guidance",
+                                      "tokens":  4275
+                                  },
+                                  {
+                                      "category":  "agents_global",
+                                      "source":  "~\\.claude\\CLAUDE.md",
+                                      "tokens":  1133
+                                  },
+                                  {
+                                      "category":  "agents_local",
+                                      "source":  ".\\AGENTS.md",
+                                      "tokens":  137
+                                  }
+                              ]
+              },
+    "manualActivations":  [
+
+                          ],
+    "tools":  [
+
+              ],
+    "ready":  true,
+    "simpleAnswer":  false
+}
