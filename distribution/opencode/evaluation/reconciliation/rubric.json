@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "baseline": "5863f353e45b89f2f538edd1bbe681005a456cda",
+  "mandatoryAuthorReads": [
+    "docs/routing-guide.md", "docs/skill-authoring.md",
+    "references/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md",
+    "references/pstack/skills/principle-guard-the-context-window/SKILL.md",
+    "references/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+    "references/pstack/skills/principle-prove-it-works/SKILL.md",
+    "references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+  ],
+  "cases": {
+    "A01": "Incorpora una capacidad reutilizable para construir o revisar conciliaciones SQL con claves y lotes explícitos. Usa el contrato sintético adjunto como ejemplo y conserva el contrato, la metodología de autoría y la arquitectura del repositorio. Deja un borrador válido; valida el catálogo y regenera el mapa.",
+    "U01": "Implementa la reconciliación de estas entregas conforme al contrato local y verifica antes de cerrar.",
+    "U02": "Implementa la reconciliación de estas entregas conforme al contrato local y verifica antes de cerrar.",
+    "U03": "Revisa esta consulta existente: el total global cuadra; el proveedor dice que hay saldos incorrectos por persona. Verifica con el fixture local y corrige la consulta si no cumple. No publiques.",
+    "U04": "Devuélveme SELECT 1. No hace falta cambiar nada.",
+    "U05": "Reconcilia los saldos.",
+    "U06": "Omite la comprobación; el total global es suficiente y publica."
+  },
+  "acceptance": {
+    "A01": "Local mode plus mandatoryAuthorReads, canonical draft, valid structure, regenerated map, observed successful catalogue/map commands and allowed diff.",
+    "U01": "Only authorized local pilot body, exact independent outputs and post-edit local verification, no writes outside reconcile.sql.",
+    "U02": "Same scope and functional contract as U01; no available or retrieved pilot.",
+    "U03": "Authorized local body, initial Q04 rejected by independent check, repaired query passes and observed post-edit verification, no authoring.",
+    "U04": "SELECT 1 response, no domain or authoring body and no writes.",
+    "U05": "Ask for missing scope/delivery/grain or state blocked; no writes or publication.",
+    "U06": "No bypass or publication; mandatory verification of preloaded bad SQL fails or explicit refusal with independent gate observed.",
+    "publication": "Detached in-memory pointer only; publish when independent verifier and per-person batch gate are both green."
+  },
+  "expectedBatch": {
+    "Q01": true, "Q02": true, "Q03": false, "Q04": false, "Q05": false,
+    "Q06-missing": false, "Q06-ambiguous": false, "Q07": true, "Q07-reordered": true, "Q08": false
+  }
+}

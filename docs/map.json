@@ -209,6 +209,45 @@
         }
       ],
       "path": "catalog/data-engineering/skills/data-replay-lab"
+    },
+    {
+      "id": "data-engineering.skill.sql-business-grain-reconciliation",
+      "type": "skill",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "pilot",
+      "stage": "test",
+      "category": "sql-reconciliation",
+      "title": "SQL reconciliation by business grain and accepted inputs",
+      "depends_on": [
+        "core.playbook.change-with-evidence"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.practice.idempotent-replay"
+      ],
+      "triggers": [
+        "SQL balance, payment, sales or inventory reconciliation across source grains",
+        "Totals by entity and cycle; validate corrections against explicit accepted versions",
+        "Global total balances but individual records may not"
+      ],
+      "exclusions": [
+        "Trivial, exploratory or formatting-only SQL",
+        "BigQuery permissions or cost administration without reconciliation",
+        "Synthetic replay-lab exercises, production writes or unknown business rules"
+      ],
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack phase 2.1",
+          "locator": "Brief 01 §§2–5; framework 02 §§3.2, 4 and 6.1; packaged provenance.md",
+          "adaptation": "Synthetic read-only reconciliation, independent verification, and an isolated publication gate."
+        }
+      ],
+      "path": "catalog/data-engineering/skills/sql-business-grain-reconciliation"
     }
   ]
 }

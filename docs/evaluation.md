@@ -107,3 +107,20 @@ This verifies fixture/candidate hashes and the diff, then reruns the functional
 validator with the archived bytes. `PASS` here means the stored functional
 result was reproduced, even if the candidate itself failed. The command
 does not rerun inference or reconstruct missing historical sources.
+
+### Phase 2.1: synthetic SQL reconciliation
+
+The [frozen contract, rubric, and fixture oracle](../distribution/opencode/evaluation/reconciliation/)
+are separate from model SQL. Run `python -B distribution/opencode/evaluation/reconciliation/suite.py`
+for the positive reference, negative SQL mutations and the simulated
+publication gate. Use `--sql PATH` to reevaluate an archived SQL statement.
+The candidate-facing `verify.py` exercises only the local sample; the full
+oracle and acceptance data stay outside the candidate workspace.
+
+For a normal OpenCode session use
+`python -B distribution/opencode/evaluation/reconciliation/run.py --case U01 --output .local/sql-u01.json`
+from a clean checkout. Repeat `--case` for multiple treatments or add
+`--repetitions 2` for an independent second pair. For authoring use `--case A01`;
+the workspace omits the pilot body and evaluation rubric. The live adapter
+uses Phase 1 capture and records model, context, elapsed time and reported
+inference cost when available; an absent cost is not a billing estimate.

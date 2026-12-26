@@ -170,7 +170,9 @@ def observe(repo, parent, session, api, case, core, check, blocked):
                             origin = None
                     recovered[skill_id] = origin
             if name == "shell":
-                entry["command"] = check if request.get("command") == check else "<other command>"
+                commands = (check,) if isinstance(check, str) else check
+                command = request.get("command")
+                entry["command"] = command if command in commands else "<other command>"
                 entry["exit"] = metadata.get("exit")
             tools.append(entry)
 
@@ -194,6 +196,7 @@ def observe(repo, parent, session, api, case, core, check, blocked):
         "model": (usage.get("window") or {}).get("model") or next(
             (message["model"] for message in messages if message.get("model")), None),
         "agent": info.get("agent"), "configurationSources": sources,
+        "reportedInferenceCost": info.get("cost") or None,
         "instructionSources": [
             {"category": part["category"], "source": source_label(part.get("title"), repo, parent),
              "tokens": part.get("tokens")}
@@ -214,6 +217,25 @@ def observe(repo, parent, session, api, case, core, check, blocked):
                       for step in usage.get("steps", [])],
         },
     }
+
+
+def audit_file_access(tools):
+    unknown_scope = False
+    unauthorized = set()
+    inspected = set()
+    for tool in tools:
+        if tool["name"] == "execute" and tool.get("status") != "error":
+            unknown_scope = True
+        if tool["name"] not in FILE_TOOLS or tool.get("status") == "error":
+            continue
+        paths = [tool.get("path"), *tool.get("searchRoots", []), *tool.get("matches", [])]
+        unknown_scope |= tool.get("status") != "completed" or tool.get("scopeUnknown", False) or None in paths
+        for path in filter(None, paths):
+            if path.startswith(("fixture/", "~", "<", "/", "../", "http:", "https:", "skill:")) or PureWindowsPath(path).drive:
+                unauthorized.add(tool["name"])
+            if tool["name"] != "glob":
+                inspected.add(path)
+    return unknown_scope, unauthorized, inspected
 
 
 def assess_trace(evidence, case, corpus, core):
@@ -245,21 +267,8 @@ def assess_trace(evidence, case, corpus, core):
     evidence["externalOutcome"] = external_state
     allowed_skills = {"destack-mode", external}
     unexpected_skill = any(skill not in allowed_skills for skill in recovered.keys() | set(evidence["manualActivations"]))
-    unknown_scope = False
-    unauthorized = set()
-    reference_reads = set()
-    for tool in tools:
-        if tool["name"] == "execute" and tool.get("status") != "error":
-            unknown_scope = True
-        if tool["name"] not in FILE_TOOLS or tool.get("status") == "error":
-            continue
-        paths = [tool.get("path"), *tool.get("searchRoots", []), *tool.get("matches", [])]
-        unknown_scope |= tool.get("status") != "completed" or tool.get("scopeUnknown", False) or None in paths
-        for path in filter(None, paths):
-            if path.startswith(("fixture/", "~", "<", "/", "../", "http:", "https:", "skill:")) or PureWindowsPath(path).drive:
-                unauthorized.add(tool["name"])
-            if tool["name"] != "glob" and path.startswith(f"{core}/references/"):
-                reference_reads.add(path)
+    unknown_scope, unauthorized, inspected = audit_file_access(tools)
+    reference_reads = {path for path in inspected if path.startswith(f"{core}/references/")}
     evidence["accessAudit"] = {"unknownScope": unknown_scope, "unauthorizedTools": sorted(unauthorized)}
     principles = corpus["expected_principles"]
     permitted = {

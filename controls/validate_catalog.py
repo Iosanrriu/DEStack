@@ -30,6 +30,9 @@ def frontmatter(path: Path):
 
 def main() -> int:
     errors, seen, all_nodes = [], {}, list(nodes())
+    for skill in sorted((ROOT / "catalog").rglob("SKILL.md")):
+        if not skill.with_name("metadata.json").is_file():
+            errors.append(f"{skill.relative_to(ROOT)}: missing metadata.json")
     ids = {data.get("id") for _, data in all_nodes}
     for path, data in all_nodes:
         label = path.relative_to(ROOT).as_posix()
@@ -68,6 +71,10 @@ def main() -> int:
                 errors.append(f"{label}: skill needs SKILL.md name and description")
             if fm.get("name") != path.parent.name:
                 errors.append(f"{label}: skill name must match kebab-case directory")
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", fm.get("name", "")) or len(fm.get("name", "")) > 64:
+                errors.append(f"{label}: invalid skill name")
+            if len(fm.get("description", "")) > 1024:
+                errors.append(f"{label}: skill description exceeds 1024 characters")
     graph = {data["id"]: data.get("depends_on", []) for _, data in all_nodes if data.get("id")}
     visiting, visited = set(), set()
     def visit(node):

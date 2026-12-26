@@ -26,3 +26,8 @@ legacy demo, including the explicitly separate data-engineering replay lab.
 Its keyword matches do not load instructions. OpenCode normally advertises
 the local `destack-mode` alongside any configured compatible skills. Read the
 selected originals from disk; registration of every principle is unnecessary.
+
+For domain work, `destack-mode` links to the generic local discovery command.
+It lists only eligible metadata descriptors; project authorization and
+semantic relevance are separate from catalogue visibility. Execute it from
+the repository root so consumer discovery can check the local lock.

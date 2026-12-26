@@ -14,3 +14,4 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python -m unittest labs.cases.test_replay
       - run: python -B distribution/opencode/evaluation/evaluate.py --self-test
+      - run: python -B distribution/opencode/evaluation/reconciliation/suite.py

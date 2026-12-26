@@ -15,9 +15,16 @@ description: Select DEStack principles, skills and playbooks for a substantive e
    than any similarly named external skill.
    Follow the listed compatibility limits instead of translating Cursor
    commands and permissions by guesswork.
-3. Apply just the selected workflow and its relevant dependencies. Keep
-   `data-replay-lab` outside `core`; use it only for an explicit synthetic replay
-   exercise in an authorized data-engineering profile.
+3. If the task needs data-engineering knowledge, list authorized descriptors
+   before reading domain skill bodies. At the repository root run
+   `python -B scripts/discover_skills.py` for the canonical catalogue, supplying
+   `--profile core+data-engineering` and `--allow ID` only if the project
+   explicitly authorized that profile and pilot. In a consumer run
+   `python -B .destack/managed/scripts/discover_skills.py`; it checks the local
+   projection and takes authorization from `consumer.json`. Compare the task's
+   business intent with triggers and exclusions; open only applicable bodies
+   from the listed paths. If authorization or relevance is absent, continue
+   without a domain skill. The map is not a discovery or authorization source.
 4. Verify the result and record the selected paths and evidence. If a required
    capability is unavailable, use the documented manual path or report the gap.
 

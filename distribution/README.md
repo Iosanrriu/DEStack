@@ -30,3 +30,11 @@ locks; `check` still understands the legacy key format.
 
 Existing manifests without `repository_first` keep their catalogue-only
 projection. `labs/consumer` is the legacy opt-in data-engineering example.
+
+For domain skills, opt into `core+data-engineering` and explicitly select the
+pilot ID in `consumer.json`. After sync, run
+`python -B .destack/managed/scripts/discover_skills.py` from the consumer root.
+It lists authorized descriptors from the local lock and manifest. It does
+not load skill bodies into the session or install them as ambient OpenCode
+skills. Repository First consumers do not require the source checkout at
+discovery time.

@@ -1,47 +1,15 @@
 """Safely project selected catalogue nodes into a local consumer checkout."""
 from __future__ import annotations
-import argparse, hashlib, json, shutil, stat
+import argparse, json, shutil, stat, subprocess, sys
 from pathlib import Path, PureWindowsPath
+
+from projection import digest, inventory, linked
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def digest(path: Path) -> str: return hashlib.sha256(path.read_bytes()).hexdigest()
 def inside(path: Path, root: Path) -> bool:
     try: path.resolve().relative_to(root.resolve()); return True
     except ValueError: return False
-
-
-def linked(info):
-    return stat.S_ISLNK(info.st_mode) or bool(
-        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
-    ) or (stat.S_ISREG(info.st_mode) and info.st_nlink > 1)
-
-
-def inventory(root):
-    """Walk regular directories only; never hash or follow links or special files."""
-    files, conflicts, directories = {}, [], set()
-
-    def visit(path):
-        relative = path.relative_to(root).as_posix()
-        info = path.lstat()
-        if linked(info):
-            conflicts.append(("link", relative))
-        elif stat.S_ISREG(info.st_mode) and path != root:
-            files[relative] = digest(path)
-        elif stat.S_ISDIR(info.st_mode):
-            directories.add(relative)
-            for child in path.iterdir():
-                visit(child)
-        else:
-            conflicts.append(("invalid file type", relative))
-
-    try:
-        root.lstat()
-    except FileNotFoundError:
-        pass
-    else:
-        visit(root)
-    return files, conflicts, directories
 
 
 def selected_nodes(manifest):
@@ -52,7 +20,8 @@ def selected_nodes(manifest):
         if node in wanted: continue
         if node not in all_nodes: raise ValueError(f"unknown selected id: {node}")
         meta = json.loads(all_nodes[node].read_text())
-        if meta["status"] == "draft": raise ValueError(f"draft node cannot be distributed: {node}")
+        if meta["status"] in ("draft", "deprecated"):
+            raise ValueError(f"inactive node cannot be distributed: {node}")
         wanted.add(node); todo.extend(meta.get("depends_on", []))
     profile = manifest["profile"]
     if profile not in ("core", "core+data-engineering"): raise ValueError("unsupported profile")
@@ -66,6 +35,8 @@ def repository_first_files():
     yield "docs/routing-guide.md", ROOT / "docs/routing-guide.md"
     yield "references/design-decisions.md", ROOT / "references/design-decisions.md"
     yield "references/pstack-files.json", ROOT / "references/pstack-files.json"
+    for name in ("scripts/discover_skills.py", "scripts/projection.py"):
+        yield name, ROOT / name
     for name, expected in lock["files"].items():
         relative = Path("references/pstack") / name
         source = ROOT / relative
@@ -76,6 +47,10 @@ def repository_first_files():
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument("mode", choices=["check", "dry-run", "apply"]); parser.add_argument("--consumer", required=True); args = parser.parse_args()
+    validation = subprocess.run([sys.executable, "-B", str(ROOT / "controls/validate_catalog.py")],
+                                capture_output=True, encoding="utf-8")
+    if validation.returncode:
+        raise SystemExit(validation.stdout or validation.stderr)
     target = Path(args.consumer).resolve(); manifest = json.loads((target / "consumer.json").read_text(encoding="utf-8"))
     if manifest.get("version") != (ROOT / "VERSION").read_text().strip(): raise ValueError("consumer version does not match source")
     managed, lock_path = target / ".destack" / "managed", target / ".destack" / "lock.json"
