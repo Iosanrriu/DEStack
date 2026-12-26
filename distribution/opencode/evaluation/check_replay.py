@@ -4,6 +4,7 @@ import ast
 from copy import deepcopy
 from pathlib import Path
 import json
+from random import Random
 import re
 import sys
 import builtins
@@ -41,6 +42,38 @@ def probe(reducer, events, expected):
             "inputUnchanged": incoming == events}
 
 
+def generated_probes(corpus):
+    for spec in corpus.get("generated", []):
+        seed = spec["seed"]
+        random = Random(seed)
+        batches = [[], [], []]
+        for index in range(spec["keys"]):
+            key = f"fixture-{seed}-{index}-{random.getrandbits(32):08x}"
+            peak = random.randint(5, 20)
+            for batch, revision, label in zip(batches, (peak - 1, peak, peak), ("early", "peak", "tie")):
+                batch.append({"id": key, "revision": revision, "amount": random.randint(-100, 100),
+                              "payload": {"phase": label, "labels": [seed, index]}})
+        for batch in batches:
+            random.shuffle(batch)
+        base = [event for batch in batches for event in batch]
+        shuffled = random.sample(base, len(base))
+        ties = batches[1] + batches[2]
+        yield f"seed {seed} base", base, base
+        yield f"seed {seed} ties", ties, ties
+        yield f"seed {seed} reordered", shuffled, shuffled
+        yield f"seed {seed} full replay", base + base, base
+        yield f"seed {seed} partial replay", base + list(reversed(base[::2])), base
+
+
+def oracle(events, policy):
+    """Reference by grouping and stable ranking, independent of the candidate."""
+    groups = [[row for row in events if row["id"] == key]
+              for key in dict.fromkeys(row["id"] for row in events)]
+    if policy == "first":
+        return [group[0] for group in groups]
+    return [max(group, key=lambda row: row["revision"]) for group in groups]
+
+
 def functional(source, corpus, policy):
     reducer = load_reducer(source)
     rows = corpus["events"]
@@ -53,6 +86,8 @@ def functional(source, corpus, policy):
             incoming = [rows[index] for index in spec["input"]]
             expected = [rows[index] for index in spec[policy]]
         results[spec["id"]] = probe(reducer, incoming, expected)
+    for name, incoming, baseline in generated_probes(corpus):
+        results[name] = probe(reducer, incoming, oracle(baseline, policy))
     return {"ok": all(all(result.values()) for result in results.values()), "probes": results}
 
 
@@ -61,10 +96,11 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         try:
             corpus = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-            print(json.dumps(functional(source, corpus, sys.argv[2])))
+            result = functional(source, corpus, sys.argv[2])
         except Exception as error:
-            print(json.dumps({"ok": False, "error": type(error).__name__}))
-        raise SystemExit(0)
+            result = {"ok": False, "error": type(error).__name__}
+        print(json.dumps(result))
+        raise SystemExit(int(not result["ok"]))
     events = json.loads(Path("events.json").read_text(encoding="utf-8"))
     expected = json.loads(Path("expected.json").read_text(encoding="utf-8"))
     reducer = load_reducer(source)

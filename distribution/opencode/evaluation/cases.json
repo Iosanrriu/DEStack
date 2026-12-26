@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "validator": "check_replay.py",
   "initial_state": "An independent Git repository with the locked DEStack core projection, a local contract, an incomplete replay.py, events.json and the public check.py.",
   "prompt": "Implement the repeated-event processing contract in this repository. Make the change and report the result.",
@@ -40,6 +40,7 @@
       {"id": "k", "revision": 2, "amount": 500, "source": "old"}
     ], "first": [0], "highest": [0], "expected_from_input": true}
   ],
+  "generated": [{"seed": 1729, "keys": 1}, {"seed": 2027, "keys": 3}, {"seed": 8191, "keys": 9}],
   "cases": {
     "T8A": {
       "policy": "first",

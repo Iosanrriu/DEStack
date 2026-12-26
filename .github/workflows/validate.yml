@@ -13,3 +13,4 @@ jobs:
       - run: git diff --exit-code -- docs/map.json docs/index.html
       - run: python -m unittest discover -s tests
       - run: python -m unittest labs.cases.test_replay
+      - run: python -B distribution/opencode/evaluation/evaluate.py --self-test

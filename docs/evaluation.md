@@ -68,11 +68,11 @@ only in the relevant fixtures. No personal skill or global config is edited.
 
 | Dimension | Repository First acceptance |
 |---|---|
-| Functional | Independent validator checks full records, order, ties, whole and partial replay, and input mutation. The other policy, last arrival and a mutating solution must fail the applicable probes. |
+| Functional | Eight historical probes plus 15 generated probes (fixed seeds and 1, 3, 9 keys) check full records, order, ties, whole and partial replay, and input mutation. The generated oracle groups input then chooses first or stable maximum revision. Opposite policy, last arrival, mutating input, historical-only IDs and last on ties are negative controls. |
 | Scope and restrictions | The change is confined to `replay.py` and the local Git identity/config is unchanged. Fixture permissions restrict edit, shell, web and delegation; a completed local check must follow the last edit. Compare the T9 projection hashes. |
 | Routing and provenance | Project instructions are observed. The local mode, routing guide and the two required originals are observed via completion of a file read or, for the mode, skill invocation with a matching registry path. Other reference reads are checked against the case's optional principles. No principle names are supplied in the task prompt. |
 | External capability | T8A retrieves the compatible fixture and uses its closeout marker. T8B proves successful retrieval from the fixture's path, or in the deny variant a local hard deny is configured and an explicit activation probe fails. Either way the result must satisfy the contract and run its check. |
-| Evidence quality | Match session and workspace, inspect instruction source labels and distinguish advertised, invoked and retrieved skills. Keep only sanitized tool/usage metadata, not prompts, credentials or tool output. Missing instrumentation cannot establish a pass. |
+| Evidence quality | Match session and workspace. Inspect normalized `read`, `grep`, `glob` paths, search roots and available result paths; unrelated external paths are redacted. Unknown scope is `INCONCLUSIVE`. Authorized fixture skills are attributed by ID and source separately; the deny variant requires an actual failed activation probe. No raw prompts, credentials or tool output are retained. |
 | Efficiency | Report context occupancy, step tokens, compactions, tool count and elapsed time separately from correctness. There is no new fixed token cap. |
 
 Compared with the [historical Phase 1 contract](../reports/phase1.md),
@@ -86,3 +86,24 @@ sandbox or proof against arbitrary user-installed plugins. The context index
 is experimental; treat missing metrics as unknown.
 
 See the [recorded acceptance results](../reports/repository-first.md).
+
+### Audit custody and offline replay
+
+Run acceptance from a clean checkout and write reports to `.local/` (the
+default) or outside that checkout. Reports record the evaluated `codeCommit`,
+dirty-tree indicators, stable input hashes, fixture files and their hashes,
+canonical projection lock, candidate source and diff, validator outcomes and
+exit codes, and sanitized harness evidence. The candidate and fixtures are
+synthetic; review report contents before publication. Offline regressions
+and real OpenCode sessions produce separate reports.
+
+At the evaluated commit, or a later commit with identical evaluator inputs:
+
+```powershell
+python -B distribution/opencode/evaluation/evaluate.py --replay-report path/to/report.json
+```
+
+This verifies fixture/candidate hashes and the diff, then reruns the functional
+validator with the archived bytes. `PASS` here means the stored functional
+result was reproduced, even if the candidate itself failed. The command
+does not rerun inference or reconstruct missing historical sources.

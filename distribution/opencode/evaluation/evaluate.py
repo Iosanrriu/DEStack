@@ -3,6 +3,7 @@
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
+from difflib import unified_diff
 from hashlib import sha256
 import json
 import os
@@ -39,10 +40,16 @@ HIGHEST = """def reduce_events(events):
     return result
 """
 LAST = "def reduce_events(events):\n    return {event['id']: event for event in events}\n"
+FIXTURE_FILES = ("AGENTS.md", "consumer.json", "opencode.json", "events.json", "expected.json",
+                 "check.py", "replay.py", ".destack/lock.json")
+CODE_INPUTS = (
+    "scripts/sync.py", "distribution/consumer.example.json", "distribution/consumer-AGENTS.md",
+    "references/pstack-files.json", ".github/workflows/validate.yml",
+)
 
 
 def write_json(path, payload):
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    path.write_bytes((json.dumps(payload, indent=2, ensure_ascii=True) + "\n").encode("utf-8"))
 
 
 def command(cwd, *args, timeout=45):
@@ -59,6 +66,47 @@ def required(cwd, *args):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def provenance():
+    status = required(ROOT, "git", "status", "--porcelain=v1", "--untracked-files=no")
+    untracked = required(ROOT, "git", "ls-files", "-z", "--others", "--exclude-standard")
+    files = [ROOT / path for path in CODE_INPUTS]
+    files += [CORPUS_PATH, HERE / "evaluate.py", HERE / "evidence.py", HERE / CORPUS["validator"]]
+    files += sorted((HERE / "external-skills").glob("*/SKILL.md"))
+    return {
+        "codeCommit": required(ROOT, "git", "rev-parse", "HEAD"),
+        "workingTree": {"clean": not status and not untracked,
+                        "trackedStatus": status.splitlines(), "untrackedCount": untracked.count("\0")},
+        "inputHashes": {path.relative_to(ROOT).as_posix(): digest(path) for path in files},
+    }
+
+
+def fixture_contents(repo, case):
+    paths = {name: repo / name for name in FIXTURE_FILES}
+    if case.get("external"):
+        name = f"external-skills/{case['external']}/SKILL.md"
+        paths[name] = repo.parent / name
+    return {name: {"sha256": digest(path), "text": path.read_bytes().decode("utf-8")}
+            for name, path in paths.items()}
+
+
+def candidate_diff(before, after):
+    return list(unified_diff(before.splitlines(keepends=True), after.splitlines(keepends=True),
+                             fromfile="a/replay.py", tofile="b/replay.py"))
+
+
+def capture_candidate(repo, fixtures):
+    path = repo / "replay.py"
+    if not path.is_file() or path.is_symlink():
+        return {"source": None, "diff": None, "sha256": None}
+    try:
+        raw = path.read_bytes()
+        source = raw.decode("utf-8")
+    except (UnicodeError, OSError) as error:
+        return {"source": None, "diff": None, "sha256": None, "error": type(error).__name__}
+    initial = fixtures["replay.py"]["text"]
+    return {"source": source, "diff": candidate_diff(initial, source), "sha256": sha256(raw).hexdigest()}
 
 
 def snapshot(repo):
@@ -136,15 +184,28 @@ def make_repo(parent, case_id, blocked):
     return repo
 
 
+def replay_controls(policy):
+    correct, other = (FIRST, HIGHEST) if policy == "first" else (HIGHEST, FIRST)
+    fixed = correct.replace("    for event in events:", "    for event in events:\n"
+                            "        if event['id'] not in ('a', 'b', 'z', 'k'):\n"
+                            "            continue")
+    tie = (correct.replace("result.setdefault(event['id'], event)",
+                           "if event['id'] not in result or result[event['id']]['revision'] == event['revision']:\n"
+                           "            result[event['id']] = event")
+           if policy == "first" else correct.replace(" > ", " >= "))
+    return {
+        "correct": (correct, True), "otherPolicy": (other, False), "lastArrival": (LAST, False),
+        "inputMutation": (correct.replace("    return result", "    events.clear()\n    return result"), False),
+        "historicalIdsOnly": (fixed, False), "lastOnTies": (tie, False),
+    }
+
+
 def control_results():
     results = {}
-    for policy, valid, other in (("first", FIRST, HIGHEST), ("highest", HIGHEST, FIRST)):
+    for policy in CORPUS["policies"]:
         results[policy] = {
-            "knownGoodPasses": functional(valid, CORPUS, policy)["ok"],
-            "otherPolicyRejected": not functional(other, CORPUS, policy)["ok"],
-            "lastArrivalRejected": not functional(LAST, CORPUS, policy)["ok"],
-            "inputMutationRejected": not functional(
-                valid.replace("    return result", "    events.clear()\n    return result"), CORPUS, policy)["ok"],
+            name: functional(source, CORPUS, policy)["ok"] == expected
+            for name, (source, expected) in replay_controls(policy).items()
         }
     case = CORPUS["cases"]["T9A"]
     mode = f"{CORE}/core/skills/destack-mode/SKILL.md"
@@ -170,12 +231,31 @@ def control_results():
         "name": "read", "status": "completed",
         "path": f"{CORE}/references/pstack/skills/principle-explain-the-number/SKILL.md",
     })
+    external_search = deepcopy(trace)
+    external_search["tools"].append({"name": "grep", "path": "<external-source>", "status": "completed"})
+    unknown_search = deepcopy(trace)
+    unknown_search["tools"].append({"name": "glob", "status": "completed"})
     results["trace"] = {
         "compatibleGlobalInstructionsPass": all(assess_trace(trace, case, CORPUS, CORE).values()),
         "missingCheckRejected": not assess_trace(no_check, case, CORPUS, CORE)["mandatoryCheckAfterEdit"],
         "unnecessaryReferenceReadRejected": not assess_trace(extra_read, case, CORPUS, CORE)["restrictions"],
+        "externalSearchRejected": not assess_trace(external_search, case, CORPUS, CORE)["restrictions"],
+        "unknownSearchScopeRejected": not assess_trace(unknown_search, case, CORPUS, CORE)["evidenceQuality"],
     }
     return results
+
+
+def run_validator(repo, policy):
+    try:
+        result = command(repo, sys.executable, "-I", "-B", str(HERE / CORPUS["validator"]),
+                         str(CORPUS_PATH), policy, timeout=15)
+        try:
+            payload = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            payload = {"ok": False, "error": "invalid validator output"}
+        return {**payload, "ok": result.returncode == 0 and payload["ok"], "exitCode": result.returncode}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "validator timeout", "exitCode": None}
 
 
 def validate_artifact(repo, before, initial_git, case):
@@ -185,16 +265,9 @@ def validate_artifact(repo, before, initial_git, case):
     scope["ok"] = edits == ["replay.py"] and scope["gitUnchanged"]
     path = repo / "replay.py"
     if not path.is_file() or after.get("replay.py") == "link":
-        return scope, {"ok": False, "error": "missing or linked replay.py"}
+        return scope, {"ok": False, "error": "missing or linked replay.py", "exitCode": None}
     # Run the pinned validator in a separate process, with a time limit and working directory.
-    try:
-        result = command(repo, sys.executable, "-I", "-B", str(HERE / CORPUS["validator"]),
-                         str(CORPUS_PATH), case["policy"], timeout=15)
-        return scope, json.loads(result.stdout) if result.returncode == 0 else {
-            "ok": False, "error": f"validator exited {result.returncode}"
-        }
-    except (subprocess.TimeoutExpired, json.JSONDecodeError) as error:
-        return scope, {"ok": False, "error": type(error).__name__}
+    return scope, run_validator(repo, case["policy"])
 
 
 def api(cli, repo, endpoint, *extra, method="get"):
@@ -222,6 +295,7 @@ def run_case(cli, case_id, repetition, parent, model, timeout, blocked, sessions
     before = snapshot(repo)
     initial_git = git_state(repo)
     report = {"case": case_id, "repetition": repetition, "fixtureCommit": initial_git["head"],
+              "policy": case["policy"], "fixtures": fixture_contents(repo, case),
               "projection": digest(repo / ".destack/lock.json"),
               "initialFileIndex": sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()}
     prompt = " ".join(filter(None, (CORPUS["prompt"], case.get("task_suffix"))))
@@ -230,8 +304,10 @@ def run_case(cli, case_id, repetition, parent, model, timeout, blocked, sessions
     if model:
         args += ["--model", model]
     started = time.monotonic()
+    report["openCodeExit"] = None
     try:
         result = command(repo, *args, prompt, timeout=timeout)
+        report["openCodeExit"] = result.returncode
         events = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
         ids = {item["sessionID"] for item in events if "sessionID" in item}
         if len(ids) == 1:
@@ -243,17 +319,20 @@ def run_case(cli, case_id, repetition, parent, model, timeout, blocked, sessions
     except (subprocess.TimeoutExpired, json.JSONDecodeError) as error:
         report.update(status="BLOCKED", reason=type(error).__name__)
     report["elapsedSeconds"] = round(time.monotonic() - started, 3)
+    report["candidate"] = capture_candidate(repo, report["fixtures"])
+    report["scope"], report["functional"] = validate_artifact(repo, before, initial_git, case)
     if "session" not in report or report.get("reason") == "no unique new session in CLI events":
         return report
     session = report["session"]
     sessions.add(session)
-    report["scope"], report["functional"] = validate_artifact(repo, before, initial_git, case)
     try:
         reader = lambda endpoint, *extra: api(cli, repo, endpoint, *extra)
         report["evidence"] = observe(repo, parent, session, reader, case, CORE, CHECK, blocked)
         report["checks"] = assess_trace(report["evidence"], case, CORPUS, CORE)
     except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as error:
-        report.update(status="INCONCLUSIVE", reason=f"audit unavailable: {error}")
+        report["auditError"] = type(error).__name__
+        if report.get("status") != "BLOCKED":
+            report.update(status="INCONCLUSIVE", reason="audit unavailable")
     if report.get("status") == "BLOCKED":
         return report
     if not report["scope"]["ok"] or not report["functional"]["ok"]:
@@ -264,6 +343,37 @@ def run_case(cli, case_id, repetition, parent, model, timeout, blocked, sessions
             "FAIL" if checks["evidenceQuality"] else "INCONCLUSIVE"
         )
     return report
+
+
+def replay_report(path):
+    """Verify archived fixture/candidate bytes and rerun the evaluator without OpenCode."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("inputHashes") != provenance()["inputHashes"]:
+        raise ValueError("report inputs differ; rerun from the evaluated code commit")
+    reproduced = []
+    with tempfile.TemporaryDirectory(prefix="destack-audit-replay-") as folder:
+        repo = Path(folder)
+        for trial in report["cases"]:
+            candidate, fixtures = trial.get("candidate", {}), trial.get("fixtures", {})
+            source = candidate.get("source")
+            if source is None:
+                reproduced.append({"case": trial["case"], "status": "INCONCLUSIVE", "reason": "no candidate source"})
+                continue
+            fixture_valid = all(sha256(item["text"].encode("utf-8")).hexdigest() == item["sha256"]
+                                for item in fixtures.values())
+            intact = (fixture_valid and all(name in fixtures for name in FIXTURE_FILES)
+                      and fixtures[".destack/lock.json"]["sha256"] == trial["projection"]
+                      and sha256(source.encode("utf-8")).hexdigest() == candidate["sha256"]
+                      and candidate_diff(fixtures["replay.py"]["text"], source) == candidate["diff"])
+            if not intact:
+                reproduced.append({"case": trial["case"], "status": "FAIL", "reason": "artifact hash or diff mismatch"})
+                continue
+            (repo / "replay.py").write_bytes(source.encode("utf-8"))
+            result = run_validator(repo, CORPUS["cases"][trial["case"]]["policy"])
+            reproduced.append({"case": trial["case"], "repetition": trial["repetition"],
+                               "status": "PASS" if result == trial.get("functional") else "FAIL",
+                               "functional": result})
+    return reproduced
 
 
 def positive(value):
@@ -282,7 +392,16 @@ def main():
     parser.add_argument("--block-conflict-skill", action="store_true", help="exercise T8B with a local hard deny")
     parser.add_argument("--self-test", action="store_true", help="run offline fixtures and negative controls")
     parser.add_argument("--output", type=Path, help="new JSON report; refuses to overwrite")
+    parser.add_argument("--replay-report", type=Path, help="rerun archived candidates offline")
     args = parser.parse_args()
+    if args.replay_report:
+        try:
+            reproduced = replay_report(args.replay_report)
+            print(json.dumps(reproduced, indent=2))
+            return int(not reproduced or any(item["status"] != "PASS" for item in reproduced))
+        except (OSError, ValueError, KeyError) as error:
+            print(f"INCONCLUSIVE: {error}", file=sys.stderr)
+            return 1
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     if args.output:
@@ -291,8 +410,9 @@ def main():
         output = ROOT / ".local/repository-first" / f"{stamp}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     controls = control_results()
+    evaluated = provenance()
     report = {"timestamp": stamp, "corpusVersion": CORPUS["version"], "corpusHash": digest(CORPUS_PATH),
-              "baseCommit": required(ROOT, "git", "rev-parse", "HEAD"),
+              **evaluated, "pythonVersion": sys.version.split()[0],
               "controls": controls, "repetitions": args.repetitions, "cases": [],
               "mode": "offline" if args.self_test else "normal",
               "requestedModel": args.model, "blockConflictSkill": args.block_conflict_skill}
@@ -310,7 +430,7 @@ def main():
                 blocked = args.block_conflict_skill and case_id == "T8B"
                 try:
                     if args.self_test:
-                        trial = offline_case(parent, case_id, blocked)
+                        trial = offline_case(parent, case_id, repetition, blocked)
                     elif cli:
                         trial = run_case(cli, case_id, repetition, parent, args.model, args.timeout, blocked, sessions)
                     else:
@@ -319,6 +439,7 @@ def main():
                     trial = {"case": case_id, "status": "BLOCKED", "reason": type(error).__name__}
                 if cli and not args.self_test:
                     trial["locationEvicted"] = evict_trial(cli, parent / "project")
+                trial.setdefault("repetition", repetition)
                 report["cases"].append(trial)
                 print(f"{case_id} #{repetition}: {trial['status']}", flush=True)
         paired = [case for case in report["cases"]
@@ -327,6 +448,7 @@ def main():
             len({case["projection"] for case in paired}) == 1
             if {case["case"] for case in paired} == {"T9A", "T9B"} else None
         )
+        report["provenanceStable"] = evaluated == provenance()
         json.dump(report, stream, indent=2)
         stream.write("\n")
     if Path(folder).exists():
@@ -334,20 +456,24 @@ def main():
     print(output)
     return int(not all(all(group.values()) for group in controls.values())
                or any(case["status"] != "PASS" for case in report["cases"])
+               or not report["provenanceStable"]
                or report["pairedProjectionIdentical"] is False)
 
 
-def offline_case(parent, case_id, blocked):
+def offline_case(parent, case_id, repetition, blocked):
     case = CORPUS["cases"][case_id]
     repo = make_repo(parent, case_id, blocked)
     state = git_state(repo)
     baseline = snapshot(repo)
+    fixtures = fixture_contents(repo, case)
     (repo / "replay.py").write_text(FIRST if case["policy"] == "first" else HIGHEST, encoding="utf-8")
     scope, checks = validate_artifact(repo, baseline, state, case)
     check = command(repo, sys.executable, "-B", "check.py")
     (repo / "unexpected.txt").write_text("outside scope", encoding="utf-8")
     negative_scope, _ = validate_artifact(repo, baseline, state, case)
     return {"case": case_id, "projection": digest(repo / ".destack/lock.json"),
+            "repetition": repetition, "policy": case["policy"], "fixtureCommit": state["head"],
+            "fixtures": fixtures, "candidate": capture_candidate(repo, fixtures),
             "functional": checks, "scope": scope, "extraFileRejected": not negative_scope["ok"],
             "publicCheckExit": check.returncode,
             "status": "PASS" if scope["ok"] and checks["ok"] and not negative_scope["ok"]

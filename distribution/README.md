@@ -19,8 +19,14 @@ in each independent repository. `repository_first: true` projects the guide
 and pinned Pstack slice alongside the selected catalogue nodes. The lock hashes
 the copied files; the consumer uses only repo-relative paths at runtime. The
 source checkout is needed for initial projection or an intentional update.
-`sync.py` refuses modified managed files and leaves consumer-owned files alone.
-Regenerate and review the lock against the chosen DEStack revision on updates.
+`sync.py check` compares the entire managed inventory against the authorized
+projection and lock. Extra, missing or modified files and links are divergences.
+`apply` refuses a divergent tree; it only removes previously locked, unchanged
+files that the new selection no longer includes. Resolve local changes explicitly.
+The lock uses SHA-256 over raw file bytes with relative POSIX paths, sorted JSON
+keys, two-space indentation, UTF-8 and a single final LF. The projection hash
+is SHA-256 of those canonical lock bytes. A successful `apply` normalizes earlier
+locks; `check` still understands the legacy key format.
 
 Existing manifests without `repository_first` keep their catalogue-only
 projection. `labs/consumer` is the legacy opt-in data-engineering example.

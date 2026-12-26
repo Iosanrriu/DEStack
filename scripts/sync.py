@@ -1,7 +1,7 @@
 """Safely project selected catalogue nodes into a local consumer checkout."""
 from __future__ import annotations
-import argparse, hashlib, json, shutil
-from pathlib import Path
+import argparse, hashlib, json, shutil, stat
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -9,6 +9,40 @@ def digest(path: Path) -> str: return hashlib.sha256(path.read_bytes()).hexdiges
 def inside(path: Path, root: Path) -> bool:
     try: path.resolve().relative_to(root.resolve()); return True
     except ValueError: return False
+
+
+def linked(info):
+    return stat.S_ISLNK(info.st_mode) or bool(
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    ) or (stat.S_ISREG(info.st_mode) and info.st_nlink > 1)
+
+
+def inventory(root):
+    """Walk regular directories only; never hash or follow links or special files."""
+    files, conflicts, directories = {}, [], set()
+
+    def visit(path):
+        relative = path.relative_to(root).as_posix()
+        info = path.lstat()
+        if linked(info):
+            conflicts.append(("link", relative))
+        elif stat.S_ISREG(info.st_mode) and path != root:
+            files[relative] = digest(path)
+        elif stat.S_ISDIR(info.st_mode):
+            directories.add(relative)
+            for child in path.iterdir():
+                visit(child)
+        else:
+            conflicts.append(("invalid file type", relative))
+
+    try:
+        root.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        visit(root)
+    return files, conflicts, directories
+
 
 def selected_nodes(manifest):
     all_nodes = {json.loads(p.read_text())["id"]: p for p in ROOT.glob("catalog/**/metadata.json")}
@@ -45,9 +79,14 @@ def main():
     target = Path(args.consumer).resolve(); manifest = json.loads((target / "consumer.json").read_text(encoding="utf-8"))
     if manifest.get("version") != (ROOT / "VERSION").read_text().strip(): raise ValueError("consumer version does not match source")
     managed, lock_path = target / ".destack" / "managed", target / ".destack" / "lock.json"
-    if not inside(managed, target) or not inside(lock_path, target):
-        raise ValueError("managed projection must remain inside the consumer")
-    old = json.loads(lock_path.read_text()) if lock_path.exists() else {"files": {}}
+    for path, kind in ((managed.parent, stat.S_ISDIR), (lock_path, stat.S_ISREG)):
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            continue
+        if linked(info) or not kind(info.st_mode):
+            raise SystemExit(f"unsafe managed path: {path.relative_to(target)}")
+    old = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.exists() else {"files": {}}
     # v0.1 pre-release locks accidentally included the managed prefix; normalize
     # only the lock key, never a filesystem destination.
     old["files"] = {key.removeprefix('.destack/managed/').replace('\\', '/'): value for key, value in old.get("files", {}).items()}
@@ -55,10 +94,10 @@ def main():
     selected = selected_nodes(manifest)
 
     def add(relative, source):
-        destination = managed / relative
-        if not inside(destination, managed) or not inside(destination, target):
+        path = Path(relative)
+        if path.is_absolute() or PureWindowsPath(relative).drive or ".." in path.parts or not path.parts:
             raise ValueError(f"unsafe destination: {relative}")
-        desired[relative] = (source, destination, digest(source))
+        desired[relative] = (source, managed / relative, digest(source))
 
     for meta in selected:
         for source in meta.parent.iterdir():
@@ -76,24 +115,36 @@ def main():
             if source.is_file() and "consumer" not in relative_source.parts and "__pycache__" not in relative_source.parts and source.name != "routing-decisions.jsonl":
                 relative = Path("labs") / source.relative_to(ROOT / "labs")
                 add(relative.as_posix(), source)
-    plan = []
+    actual, problems, directories = inventory(managed)
+    problems.extend(("additional", relative) for relative in actual.keys() - old["files"].keys() - desired.keys())
+    problems.extend(("directory at file path", relative) for relative in directories & desired.keys())
+    plan = [(f"conflict ({reason})", relative, None, None, None) for reason, relative in problems]
     for relative, (source, destination, source_hash) in desired.items():
-        locked, actual = old["files"].get(relative), digest(destination) if destination.exists() else None
-        state = "write" if locked is None and actual is None else "conflict" if locked is None or actual != locked else "same" if source_hash == locked else "write"
+        locked, found = old["files"].get(relative), actual.get(relative)
+        if locked is None and found is None:
+            state = "write"
+        elif found is None:
+            state = "conflict (missing)"
+        elif locked is None or found != locked:
+            state = "conflict (unowned or modified)"
+        else:
+            state = "same" if source_hash == locked else "write"
         plan.append((state, relative, source, destination, source_hash))
     for relative, locked in old["files"].items():
         if relative not in desired:
-            destination = managed / relative
-            if not inside(destination, managed) or not inside(destination, target): raise ValueError(f"unsafe locked destination: {relative}")
-            actual = digest(destination) if destination.exists() else None
-            plan.append(("delete" if actual == locked else "conflict", relative, None, destination, None))
+            state = "delete" if actual.get(relative) == locked and relative in actual else "conflict (missing or modified)"
+            plan.append((state, relative, None, managed / relative, None))
     plan.sort(key=lambda item: item[1]); print("\n".join(f"{state}: {relative}" for state, relative, *_ in plan) or "no selected files")
-    if args.mode == "check": raise SystemExit(1 if any(state != "same" for state, *_ in plan) else 0)
+    version = manifest["version"]
+    if args.mode == "check":
+        raise SystemExit(int(old.get("version") != version or any(state != "same" for state, *_ in plan)))
     if args.mode == "apply":
-        if any(state == "conflict" for state, *_ in plan): raise SystemExit("refusing collision or changed managed file")
+        if any(state.startswith("conflict") for state, *_ in plan):
+            raise SystemExit("refusing changes to a divergent managed projection")
         for state, _, source, destination, _ in plan:
             if state == "write": destination.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, destination)
             elif state == "delete": destination.unlink()
         lock_path.parent.mkdir(parents=True, exist_ok=True)
-        lock_path.write_text(json.dumps({"version": (ROOT / "VERSION").read_text().strip(), "files": {key: value[2] for key, value in desired.items()}}, indent=2) + "\n")
+        lock = {"version": version, "files": {key: value[2] for key, value in desired.items()}}
+        lock_path.write_bytes((json.dumps(lock, sort_keys=True, indent=2) + "\n").encode("utf-8"))
 if __name__ == "__main__": main()
