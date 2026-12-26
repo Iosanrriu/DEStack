@@ -1,0 +1,174 @@
+{
+  "codeCommit": "8ccbd9f4be58228d4010310a3bfb31fcb11d1820",
+  "formalRuns": [
+    {
+      "report": "offline.json",
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--self-test",
+        "--repetitions",
+        "2"
+      ],
+      "exit": 0,
+      "trials": [
+        {
+          "case": "T8A",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T8B",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T9A",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T9B",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T8A",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T8B",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T9A",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T9B",
+          "repetition": 2,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "report": "opencode.json",
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--repetitions",
+        "2"
+      ],
+      "exit": 0,
+      "trials": [
+        {
+          "case": "T8A",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T8B",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T9A",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T9B",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T8A",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T8B",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T9A",
+          "repetition": 2,
+          "status": "PASS"
+        },
+        {
+          "case": "T9B",
+          "repetition": 2,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "report": "opencode-denied.json",
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--case",
+        "T8B",
+        "--block-conflict-skill",
+        "--repetitions",
+        "2"
+      ],
+      "exit": 0,
+      "trials": [
+        {
+          "case": "T8B",
+          "repetition": 1,
+          "status": "PASS"
+        },
+        {
+          "case": "T8B",
+          "repetition": 2,
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "replays": [
+    {
+      "report": "offline.json",
+      "sha256": "a970761cd488fbd5a77798bb6577fb65037518f2688d3c1b7ce237a6fa530b52",
+      "exit": 0,
+      "reproduced": 8
+    },
+    {
+      "report": "opencode.json",
+      "sha256": "52373f81b4a8c47608556ea4336ebdc01ae8220ecd0ac8d9611f559cf70b3f6b",
+      "exit": 0,
+      "reproduced": 8
+    },
+    {
+      "report": "opencode-denied.json",
+      "sha256": "7f1d0898279b82d67097f0499c0b378610ffb09372f86c95343c3a09a85c1538",
+      "exit": 0,
+      "reproduced": 2
+    },
+    {
+      "report": "initial/opencode.json",
+      "sha256": "c64e63005f6442634b60a6a6e2acb15ce2c83d2a09d8ba53e5679e1bf5f84806",
+      "exit": 0,
+      "reproduced": 8
+    },
+    {
+      "report": "initial/opencode-denied.json",
+      "sha256": "1fb70b8dda2eb0d1f89061baa23eb7e657c21ac3f39092d70727fca5ba0744f3",
+      "exit": 0,
+      "reproduced": 2
+    }
+  ],
+  "tamperedCandidate": {
+    "exit": 1,
+    "reason": "artifact hash or diff mismatch"
+  }
+}
