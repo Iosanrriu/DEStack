@@ -33,3 +33,32 @@ jobs:
       - run: python -B -m distribution.opencode.evaluation.phase2_221.offline --output offline-ci.json
       - name: Compare projection bytes with the recorded fixture
         run: python -B -m distribution.opencode.evaluation.phase2_221.validate_report --offline offline-ci.json --reference reports/phase2-221/trace-negatives.json
+  change-evidence:
+    if: github.ref == 'refs/heads/audit-phase2-222-remediation' || github.head_ref == 'audit-phase2-222-remediation'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Verify evidence against the exact source checkout
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$HEAD_REPO" = "$GITHUB_REPOSITORY"
+          git switch --detach "$HEAD_SHA^"
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            args+=(--base-ref "$PR_BASE_REF" --base-sha "$PR_BASE_SHA")
+          fi
+          python -B controls/change_gate.py verify reports/phase2-222/change.json \
+            --head "$HEAD_SHA" --branch "$HEAD_BRANCH" "${args[@]}"

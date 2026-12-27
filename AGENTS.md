@@ -18,6 +18,8 @@ Work within the requested scope. For changes, establish an observable starting
 point, acceptance check and stop condition; verify the real result before
 reporting success. Prefer the smallest change and enforce objective rules in
 structure or controls. Preserve comments that carry essential constraints.
+Run [`controls/change_gate.py preflight`](controls/change_gate.py) with the
+approved plan before substantive DEStack edits.
 
 The applicable Pstack originals are required; open only the files needed.
 Do not modify global settings, personal skills, or out-of-scope repositories.
