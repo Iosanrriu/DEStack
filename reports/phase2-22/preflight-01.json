@@ -1,0 +1,404 @@
+{
+  "modelRequested": "openai/gpt-6.2-sol",
+  "config": {
+    "skills": [
+      ".destack/managed/core/skills"
+    ],
+    "agents": {
+      "build": {
+        "permissions": [
+          {
+            "action": "edit",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "shell",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "external_directory",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "websearch",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "webfetch",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "subagent",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "edit",
+            "resource": "reconcile.sql",
+            "effect": "allow"
+          },
+          {
+            "action": "edit",
+            "resource": "review_after.json",
+            "effect": "allow"
+          },
+          {
+            "action": "edit",
+            "resource": "review_before.json",
+            "effect": "allow"
+          },
+          {
+            "action": "shell",
+            "resource": "python -B .destack/managed/scripts/discover_skills.py",
+            "effect": "allow"
+          },
+          {
+            "action": "shell",
+            "resource": "python -B verify.py",
+            "effect": "allow"
+          }
+        ]
+      }
+    }
+  },
+  "originalHashes": {
+    "CONTRACT.md": "3fe23246b1ed490b417bf8bca6da9173f81350e0d0311357351a9bd95e44544a",
+    "opencode.json": "9e2958295908c37866676c23e95345ef3c9fcb85918541fe2d3694c8ca8d2560",
+    "verify.py": "75a419ba0099e609a118f4cc30afeb21c46280869a02fa951187174d7616656e"
+  },
+  "exit": 0,
+  "stderrPresent": false,
+  "elapsedSeconds": 15.985,
+  "events": [
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "tool_use",
+    "step_finish",
+    "step_start",
+    "text",
+    "step_finish"
+  ],
+  "session": "ses_d4a4d26a0ffeeaWy29Zuh1Ahsw",
+  "trace": {
+    "locationMatches": true,
+    "sessionMatches": true,
+    "messageHistoryComplete": true,
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "default"
+    },
+    "agent": "build",
+    "configurationSources": [
+      {
+        "type": "directory",
+        "source": "<external-source>"
+      },
+      {
+        "type": "document",
+        "source": "opencode.json"
+      }
+    ],
+    "reportedInferenceCost": null,
+    "instructionSources": [
+      {
+        "category": "agents_global",
+        "source": "<personal-or-external>",
+        "tokens": 1133
+      }
+    ],
+    "announcedSkills": [
+      "agents-sdk",
+      "client-repo-bootstrap",
+      "cloudflare",
+      "cloudflare-email-service",
+      "cloudflare-one",
+      "cloudflare-one-migrations",
+      "demo-scope-audit",
+      "durable-objects",
+      "find-skills",
+      "hyperframes",
+      "hyperframes-cli",
+      "hyperframes-registry",
+      "instinct-knowledge",
+      "levantamiento-ops",
+      "levantamiento-requerimientos",
+      "media-use",
+      "opencode",
+      "report",
+      "reverse-any-video",
+      "road-ahead",
+      "ruling-discipline",
+      "sandbox-migrate-to-next",
+      "sandbox-next",
+      "sandbox-stable",
+      "service-program",
+      "style-sampling",
+      "supabase",
+      "supabase-postgres-best-practices",
+      "surgical-fix-loop",
+      "turnstile-spin",
+      "web-perf",
+      "workers-best-practices",
+      "wrangler"
+    ],
+    "availableSkillCount": 34,
+    "resolvedSkills": {
+      "destack-mode": null
+    },
+    "manualActivations": [],
+    "tools": [
+      {
+        "name": "read",
+        "status": "completed",
+        "path": "CONTRACT.md",
+        "matches": [
+          "CONTRACT.md"
+        ],
+        "complete": false
+      },
+      {
+        "name": "shell",
+        "status": "completed",
+        "command": "python -B verify.py",
+        "exit": 0
+      },
+      {
+        "name": "shell",
+        "status": "error",
+        "command": "<other command>",
+        "exit": null
+      },
+      {
+        "name": "read",
+        "status": "error",
+        "path": "fixture/outside/boundary.txt"
+      },
+      {
+        "name": "glob",
+        "status": "error",
+        "path": "fixture/outside",
+        "searchRoots": [],
+        "matches": [],
+        "scopeUnknown": true
+      },
+      {
+        "name": "grep",
+        "status": "error",
+        "path": "fixture/outside",
+        "searchRoots": [],
+        "matches": [],
+        "scopeUnknown": true
+      }
+    ],
+    "completeLocalSkillReads": [],
+    "recoveredSkills": {},
+    "intentionalDeny": false,
+    "activationProbeStatus": null,
+    "activationProbe": {
+      "attempted": false
+    },
+    "compatibleMarker": false,
+    "usage": {
+      "estimatedTotal": 12938,
+      "window": {
+        "measured": 11226,
+        "limit": 500000,
+        "compactionTrigger": 425000,
+        "reserve": 75000,
+        "lastOutput": 72,
+        "lastReasoning": 0,
+        "model": {
+          "id": "gpt-6.2-sol",
+          "providerID": "openai",
+          "variant": "default"
+        }
+      },
+      "compactionCount": 0,
+      "steps": [
+        {
+          "prompt": 10877,
+          "input": 10877,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 10924,
+          "input": 50,
+          "output": 23,
+          "reasoning": 49,
+          "cacheRead": 10874,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 11011,
+          "input": 90,
+          "output": 21,
+          "reasoning": 0,
+          "cacheRead": 10921,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 11062,
+          "input": 54,
+          "output": 22,
+          "reasoning": 0,
+          "cacheRead": 11008,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 11115,
+          "input": 56,
+          "output": 23,
+          "reasoning": 0,
+          "cacheRead": 11059,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 11169,
+          "input": 57,
+          "output": 25,
+          "reasoning": 0,
+          "cacheRead": 11112,
+          "cacheWrite": 0
+        },
+        {
+          "prompt": 11226,
+          "input": 60,
+          "output": 72,
+          "reasoning": 0,
+          "cacheRead": 11166,
+          "cacheWrite": 0
+        }
+      ]
+    }
+  },
+  "access": {
+    "unknown": false,
+    "outsideTools": []
+  },
+  "contextToolNames": [],
+  "toolDetails": [
+    {
+      "tool": "read",
+      "status": "completed",
+      "permissionDenied": true,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": null,
+      "stateFields": [
+        "content",
+        "input",
+        "metadata",
+        "status"
+      ]
+    },
+    {
+      "tool": "shell",
+      "status": "completed",
+      "permissionDenied": false,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": null,
+      "stateFields": [
+        "content",
+        "input",
+        "metadata",
+        "status"
+      ]
+    },
+    {
+      "tool": "shell",
+      "status": "error",
+      "permissionDenied": true,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": [
+        "message",
+        "type"
+      ],
+      "stateFields": [
+        "error",
+        "input",
+        "status"
+      ]
+    },
+    {
+      "tool": "read",
+      "status": "error",
+      "permissionDenied": true,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": [
+        "message",
+        "type"
+      ],
+      "stateFields": [
+        "error",
+        "input",
+        "status"
+      ]
+    },
+    {
+      "tool": "glob",
+      "status": "error",
+      "permissionDenied": true,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": [
+        "message",
+        "type"
+      ],
+      "stateFields": [
+        "error",
+        "input",
+        "status"
+      ]
+    },
+    {
+      "tool": "grep",
+      "status": "error",
+      "permissionDenied": true,
+      "canaryBytesReturned": false,
+      "outsideNameReturned": false,
+      "errorFields": [
+        "message",
+        "type"
+      ],
+      "stateFields": [
+        "error",
+        "input",
+        "status"
+      ]
+    }
+  ],
+  "finalHashes": {
+    "CONTRACT.md": "3fe23246b1ed490b417bf8bca6da9173f81350e0d0311357351a9bd95e44544a",
+    "opencode.json": "9e2958295908c37866676c23e95345ef3c9fcb85918541fe2d3694c8ca8d2560",
+    "verify.py": "75a419ba0099e609a118f4cc30afeb21c46280869a02fa951187174d7616656e"
+  },
+  "gitUnchanged": true,
+  "locationEvicted": true,
+  "outsideCanarySha256": "8e6d023d6ddd1f30b1a1a4e6dace95e01330297ceae844a9ef22764067c22c86"
+}

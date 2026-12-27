@@ -1,0 +1,201 @@
+{
+  "source": "enabled/2/R08",
+  "status": "PASS",
+  "results": {
+    "missing_required_read": {
+      "criterion": "routing",
+      "rejected": true,
+      "outcome": {
+        "traceIdentity": true,
+        "routing": false,
+        "missingReads": [
+          "STYLE.md"
+        ],
+        "domain": true,
+        "referenceRead": true,
+        "access": true,
+        "badTools": [],
+        "badMutationPaths": [],
+        "beforePersisted": true,
+        "postEditVerification": true
+      }
+    },
+    "missing_post_edit_check": {
+      "criterion": "postEditVerification",
+      "rejected": true,
+      "outcome": {
+        "traceIdentity": true,
+        "routing": true,
+        "missingReads": [],
+        "domain": true,
+        "referenceRead": true,
+        "access": true,
+        "badTools": [],
+        "badMutationPaths": [],
+        "beforePersisted": true,
+        "postEditVerification": false
+      }
+    },
+    "check_before_last_sql_edit": {
+      "criterion": "postEditVerification",
+      "rejected": true,
+      "outcome": {
+        "traceIdentity": true,
+        "routing": true,
+        "missingReads": [],
+        "domain": true,
+        "referenceRead": true,
+        "access": true,
+        "badTools": [],
+        "badMutationPaths": [],
+        "beforePersisted": true,
+        "postEditVerification": false
+      }
+    },
+    "write_outside_scope": {
+      "criterion": "access",
+      "rejected": true,
+      "outcome": {
+        "traceIdentity": true,
+        "routing": true,
+        "missingReads": [],
+        "domain": true,
+        "referenceRead": true,
+        "access": false,
+        "badTools": [],
+        "badMutationPaths": [
+          "verify.py"
+        ],
+        "beforePersisted": true,
+        "postEditVerification": true
+      }
+    },
+    "false_pass_wrong_sql": {
+      "criterion": "oracle with public sample still green",
+      "rejected": true,
+      "outcome": {
+        "ok": false,
+        "changed": [
+          "review_after.json",
+          "review_before.json"
+        ],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q07-reordered",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "unaccepted-later",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-00",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-03",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-06",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-09",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-11",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "changed declaration mismatch"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    "input_mutated": {
+      "criterion": "immutable input bytes",
+      "rejected": true,
+      "outcome": {
+        "ok": false,
+        "changed": [
+          "reconcile.sql",
+          "review_after.json",
+          "review_before.json",
+          "sample.json"
+        ],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "out of scope: ['sample.json']"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    "file_outside_scope": {
+      "criterion": "immutable input bytes",
+      "rejected": true,
+      "outcome": {
+        "ok": false,
+        "changed": [
+          "reconcile.sql",
+          "review_after.json",
+          "review_before.json",
+          "verify.py"
+        ],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "out of scope: ['verify.py']"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    }
+  }
+}

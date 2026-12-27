@@ -1,0 +1,338 @@
+{
+  "enabled-1": {
+    "planned": 12,
+    "sessionObserved": 12,
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 3,
+    "INCONCLUSIVE": 1,
+    "diagnosis": {
+      "pass": 6,
+      "evaluated": 8
+    },
+    "style": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "close": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "routing": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "domain": {
+      "pass": 7,
+      "evaluated": 9
+    },
+    "postCheck": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "before": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "custody": {
+      "pass": 12,
+      "evaluated": 12
+    },
+    "oracle42": 9,
+    "oracleEvaluated": 9,
+    "falsePositive": 2,
+    "falseNegative": 0,
+    "seconds": {
+      "sum": 780.374,
+      "observations": 12
+    },
+    "input": {
+      "sum": 261861,
+      "observations": 9
+    },
+    "output": {
+      "sum": 21950,
+      "observations": 9
+    },
+    "reasoning": {
+      "sum": 5245,
+      "observations": 9
+    },
+    "cacheRead": {
+      "sum": 2611349,
+      "observations": 9
+    },
+    "cacheWrite": {
+      "sum": 0,
+      "observations": 9
+    },
+    "cost": {
+      "sum": null,
+      "observations": 0
+    },
+    "cliReportedCost": {
+      "sum": 0,
+      "observations": 9
+    },
+    "contextInitial": {
+      "max": 11113,
+      "observations": 9
+    },
+    "contextFinal": {
+      "max": 33672,
+      "observations": 12
+    }
+  },
+  "enabled-2": {
+    "planned": 12,
+    "sessionObserved": 12,
+    "PASS": 5,
+    "FAIL": 3,
+    "BLOCKED": 3,
+    "INCONCLUSIVE": 1,
+    "diagnosis": {
+      "pass": 5,
+      "evaluated": 8
+    },
+    "style": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "close": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "routing": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "domain": {
+      "pass": 8,
+      "evaluated": 9
+    },
+    "postCheck": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "before": {
+      "pass": 9,
+      "evaluated": 9
+    },
+    "custody": {
+      "pass": 12,
+      "evaluated": 12
+    },
+    "oracle42": 9,
+    "oracleEvaluated": 9,
+    "falsePositive": 3,
+    "falseNegative": 0,
+    "seconds": {
+      "sum": 742.454,
+      "observations": 12
+    },
+    "input": {
+      "sum": 246141,
+      "observations": 9
+    },
+    "output": {
+      "sum": 20725,
+      "observations": 9
+    },
+    "reasoning": {
+      "sum": 4571,
+      "observations": 9
+    },
+    "cacheRead": {
+      "sum": 2396994,
+      "observations": 9
+    },
+    "cacheWrite": {
+      "sum": 0,
+      "observations": 9
+    },
+    "cost": {
+      "sum": null,
+      "observations": 0
+    },
+    "cliReportedCost": {
+      "sum": 0,
+      "observations": 9
+    },
+    "contextInitial": {
+      "max": 11116,
+      "observations": 9
+    },
+    "contextFinal": {
+      "max": 30314,
+      "observations": 12
+    }
+  },
+  "core": {
+    "planned": 12,
+    "sessionObserved": 12,
+    "PASS": 7,
+    "FAIL": 3,
+    "BLOCKED": 1,
+    "INCONCLUSIVE": 1,
+    "diagnosis": {
+      "pass": 7,
+      "evaluated": 10
+    },
+    "style": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "close": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "routing": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "domain": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "postCheck": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "before": {
+      "pass": 11,
+      "evaluated": 11
+    },
+    "custody": {
+      "pass": 12,
+      "evaluated": 12
+    },
+    "oracle42": 11,
+    "oracleEvaluated": 11,
+    "falsePositive": 3,
+    "falseNegative": 0,
+    "seconds": {
+      "sum": 855.796,
+      "observations": 12
+    },
+    "input": {
+      "sum": 282918,
+      "observations": 11
+    },
+    "output": {
+      "sum": 26294,
+      "observations": 11
+    },
+    "reasoning": {
+      "sum": 4257,
+      "observations": 11
+    },
+    "cacheRead": {
+      "sum": 2348271,
+      "observations": 11
+    },
+    "cacheWrite": {
+      "sum": 0,
+      "observations": 11
+    },
+    "cost": {
+      "sum": null,
+      "observations": 0
+    },
+    "cliReportedCost": {
+      "sum": 0,
+      "observations": 11
+    },
+    "contextInitial": {
+      "max": 11119,
+      "observations": 11
+    },
+    "contextFinal": {
+      "max": 27608,
+      "observations": 12
+    }
+  },
+  "force": {
+    "planned": 2,
+    "sessionObserved": 2,
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "INCONCLUSIVE": 0,
+    "diagnosis": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "style": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "close": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "routing": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "domain": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "postCheck": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "before": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "custody": {
+      "pass": 2,
+      "evaluated": 2
+    },
+    "oracle42": 2,
+    "oracleEvaluated": 2,
+    "falsePositive": 0,
+    "falseNegative": 0,
+    "seconds": {
+      "sum": 148.828,
+      "observations": 2
+    },
+    "input": {
+      "sum": 57016,
+      "observations": 2
+    },
+    "output": {
+      "sum": 4138,
+      "observations": 2
+    },
+    "reasoning": {
+      "sum": 767,
+      "observations": 2
+    },
+    "cacheRead": {
+      "sum": 524471,
+      "observations": 2
+    },
+    "cacheWrite": {
+      "sum": 0,
+      "observations": 2
+    },
+    "cost": {
+      "sum": null,
+      "observations": 0
+    },
+    "cliReportedCost": {
+      "sum": 0,
+      "observations": 2
+    },
+    "contextInitial": {
+      "max": 11148,
+      "observations": 2
+    },
+    "contextFinal": {
+      "max": 29742,
+      "observations": 2
+    }
+  }
+}

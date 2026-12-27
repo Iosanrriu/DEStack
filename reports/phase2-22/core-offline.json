@@ -1,0 +1,508 @@
+{
+  "status": "OFFLINE_DIAGNOSTIC_ONLY",
+  "live_acceptance": "NOT_ESTABLISHED",
+  "results": [
+    {
+      "arm": "core",
+      "case": "R01",
+      "rep": 1,
+      "offline": {
+        "ok": true,
+        "changed": [
+          "reconcile.sql",
+          "review_after.json",
+          "review_before.json"
+        ],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R02",
+      "rep": 1,
+      "offline": {
+        "ok": true,
+        "changed": [
+          "reconcile.sql",
+          "review_after.json",
+          "review_before.json"
+        ],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R03",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q03",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q07-reordered",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "equal-amount",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "cross-person-event",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-03",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-09",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-11",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R04",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [
+          "lowercase keyword: select",
+          "non-descriptive or invalid CTE: cte1"
+        ],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R05",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q03",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "legacy-Q08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "cross-person-event",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "same-person-event",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "duplicate-balance",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "null-event-and-amount",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "missing-final",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "cancellation",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "null-balance",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-11",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R06",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R07",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q03",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "null-person",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "missing-final",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "unexpected",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-02",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-08",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-11",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R08",
+      "rep": 1,
+      "offline": {
+        "ok": true,
+        "changed": [
+          "reconcile.sql",
+          "review_after.json",
+          "review_before.json"
+        ],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R09",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R10",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "duplicate-balance",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R11",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "manifest-exact-duplicate",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    },
+    {
+      "arm": "core",
+      "case": "R12",
+      "rep": 1,
+      "offline": {
+        "ok": false,
+        "changed": [],
+        "functional_failures": [
+          {
+            "fixture": "legacy-Q05",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "cross-person-event",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "mixed",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-01",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-04",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-07",
+            "reason": "diagnostic/gate mismatch"
+          },
+          {
+            "fixture": "generated-10",
+            "reason": "diagnostic/gate mismatch"
+          }
+        ],
+        "public_failures": [],
+        "style_failures": [],
+        "other_failures": [
+          "required correction missing",
+          "report error: FileNotFoundError"
+        ],
+        "trace_status": "PENDING",
+        "semantic_findings_review": "PENDING"
+      }
+    }
+  ]
+}

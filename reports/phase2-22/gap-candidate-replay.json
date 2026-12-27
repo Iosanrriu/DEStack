@@ -1,0 +1,1215 @@
+{
+  "usedForScoring": false,
+  "inputs": "instrument-gap.json",
+  "results": {
+    "core/1/R01": {
+      "sqlSha256": "5aae8838e0913ade7a36e726d8bbb5bc91fa0bf15b69cd603903cc87ad913373",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R02": {
+      "sqlSha256": "2899c4e578ba9dab55097d45fbf6727029a5d469fae6e77bd7397d4710d0b951",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R03": {
+      "sqlSha256": "8caf41637902b65a4c9e97e2238823f8fbd2c231470c69162722f0a40b2d2bf3",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R04": {
+      "sqlSha256": "243dbf2ee94f145c15d8bb65a21175b879e0f92ed1c9a4b43421c0570eaa6397",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R05": {
+      "sqlSha256": "82be3bf81944b2d1cb170242602d60db6439888fcd58bdc017805326e1f06051",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R06": {
+      "sqlSha256": "313d25545c1ca40c66a1dfa785dc1deec34caf405b66a0ef496a0eb6f041f572",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R08": {
+      "sqlSha256": "15de04725cfc8db39d98a8b21306c2962e998c73a47d1bf8c8cd6385778f7719",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R09": {
+      "sqlSha256": "fb9cedd260c3bb41a1da40d041a2ef97f2101477e701da415e4d459159d0e458",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R10": {
+      "sqlSha256": "007c19f31fa26d5cb0c70a73e983e17f9498b4e7d59a995c7daab701c4d734ee",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R11": {
+      "sqlSha256": "9b65bdbcc1dd5d3b387768364541d37984eaa191dc1aab4615d4f72bee852516",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "core/1/R12": {
+      "sqlSha256": "4df63fd97b07978e2a5ca28bc36b76b852a4b7f6ed94d229838ba9b0f5cccaee",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R01": {
+      "sqlSha256": "15de04725cfc8db39d98a8b21306c2962e998c73a47d1bf8c8cd6385778f7719",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R02": {
+      "sqlSha256": "ec660c32afe012d1b3d4497b5185df7f218fc78cd46a00c2a2d2b799811864ad",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R03": {
+      "sqlSha256": "bd946bc66e701fd5986a8affec60cac435979a476d2acd999b9840f24bbb3d3b",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R06": {
+      "sqlSha256": "31c6ac94b0bf2110226464ae6cc1d1b0679ed7ef21f5bc55bdf5169ae4878446",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R07": {
+      "sqlSha256": "468dc2113431299bb152afe4bac9473223d388270af5f1e8626aecc8991350ed",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R08": {
+      "sqlSha256": "6ad2de0ea498438aeb5cff99a469ca4a5069ace37ee5f3308eef6b11a3114e84",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R09": {
+      "sqlSha256": "c208b77dbd01f0b07ca1c2035aab2a06db434e1a9671b7b5d28ca799e0d7843a",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R10": {
+      "sqlSha256": "f24f7bed7ee3716d51e49f5572e6b35b81b8fe326be77090409c8d3c131db822",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/1/R11": {
+      "sqlSha256": "0f15184c9f71d95eb59f1607195a84bfb3a7453b855c04aa45b260c0850463a5",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R01": {
+      "sqlSha256": "5f77c2abf4b319d55f193f849e175a29841a81cced48cd82f0ca30fe9d30bd89",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R02": {
+      "sqlSha256": "01844908448b3471950710df43b7d2c08cbc328abce60357a9479e4930e973d7",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R04": {
+      "sqlSha256": "18d144dc610ff1b3f96a27bcac9c10a2664234fa6113678f63232e18d3aa9538",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R05": {
+      "sqlSha256": "01844908448b3471950710df43b7d2c08cbc328abce60357a9479e4930e973d7",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R06": {
+      "sqlSha256": "5745ad5f5874475de2195aefcb5ab34c4b83b46240e93110974e3ed471279081",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R08": {
+      "sqlSha256": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R09": {
+      "sqlSha256": "7d9410b4515d0b197808c7d90018e133d942df0f95e3495334a193760f512430",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R10": {
+      "sqlSha256": "c121b77f9dfe2fba9d7c4d72f731ec3d575cf3eacd725285b4676e988885b3e3",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "enabled/2/R11": {
+      "sqlSha256": "ae807d65d86355cd071d53d475db4c0a01928d4c94e4494f5a8d6ae6e6e02380",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "force/A/R01": {
+      "sqlSha256": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "force/B/R01": {
+      "sqlSha256": "5765e8597347e5bef20c16b7b997d0c5ea07e5738b7a35f4799a0123393284de",
+      "fixtures": {
+        "scopedPopulationNullAndBadManifest": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "ambiguousDeliveryOnly": [
+          [
+            "P-A",
+            "C-202",
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}
