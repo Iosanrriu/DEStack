@@ -1,0 +1,14 @@
+{
+  "correct": 2,
+  "defective": 9,
+  "freezeStatus": "Not frozen for live evaluation",
+  "generatorSha256": "0254e3762ab25daccccf9e4640561a509a4c7f1f9c51638aa030dad48771691a",
+  "isolatedAndCombinedChecks": 25,
+  "packageIndexSha256": "955a9adba4e091719e291797ab868871c90f0a1ccfac0e7e0f8b89ed062c739b",
+  "privateScenarios": 48,
+  "rawReportSha256": "8824064f621d77f96ce7cda0841aa0606d363e9f391a852fc4dc2260c4a7b1bf",
+  "sampleGreen": 12,
+  "seeds": 12,
+  "status": "PASS",
+  "styleOnly": 1
+}

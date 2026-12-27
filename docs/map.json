@@ -214,7 +214,7 @@
       "id": "data-engineering.skill.sql-business-grain-reconciliation",
       "type": "skill",
       "scope": "data-engineering",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "pilot",
       "stage": "test",
       "category": "sql-reconciliation",
@@ -245,6 +245,12 @@
           "project": "DEStack phase 2.1",
           "locator": "Brief 01 §§2–5; framework 02 §§3.2, 4 and 6.1; packaged provenance.md",
           "adaptation": "Synthetic read-only reconciliation, independent verification, and an isolated publication gate."
+        },
+        {
+          "kind": "own-proposal",
+          "project": "DEStack phase 2.2.1",
+          "locator": "BN-221-01, distribution/opencode/evaluation/phase2_221/CONTRACT.md",
+          "adaptation": "Distinguish the scoped population diagnostic from input diagnostics when the manifest is invalid."
         }
       ],
       "path": "catalog/data-engineering/skills/sql-business-grain-reconciliation"
