@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    ".github/workflows/validate.yml": {
+      "mode": "100644",
+      "sha256": "de981e83f54847975deed9489a433234a7d4a5f7f2a38e7ecb598ade041f5910"
+    },
+    "AGENTS.md": {
+      "mode": "100644",
+      "sha256": "71ad151219a60e1a01417e3dfd660701a24852a481570b3e3171fc6434e5d445"
+    },
+    "controls/change_gate.py": {
+      "mode": "100644",
+      "sha256": "128ea2dda284e1918e80edef296f43aabae0892b225f2a058d301daa1545b10e"
+    },
+    "reports/phase2-222/README.md": {
+      "mode": "100644",
+      "sha256": "fe1cf3a2d6a6c5bdd94c3f7b7693d01883705c61f15abc734e2e457ae52194a5"
+    },
+    "reports/phase2-222/change.json": {
+      "mode": "100644",
+      "sha256": "59218e520ede9dcf5979195ed463afdc59d9aec7f856fe4b2c9295daf9647da0"
+    },
+    "tests/test_change_gate.py": {
+      "mode": "100644",
+      "sha256": "e64944cd36eabd0d4424c7c80b2463189a2c68c23e2205134f543f17365d241b"
+    }
+  },
+  "base": "8cbac576f2b5e0e193d857ecc1741238bca35def",
+  "base_ref": "audit-phase2-221-remediation",
+  "base_tree": "b51bb281b4281f9a8ae32e253823b43b8db06ad1",
+  "branch": "audit-phase2-222-remediation",
+  "change": "reports/phase2-222/change.json",
+  "checks": {
+    "git diff --check": 0
+  },
+  "deleted": [],
+  "plan_sha256": "59218e520ede9dcf5979195ed463afdc59d9aec7f856fe4b2c9295daf9647da0",
+  "source": "6c8ab8be289e56d7f3be3e4c8558afc6861fc236",
+  "source_tree": "a0cde734dadb423019b7d87a3708632a68ab82cd"
+}
