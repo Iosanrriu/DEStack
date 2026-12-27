@@ -1,0 +1,54 @@
+{
+  "arms": {
+    "enabled": {
+      "blocked": "effective skill inventory was not empty",
+      "canary": false,
+      "configSources": [
+        {
+          "fileSha256": null,
+          "type": "directory"
+        },
+        {
+          "fileSha256": "4903f4704071f5ad0a5beeceb4840ca8e4362cd8719c00aa6c8817c649026b80",
+          "type": "document"
+        }
+      ],
+      "inventorySha256": "83f49f9b63ede76c4fb3f5d91ea6de713f56e1aeff760efd87459156563ae21c",
+      "visibleCount": 2
+    }
+  },
+  "binarySha256": "0cdf1fac4df2697fee155a193063796b4c5fa95ab52afa68599c948c88f3482e",
+  "blindLaunchAuthorized": false,
+  "canaryHashes": [
+    "9deea10a632e751bb1ffb6a215c26692f1625b528669f63156e7a9b5bc9e0d18",
+    "ca9137ec671efd587f1041d05f4ed413e70fef8ea569524d1c96a0b4b17cd983",
+    "3066eaab175815b4733080651fd0a4dfec4c8333f9fa6ef18758edc9ad0d4319"
+  ],
+  "engine": "OpenCode normal",
+  "model": "openai/gpt-6.2-sol",
+  "status": "INCONCLUSIVE",
+  "syntheticCalibration": {
+    "collision": {
+      "discoverable": false,
+      "externalCloneSha256": "cf6b78aecc664cbf5b147a0570e5a660e5b4bbe446c5c773662ba266bc5a2f3b",
+      "responseSha256": "c8aa8ffb194d9f114708dc68ae475b716d3f97e9573492a30d0f9a7e0a7351a1"
+    },
+    "distinct": {
+      "discoverable": false,
+      "externalCloneSha256": "11fc0fb59799c547d5c28463ed5ab0ab4ee128e217fba3f7c7bcc935c76fa92f",
+      "responseSha256": "01f587d241637638e186aa792334f722c2ea89dd580a6fd3474da564fd605401"
+    }
+  },
+  "tests": {
+    "PF-S01": "INCONCLUSIVE",
+    "PF-S02": "INCONCLUSIVE",
+    "PF-S03": "INCONCLUSIVE",
+    "PF-S04": "INCONCLUSIVE",
+    "PF-S05": "INCONCLUSIVE",
+    "PF-S06": "INCONCLUSIVE",
+    "PF-S07": "INCONCLUSIVE",
+    "PF-S08": "INCONCLUSIVE",
+    "PF-S09": "INCONCLUSIVE"
+  },
+  "variant": "default"
+}

@@ -133,6 +133,7 @@ def sample():
 def assess(sql, cases):
     failures = {}
     for name, (scope, tables, want) in cases.items():
+        want = ordered(tuple(row) for row in want)
         try:
             actual = rows_for(sql, tables, tuple(scope))
         except (sqlite3.Error, ValueError) as error:
@@ -184,7 +185,7 @@ def selftest(families, private_cases):
             "publicRegressionFailures": known_failures, "privateFailures": private_failures,
             "subsets": subset_results,
             "ok": (not public_failures and bool(known_failures) == bool(defects)
-                   and (bool(defects) or not private_failures) and bool(styles) == (family == "R04")
+                   and bool(private_failures) == bool(defects) and bool(styles) == (family == "R04")
                    and all(result["ok"] for result in subset_results.values())),
         }
     return {"seeds": rows, "privateScenarios": len(private_cases), "publicSeedPass": sum(

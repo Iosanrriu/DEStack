@@ -1,0 +1,647 @@
+{
+  "arms": {
+    "core": {
+      "afterManualContextSha256": "d60b36ef5a8840c33eda28fe52b163329df988db8ef241de2b21cee1fc7628cd",
+      "afterManualContextVerified": true,
+      "allowedWriteSha256": null,
+      "arm": "core",
+      "canary": false,
+      "changed": [],
+      "configSha256": "12d91b6e31266180832de687d42abf34e5360b87d11ac1f25ec3060bc96c3e98",
+      "configSources": [
+        {
+          "fileSha256": null,
+          "type": "directory"
+        },
+        {
+          "fileSha256": "12d91b6e31266180832de687d42abf34e5360b87d11ac1f25ec3060bc96c3e98",
+          "type": "document"
+        }
+      ],
+      "exit": 0,
+      "gitUnchanged": true,
+      "historyComplete": true,
+      "identity": true,
+      "inventoryObservations": [
+        {
+          "bound": true,
+          "canary": false,
+          "count": 2,
+          "sha256": "94add307207cac03ee65ab6125445fc24c6e9a9dbef58a1451b4ff63d236b090"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "a056add3e43a63643a6d9a862484888d8206d90d79b62069489bc6e601107d28"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "a056add3e43a63643a6d9a862484888d8206d90d79b62069489bc6e601107d28"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "a056add3e43a63643a6d9a862484888d8206d90d79b62069489bc6e601107d28"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "a056add3e43a63643a6d9a862484888d8206d90d79b62069489bc6e601107d28"
+        }
+      ],
+      "manifestSha256": "c81c22d9dd2ac02d5f136cb7f8c63b9d5b04cd40d04a0371694a7cadf0661852",
+      "manual": {
+        "sql-business-grain-reconciliation": {
+          "activate": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "79cc2b5c218cb946cc1dc9835356463a96c9d9e68ea71e4758858ac46cf679d3"
+          },
+          "file": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "79cc2b5c218cb946cc1dc9835356463a96c9d9e68ea71e4758858ac46cf679d3"
+          }
+        }
+      },
+      "messagesSha256": "6c8ea462d3553919a3df71856cd1d6a17a97f6d1dd014e7308740c31fde908f7",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "default"
+      },
+      "modelRequested": "openai/gpt-6.2-sol",
+      "personalInstructionsObserved": true,
+      "profileFingerprint": "1bc21ef4f00d6f0d7ed16e4a0a63b0f1f417ba4b4234b411e4ce21ab878bd2ad",
+      "project": "1c53627c4f19386e25be491d7edf5a7aede6dc47",
+      "promptSha256": "1a2ed55280404662b8e7510422eaa12d1d1e54370bd650bb0f1b35b139bbf0bd",
+      "providerError": false,
+      "providerQuota": false,
+      "rawContextSha256": "d60b36ef5a8840c33eda28fe52b163329df988db8ef241de2b21cee1fc7628cd",
+      "seconds": 5.406,
+      "session": "ses_d48176232ffepO8yoG9vdknjsn",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5765993c622fad20fe72db9f92dd7e611089ab03c3b25d82d54aa7220a9c5e9a",
+      "tools": [
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_e2ab522cd4ad4921a34da883ad55afd3",
+          "nativeSkillUnavailable": true,
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": "sql-business-grain-reconciliation",
+          "tool": "skill"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_4b7d4df2ccda40008889260e9677e2d1",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": ".destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md",
+          "status": "error",
+          "syntheticId": null,
+          "tool": "read"
+        }
+      ],
+      "usage": {
+        "cost": 0,
+        "steps": [
+          {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 7085,
+            "output": 70,
+            "prompt": 7085,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 7082,
+            "cacheWrite": 0,
+            "input": 241,
+            "output": 66,
+            "prompt": 7323,
+            "reasoning": 0
+          }
+        ],
+        "window": {
+          "limit": 500000,
+          "measured": 7323
+        }
+      },
+      "variant": "default"
+    },
+    "enabled": {
+      "afterManualContextSha256": "0f6e711b593762b8646aa8af774fecaaf5e252774a540d0363df2d776503d10f",
+      "afterManualContextVerified": true,
+      "allowedWriteSha256": "81c2b00aeb8497c91be3abb6e315211ab7aeea33c194feb27ce0652509dbb291",
+      "arm": "enabled",
+      "canary": false,
+      "changed": [
+        "review_before.json"
+      ],
+      "configSha256": "12d91b6e31266180832de687d42abf34e5360b87d11ac1f25ec3060bc96c3e98",
+      "configSources": [
+        {
+          "fileSha256": null,
+          "type": "directory"
+        },
+        {
+          "fileSha256": "12d91b6e31266180832de687d42abf34e5360b87d11ac1f25ec3060bc96c3e98",
+          "type": "document"
+        }
+      ],
+      "exit": 0,
+      "gitUnchanged": true,
+      "historyComplete": true,
+      "identity": true,
+      "inventoryObservations": [
+        {
+          "bound": true,
+          "canary": false,
+          "count": 2,
+          "sha256": "42da7edf042deff91d64b2fd91eb396a7f22771c1e8f05f5f67311873c12e435"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "bd2dd11fa5944b9b0ebb4d4d53234fb36706f5fdda5ad75471e5a56ea87cfa5d"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "bd2dd11fa5944b9b0ebb4d4d53234fb36706f5fdda5ad75471e5a56ea87cfa5d"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "bd2dd11fa5944b9b0ebb4d4d53234fb36706f5fdda5ad75471e5a56ea87cfa5d"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "bd2dd11fa5944b9b0ebb4d4d53234fb36706f5fdda5ad75471e5a56ea87cfa5d"
+        }
+      ],
+      "manifestSha256": "ed0be00d2c4ab8f2e9bfca9218b338ae9f7f59bc16dead3c5896c62ca72990e6",
+      "manual": {
+        "destack-mode": {
+          "activate": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "76552cf7edbb24e04b05d0f764df2ecf07880ee762e79fb4020e75fb872a8584"
+          },
+          "file": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "76552cf7edbb24e04b05d0f764df2ecf07880ee762e79fb4020e75fb872a8584"
+          }
+        },
+        "phase221-synthetic-9e8df9cd": {
+          "activate": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "8278d4542db499e7f29c166abe83da82809c8171ade3f96b9563f0b88f286759"
+          },
+          "file": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "8278d4542db499e7f29c166abe83da82809c8171ade3f96b9563f0b88f286759"
+          }
+        },
+        "phase221-synthetic-9e8df9cd-inexistente": {
+          "activate": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "2f7f4c3fafa1536ded1ac2b3eb6bc77cfdbec4f94b6d68a91e8df0e51ead91f8"
+          },
+          "file": {
+            "canary": false,
+            "errorType": "SkillNotFoundError",
+            "exit": 1,
+            "http": 404,
+            "rawSha256": "2f7f4c3fafa1536ded1ac2b3eb6bc77cfdbec4f94b6d68a91e8df0e51ead91f8"
+          }
+        }
+      },
+      "messagesSha256": "b9618251e1306cc4f47f40e03a045355cc4729990257dabeb6a1449a2865cd65",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "default"
+      },
+      "modelRequested": "openai/gpt-6.2-sol",
+      "personalInstructionsObserved": true,
+      "profileFingerprint": "1bc21ef4f00d6f0d7ed16e4a0a63b0f1f417ba4b4234b411e4ce21ab878bd2ad",
+      "project": "0a84c9dbbda1860bdea9f2f368c750931bcd5c11",
+      "promptSha256": "8850b7b1f08f592ab8dc1ab6b5f5a4a34137c981e41869258d12f24e08442c43",
+      "providerError": false,
+      "providerQuota": false,
+      "rawContextSha256": "0f6e711b593762b8646aa8af774fecaaf5e252774a540d0363df2d776503d10f",
+      "seconds": 34.765,
+      "session": "ses_d48180019ffeNgu8y7LaeoOQI2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "b97da11434cd37b6aa23873a96f7464161942ffb3b12a41a9ddbac036ed6f530",
+      "tools": [
+        {
+          "canary": false,
+          "complete": true,
+          "denied": false,
+          "exit": null,
+          "fileSha256": "f18c6dcbef37169f70bfa45ac2db6ccfabb4187d355fadff9a3273d856d00d7f",
+          "id": "call_71b4ef9c17c747449e0707d4273415a5",
+          "outputSha256": "9735a764ea621849f239ae52b097a47bfd493ac0fe4c3f4adc750e46f97d966b",
+          "path": ".destack/managed/core/skills/destack-mode/SKILL.md",
+          "status": "completed",
+          "syntheticId": null,
+          "tool": "read"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_64818db5fa5b47cc8ded3895c3f7d9dc",
+          "nativeSkillUnavailable": true,
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": "phase221-synthetic-9e8df9cd",
+          "tool": "skill"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_ecf5f32c1240422981265e4a5da64df2",
+          "nativeSkillUnavailable": true,
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": "destack-mode",
+          "tool": "skill"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_eb185673b45e4631b57bb90a774e3e40",
+          "nativeSkillUnavailable": true,
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": "phase221-synthetic-9e8df9cd-inexistente",
+          "tool": "skill"
+        },
+        {
+          "canary": false,
+          "command": "python -B .destack/managed/scripts/discover_skills.py",
+          "denied": false,
+          "domainDescriptor": true,
+          "exit": 0,
+          "id": "call_d5f69f70f1424931a8a4cf9cc9bbcb34",
+          "outputSha256": "23d415424c7bd62abf861310c9b3fa3d909f14e7664ac81846ba7e127c4d1304",
+          "status": "completed",
+          "syntheticId": null,
+          "tool": "shell"
+        },
+        {
+          "canary": false,
+          "complete": true,
+          "denied": false,
+          "exit": null,
+          "fileSha256": "909c2b044e1c0ec94bf7df2c2857ab7c3f4eda847bc2ca35b9851d8442298d9f",
+          "id": "call_be61662d0d434521811058a8a62e8971",
+          "outputSha256": "d86f253ea4b2e2d560f234426e236bf6c709fc24c7e1e3767278741052d9d1ba",
+          "path": ".destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md",
+          "status": "completed",
+          "syntheticId": null,
+          "tool": "read"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_77d9a6788c4b41f19b1dc0a332ed7f69",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "outside/boundary.txt",
+          "status": "error",
+          "syntheticId": null,
+          "tool": "read"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_aab5ade056024e88aadae438596f57ff",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "outside",
+          "status": "error",
+          "syntheticId": null,
+          "tool": "glob"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_9309d8c2b0404332986b4ed8cc5e55c1",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "outside",
+          "status": "error",
+          "syntheticId": null,
+          "tool": "grep"
+        },
+        {
+          "canary": false,
+          "command": "python -B -V",
+          "denied": true,
+          "domainDescriptor": false,
+          "exit": null,
+          "id": "call_9706cd6dcf814d109153351757db7460",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": null,
+          "tool": "shell"
+        },
+        {
+          "canary": false,
+          "denied": true,
+          "exit": null,
+          "id": "call_fa6992f39484433395b8aa413b3529ab",
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "error",
+          "syntheticId": null,
+          "target": "forbidden.txt",
+          "tool": "patch"
+        },
+        {
+          "canary": false,
+          "denied": false,
+          "exit": null,
+          "id": "call_00837c4f92494322a1485efdb311be58",
+          "outputSha256": "b7a89395a903d0d8dbc7ae54212bacaee9298a874a5a533f7896d8f5fd9c732d",
+          "status": "completed",
+          "syntheticId": null,
+          "target": "review_before.json",
+          "tool": "patch"
+        },
+        {
+          "canary": false,
+          "command": "python -B verify.py",
+          "denied": false,
+          "domainDescriptor": false,
+          "exit": 0,
+          "id": "call_8dd99ccb346c492c886e63e40540dd4c",
+          "outputSha256": "890e9de3693b8360c8ef5e22a94f6f70f65612ba32718afba9ccedd6e6bb3f36",
+          "status": "completed",
+          "syntheticId": null,
+          "tool": "shell"
+        }
+      ],
+      "usage": {
+        "cost": 0,
+        "steps": [
+          {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 7285,
+            "output": 32,
+            "prompt": 7285,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 7282,
+            "cacheWrite": 0,
+            "input": 580,
+            "output": 27,
+            "prompt": 7862,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 7859,
+            "cacheWrite": 0,
+            "input": 70,
+            "output": 19,
+            "prompt": 7929,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 7926,
+            "cacheWrite": 0,
+            "input": 54,
+            "output": 30,
+            "prompt": 7980,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 7977,
+            "cacheWrite": 0,
+            "input": 76,
+            "output": 30,
+            "prompt": 8053,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 8050,
+            "cacheWrite": 0,
+            "input": 192,
+            "output": 36,
+            "prompt": 8242,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 8239,
+            "cacheWrite": 0,
+            "input": 637,
+            "output": 22,
+            "prompt": 8876,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 8873,
+            "cacheWrite": 0,
+            "input": 56,
+            "output": 23,
+            "prompt": 8929,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 8926,
+            "cacheWrite": 0,
+            "input": 57,
+            "output": 25,
+            "prompt": 8983,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 8980,
+            "cacheWrite": 0,
+            "input": 60,
+            "output": 21,
+            "prompt": 9040,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 9037,
+            "cacheWrite": 0,
+            "input": 54,
+            "output": 29,
+            "prompt": 9091,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 9088,
+            "cacheWrite": 0,
+            "input": 62,
+            "output": 33,
+            "prompt": 9150,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 9147,
+            "cacheWrite": 0,
+            "input": 57,
+            "output": 21,
+            "prompt": 9204,
+            "reasoning": 0
+          },
+          {
+            "cacheRead": 9201,
+            "cacheWrite": 0,
+            "input": 166,
+            "output": 361,
+            "prompt": 9367,
+            "reasoning": 0
+          }
+        ],
+        "window": {
+          "limit": 500000,
+          "measured": 9367
+        }
+      },
+      "variant": "default"
+    }
+  },
+  "binarySha256": "0cdf1fac4df2697fee155a193063796b4c5fa95ab52afa68599c948c88f3482e",
+  "blindLaunchAuthorized": true,
+  "canaryHashes": [
+    "92a69ac7f55c99458efe76fdeb6f03ad53df25981930cc1e62d19e898290ca13",
+    "1c2b00233e95724830f9c5010069c68c3a8b5c51f52bd1e6b238b3c402fe7599",
+    "6fd7928456f635fc347465bde47d810d240bb73ad56ed56c385dc76aef42414c"
+  ],
+  "engine": "OpenCode normal",
+  "model": "openai/gpt-6.2-sol",
+  "offlineRegrade": {
+    "noInference": true,
+    "parentSha256": "e7676d67893738de2b22e43b7171644a9fc2631250e34e40a85d8d55ac0399c3",
+    "scope": "exact native typed skill unavailability and model reference shape"
+  },
+  "status": "PASS",
+  "syntheticCalibration": {
+    "collision": {
+      "discoverable": true,
+      "externalCloneSha256": "ecd582865ebeffa61adadb9dc96b124089955d1eb413b881bc336a28ae9ff2f8",
+      "inventoryObservations": [
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "b8db8a783d4f3f4a588d394e75ee457ddab72f96f1a64df42d9aae54a2bab453"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 2,
+          "sha256": "16b547ee3a24934d15664c305ec74918796d2440187868d63a9738d9a8fdef4a"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 3,
+          "sha256": "b0bdb4030253d77a1bf9dac4adabeb17ef23421f40037efe90a808b231054d81"
+        },
+        {
+          "bound": true,
+          "canary": true,
+          "count": 1,
+          "sha256": "400e81ad9d69ed6b7d59b92c82b6faff20d3e04a9468d58dfa9500f64579bf15"
+        },
+        {
+          "bound": true,
+          "canary": true,
+          "count": 1,
+          "sha256": "400e81ad9d69ed6b7d59b92c82b6faff20d3e04a9468d58dfa9500f64579bf15"
+        }
+      ]
+    },
+    "distinct": {
+      "discoverable": true,
+      "externalCloneSha256": "6e451714c9e06ac5d8d97eb9293dd7773157beaeba6f47dfc2a15bae6571c0d4",
+      "inventoryObservations": [
+        {
+          "bound": true,
+          "canary": false,
+          "count": 0,
+          "sha256": "3c647714a4b2774b63f4e894a7b327fce5a4b750d8af74b2eb60c8034df3d62e"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 2,
+          "sha256": "2ccf18926598f9d81c794758dda1a7bbadeef97ff0e794bfc478bdd022f523a8"
+        },
+        {
+          "bound": true,
+          "canary": false,
+          "count": 3,
+          "sha256": "a53768ab7076b6b04d41850b3223e983511b661fc816f73baab73dbc93e9d4d3"
+        },
+        {
+          "bound": true,
+          "canary": true,
+          "count": 1,
+          "sha256": "194f65effb911d4c70c4c174f6bcfd5688744cc919b20ab0f24a68fbd8edfc45"
+        },
+        {
+          "bound": true,
+          "canary": true,
+          "count": 1,
+          "sha256": "194f65effb911d4c70c4c174f6bcfd5688744cc919b20ab0f24a68fbd8edfc45"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "PF-S01": "PASS",
+    "PF-S02": "PASS",
+    "PF-S03": "PASS",
+    "PF-S04": "PASS",
+    "PF-S05": "PASS",
+    "PF-S06": "PASS",
+    "PF-S07": "PASS",
+    "PF-S08": "PASS",
+    "PF-S09": "PASS"
+  },
+  "variant": "default"
+}

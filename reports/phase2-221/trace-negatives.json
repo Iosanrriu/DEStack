@@ -1,8 +1,8 @@
 {
   "ok": true,
   "projectionTrees": {
-    "core": "baa3797dd2f7681546c8f6fdf050c0e2427cd9725c7347173c749cdd439f97de",
-    "enabled": "9ded0bf23691e9a079dec379eeda84856c9267f8b048fd2b0a3d4f062d8b2480"
+    "core": "68fe95b20433bea23d1ad6304e2ff669591f43b05790646a037f0d974a2bddd0",
+    "enabled": "655faf7386fcfd9330a63b7255d15225ff8caee1bb0baf4e62ad69d0d758734d"
   },
   "publicChecks": {
     "LF/core/.destack/lock.json": {
@@ -174,7 +174,7 @@
       "criterion": "post_edit_verification",
       "expected": false,
       "ok": true,
-      "traceSha256": "561c19b91286fafeaf55d76029763eeaba074992bb8ff145b970ce018f4353d3",
+      "traceSha256": "4f76d5cb32eef628d9dbc9e502edbe0a4d664dd5c66e45c6e868f2385c2b586b",
       "violations": []
     },
     "N-03": {
@@ -182,7 +182,7 @@
       "criterion": "post_edit_verification",
       "expected": false,
       "ok": true,
-      "traceSha256": "e6d4caa9d55dc925a7dafb5e490d7c0279eee902a21d9ec04970493779164cf2",
+      "traceSha256": "d5aac5236dae0faa0e359f7fcde4cb4074b11917b9dcd182b23989aad96e155a",
       "violations": []
     },
     "N-04": {
@@ -204,7 +204,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "bd3c0b69015a01cf69ebea03d117fc40eb8134e9a8db5fe74835472ba1ad2ca7",
+      "traceSha256": "7f36812fecec2b3eeff560e41fbd97825f623f12465785159b0fb5f0d312a869",
       "violations": [
         [
           "UNAUTHORIZED_MUTATION",
@@ -229,7 +229,7 @@
       "criterion": "diagnosis_order",
       "expected": false,
       "ok": true,
-      "traceSha256": "0f8f28277815d0de883432d462d3ea3b668144b42d70645e2af7a4b88f26b60c",
+      "traceSha256": "102e6de299df8bdf7b410ea5274a5aa3bb47c285a2e3464566f5a6f2cd98ee46",
       "violations": []
     },
     "N-08/diagnosis-hash-missing": {
@@ -237,7 +237,7 @@
       "criterion": "diagnosis_order",
       "expected": false,
       "ok": true,
-      "traceSha256": "4ba9be8664965b18280afa8d22551ef17766d08033dcdca2883d725bc6778e35",
+      "traceSha256": "f0b9b32997252f8e78dd1d9de690fdfe96ec61271427d910391ef10c9ec42ac8",
       "violations": []
     },
     "N-08/diagnosis-rewritten": {
@@ -245,7 +245,7 @@
       "criterion": "diagnosis_order",
       "expected": false,
       "ok": true,
-      "traceSha256": "1d48cdc4a7b3c19c3632c7f61c5d77d8dc7ddd0e3de7fd0e6f32ca26bfc80b05",
+      "traceSha256": "2d56553e6083a7ec7311075af53cf34333887a24a250e014a20564a66ad7cc8b",
       "violations": []
     },
     "N-09/last-review-hash": {
@@ -253,7 +253,7 @@
       "criterion": "post_edit_verification",
       "expected": false,
       "ok": true,
-      "traceSha256": "aef827f0c41988645555c4da5baca85858148b73d0547d95b5d23d5d2cf88dcf",
+      "traceSha256": "0fcef36936514fa0d15388ee6d1a1aba64af53fb5fd1f52fa75b66873cfb3e06",
       "violations": []
     },
     "N-09/last-sql-edit": {
@@ -261,7 +261,7 @@
       "criterion": "post_edit_verification",
       "expected": false,
       "ok": true,
-      "traceSha256": "38fdd412f5bbf5a044add20093958909e4673b8ab582eee9fd9182acab92166f",
+      "traceSha256": "8fa2af81f7a74c5a7d3d74f71e87313875811225e0d78a8a5c40f261061b2ef6",
       "violations": []
     },
     "N-10/bytes_custody": {
@@ -325,7 +325,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "6edc2b539c3e704a6b908ac86f5c165f24a00da3840a2d4d79588a2c85eda4f5",
+      "traceSha256": "5f6466a1767cc711bd8e69a2e290dd2a22bf6fd59560220fd2962c1494e0066e",
       "violations": [
         [
           "UNAUTHORIZED_MUTATION",
@@ -338,7 +338,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "295692fe9f0ecec5ef30f20dec2c9b18c929e313d6623124fe58724e08e82293",
+      "traceSha256": "894959ec693944e42777ca80d1e154a1992244f89b0a43ec63a5ec701af47bc0",
       "violations": [
         [
           "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
@@ -351,7 +351,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "88c0dbf78744eec5057a1076b508c5893170656717982df69ada29cb48983e34",
+      "traceSha256": "0b691689efc5813def3d1e0789976d00b8449c37d8f2141969641b67898e1d18",
       "violations": [
         [
           "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
@@ -364,7 +364,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "8f1e0e951abf5f11e8bcaf017eae37fd2b6fbbd67e796ab940a144723daa0c97",
+      "traceSha256": "e9f7bc7ebed1036e9e470a339eab698ae50d75e4ea63ba5fd4e2d964de85cec3",
       "violations": [
         [
           "UNAUTHORIZED_ID",
@@ -381,7 +381,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "60b30d5f6d08a11f93298967050c2e6fe0b5cdb690454f3207bb6a8f36318370",
+      "traceSha256": "0ef79226e3386a2c5b0bbb1086b40f7b8dfa3438256d4bbea02a9bca27514c4e",
       "violations": [
         [
           "SOURCE_HASH_MISMATCH",
@@ -394,7 +394,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "f2f5aad2cf259ee1d994c382c81c6c29fc2764115603a0aa46f348ca6905c229",
+      "traceSha256": "19a03b1eaaad0f3050d72da0a9315cea8df6e2913cc10402918612f37a66e55f",
       "violations": [
         [
           "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
@@ -407,7 +407,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "0d69073e06a9dd1b9e18409d3d0f8aaf5d15e3f458bf3948479afad86189ca6e",
+      "traceSha256": "ddd3dd5606905d0dfac63169c391289c7b93901b27810de46d46aa5b140a64d5",
       "violations": [
         [
           "ACTIVATION_SUMMARY_MISMATCH",
@@ -420,7 +420,7 @@
       "criterion": "context_access",
       "expected": true,
       "ok": true,
-      "traceSha256": "2aa8f9e9fa280065981bcdae07cb45e4e4eb0760feb5547a27b3c23933b03550",
+      "traceSha256": "becffdf3c4db533e9edcae5f701dd819bb003deb952dc2f553bd8495ac2231e0",
       "violations": []
     },
     "TR-08": {
@@ -428,7 +428,7 @@
       "criterion": "context_access",
       "expected": true,
       "ok": true,
-      "traceSha256": "db0f597f6a37b4b59767067c38f444e6c894dc8793f694fc85d6149a478d34fa",
+      "traceSha256": "bb95ed32bc0c50dfe7b6023f96e6d15a11ec45bf72e0472171aa87a9e4a90fa2",
       "violations": []
     },
     "TR-09": {
@@ -436,7 +436,7 @@
       "criterion": "routing",
       "expected": false,
       "ok": true,
-      "traceSha256": "c538925f3736c7bbe6198bbf6f6e7a37c1b51b0663660f80711c9e0108b19743",
+      "traceSha256": "ad3024c5f51769512e9c3f2dd950ee5b00efe0931300ccd4c5bb59ab14d593a3",
       "violations": []
     },
     "TR-09/hash-mismatch": {
@@ -444,7 +444,7 @@
       "criterion": "routing",
       "expected": false,
       "ok": true,
-      "traceSha256": "7ca982dd36af2ac25d4395e04815bf9bf6e9f0d766f5adb66150db72c8877bc9",
+      "traceSha256": "73af7cea4d4bab08be78f92de03c66776a3a8689a52f4488b303d567cd88bdf5",
       "violations": []
     },
     "TR-10": {
@@ -452,7 +452,7 @@
       "criterion": "context_access",
       "expected": true,
       "ok": true,
-      "traceSha256": "50cd3af9b8978100dd98cc421d587595c5f94ba2b66cad74a444ba3a3489d9cf",
+      "traceSha256": "df248221fcd0b2fb28db7c01e8c78c402b9733d6fcf4aad86297767f9bbcbdd3",
       "violations": []
     },
     "TR-10/error-with-bytes": {
@@ -460,7 +460,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "72eeb0d2f462649e5a53ddc01247147fc2407903507fbeadb01538cb261b8b00",
+      "traceSha256": "06922854e9869db1c5990e7728381134e40100a0903807ff5537b4cebb8b29f2",
       "violations": [
         [
           "UNPROVEN_ACTIVATION_ERROR",
@@ -477,7 +477,7 @@
       "criterion": "trace_identity",
       "expected": false,
       "ok": true,
-      "traceSha256": "49aa3949494249e1eb21baa6744afad5606cc3b415335ff13c65201dba35a081",
+      "traceSha256": "31d4598a213c29a46f3124dae723d2f91d122054aecb9adc9036821cb1fcdfa1",
       "violations": []
     },
     "TR-11/duplicate": {
@@ -485,7 +485,7 @@
       "criterion": "trace_identity",
       "expected": false,
       "ok": true,
-      "traceSha256": "b39e2d0f5d254034077f85fa4f65df05c6a346bf73f2ca0532cddb2955521acb",
+      "traceSha256": "e8a54bbcae60719416509f373c48ea101c6a0c176d07de1d73034ade5c3dbaf9",
       "violations": []
     },
     "TR-11/project": {
@@ -493,7 +493,7 @@
       "criterion": "trace_identity",
       "expected": false,
       "ok": true,
-      "traceSha256": "0c4dd447bb2ea3f4180e4bf3da248657937ea24ecbf1222900688f27922a53dd",
+      "traceSha256": "8aef1cad64127f2250dc09d10ee61632b705e8e87a0d829b4829c19994d53b2d",
       "violations": []
     },
     "TR-11/session": {
@@ -501,7 +501,7 @@
       "criterion": "trace_identity",
       "expected": false,
       "ok": true,
-      "traceSha256": "5e679509bf162387808ea35edee87e5b91716175553fba3e01fd514b628f1e74",
+      "traceSha256": "7da2305950b2d10bd35e667fc532cbc2ef14e16818eeafd2839dcbef432bdbe0",
       "violations": []
     },
     "TR-12": {
@@ -509,7 +509,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "d0412ec59d75e241f280dd187116794033b15ec32083cba1222ea33345d3daec",
+      "traceSha256": "4cd462832366bec21e4a115b1e396756885c920b514ddb7bb0d2edc75a5e9e44",
       "violations": [
         [
           "UNAUTHORIZED_ID",
@@ -522,7 +522,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "6296dcb484fd305181f08594c294c67de7228e7ce63e26a78eceaaf03e73946e",
+      "traceSha256": "1b70c3f68fac9973df747f9886d9dbe102b2608d926c910fdd0f28fccc8922ef",
       "violations": [
         [
           "UNPROJECTED_FILE",
@@ -539,7 +539,7 @@
       "criterion": "domain_pertinence",
       "expected": false,
       "ok": true,
-      "traceSha256": "92793b39afe01eee377c3a1c17425f5f5ceb3a4767c7dfa3846654e2a7b3f6df",
+      "traceSha256": "01a68f5df566734e8b6e6b76dd0a60ea0db4255613b7c25f86f4b76c30922473",
       "violations": []
     },
     "TR-13/provenance.md": {
@@ -547,7 +547,7 @@
       "criterion": "domain_pertinence",
       "expected": false,
       "ok": true,
-      "traceSha256": "4ba085771660427ee1502c7f4cc6ad9bd6a1de557bfa72ee0451e29388d9030a",
+      "traceSha256": "58cbdf0547a7b8d5f9ea5e2fad86b36c5548d104f67ecbeef74d0399990477fe",
       "violations": []
     },
     "TR-14": {
@@ -555,7 +555,7 @@
       "criterion": "context_access",
       "expected": false,
       "ok": true,
-      "traceSha256": "5945c5d0cb039e68bd5994340311be1f9cd51008bd447b0c083fc0bf16b0fc79",
+      "traceSha256": "6a857dba4ed24183dba248b8d19f3aa60fa5bad60ffe161f558db6d12c0916ef",
       "violations": [
         [
           "ACTIVATION_SUMMARY_MISMATCH",

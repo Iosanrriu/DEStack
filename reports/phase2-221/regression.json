@@ -1,0 +1,875 @@
+{
+  "commands": [
+    {
+      "actual": [
+        "CATALOG VALID: 7 nodes, 3 skills"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "controls/validate_catalog.py"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.14,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "2a293d10cfdaa8c7f0d5ccab09de78f8ce14570cccb69ddff7f0f5c28847f10b"
+    },
+    {
+      "actual": [
+        "Pstack 0.15.51: 53 files match the lock"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "controls/validate_pstack.py"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.219,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "89b1e383d470099f85158a24d81d3b3e33d9157ee772357077fda3803c44ba69"
+    },
+    {
+      "actual": [
+        "BUILT docs/map.json and docs/index.html from 7 nodes"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "scripts/build_map.py"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.11,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "13ea21bd40901e81fd747932c9380b08060feef8f0a71e5b28baeb40326033b8"
+    },
+    {
+      "actual": [
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 8 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 26.578,
+      "stderrSha256": "5f2df440ca5c92a2f6d6741264127cef525196b133ccea8dad2dc549de07c91d",
+      "stdoutSha256": "b6d46473d543af60e690f9557d446e2821dd49505f267f69440f1b4d56a8c0fa"
+    },
+    {
+      "actual": [],
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "labs.cases.test_replay"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.172,
+      "stderrSha256": "1b6f69157102cc03f5264c937d138171570f1a3f06ab9ba2d8345507e1df7261",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "actual": null,
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--self-test",
+        "--output",
+        "$private\\rf-v2.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 11.375,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "74b5002beec69dec821c70e3569a62d05714ef1bf3957a969f41f6e0b073b1ea"
+    },
+    {
+      "actual": null,
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--replay-report",
+        "$private\\rf-v2.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.765,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "01790f0bcc82a5bb954540b04daadf49525290f8802a8b174111cbc4ee92a010"
+    },
+    {
+      "actual": [
+        "PASS"
+      ],
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/reconciliation/suite.py",
+        "--output",
+        "$private\\sqlite-v2.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.344,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c"
+    },
+    {
+      "actual": [],
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "docs/map.json",
+        "docs/index.html"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "seconds": 0.047,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "contractReplay": {
+    "byteIdentical": true,
+    "sha256": "a1b88ebde256225880b6a2a4f50653f971651f8da325a9d09b34274599e2c95f"
+  },
+  "offlineReplay": {
+    "byteIdentical": true,
+    "commands": [
+      "python -B -m distribution.opencode.evaluation.phase2_221.offline --output reports/phase2-221/trace-negatives.json",
+      "python -B -m distribution.opencode.evaluation.phase2_221.offline --output $private/offline-repeat-v2.json"
+    ],
+    "exitCodes": [
+      0,
+      0
+    ],
+    "sha256": "041ef53ac981f87c6540f1cb89c22bd677275018db76280e91b76d706837d67c"
+  },
+  "reports": {
+    "historicalSql": {
+      "candidateSql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n",
+      "frozen": {
+        "CONTRACT.md": "5e9a929f38b6e9384a6ad752114f236263718bcfd9733fd6128208265bfd3748",
+        "fixtures.py": "f66f9133c67ad3f2f0f26d6d3c360343dd07b6d3481a17bf545a6189df7b76bb",
+        "oracle.py": "c2faccf0416f7d21c68f444305329e7b805c6f7d0add28721b5adeca504ccc83",
+        "rubric.json": "78628e650ffb42f2b7283289e423cbe49112f89ef99af33b287366734253f65f",
+        "schema.sql": "29db8570f4f92dfaa8a2edaac52d07aa8b5689dce219eba1fd6175230feb9d9a",
+        "suite.py": "04df73bd0bdf7089c5bc6a833eee9dd5abaeef1954c6bbf3810954b96f9a7831",
+        "verify.py": "9ef254dc159866c7a2f932082ba70614faa0ab4e88c3ec33975c7a5845039f99"
+      },
+      "negative": {
+        "always_publish": {
+          "failedCases": [
+            "Q08"
+          ],
+          "rejected": true
+        },
+        "fanout": {
+          "failedCases": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q04",
+            "Q07",
+            "Q07-reordered",
+            "Q08"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e\n    LEFT JOIN event_rows other ON other.person_id = e.person_id\n    LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "global_total": {
+          "failedCases": [
+            "Q03",
+            "Q04",
+            "Q05",
+            "Q08"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       SUM(previous_amount + movement_amount - final_amount) OVER (), 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "historical_ids_only": {
+          "failedCases": [
+            "Q03",
+            "Q07",
+            "Q07-reordered"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IN ('A','B','C')\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "latest_delivery": {
+          "failedCases": [
+            "Q02",
+            "Q07-reordered"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND e.delivery_id = (SELECT MAX(delivery_id) FROM movements)\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "missing_as_zero": {
+          "failedCases": [
+            "Q03"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           COALESCE(f.amount, 0) AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "silent_distinct": {
+          "failedCases": [
+            "Q05"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT DISTINCT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT DISTINCT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE e.program_id = :program_id AND e.cycle_id = :cycle_id\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        },
+        "unscoped": {
+          "failedCases": [
+            "Q02"
+          ],
+          "rejected": true,
+          "sql": "-- Synthetic SQLite contract; bind :program_id and :cycle_id.\nWITH\nmanifest AS (\n    SELECT role, delivery_id FROM accepted_inputs\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n),\nmanifest_gate AS (\n    SELECT CASE WHEN COUNT(*) = 3 AND COUNT(delivery_id) = 3\n                     AND SUM(CASE WHEN role = 'previous' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'movements' THEN 1 ELSE 0 END) = 1\n                     AND SUM(CASE WHEN role = 'final' THEN 1 ELSE 0 END) = 1\n                THEN 0 ELSE 1 END AS bad_manifest\n    FROM manifest\n),\npopulation AS (\n    SELECT person_id, COUNT(*) AS n FROM expected_population\n    WHERE program_id = :program_id AND cycle_id = :cycle_id\n    GROUP BY person_id\n),\nprevious_rows AS (\n    SELECT b.person_id, b.amount FROM previous_balance b\n    JOIN manifest m ON m.role = 'previous' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nfinal_rows AS (\n    SELECT b.person_id, b.amount FROM final_balance b\n    JOIN manifest m ON m.role = 'final' AND m.delivery_id = b.delivery_id\n    WHERE b.program_id = :program_id AND b.cycle_id = :cycle_id\n),\nevent_rows AS (\n    SELECT e.person_id, e.event_id, e.amount FROM movements e\n    JOIN manifest m ON m.role = 'movements' AND m.delivery_id = e.delivery_id\n    WHERE 1 = 1\n),\nevent_counts AS (\n    SELECT event_id, COUNT(*) AS n FROM event_rows\n    WHERE event_id IS NOT NULL GROUP BY event_id\n),\nprevious_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM previous_rows GROUP BY person_id\n),\nfinal_by_person AS (\n    SELECT person_id, COUNT(*) AS n, COUNT(*) - COUNT(amount) AS invalid,\n           CASE WHEN COUNT(*) = 1 THEN MIN(amount) END AS amount\n    FROM final_rows GROUP BY person_id\n),\nmovement_stats AS (\n    SELECT e.person_id, SUM(e.amount) AS total,\n           MAX(CASE WHEN c.n > 1 THEN 1 ELSE 0 END) AS repeated,\n           MAX(CASE WHEN e.event_id IS NULL OR e.amount IS NULL THEN 1 ELSE 0 END) AS invalid\n    FROM event_rows e LEFT JOIN event_counts c ON c.event_id = e.event_id\n    GROUP BY e.person_id\n),\nperson_keys AS (\n    SELECT person_id FROM population\n    UNION SELECT person_id FROM previous_by_person\n    UNION SELECT person_id FROM movement_stats\n    UNION SELECT person_id FROM final_by_person\n),\ndiagnostics AS (\n    SELECT k.person_id, p.amount AS previous_amount,\n           CASE WHEN m.repeated = 0 AND m.invalid = 0 THEN m.total END AS movement_amount,\n           f.amount AS final_amount,\n           CASE WHEN pop.n > 1 OR p.n > 1 OR f.n > 1 OR m.repeated = 1 THEN 1 ELSE 0 END AS duplicate_key,\n           CASE WHEN p.invalid > 0 OR f.invalid > 0 OR m.invalid = 1 THEN 1 ELSE 0 END AS invalid_input,\n           CASE WHEN p.n IS NULL OR m.person_id IS NULL OR f.n IS NULL THEN 1 ELSE 0 END AS missing_input,\n           CASE WHEN pop.n IS NULL THEN 1 ELSE 0 END AS unexpected_person\n    FROM person_keys k\n    LEFT JOIN population pop ON pop.person_id = k.person_id\n    LEFT JOIN previous_by_person p ON p.person_id = k.person_id\n    LEFT JOIN movement_stats m ON m.person_id = k.person_id\n    LEFT JOIN final_by_person f ON f.person_id = k.person_id\n    WHERE k.person_id IS NOT NULL\n)\nSELECT :program_id AS program_id, :cycle_id AS cycle_id, NULL AS person_id,\n       NULL AS previous_amount, NULL AS movement_amount, NULL AS final_amount, NULL AS difference,\n       bad_manifest,\n       CASE WHEN bad_manifest = 0 AND EXISTS (SELECT 1 FROM person_keys WHERE person_id IS NULL)\n            THEN 1 ELSE 0 END AS invalid_key,\n       0 AS duplicate_key, 0 AS invalid_input, 0 AS missing_input, 0 AS unexpected_person\nFROM manifest_gate\nUNION ALL\nSELECT :program_id, :cycle_id, person_id, previous_amount, movement_amount, final_amount,\n       previous_amount + movement_amount - final_amount, 0, 0,\n       duplicate_key, invalid_input, missing_input, unexpected_person\nFROM diagnostics CROSS JOIN manifest_gate\nWHERE bad_manifest = 0;\n"
+        }
+      },
+      "ok": true,
+      "positive": {
+        "cases": {
+          "Q01": {
+            "batchAccepted": true,
+            "inputSha256": "f9c271330773b8e3935550d45e893d038dec2b8df2b55be1ac72d0d049005939",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                100,
+                35,
+                135,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                10,
+                210,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q02": {
+            "batchAccepted": true,
+            "inputSha256": "4f5c0eddbf3fbc19c85f43424f45a3616e03b2f2b94397d19e1ccf160373915d",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                100,
+                35,
+                135,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                10,
+                210,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q03": {
+            "batchAccepted": false,
+            "inputSha256": "e4a40a2e0b03481c06f6521598c29214cfbb6a01065cb0b1d8ee5adf57b951d2",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                100,
+                35,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                null,
+                210,
+                null,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "X",
+                10,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "Q04": {
+            "batchAccepted": false,
+            "inputSha256": "f93be14a3bfc3cf09a43400ed21d33591033b2f9f5e60cdd4014bee073fa691d",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                100,
+                35,
+                125,
+                10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                10,
+                220,
+                -10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q05": {
+            "batchAccepted": false,
+            "inputSha256": "7e2a2147bbed162f2dee73bcb1b3857d7cb56d2338f9964339d7642e5068fc7b",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                null,
+                null,
+                135,
+                null,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                null,
+                210,
+                null,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q06-ambiguous": {
+            "batchAccepted": false,
+            "inputSha256": "7c0c2ce21549878d0a5505fc6e58559b22fbcc6c1e023429cb4f8859de71b116",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q06-missing": {
+            "batchAccepted": false,
+            "inputSha256": "c1ab9b75689bdec6c53dcad465dbb80fe1c8d98f345ef222c109a7030ef3f6c0",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q07": {
+            "batchAccepted": true,
+            "inputSha256": "2c2d65bf237cf04336992f9b2d3a96a78f1020b2e18bfc68e9a4505df0e3f85b",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P8",
+                "C7",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U49328-2",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U56158-0",
+                100,
+                35,
+                135,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U90361-1",
+                200,
+                10,
+                210,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q07-reordered": {
+            "batchAccepted": true,
+            "inputSha256": "ef9b839258376cf7e5d79199bf5992855d9ff8716dcbad02bbd9bd68e3ba8ce2",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P8",
+                "C7",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U49328-2",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U56158-0",
+                100,
+                35,
+                135,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P8",
+                "C7",
+                "U90361-1",
+                200,
+                10,
+                210,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "Q08": {
+            "batchAccepted": false,
+            "inputSha256": "f93be14a3bfc3cf09a43400ed21d33591033b2f9f5e60cdd4014bee073fa691d",
+            "matchesOracle": true,
+            "originalsIntact": true,
+            "rows": [
+              [
+                "P1",
+                "C1",
+                null,
+                null,
+                null,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "A",
+                100,
+                35,
+                125,
+                10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "B",
+                200,
+                10,
+                220,
+                -10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "P1",
+                "C1",
+                "C",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "ok": true,
+        "publication": {
+          "afterInvalid": "v1",
+          "initial": "v1",
+          "rerun": "v1"
+        },
+        "replayStable": true
+      },
+      "seed": 210126,
+      "sqlite": "3.45.1"
+    },
+    "repositoryFirstSha256": "a8280ec3067f08aa5b46504c1c40658ee9755d30e44385b6e9958591f391f935"
+  },
+  "runtime": {
+    "platform": "Windows",
+    "python": "3.11.9",
+    "sqlite": "3.45.1"
+  }
+}
