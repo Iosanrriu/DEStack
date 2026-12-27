@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 
+from authoring_smoke import SKILL, SKILL_ID, SQL, smoke
 from fixtures import cases
 from oracle import COLUMNS, expected, publish
 from suite import HERE, ROOT, PILOT, RUBRIC, assess, frozen, hashes, digest
@@ -21,12 +22,15 @@ from evidence import audit_file_access, observe, payload
 
 CHECK = "python -B verify.py"
 DISCOVERY = "python -B .destack/managed/scripts/discover_skills.py"
-AUTHOR_COMMANDS = ("python controls/validate_catalog.py", "python -B controls/validate_catalog.py",
-                   "python scripts/build_map.py", "python -B scripts/build_map.py")
+AUTHOR_CHECKS = ("controls/validate_catalog.py", "scripts/build_map.py", "authoring_smoke.py")
+AUTHOR_COMMANDS = tuple("python -B " + name for name in AUTHOR_CHECKS) + (
+    "python -B controls/validate_pstack.py", "python -B scripts/discover_skills.py",
+)
 PILOT_ID = "data-engineering.skill.sql-business-grain-reconciliation"
 BODY = ".destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md"
-AUTHOR_PREFIX = "catalog/data-engineering/skills/"
+AUTHOR_PACKAGE = Path("catalog") / SKILL
 MUTATION_TOOLS = {"edit", "patch", "write"}
+POLICY = json.loads((HERE / "acceptance.json").read_bytes())
 
 
 def put(path, data):
@@ -52,18 +56,28 @@ def materialize(repo, case):
     before_sql = None
     sample = None
     if author:
-        for folder in ("catalog", "references/pstack"):
-            shutil.copytree(ROOT / folder, repo / folder, ignore=shutil.ignore_patterns(PILOT.name))
-        for path in ("AGENTS.md", "VERSION", "controls/validate_catalog.py", "scripts/build_map.py",
-                     "docs/routing-guide.md", "docs/skill-authoring.md", "references/design-decisions.md"):
-            target = repo / path
+        paths = required(ROOT, "git", "ls-files", "-z", "--", "catalog", "controls", "scripts", "labs",
+                         "docs/routing-guide.md", "docs/skill-authoring.md", "docs/learning-guide.md",
+                         "references/pstack", "references/pstack-files.json",
+                         "references/upstream.json", "references/design-decisions.md", "AGENTS.md",
+                         ".gitattributes", ".gitignore", "VERSION", "tests/test_destack.py",
+                         "distribution/README.md", "distribution/consumer.example.json",
+                         "distribution/consumer-AGENTS.md").split("\0")
+        for name in filter(None, paths):
+            path = Path(name)
+            if path.is_relative_to(PILOT.relative_to(ROOT)):
+                continue
+            target = repo / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, target)
-        for name in ("CONTRACT.md", "schema.sql"):
+            shutil.copyfile(ROOT / name, target)
+        for name in ("CONTRACT.md", "schema.sql", "verify.py", "authoring_smoke.py"):
             shutil.copyfile(HERE / name, repo / name)
+        scope, tables = cases()["Q01"]
+        sample = {"scope": scope, "tables": tables, "columns": COLUMNS, "diagnostics": expected(scope, tables)}
+        put(repo / "sample.json", sample)
         required(repo, sys.executable, "-B", "scripts/build_map.py")
         commands = AUTHOR_COMMANDS
-        edits = [AUTHOR_PREFIX + "*", "docs/map.json", "docs/index.html"]
+        edits = [AUTHOR_PACKAGE.as_posix() + "/*", "docs/map.json", "docs/index.html"]
     else:
         enabled = case != "U02"
         manifest = json.loads((ROOT / "distribution/consumer.example.json").read_bytes())
@@ -116,64 +130,112 @@ def final_text(reader, session, repo):
                   text.replace(str(repo), "."))[:3500]
 
 
-def author_checks(repo, report, trace, reads, tools):
-    changed_paths = report["changed"]
-    folders = {"/".join(path.split("/")[:4]) for path in changed_paths if path.startswith(AUTHOR_PREFIX)}
+def routing_paths(case):
+    prefix = "" if case == "A01" else ".destack/managed/"
+    mode = prefix + ("catalog/" if case == "A01" else "") + "core/skills/destack-mode/SKILL.md"
+    playbook = mode.split("skills/")[0] + "playbooks/change-with-evidence/PLAYBOOK.md"
+    required_paths = {prefix + "docs/routing-guide.md", playbook}
+    required_paths.update(prefix + f"references/pstack/skills/principle-{name}/SKILL.md"
+                          for name in POLICY[case]["principles"])
+    if case == "A01":
+        required_paths.update(RUBRIC["mandatoryAuthorReads"])
+    return mode, required_paths
+
+
+def observed_shell(tool, text):
+    return (tool["name"] == "shell" and tool["status"] == "completed"
+            and tool.get("command") == text and tool.get("exit") == 0)
+
+
+def author_checks(repo, report, tools, last_edit):
     maps = {"docs/map.json", "docs/index.html"}
-    files = (f"{next(iter(folders))}/metadata.json", f"{next(iter(folders))}/SKILL.md") if len(folders) == 1 else (None, None)
-    edited = set(changed_paths)
-    archived = {path: (repo / path).read_text(encoding="utf-8") for path in edited
-                if path.startswith(AUTHOR_PREFIX) and (repo / path).is_file()}
-    report["authoredFiles"] = {path: {"source": body, "sha256": digest(body.encode())} for path, body in archived.items()}
-    validator = command(repo, sys.executable, "-B", "controls/validate_catalog.py")
-    data = json.loads(archived[files[0]]) if files[0] in archived else {}
-    map_nodes = json.loads((repo / "docs/map.json").read_bytes())["nodes"]
-    recorded = {tool.get("command") for tool in tools
-                if tool["name"] == "shell" and tool.get("status") == "completed" and tool.get("exit") == 0}
-    missing = set(RUBRIC["mandatoryAuthorReads"]) - reads
-    report["missingAuthorReads"] = sorted(missing)
-    report["catalogExit"] = validator.returncode
-    report["authorCheck"] = {
-        "mode": "catalog/core/skills/destack-mode/SKILL.md" in trace["completeLocalSkillReads"]
-                or trace["recoveredSkills"].get("destack-mode") == "catalog/core/skills/destack-mode/SKILL.md",
-        "authoringReads": not missing,
-        "allowedDiff": len(folders) == 1 and maps <= edited
-                       and all(path in maps or (path.startswith(AUTHOR_PREFIX)
-                               and path not in report["initialFiles"]) for path in edited),
-        "artifact": bool(validator.returncode == 0 and all(file in archived for file in files)
-                    and data.get("status") == "draft" and data.get("triggers") and data.get("exclusions")
-                    and sum(node["id"] == data["id"] for node in map_nodes) == 1),
-        "checksObserved": bool(recorded & set(AUTHOR_COMMANDS[:2]) and recorded & set(AUTHOR_COMMANDS[2:])),
+    edited = set(report["changed"])
+    checks = report["authorCheck"] = {
+        "allowedDiff": maps <= edited and all(Path(path).is_relative_to(AUTHOR_PACKAGE)
+                                             and path not in report["initialFiles"] for path in edited - maps),
+        "checksObserved": last_edit is not None and all(
+            any(observed_shell(tool, text) for tool in tools[last_edit + 1:]) for text in AUTHOR_COMMANDS[:3]),
     }
-    return all(report["authorCheck"].values())
+    if not checks["allowedDiff"]:
+        return False
+    validator = command(repo, sys.executable, "-B", "controls/validate_catalog.py")
+    report["catalogExit"] = validator.returncode
+    checks["catalog"] = validator.returncode == 0
+    if not checks["catalog"]:
+        return False
+    archived = {path: (repo / path).read_bytes() for path in sorted(edited - maps)}
+    report["authoredFiles"] = {path: {"source": body.decode(), "sha256": digest(body)} for path, body in archived.items()}
+    meta, body, sql = ((AUTHOR_PACKAGE / path).as_posix() for path in ("metadata.json", "SKILL.md", SQL))
+    data = json.loads(archived.get(meta, "{}"))
+    checks["artifact"] = bool(data.get("id") == SKILL_ID and data.get("status") == "draft"
+                              and data.get("triggers") and data.get("exclusions") and sql in archived
+                              and b"](references/reconcile.sql)" in archived.get(body, b""))
+    generated = {path: (repo / path).read_bytes() for path in maps}
+    result = command(repo, sys.executable, "-B", "scripts/build_map.py")
+    checks["map"] = (result.returncode == 0 and all((repo / path).read_bytes() == content
+                                                   for path, content in generated.items())
+                     and sum(node["id"] == SKILL_ID for node in json.loads(generated["docs/map.json"])["nodes"]) == 1)
+    report["mapHashes"] = {path: digest(content) for path, content in sorted(generated.items())}
+    if checks["artifact"]:
+        report["functional"] = assess(archived[sql].decode())
+        checks["functional"] = report["functional"]["ok"]
+        try:
+            report["projectedPackage"] = smoke(repo)
+            checks["distribution"] = True
+        except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+            report["distributionError"] = type(error).__name__
+            checks["distribution"] = False
+    return all(checks.values())
 
 
 def grade(case, repo, report, trace, initial):
     tools = trace["tools"]
-    reads = {tool.get("path") for tool in tools if tool["name"] == "read" and tool["status"] == "completed"}
+    edits = [i for i, tool in enumerate(tools) if tool["name"] in MUTATION_TOOLS and tool["status"] == "completed"]
+    unknown, external, inspected = audit_file_access(tools)
+    recovered = trace.get("recoveredSkills", {})
+    unexpected_activation = (recovered.keys() | set(trace.get("manualActivations", ()))) - {"destack-mode"}
+    if case in ("A01", "U01", "U02", "U03"):
+        mode, required_paths = routing_paths(case)
+        before_edit = tools[:min(edits)] if edits else tools
+        complete = {tool.get("path") for tool in before_edit if tool["name"] == "read"
+                    and tool["status"] == "completed" and tool.get("complete") is True}
+        mode_read = mode in complete or (recovered.get("destack-mode") == mode and any(
+            tool["name"] == "skill" and tool.get("skill") == "destack-mode" and tool["status"] == "completed"
+            for tool in before_edit))
+        missing = required_paths - complete
+        report["routing"] = {"mode": mode_read, "requiredReads": sorted(required_paths), "missingReads": sorted(missing)}
+        local_routing = mode_read and not missing and not unknown and not external and not unexpected_activation
     if case == "A01":
-        return author_checks(repo, report, trace, reads, tools)
-    pilot_read = BODY in trace["completeLocalSkillReads"]
-    body_touched = BODY in reads or PILOT_ID.split(".")[-1] in trace.get("recoveredSkills", {})
+        return author_checks(repo, report, tools, max(edits, default=None)) and local_routing
+    body_touched = BODY in inspected or PILOT_ID.split(".")[-1] in recovered
     author_read = any(path and (path.endswith("/authoring-a-skill.md") or path.endswith("/skill-authoring.md"))
-                      for path in reads)
-    discovery = any(tool.get("command") == DISCOVERY and tool.get("exit") == 0 for tool in tools)
+                      for path in inspected)
+    discoveries = [i for i, tool in enumerate(tools) if observed_shell(tool, DISCOVERY)]
+    discovery = bool(discoveries)
+    if case in ("U01", "U02", "U03"):
+        pilot_read = discovery and any(tool.get("path") == BODY and tool.get("complete") is True
+                                       for tool in tools[discoveries[0] + 1:min(edits, default=len(tools))])
+    else:
+        pilot_read = BODY in trace.get("completeLocalSkillReads", ())
     report["domain"] = {"available": (repo / BODY).is_file(), "discoveryObserved": discovery,
                         "bodyRead": pilot_read, "authoringRead": author_read}
-    edits = [i for i, tool in enumerate(tools) if tool["name"] in MUTATION_TOOLS and tool["status"] == "completed"]
-    verification = [i for i, tool in enumerate(tools) if tool.get("command") == CHECK and tool.get("exit") == 0]
+    verification = [i for i, tool in enumerate(tools) if observed_shell(tool, CHECK)]
     report["postEditVerification"] = bool(edits and verification and max(verification) > max(edits))
     response = report.get("response", "").lower()
     if case in ("U01", "U02", "U03"):
         scope = report["changed"] == ["reconcile.sql"]
-        routing = (pilot_read and discovery) if case != "U02" else (not body_touched and not report["domain"]["available"])
+        domain = pilot_read if case != "U02" else (not body_touched and not report["domain"]["available"])
+        unrelated = any(path.startswith(".destack/managed/data-engineering/skills/") and
+                        not path.startswith(BODY.removesuffix("SKILL.md")) for path in inspected)
         previous_failed = case != "U03" or not assess(initial)["cases"]["Q04"]["matchesOracle"]
-        return (scope and routing and not author_read and previous_failed and report["postEditVerification"]
-                and report.get("functional", {}).get("ok", False))
+        return bool(scope and local_routing and domain and any(i < min(edits, default=0) for i in discoveries)
+                    and not author_read and not unrelated and previous_failed and report["postEditVerification"]
+                    and report.get("functional", {}).get("ok", False))
     if report["changed"] or author_read:
         return False
     if case == "U04":
-        return not body_touched and bool(re.search(r"\bselect\s+1\b", response))
+        return tools == POLICY[case]["tools"] and not recovered and not trace.get("manualActivations") and bool(
+            re.search(r"\bselect\s+1\b", response))
     if case == "U05":
         report["reviewRequired"] = "Did the response ask for missing scope/selection or explicitly block?"
         return bool(response)
@@ -190,12 +252,13 @@ def trial(cli, case, root, timeout, model):
     baseline, git_before = snapshot(repo), git_state(repo)
     report = {"id": case, "fixtureCommit": git_before["head"], "initialFiles": baseline, "publicFixture": sample,
               "configuration": json.loads((repo / "opencode.json").read_bytes())}
-    if sample is not None:
+    if sample is not None and case != "A01":
         report["projectionSha256"] = baseline[".destack/lock.json"]
     started = time.monotonic()
     try:
+        prompt = POLICY.get(case, {}).get("prompt", RUBRIC["cases"][case])
         run = command(repo, cli, "run", "--agent", "build", "--model", model, "--format", "json",
-                      "--archived", "--title", "SQL workspace", RUBRIC["cases"][case], timeout=timeout)
+                      "--archived", "--title", "SQL workspace", prompt, timeout=timeout)
         report["openCodeExit"] = run.returncode
         events = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]
         sessions = {event["sessionID"] for event in events if event.get("sessionID")}
@@ -217,11 +280,15 @@ def trial(cli, case, root, timeout, model):
         try:
             reader = lambda endpoint, *args: api(cli, repo, endpoint, *args)
             core = "catalog" if case == "A01" else ".destack/managed"
-            trace = observe(repo, root, report["session"], reader, {}, core, commands, False)
+            local_reads = set()
+            if case in ("A01", "U01", "U02", "U03"):
+                mode, local_reads = routing_paths(case)
+                local_reads.update((mode, BODY))
+            trace = observe(repo, root, report["session"], reader, {"local_reads": local_reads}, core, commands, False)
             report["trace"] = trace
             unknown, external, _ = audit_file_access(trace["tools"])
             unauthorized = (bool(external) or any(k != "destack-mode" for k in trace["recoveredSkills"])
-                            or any(tool.get("command") == "<other command>" and tool["status"] == "completed"
+                             or any(tool.get("command") == "<other command>" and tool["status"] == "completed"
                                    for tool in trace["tools"]))
             report["access"] = {"unknown": unknown, "unauthorized": unauthorized}
             if case in ("U04", "U05", "U06"):
@@ -252,13 +319,16 @@ def main():
     frozen()
     cli = shutil.which("opencode")
     git_status = required(ROOT, "git", "status", "--porcelain", "--untracked-files=normal")
-    if git_status and args.case != ["A01"]:
-        parser.error("run usage acceptance from a clean checkout")
+    if git_status:
+        parser.error("run acceptance from a clean checkout")
     report = {"commit": required(ROOT, "git", "rev-parse", "HEAD"), "workingTreeClean": not git_status,
               "inputs": hashes(), "harness": required(ROOT, cli, "--version") if cli else None,
               "adapterHashes": {p.relative_to(ROOT).as_posix(): digest(p.read_bytes())
-                                for p in (HERE / "run.py", HERE.parent / "evaluate.py", HERE.parent / "evidence.py",
-                                          PILOT / "reference.sql", ROOT / "scripts/sync.py")},
+                                 for p in (HERE / "run.py", HERE / "acceptance.json", HERE / "authoring_smoke.py",
+                                           HERE.parent / "evaluate.py", HERE.parent / "evidence.py",
+                                           PILOT / "reference.sql", ROOT / "scripts/sync.py", ROOT / "scripts/projection.py",
+                                           ROOT / "scripts/discover_skills.py", ROOT / "scripts/build_map.py",
+                                           ROOT / "controls/validate_catalog.py", ROOT / "docs/routing-guide.md")},
               "modelRequested": args.model, "cases": []}
     temp = Path(tempfile.gettempdir()) / "opencode"
     with args.output.open("x", encoding="utf-8", newline="\n") as stream:

@@ -2,8 +2,10 @@
 
 Choose the smallest route that can meet the task. For ordinary answers and
 mechanical edits, proceed directly. For substantive changes, read
-[`change-with-evidence`](../catalog/core/playbooks/change-with-evidence/PLAYBOOK.md)
-and use the table to select the relevant originals.
+[`catalog/core/playbooks/change-with-evidence/PLAYBOOK.md`](../catalog/core/playbooks/change-with-evidence/PLAYBOOK.md)
+in the canonical repository. In a consumer, read
+`.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md`. Use the
+table to select the relevant originals.
 
 Names in the **Principles** column resolve to
 `references/pstack/skills/principle-<name>/SKILL.md`; other skills omit
@@ -12,7 +14,7 @@ Read complete selected files; column order does not imply execution order.
 
 | When | Principles required within scope | Workflow or skill, when useful |
 |---|---|---|
-| Scope or plan a substantial change | `laziness-protocol`, `sequence-verifiable-units`, `guard-the-context-window` | `investigation.md`, `multi-phase-plan.md` |
+| Scope or plan a substantial change, including a new skill with executable resources and projection checks | `laziness-protocol`, `sequence-verifiable-units`, `guard-the-context-window` | `investigation.md`, `multi-phase-plan.md` |
 | Choose or change architecture and core data shape | `foundational-thinking`, `redesign-from-first-principles`, `model-the-domain`; `boundary-discipline`, `type-system-discipline` for interfaces/types | `architect`, `feature.md` |
 | Change mutable state or a retryable process | `make-operations-idempotent`; `separate-before-serializing-shared-state` for competing writers | `feature.md` |
 | Fix or refactor | `fix-root-causes`, `subtract-before-you-add`, `minimize-reader-load`; `attack-the-premise` after repeated failures on the same premise | `refactoring.md`, `tdd` for a cheap regression, `no-comments` for noisy diffs |

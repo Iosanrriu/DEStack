@@ -19,6 +19,11 @@ in each independent repository. `repository_first: true` projects the guide
 and pinned Pstack slice alongside the selected catalogue nodes. The lock hashes
 the copied files; the consumer uses only repo-relative paths at runtime. The
 source checkout is needed for initial projection or an intentional update.
+Each selected node includes its regular files recursively, preserving their
+relative paths. Catalogue packages cannot overlap or contain links (including
+hardlinks and reparse points), hidden/cache entries or non-portable paths.
+The validator checks inline Markdown file links against catalogue packages;
+sync also requires their targets to be included in the selected packages.
 `sync.py check` compares the entire managed inventory against the authorized
 projection and lock. Extra, missing or modified files and links are divergences.
 `apply` refuses a divergent tree; it only removes previously locked, unchanged

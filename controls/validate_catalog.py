@@ -8,16 +8,14 @@ from urllib.parse import urlparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from projection import inventory, packaged_links
+
 SCHEMA = json.loads((ROOT / "catalog/schema.json").read_text(encoding="utf-8"))
 ID = re.compile(r"^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}$")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 DOCUMENT = {"principle": "PRINCIPLE.md", "practice": "PRACTICE.md", "playbook": "PLAYBOOK.md", "skill": "SKILL.md"}
 SOURCE_KINDS = {"inspired-by", "adapted-from", "verbatim", "own-proposal", "local-existing"}
-
-
-def nodes():
-    for path in sorted((ROOT / "catalog").glob("**/metadata.json")):
-        yield path, json.loads(path.read_text(encoding="utf-8"))
 
 
 def frontmatter(path: Path):
@@ -29,10 +27,25 @@ def frontmatter(path: Path):
 
 
 def main() -> int:
-    errors, seen, all_nodes = [], {}, list(nodes())
-    for skill in sorted((ROOT / "catalog").rglob("SKILL.md")):
-        if not skill.with_name("metadata.json").is_file():
-            errors.append(f"{skill.relative_to(ROOT)}: missing metadata.json")
+    catalogue = ROOT / "catalog"
+    files, conflicts, _ = inventory(catalogue)
+    if conflicts:
+        print("CATALOG INVALID\n" + "\n".join(f"- {path}: {reason}" for reason, path in sorted(conflicts)))
+        return 1
+    errors, seen = [], {}
+    metadata = sorted(Path(name) for name in files if Path(name).name == "metadata.json")
+    packages = {path.parent for path in metadata}
+    for package in sorted(packages):
+        if package == Path(".") or any(parent in packages for parent in package.parents):
+            errors.append(f"{package}: catalogue packages must not overlap")
+    resources = {name for name in files if any(parent in packages for parent in Path(name).parents)}
+    errors.extend(packaged_links(catalogue, (name for name in resources if name.endswith(".md")), resources))
+    for name in sorted(files):
+        skill = Path(name)
+        if skill.name == "SKILL.md" and skill.parent not in packages:
+            errors.append(f"catalog/{name}: missing metadata.json")
+    all_nodes = [(catalogue / path, json.loads((catalogue / path).read_text(encoding="utf-8")))
+                 for path in metadata]
     ids = {data.get("id") for _, data in all_nodes}
     for path, data in all_nodes:
         label = path.relative_to(ROOT).as_posix()
@@ -60,10 +73,6 @@ def main() -> int:
                     errors.append(f"{label}: source URL must be http(s)")
         document = path.parent / DOCUMENT.get(data.get("type"), "")
         if not document.is_file(): errors.append(f"{label}: missing canonical {document.name}")
-        if document.is_file():
-            for target in re.findall(r"\]\(([^)#]+)(?:#[^)]+)?\)", document.read_text(encoding="utf-8")):
-                if not urlparse(target).scheme and not (document.parent / target).resolve().is_file():
-                    errors.append(f"{label}: broken relative link {target}")
         if data.get("type") == "skill":
             skill = path.parent / "SKILL.md"
             fm = frontmatter(skill) if skill.exists() else {}

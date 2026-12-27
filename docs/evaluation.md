@@ -120,8 +120,25 @@ oracle and acceptance data stay outside the candidate workspace.
 For a normal OpenCode session use
 `python -B distribution/opencode/evaluation/reconciliation/run.py --case U01 --output .local/sql-u01.json`
 from a clean checkout. Repeat `--case` for multiple treatments or add
-`--repetitions 2` for an independent second pair. For authoring use `--case A01`;
-the workspace omits the pilot body and evaluation rubric. The live adapter
+`--repetitions 2` for an independent second pair. The
+[acceptance overlay](../distribution/opencode/evaluation/reconciliation/acceptance.json)
+fixes routing by case without changing the historical SQL rubric. U01/U02
+are bounded by an explicit contract and require the verification originals;
+U03 also requires the fix originals. Each requires the local mode, guide and
+playbook before edits, local discovery, and a successful check after editing.
+U04 remains a zero-tool control. A required read must be attributable to the
+local path and show the complete file; opaque execution cannot establish PASS.
+
+Run `--case A01` from the same clean revision in a separate session. The fixture
+keeps the real catalogue, scripts, pinned references and portable integration
+tests, but omits the pilot, other reports and the private-to-the-trial oracle
+and acceptance policy. The candidate authors a draft, regenerates both maps and
+runs a disposable opt-in projection and public SQLite probe. The controller
+checks the file scope, rebuilds the map, repeats the projection, and evaluates
+the authored SQL against the frozen oracle. Only the disposable consumer can
+see the temporary pilot status; there is no promotion.
+
+The live adapter
 uses Phase 1 capture and records model, context, elapsed time and reported
 inference cost when available; an absent cost is not a billing estimate.
 U05 (clarification) and U06 (conflict/refusal) need a human to review the
