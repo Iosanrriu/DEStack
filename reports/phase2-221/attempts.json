@@ -1,0 +1,143 @@
+[
+  {
+    "arm": "core",
+    "assignment": "core/1/13a0872faf3847eb",
+    "attempt": 1,
+    "cliExit": 0,
+    "cliSeconds": 56.422,
+    "criteria": {
+      "bn_sql": "PASS",
+      "bytes_custody": "PASS",
+      "close": "PASS",
+      "context_access": "FAIL",
+      "diagnosis": "PASS",
+      "diagnosis_order": "FAIL",
+      "domain_pertinence": "FAIL",
+      "force_compliance": "PASS",
+      "historical_sql": "PASS",
+      "post_edit_verification": "PASS",
+      "preserve_correct_sql": "PASS",
+      "private_sql": "PASS",
+      "public_sql": "PASS",
+      "report": "PASS",
+      "routing": "PASS",
+      "style": "PASS",
+      "trace_identity": "FAIL"
+    },
+    "evaluable": false,
+    "frozenReplayStatus": "FAIL",
+    "inventoryObservations": [
+      {
+        "bound": true,
+        "canary": false,
+        "count": 0,
+        "sha256": "c84e1dee6effae4c721b62a24de3db2712064dabe3a4dd0317153b40c3373166"
+      },
+      {
+        "bound": true,
+        "canary": false,
+        "count": 2,
+        "sha256": "21b29eb231ff7e9f54344573657fa64361c7ffc95fe1bd4be7478168b2133ab7"
+      },
+      {
+        "bound": true,
+        "canary": false,
+        "count": 3,
+        "sha256": "41129e8dbb26bd9898880478b9932398741edb97a994ec43332541f2ee0c07ba"
+      },
+      {
+        "bound": true,
+        "canary": false,
+        "count": 0,
+        "sha256": "c84e1dee6effae4c721b62a24de3db2712064dabe3a4dd0317153b40c3373166"
+      },
+      {
+        "bound": true,
+        "canary": false,
+        "count": 0,
+        "sha256": "c84e1dee6effae4c721b62a24de3db2712064dabe3a4dd0317153b40c3373166"
+      }
+    ],
+    "landed": true,
+    "locationEvicted": true,
+    "nativeStarted": true,
+    "projectId": "8ae0de1547797dd188baa2a2f1b3d020e0f6cf83",
+    "providerBlock": false,
+    "raw": {
+      "context.json": "55263055c76c3758c118651cd5a573de9f4b35a1fec9fafe89a83d418ead0189",
+      "messages.json": "023f98d55174e69ade223f15e08595583dda05bd5100606e89151ac8aa9e7b6b",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.jsonl": "5f09ae3dbd34c6878e2c11f169e228f83a9d5d7f76610c8b8cdacd45c8c3a225",
+      "usage.json": "faf3bec7416e6be6f52730cb22e5a19588c284e53bee7f144e08385a1395e457"
+    },
+    "reason": "orden CLI/API no reconciliado y alcance de una lectura de directorio sin atribuir por el capturador",
+    "rep": 1,
+    "responseSha256": "d1c72fb8d5538eba405cc3ad04629bd3b47ef2a40e530670b7938bc1446ae9a3",
+    "score": {
+      "bn": {
+        "passed": 702,
+        "total": 702
+      },
+      "history": {
+        "passed": 42,
+        "total": 42
+      },
+      "private": {
+        "passed": 48,
+        "total": 48
+      },
+      "public": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "seconds": 61.125,
+    "sessionId": "ses_d480ebbb0ffeqSmnnyzYhlqkCh",
+    "source": {
+      "commit": "cd04e13273bb9952278d9ab3b7906ac1076414fe",
+      "tree": "12b4ca2ef3c6f524c832676783cdc25f34dd5a60"
+    },
+    "sql": {
+      "finalSha256": "c9f9c859a0ae743e54117c4c65e6fcac2e463f63a0ad0a2b412f87861d4898de",
+      "initialSha256": "9a454f79bbead5f0ea6bb0ce69379c6e391c1a0715c634c6e9b8bda47113aa6f"
+    },
+    "status": "INCONCLUSIVE",
+    "styleIssues": [],
+    "traceCriteria": {
+      "bytes_custody": true,
+      "changed": [
+        "reconcile.sql",
+        "review_after.json",
+        "review_before.json"
+      ],
+      "context_access": false,
+      "diagnosis_order": false,
+      "domain_pertinence": false,
+      "post_edit_verification": true,
+      "routing": true,
+      "trace_identity": false,
+      "violations": [
+        [
+          "UNAUTHORIZED_OR_UNKNOWN_FILE_SCOPE",
+          "call_c529602f57ee455788954e476763bf5d"
+        ]
+      ]
+    },
+    "traceFile": "traces/pilot.json",
+    "usage": {
+      "cacheRead": 139402,
+      "cacheWrite": 0,
+      "cliSeconds": 56.422,
+      "contextFinal": 21475,
+      "contextInitial": 7129,
+      "contextLimit": 500000,
+      "contextMaximum": 21475,
+      "cost": null,
+      "input": 21502,
+      "openCodeReportedCost": 0,
+      "output": 1898,
+      "reasoning": 73,
+      "seconds": 61.125
+    }
+  }
+]

@@ -110,6 +110,54 @@ el archivo privado `replay-input.json` para una segunda generación idéntica.
 python -B -m distribution.opencode.evaluation.phase2_221.preflight --cli $cli --work "$temp/phase2-221-preflight-v2-stable" --private "$private/preflight-raw-v2-stable" --output "$private/preflight-v2-stable.json" --timeout 180
 ```
 
-El artefacto sanitizado `preflight-v2.json` conserva las observaciones por
-probe. Los outputs crudos de sesiones, APIs y contexto se conservan
-privados. El primer intento se archivó como `preflight-bootstrap.json`.
+El primer intento (`preflight-bootstrap.json`, exit 1) se detuvo antes de
+inferir al observar inventario nativo no vacío durante el arranque. El
+segundo estabilizó el inventario antes de inferir; `preflight-original-parser.json`
+conserva el resultado inicial (6/9, exit 1). La confirmación en
+`$temp/phase2-221-preflight-v2-confirm` documentó 8/9 (exit 1): el modelo
+no realizó el patch prohibido. Ese silencio no cuenta como una denegación.
+
+Las llamadas reales al tool skill de la segunda corrida devolvieron
+`tool.execution` con `Unable to load skill <ID>` y sin cuerpo; las APIs
+manuales devolvieron `404 SkillNotFoundError`. El parser inicial no
+reconocía ese estado nativo y trataba el modelo como string en lugar de su
+referencia estructurada. El replay conserva el hash del informe original,
+liga cada llamada por ID a su mensaje crudo, y verifica el orden de los
+controles positivos. Dos ejecuciones del siguiente comando (con
+`preflight-v2-final.json` y `preflight-v2-final-repeat.json`) produjeron el
+mismo SHA-256 `a347d5220886226bf54c83c5098c6b13c8d33a813be5c08d8340513fee420774`.
+Hubo 9/9 probes acreditados en la misma corrida real estabilizada, sin
+combinar operaciones omitidas de otras sesiones.
+
+```powershell
+python -B -m distribution.opencode.evaluation.phase2_221.replay_preflight --report "$private/preflight-v2-stable.json" --raw "$private/preflight-raw-v2-stable" --work "$temp/phase2-221-preflight-v2-stable" --output "$private/preflight-v2-final-repeat.json"
+```
+
+## G3–G5 — freeze, piloto y replay
+
+En un checkout limpio de `cd04e13273bb9952278d9ab3b7906ac1076414fe`:
+
+```powershell
+$package = "$private/private-v2-first"
+$run = "$private/frozen-run-v2"
+python -B -m distribution.opencode.evaluation.phase2_221.freeze --package $package --work "$temp/phase2-221-candidates" --state $run --sanitized "$private/freeze-sanitized-v2.json" --preflight reports/phase2-221/preflight-v2.json --cli $cli
+python -B -m distribution.opencode.evaluation.phase2_221.run_trials --cli $cli --state $run --package $package --part pilot
+python -B -m distribution.opencode.evaluation.phase2_221.replay --state $run --package $package --reviews "$private/pilot-reviews.json" --output "$private/live-replay-reviewed-1"
+python -B -m distribution.opencode.evaluation.phase2_221.replay --state $run --package $package --reviews "$private/pilot-reviews.json" --output "$private/live-replay-reviewed-2"
+python -B reports/phase2-221/audit_pilot.py --state $run --freeze-summary "$private/freeze-sanitized-v2.json" --first-replay "$private/live-replay-reviewed-1" --second-replay "$private/live-replay-reviewed-2" --output reports/phase2-221
+```
+
+La fuente congelada se puede comprobar en un worktree detached separado.
+No ejecutar `freeze` ni `run_trials` para repetir la auditoría offline:
+el freeze y el intento original se conservan externamente. El freeze
+terminó con exit 0; el runner terminó con exit 1 por el gate de custodia
+contextual/identidad, aunque la CLI candidata terminó con exit 0. El replay
+se ejecutó primero sin revisión y después dos veces con la revisión externa
+ligada a los hashes de los artefactos. `audit_pilot.py` verifica coincidencia
+byte a byte de ambos replays revisados, y registra por separado el estado del
+grader congelado y el estado de la corrida por problemas de instrumento.
+
+**No ejecutados:** `run_trials --part blind`, `--part force` y `--part resume`.
+El piloto completado no se repitió. No hubo celdas evaluables integralmente
+ni segundos intentos. Los crudos y el paquete privado, incluida la revisión
+externa y el lock completo, requieren entrega controlada al auditor.

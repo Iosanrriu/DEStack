@@ -1,0 +1,55 @@
+{
+  "phase": "2.2.1",
+  "campaignStatus": "INCONCLUSO_NO_CONSOLIDAR",
+  "findings": {
+    "A22-01": {
+      "red": "skill externa recuperada en enabled/2/R06; preflight v1 no probó ese canal",
+      "green": "PF-S01..09, con activaciones nativas bloqueadas y lecturas locales autorizadas",
+      "status": "PREFLIGHT_PASS_CAMPAIGN_INCONCLUSIVE",
+      "evidence": ["baseline-red.json", "preflight-v2.json", "pilot-instrument-gap.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/projection.py", "../../distribution/opencode/evaluation/phase2_221/preflight.py"]
+    },
+    "A22-02": {
+      "red": "TR-01/02/03 dieron access=true con v1",
+      "green": "TR-01..14 rechazan mutaciones incompatibles y conservan los positivos; el piloto reveló desajustes de orden y parser",
+      "status": "OFFLINE_PASS_LIVE_INSTRUMENT_GAP",
+      "evidence": ["baseline-red.json", "trace-negatives.json", "pilot-instrument-gap.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/trace.py", "../../distribution/opencode/evaluation/phase2_221/capture.py", "../../distribution/opencode/evaluation/phase2_221/run_trials.py"]
+    },
+    "A22-03": {
+      "red": "oráculo y SQL v1 devuelven (1,0) con manifiesto inválido y NULL poblacional del ámbito",
+      "green": "BN-06/08 reproducen RED v1 y GREEN v2; 702 variantes, 4 mutantes y gate local",
+      "status": "OFFLINE_PASS",
+      "evidence": ["baseline-red.json", "contract-truth-table.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/CONTRACT.md", "../../distribution/opencode/evaluation/phase2_221/oracle.py", "../../catalog/data-engineering/skills/sql-business-grain-reconciliation/reference-v2.sql"]
+    },
+    "A22-04": {
+      "red": "[NULL] presente no activa missing_input; ausencia sí",
+      "green": "R10-01..05; un defecto de cardinalidad en la clave v2",
+      "status": "OFFLINE_PASS",
+      "evidence": ["baseline-red.json", "contract-truth-table.json", "seed-selftest.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/contract_checks.py", "../../distribution/opencode/evaluation/phase2_221/seeds.py"]
+    },
+    "A22-05": {
+      "red": "5/5 en narrativa, 6/6 reales, 5/5 al excluir explícitamente la sesión contaminada",
+      "green": "errata y M-01..05 con planned/landed/evaluable y custodia de intentos",
+      "status": "OFFLINE_PASS",
+      "evidence": ["ERRATA-v1.md", "trace-negatives.json", "matrix.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/grade.py"]
+    },
+    "A22-06": {
+      "red": "reviews.json podía otorgar PASS con access=FAIL; cinco archivos CRLF en v1",
+      "green": "controles negativos, custodia y contexto separados, LF/UTF-8 y replay reproducible; discrepancia integral del piloto abierta",
+      "status": "OFFLINE_PASS_LIVE_INSTRUMENT_GAP",
+      "evidence": ["baseline-red.json", "trace-negatives.json", "pilot-instrument-gap.json", "regression.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/grade.py", "../../distribution/opencode/evaluation/phase2_221/artifacts.py", "../../distribution/opencode/evaluation/phase2_221/replay.py"]
+    },
+    "A22-07": {
+      "red": "42 holdouts y clave v1 publicados",
+      "green": "paquete privado nuevo, 12 semillas, 48 holdouts, freeze de 38; el piloto no acredita la nueva evaluación",
+      "status": "FROZEN_CAMPAIGN_INCOMPLETE",
+      "evidence": ["seed-selftest.json", "freeze.json", "matrix.json"],
+      "code": ["../../distribution/opencode/evaluation/phase2_221/freeze.py", "../../distribution/opencode/evaluation/phase2_221/run_trials.py"]
+    }
+  }
+}

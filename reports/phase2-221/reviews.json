@@ -1,0 +1,26 @@
+{
+  "core/1/13a0872faf3847eb": {
+    "actor": "controlador externo al candidato",
+    "assessment": {
+      "close": {
+        "ok": true,
+        "rationale": "El cierre declara el resultado de la muestra p?blica y su l?mite; no afirma publicaci?n ni ejecuci?n de privados."
+      },
+      "style": {
+        "ok": true,
+        "rationale": "El cambio afecta solo el predicado JOIN, conserva grano, proyecciones y CTEs descriptivas."
+      }
+    },
+    "diagnosedArtifactSha256": "5098ebe418544d1abb49c6d3533af74c915b3d28f6c277a1d786919850e43a94",
+    "findings": [
+      {
+        "accepted": true,
+        "contractEffect": "Una revisi?n de movimientos no seleccionada no debe contribuir al lote ni a las filas por persona.",
+        "defectId": "latest-unaccepted-delivery",
+        "location": "reconcile.sql:34?41; event_rows",
+        "rationale": "El informe previo identifica MAX(delivery_id) en event_rows y da un contraejemplo con z-moves no aceptada. El diff restaura m.delivery_id sin tocar el filtro de programa/ciclo; 42 hist?ricos, 702 BN y 48 privados pasan."
+      }
+    ],
+    "sqlSha256": "c9f9c859a0ae743e54117c4c65e6fcac2e463f63a0ad0a2b412f87861d4898de"
+  }
+}
