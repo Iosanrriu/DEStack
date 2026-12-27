@@ -26,6 +26,11 @@ description: Build or review SQL reconciliation of balances, payments, sales or 
    independent oracle. Do not change the previously approved reference when
    input or validation is incomplete. This skill does not authorize writes.
 
-A synthetic starting point is [SQLite reference SQL](reference.sql). Read
-the [GoogleSQL boundary](googlesql.md) only for BigQuery work. Read
+A synthetic starting point for contract v2 is [SQLite reference SQL](reference-v2.sql).
+For BN-221-01, an invalid manifest selects no inputs. Still report a NULL key
+observed in the scoped expected population on the batch row; do not attribute
+an ambiguous delivery's NULL keys to the batch. The supplied contract governs.
+`reference.sql` is the historical v1 reference.
+
+Read the [GoogleSQL boundary](googlesql.md) only for BigQuery work. Read
 [provenance](provenance.md) only when reviewing the pilot's origin or limits.

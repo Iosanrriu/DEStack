@@ -37,6 +37,15 @@ def tool_text(state):
 FILE_TOOLS = {"read", "grep", "glob"}
 
 
+def is_complete_read(path, request, output, metadata):
+    """Require every line of the numbered native read result in order."""
+    if request.get("offset", 1) not in (0, 1, None) or metadata.get("truncated") or not path.is_file():
+        return False
+    lines = path.read_text(encoding="utf-8").splitlines()
+    observed = re.findall(r"(?m)^(\d+): ?(.*)$", output.replace("\r\n", "\n"))
+    return bool(lines) and observed == [(str(i), line) for i, line in enumerate(lines, 1)]
+
+
 def access_label(value, repo, parent):
     """Keep fixture-relative paths; never retain arbitrary external path names."""
     if not isinstance(value, str) or not value.strip():
@@ -147,11 +156,13 @@ def observe(repo, parent, session, api, case, core, check, blocked):
                 entry.update(file_access(name, request, output, repo, parent))
             if name == "read":
                 path = entry["path"]
+                if status == "completed" and path in case.get("local_reads", ()) and entry.get("matches") == [path]:
+                    entry["complete"] = is_complete_read(repo / path, request, output, metadata)
                 if status == "completed" and path and path.startswith(f"{core}/"):
                     file = repo / path
                     if file.is_file() and file.name == "SKILL.md":
                         lines = file.read_text(encoding="utf-8").strip().splitlines()
-                        if (request.get("offset", 1) in (0, 1, None) and not metadata.get("truncated")
+                        if (lines and request.get("offset", 1) in (0, 1, None) and not metadata.get("truncated")
                                 and lines[0] in output and lines[-1] in output):
                             read.add(path)
             if name == "skill":

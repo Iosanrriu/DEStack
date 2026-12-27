@@ -15,3 +15,4 @@ jobs:
       - run: python -m unittest labs.cases.test_replay
       - run: python -B distribution/opencode/evaluation/evaluate.py --self-test
       - run: python -B distribution/opencode/evaluation/reconciliation/suite.py
+      - run: python -B -m distribution.opencode.evaluation.reconciliation.v2.checks
