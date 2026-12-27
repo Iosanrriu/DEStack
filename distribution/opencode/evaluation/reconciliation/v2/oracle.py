@@ -2,7 +2,8 @@
 
 from collections import Counter
 
-from distribution.opencode.evaluation.reconciliation.fixtures import ROLES
+from ..fixtures import ROLES
+
 COLUMNS = ("program_id", "cycle_id", "person_id", "previous_amount", "movement_amount", "final_amount",
            "difference", "bad_manifest", "invalid_key", "duplicate_key", "invalid_input",
            "missing_input", "unexpected_person")

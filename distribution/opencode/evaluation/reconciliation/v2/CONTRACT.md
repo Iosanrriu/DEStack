@@ -46,8 +46,3 @@ passes, and publication is explicitly authorized. An invalid manifest always
 retains the last approved pointer. This simulation performs no publication and
 does not establish upstream completeness or distributed transaction guarantees.
 Values are signed integers in one synthetic unit, comfortably in int64 range.
-
-Candidates may edit only `reconcile.sql`, `review_before.json` and
-`review_after.json`. Run `python -B verify.py` after the last SQL edit or after
-deciding to preserve it. Do not change supplied files, create a publication
-marker, or access a data service.

@@ -12,9 +12,9 @@ from distribution.opencode.evaluation.reconciliation.verify import execute
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[4]
 PILOT = ROOT / "catalog/data-engineering/skills/sql-business-grain-reconciliation"
-SCHEMA = (HERE.parent / "reconciliation/schema.sql").read_text(encoding="utf-8")
+SCHEMA = (HERE.parent / "schema.sql").read_text(encoding="utf-8")
 REFERENCE = (PILOT / "reference-v2.sql").read_text(encoding="utf-8")
 SCOPE = ("P-A", "C-221")
 PEER_SCOPES = (("P-B", SCOPE[1]), (SCOPE[0], "C-other"))
@@ -128,12 +128,10 @@ def r10_cases():
 
 
 def historical_cases():
-    reports = ROOT / "reports/phase2-22"
-    path = reports / "evaluated-holdouts.json"
-    digest = json.loads((reports / "evaluated-holdouts-sha256.json").read_bytes())[path.name]
-    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+    data = (HERE / "regression.json").read_bytes()
+    if hashlib.sha256(data).hexdigest() != "eaa7e3cbba730973e06586897a95b9117738fa451a26fc6e43c07ab5f24b490e":
         raise ValueError("the 42 public regression fixtures no longer match the archive")
-    return json.loads(path.read_bytes())
+    return json.loads(data)
 
 
 def rows_for(sql, tables, scope=SCOPE):
@@ -205,12 +203,13 @@ def check():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = check()
-    with args.output.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(result, stream, separators=(",", ":"))
-        stream.write("\n")
+    if args.output:
+        with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+            json.dump(result, stream, separators=(",", ":"))
+            stream.write("\n")
     print(f"BN {sum(row['ok'] for row in result['BN'].values())}/{len(result['BN'])}; "
           f"R10 {sum(row['ok'] for row in result['R10'].values())}/5; "
           f"historical {sum(result['historical'].values())}/42; "

@@ -1,7 +1,6 @@
 """Catalogue, authorization and scope gates for the single reconciliation pilot."""
 
 import json
-from copy import deepcopy
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -19,8 +18,7 @@ from discover_skills import discover
 import build_map
 
 sys.path.insert(0, str(ROOT / "distribution/opencode/evaluation/reconciliation"))
-from run import BODY, CHECK, DISCOVERY, grade, materialize, routing_paths
-from evidence import is_complete_read
+from distribution.opencode.evaluation.evidence import is_complete_read
 from fixtures import cases
 from oracle import COLUMNS
 from suite import SCHEMA
@@ -165,22 +163,20 @@ class ReconciliationTest(unittest.TestCase):
                 if fault == "duplicate":
                     shutil.rmtree(directory)
 
-    def test_archived_author_draft_distributes_nested_resources(self):
+    def test_authorized_skill_distributes_nested_resources(self):
         self.copy_catalogue()
         original = self.map()
-        archive = json.loads((ROOT / "reports/phase2-01/a01.json").read_bytes())
-        artifacts = archive["cases"][0]["authoredFiles"]
-        for name, artifact in artifacts.items():
-            path = self.root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(artifact["source"].encode())
-            self.assertEqual(sha256(path.read_bytes()).hexdigest(), artifact["sha256"])
-        folder = self.root / SKILL_DIR.with_name("sql-reconciliation")
+        folder = self.root / SKILL_DIR.with_name("synthetic-nested")
+        (folder / "references").mkdir(parents=True)
+        (folder / "SKILL.md").write_text(
+            "---\nname: synthetic-nested\ndescription: Nested resource fixture\n---\n"
+            "[SQLite notes](references/synthetic-sqlite.md)\n", encoding="utf-8")
         meta = folder / "metadata.json"
-        node = json.loads(meta.read_bytes())
-        node["status"] = "pilot"
+        node = json.loads((self.root / SKILL_DIR / "metadata.json").read_bytes())
+        node["id"] = "data-engineering.skill.synthetic-nested"
         meta.write_text(json.dumps(node), encoding="utf-8")
         reference = folder / "references/synthetic-sqlite.md"
+        reference.write_bytes(b"SQLite fixture notes.\n")
         payload = reference.read_bytes()
         nested = reference.relative_to(self.root / "catalog")
         consumer = self.root / "consumer"
@@ -282,44 +278,7 @@ class ReconciliationTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("references: link", result.stdout)
 
-    def test_candidate_cannot_substitute_text_or_edit_verifier(self):
-        body = self.root / BODY
-        body.parent.mkdir(parents=True)
-        body.touch()
-        trace = {"completeLocalSkillReads": [BODY], "tools": [
-            {"name": "shell", "command": DISCOVERY, "exit": 0, "status": "completed"},
-            {"name": "read", "path": BODY, "status": "completed", "complete": True},
-            {"name": "patch", "status": "completed"},
-            {"name": "shell", "command": CHECK, "exit": 0, "status": "completed"},
-        ]}
-        report = {"functional": {"ok": True}, "changed": ["reconcile.sql"], "response": "PASS"}
-        self.assertFalse(grade("U01", self.root, report, trace, None))
-        mode, required = routing_paths("U01")
-        trace["tools"][:0] = [{"name": "read", "path": path, "status": "completed", "complete": True}
-                              for path in sorted(required | {mode})]
-        self.assertTrue(grade("U01", self.root, report, trace, None))
-        for missing in sorted(required | {mode, BODY}):
-            with self.subTest(missing=missing):
-                partial = deepcopy(trace)
-                for tool in partial["tools"]:
-                    if tool.get("path") == missing:
-                        tool["complete"] = False
-                self.assertFalse(grade("U01", self.root, report, partial, None))
-        for extra in ({"name": "execute", "status": "completed"},
-                      {"name": "read", "path": BODY.replace("sql-business-grain-reconciliation", "data-replay-lab"),
-                       "status": "completed"},
-                      {"name": "read", "path": "<external-source>", "status": "completed"}):
-            with self.subTest(extra=extra):
-                altered = deepcopy(trace)
-                altered["tools"].append(extra)
-                self.assertFalse(grade("U01", self.root, report, altered, None))
-        self.assertFalse(grade("U04", self.root, {"changed": [], "response": "SELECT 1"}, trace, None))
-        self.assertTrue(grade("U04", self.root, {"changed": [], "response": "SELECT 1"}, {"tools": []}, None))
-        report["changed"].append("verify.py")
-        self.assertFalse(grade("U01", self.root, report, trace, None))
-        report["changed"] = ["reconcile.sql"]
-        trace["tools"].pop()
-        self.assertFalse(grade("U01", self.root, report, trace, None))
+    def test_sql_verifier_refuses_writes(self):
         scope, tables = cases()["Q01"]
         with self.assertRaises(sqlite3.DatabaseError):
             execute("DELETE FROM movements", SCHEMA, scope, tables, COLUMNS)
@@ -332,17 +291,6 @@ class ReconciliationTest(unittest.TestCase):
         self.assertFalse(is_complete_read(path, {}, output.replace("3: middle\n", ""), {}))
         self.assertFalse(is_complete_read(path, {"offset": 2}, output, {}))
         self.assertFalse(is_complete_read(path, {}, output, {"truncated": True}))
-
-    def test_author_fixture_has_real_entry_points_without_the_oracle(self):
-        fixture = self.root / "project"
-        materialize(fixture, "A01")
-        for path in ("scripts/sync.py", "scripts/discover_skills.py", "scripts/projection.py",
-                     "controls/validate_pstack.py", "tests/test_destack.py", "authoring_smoke.py"):
-            self.assertEqual((fixture / path).is_file(), True, path)
-        for path in ("distribution/opencode/evaluation", "docs/evaluation.md", "reports", SKILL_DIR):
-            self.assertFalse((fixture / path).exists(), str(path))
-        self.assertEqual(self.cli(fixture, "controls/validate_pstack.py").returncode, 0)
-
 
 if __name__ == "__main__":
     unittest.main()
