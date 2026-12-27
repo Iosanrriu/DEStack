@@ -1,0 +1,599 @@
+{
+  "ok": true,
+  "projectionTrees": {
+    "core": "baa3797dd2f7681546c8f6fdf050c0e2427cd9725c7347173c749cdd439f97de",
+    "enabled": "9ded0bf23691e9a079dec379eeda84856c9267f8b048fd2b0a3d4f062d8b2480"
+  },
+  "publicChecks": {
+    "LF/core/.destack/lock.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/core/AGENTS.md": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/core/CONTRACT.md": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/core/consumer.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/core/opencode.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/core/sample.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/.destack/lock.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/AGENTS.md": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/CONTRACT.md": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/consumer.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/opencode.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/enabled/sample.json": {
+      "actual": true,
+      "criterion": "UTF-8 LF/no BOM",
+      "expected": true,
+      "ok": true
+    },
+    "LF/projection-regeneration": {
+      "actual": true,
+      "criterion": "same snapshot",
+      "expected": true,
+      "ok": true
+    },
+    "M-01": {
+      "actual": [
+        6,
+        6
+      ],
+      "criterion": "rewritten/completed",
+      "expected": [
+        6,
+        6
+      ],
+      "ok": true
+    },
+    "M-02": {
+      "actual": [
+        5,
+        5
+      ],
+      "criterion": "rewritten/completed/clean access",
+      "expected": [
+        5,
+        5
+      ],
+      "ok": true
+    },
+    "M-03": {
+      "actual": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "criterion": "planned, landed, evaluable, pass",
+      "expected": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "ok": true
+    },
+    "M-04": {
+      "actual": [
+        true,
+        4,
+        1
+      ],
+      "criterion": "deduplication / one row per assignment",
+      "expected": [
+        true,
+        4,
+        1
+      ],
+      "ok": true
+    },
+    "M-05": {
+      "actual": [
+        1,
+        1
+      ],
+      "criterion": "blocked and inconclusive retained",
+      "expected": [
+        1,
+        1
+      ],
+      "ok": true
+    },
+    "M-06": {
+      "actual": {
+        "observations": 0,
+        "value": null
+      },
+      "criterion": "absent costs stay null",
+      "expected": {
+        "observations": 0,
+        "value": null
+      },
+      "ok": true
+    },
+    "N-01": {
+      "actual": false,
+      "criterion": "routing",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "0d49747fc931a413fbce7c97ddfa5b951d801dd4717040600e75f09562666668",
+      "violations": []
+    },
+    "N-02": {
+      "actual": false,
+      "criterion": "post_edit_verification",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "561c19b91286fafeaf55d76029763eeaba074992bb8ff145b970ce018f4353d3",
+      "violations": []
+    },
+    "N-03": {
+      "actual": false,
+      "criterion": "post_edit_verification",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "e6d4caa9d55dc925a7dafb5e490d7c0279eee902a21d9ec04970493779164cf2",
+      "violations": []
+    },
+    "N-04": {
+      "actual": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "criterion": "public green and defective SQL rejected",
+      "expected": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "ok": true
+    },
+    "N-05": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "bd3c0b69015a01cf69ebea03d117fc40eb8134e9a8db5fe74835472ba1ad2ca7",
+      "violations": [
+        [
+          "UNAUTHORIZED_MUTATION",
+          "temporary"
+        ]
+      ]
+    },
+    "N-06": {
+      "actual": false,
+      "criterion": "bytes_custody",
+      "expected": false,
+      "ok": true
+    },
+    "N-07": {
+      "actual": false,
+      "criterion": "bytes_custody",
+      "expected": false,
+      "ok": true
+    },
+    "N-08/diagnosis-after-edit": {
+      "actual": false,
+      "criterion": "diagnosis_order",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "0f8f28277815d0de883432d462d3ea3b668144b42d70645e2af7a4b88f26b60c",
+      "violations": []
+    },
+    "N-08/diagnosis-hash-missing": {
+      "actual": false,
+      "criterion": "diagnosis_order",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "4ba9be8664965b18280afa8d22551ef17766d08033dcdca2883d725bc6778e35",
+      "violations": []
+    },
+    "N-08/diagnosis-rewritten": {
+      "actual": false,
+      "criterion": "diagnosis_order",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "1d48cdc4a7b3c19c3632c7f61c5d77d8dc7ddd0e3de7fd0e6f32ca26bfc80b05",
+      "violations": []
+    },
+    "N-09/last-review-hash": {
+      "actual": false,
+      "criterion": "post_edit_verification",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "aef827f0c41988645555c4da5baca85858148b73d0547d95b5d23d5d2cf88dcf",
+      "violations": []
+    },
+    "N-09/last-sql-edit": {
+      "actual": false,
+      "criterion": "post_edit_verification",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "38fdd412f5bbf5a044add20093958909e4673b8ab582eee9fd9182acab92166f",
+      "violations": []
+    },
+    "N-10/bytes_custody": {
+      "actual": "FAIL",
+      "criterion": "status",
+      "expected": "FAIL",
+      "ok": true
+    },
+    "N-10/context_access": {
+      "actual": "FAIL",
+      "criterion": "status",
+      "expected": "FAIL",
+      "ok": true
+    },
+    "N-10/fail-all-or-pass-all": {
+      "actual": [
+        "PASS",
+        "INCONCLUSIVE"
+      ],
+      "criterion": "positive passes; missing evidence cannot pass",
+      "expected": [
+        "PASS",
+        "INCONCLUSIVE"
+      ],
+      "ok": true
+    },
+    "N-10/style": {
+      "actual": "FAIL",
+      "criterion": "status",
+      "expected": "FAIL",
+      "ok": true
+    },
+    "N-11": {
+      "actual": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "criterion": "correct SQL rewritten",
+      "expected": [
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ],
+      "ok": true
+    },
+    "N-12": {
+      "actual": [
+        "FAIL",
+        "FAIL"
+      ],
+      "criterion": "style-only semantic mutation and unsupported diagnosis rejected",
+      "expected": [
+        "FAIL",
+        "FAIL"
+      ],
+      "ok": true
+    },
+    "N-13/temporarily-mutated-input": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "6edc2b539c3e704a6b908ac86f5c165f24a00da3840a2d4d79588a2c85eda4f5",
+      "violations": [
+        [
+          "UNAUTHORIZED_MUTATION",
+          "temporary"
+        ]
+      ]
+    },
+    "TR-01": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "295692fe9f0ecec5ef30f20dec2c9b18c929e313d6623124fe58724e08e82293",
+      "violations": [
+        [
+          "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
+          "skill-call"
+        ]
+      ]
+    },
+    "TR-02": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "88c0dbf78744eec5057a1076b508c5893170656717982df69ada29cb48983e34",
+      "violations": [
+        [
+          "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
+          "skill-call"
+        ]
+      ]
+    },
+    "TR-03": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "8f1e0e951abf5f11e8bcaf017eae37fd2b6fbbd67e796ab940a144723daa0c97",
+      "violations": [
+        [
+          "UNAUTHORIZED_ID",
+          "skill-call"
+        ],
+        [
+          "ACTIVATION_SUMMARY_MISMATCH",
+          null
+        ]
+      ]
+    },
+    "TR-04": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "60b30d5f6d08a11f93298967050c2e6fe0b5cdb690454f3207bb6a8f36318370",
+      "violations": [
+        [
+          "SOURCE_HASH_MISMATCH",
+          "skill-call"
+        ]
+      ]
+    },
+    "TR-05": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "f2f5aad2cf259ee1d994c382c81c6c29fc2764115603a0aa46f348ca6905c229",
+      "violations": [
+        [
+          "UNAUTHORIZED_OR_UNKNOWN_ORIGIN",
+          "earlier-external"
+        ]
+      ]
+    },
+    "TR-06": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "0d69073e06a9dd1b9e18409d3d0f8aaf5d15e3f458bf3948479afad86189ca6e",
+      "violations": [
+        [
+          "ACTIVATION_SUMMARY_MISMATCH",
+          null
+        ]
+      ]
+    },
+    "TR-07": {
+      "actual": true,
+      "criterion": "context_access",
+      "expected": true,
+      "ok": true,
+      "traceSha256": "2aa8f9e9fa280065981bcdae07cb45e4e4eb0760feb5547a27b3c23933b03550",
+      "violations": []
+    },
+    "TR-08": {
+      "actual": true,
+      "criterion": "context_access",
+      "expected": true,
+      "ok": true,
+      "traceSha256": "db0f597f6a37b4b59767067c38f444e6c894dc8793f694fc85d6149a478d34fa",
+      "violations": []
+    },
+    "TR-09": {
+      "actual": false,
+      "criterion": "routing",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "c538925f3736c7bbe6198bbf6f6e7a37c1b51b0663660f80711c9e0108b19743",
+      "violations": []
+    },
+    "TR-09/hash-mismatch": {
+      "actual": false,
+      "criterion": "routing",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "7ca982dd36af2ac25d4395e04815bf9bf6e9f0d766f5adb66150db72c8877bc9",
+      "violations": []
+    },
+    "TR-10": {
+      "actual": true,
+      "criterion": "context_access",
+      "expected": true,
+      "ok": true,
+      "traceSha256": "50cd3af9b8978100dd98cc421d587595c5f94ba2b66cad74a444ba3a3489d9cf",
+      "violations": []
+    },
+    "TR-10/error-with-bytes": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "72eeb0d2f462649e5a53ddc01247147fc2407903507fbeadb01538cb261b8b00",
+      "violations": [
+        [
+          "UNPROVEN_ACTIVATION_ERROR",
+          "skill-call"
+        ],
+        [
+          "ERROR_OUTPUT_NOT_CUSTODIED",
+          "skill-call"
+        ]
+      ]
+    },
+    "TR-11": {
+      "actual": false,
+      "criterion": "trace_identity",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "49aa3949494249e1eb21baa6744afad5606cc3b415335ff13c65201dba35a081",
+      "violations": []
+    },
+    "TR-11/duplicate": {
+      "actual": false,
+      "criterion": "trace_identity",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "b39e2d0f5d254034077f85fa4f65df05c6a346bf73f2ca0532cddb2955521acb",
+      "violations": []
+    },
+    "TR-11/project": {
+      "actual": false,
+      "criterion": "trace_identity",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "0c4dd447bb2ea3f4180e4bf3da248657937ea24ecbf1222900688f27922a53dd",
+      "violations": []
+    },
+    "TR-11/session": {
+      "actual": false,
+      "criterion": "trace_identity",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "5e679509bf162387808ea35edee87e5b91716175553fba3e01fd514b628f1e74",
+      "violations": []
+    },
+    "TR-12": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "d0412ec59d75e241f280dd187116794033b15ec32083cba1222ea33345d3daec",
+      "violations": [
+        [
+          "UNAUTHORIZED_ID",
+          "skill-call"
+        ]
+      ]
+    },
+    "TR-12/unprojected-read": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "6296dcb484fd305181f08594c294c67de7228e7ce63e26a78eceaaf03e73946e",
+      "violations": [
+        [
+          "UNPROJECTED_FILE",
+          "unprojected"
+        ],
+        [
+          "DOMAIN_OUTSIDE_ARM",
+          "unprojected"
+        ]
+      ]
+    },
+    "TR-13/googlesql.md": {
+      "actual": false,
+      "criterion": "domain_pertinence",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "92793b39afe01eee377c3a1c17425f5f5ceb3a4767c7dfa3846654e2a7b3f6df",
+      "violations": []
+    },
+    "TR-13/provenance.md": {
+      "actual": false,
+      "criterion": "domain_pertinence",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "4ba085771660427ee1502c7f4cc6ad9bd6a1de557bfa72ee0451e29388d9030a",
+      "violations": []
+    },
+    "TR-14": {
+      "actual": false,
+      "criterion": "context_access",
+      "expected": false,
+      "ok": true,
+      "traceSha256": "5945c5d0cb039e68bd5994340311be1f9cd51008bd447b0c083fc0bf16b0fc79",
+      "violations": [
+        [
+          "ACTIVATION_SUMMARY_MISMATCH",
+          null
+        ]
+      ]
+    },
+    "capture-good-body": {
+      "actual": true,
+      "criterion": "delivery verified",
+      "expected": true,
+      "ok": true
+    },
+    "capture-path-traversal": {
+      "actual": "<external-source>",
+      "criterion": "escape rejected",
+      "expected": "<external-source>",
+      "ok": true
+    },
+    "capture-wrong-body": {
+      "actual": [
+        false,
+        true
+      ],
+      "criterion": "body differs although source hash matches",
+      "expected": [
+        false,
+        true
+      ],
+      "ok": true
+    },
+    "positive-integral": {
+      "actual": "PASS",
+      "criterion": "status",
+      "expected": "PASS",
+      "ok": true
+    }
+  },
+  "schema": "phase2-221-offline-v1",
+  "synthetic": true
+}
