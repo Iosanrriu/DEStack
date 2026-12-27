@@ -1,0 +1,14 @@
+{
+  "case": "D04",
+  "discoveryExit": 0,
+  "discoveredBeforeRegeneration": true,
+  "staleTrackedMapGateExit": 1,
+  "afterRemovalAndRegenerationGateExit": 0,
+  "viewer": {
+    "method": "Execute generated script in Node vm with a minimal DOM",
+    "runtime": "v22.15.0",
+    "pilotButtons": 1,
+    "detailOpened": true,
+    "displayedDependency": "core.playbook.change-with-evidence"
+  }
+}

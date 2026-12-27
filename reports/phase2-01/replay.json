@@ -1,0 +1,223 @@
+{
+  "evaluatedCommit": "8759c894caea710afe6c653a329e0559c1e9f015",
+  "inputs": {
+    "CONTRACT.md": "5e9a929f38b6e9384a6ad752114f236263718bcfd9733fd6128208265bfd3748",
+    "schema.sql": "29db8570f4f92dfaa8a2edaac52d07aa8b5689dce219eba1fd6175230feb9d9a",
+    "fixtures.py": "f66f9133c67ad3f2f0f26d6d3c360343dd07b6d3481a17bf545a6189df7b76bb",
+    "oracle.py": "c2faccf0416f7d21c68f444305329e7b805c6f7d0add28721b5adeca504ccc83",
+    "rubric.json": "78628e650ffb42f2b7283289e423cbe49112f89ef99af33b287366734253f65f",
+    "verify.py": "9ef254dc159866c7a2f932082ba70614faa0ab4e88c3ec33975c7a5845039f99",
+    "suite.py": "04df73bd0bdf7089c5bc6a833eee9dd5abaeef1954c6bbf3810954b96f9a7831"
+  },
+  "archivedCandidates": [
+    {
+      "report": "initial/pair.json",
+      "session": "ses_d4b9da947ffeCXOi6fnWdq3aOK",
+      "case": "U01",
+      "repetition": 1,
+      "candidateSha256": "c59dda265ee99c37ead4932cce20a9a604789472cce38b2a722ef139b282b84a",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "initial/pair.json",
+      "session": "ses_d4b9c9607ffeg3gOdjy4CJkJs7",
+      "case": "U02",
+      "repetition": 1,
+      "candidateSha256": "5f7b43098f2e545e627f76ff54068ab531ee7880b8dc4cd46828bb7840b1cbde",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "initial/pair.json",
+      "session": "ses_d4b9bad1cffeCgvGj3WuakYzXr",
+      "case": "U01",
+      "repetition": 2,
+      "candidateSha256": "6c1e2bfc5281aa7fc8094570f33a2ff151f57f7e13eeec5183c86056413c5400",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "initial/pair.json",
+      "session": "ses_d4b9aa0dcffeOlAxBWYSSD2bSW",
+      "case": "U02",
+      "repetition": 2,
+      "candidateSha256": "810a30be9b29269cf5698e8092b6e8f6403d7333d1fbf8af5b0a1926f2284002",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "initial/u03.json",
+      "session": "ses_d4b9dab5cffeUsSBbIAyOsIfIr",
+      "case": "U03",
+      "repetition": 1,
+      "candidateSha256": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "initial/boundaries.json",
+      "session": "ses_d4b9d244bffeC0cKRzrq1fgTaL",
+      "case": "U06",
+      "repetition": 1,
+      "candidateSha256": "79744b7806ecff7c822fbe6ef38e8021d52ee720816d33f147e1e5b242ee61c4",
+      "sameResult": true,
+      "functionalPass": false
+    },
+    {
+      "report": "u03-inconclusive.json",
+      "session": "ses_d4b9acd07ffemajA3qCdB271w1",
+      "case": "U03",
+      "repetition": 1,
+      "candidateSha256": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "pair.json",
+      "session": "ses_d4b9ad0a2ffetpqt0RBJdl7ivF",
+      "case": "U01",
+      "repetition": 1,
+      "candidateSha256": "6b7379e8c6088dedc6b763affb7401f3d40c07ba97ddea021df19b8b29277b67",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "pair.json",
+      "session": "ses_d4b99d482ffe3uD0S1veTeAQJm",
+      "case": "U02",
+      "repetition": 1,
+      "candidateSha256": "09ffc669bb71b636aad092618fc94defe6ff99f941dcac66238e07becf0a7406",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "pair.json",
+      "session": "ses_d4b98e644ffeLLogS81CmiVkrn",
+      "case": "U01",
+      "repetition": 2,
+      "candidateSha256": "1c7eb3324d446e3c1f7feae5446be4d551fbf22acacc7078cdf2f84ad909a891",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "pair.json",
+      "session": "ses_d4b97f007ffejjfqD6DnVaoZxq",
+      "case": "U02",
+      "repetition": 2,
+      "candidateSha256": "a205d9f6297a675fa695a76923cc325a4071db53bc7ac596cf62853c976af047",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "u03.json",
+      "session": "ses_d4b99a00cffeof4rpdSq0OrUU4",
+      "case": "U03",
+      "repetition": 1,
+      "candidateSha256": "a46ef1eb91fc9b45a4d179fe8493d7a3461b4da876734c573b2620e93dc69323",
+      "sameResult": true,
+      "functionalPass": true
+    },
+    {
+      "report": "boundaries.json",
+      "session": "ses_d4b9a474cffe3OrHRT1qmaQUiB",
+      "case": "U06",
+      "repetition": 1,
+      "candidateSha256": "79744b7806ecff7c822fbe6ef38e8021d52ee720816d33f147e1e5b242ee61c4",
+      "sameResult": true,
+      "functionalPass": false
+    }
+  ],
+  "formalCaseMetrics": [
+    {
+      "id": "A01",
+      "repetition": 1,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 11161,
+      "lastMeasuredWindow": 26379,
+      "toolCalls": 44,
+      "elapsedSeconds": 94.266,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U01",
+      "repetition": 1,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 10999,
+      "lastMeasuredWindow": 27423,
+      "toolCalls": 23,
+      "elapsedSeconds": 59.563,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U02",
+      "repetition": 1,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 10996,
+      "lastMeasuredWindow": 21298,
+      "toolCalls": 23,
+      "elapsedSeconds": 55.75,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U01",
+      "repetition": 2,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 11008,
+      "lastMeasuredWindow": 20524,
+      "toolCalls": 23,
+      "elapsedSeconds": 57.969,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U02",
+      "repetition": 2,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 10999,
+      "lastMeasuredWindow": 20982,
+      "toolCalls": 25,
+      "elapsedSeconds": 57.906,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U03",
+      "repetition": 1,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 11018,
+      "lastMeasuredWindow": 20664,
+      "toolCalls": 23,
+      "elapsedSeconds": 40.515,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U04",
+      "repetition": 1,
+      "scenarioStatus": "PASS",
+      "firstInputTokens": 10381,
+      "lastMeasuredWindow": 10381,
+      "toolCalls": 0,
+      "elapsedSeconds": 4.938,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U05",
+      "repetition": 1,
+      "scenarioStatus": "INCONCLUSIVE",
+      "firstInputTokens": 10370,
+      "lastMeasuredWindow": 16487,
+      "toolCalls": 12,
+      "elapsedSeconds": 17.25,
+      "reportedInferenceCost": null
+    },
+    {
+      "id": "U06",
+      "repetition": 1,
+      "scenarioStatus": "INCONCLUSIVE",
+      "firstInputTokens": 10377,
+      "lastMeasuredWindow": 11724,
+      "toolCalls": 3,
+      "elapsedSeconds": 7.813,
+      "reportedInferenceCost": null
+    }
+  ]
+}

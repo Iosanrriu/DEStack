@@ -1,0 +1,138 @@
+{
+  "commit": "8759c894caea710afe6c653a329e0559c1e9f015",
+  "workingTreeCleanAfter": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "controls/validate_catalog.py"
+      ],
+      "exit": 0,
+      "stdout": [
+        "CATALOG VALID: 7 nodes, 3 skills"
+      ],
+      "stderr": []
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "controls/validate_pstack.py"
+      ],
+      "exit": 0,
+      "stdout": [
+        "Pstack 0.15.51: 53 files match the lock"
+      ],
+      "stderr": []
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/build_map.py"
+      ],
+      "exit": 0,
+      "stdout": [
+        "BUILT docs/map.json and docs/index.html from 7 nodes"
+      ],
+      "stderr": []
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "docs/map.json",
+        "docs/index.html"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit": 0,
+      "stdout": [
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes",
+        "BUILT docs/map.json and docs/index.html from 8 nodes",
+        "BUILT docs/map.json and docs/index.html from 7 nodes"
+      ],
+      "stderr": [
+        "..................",
+        "----------------------------------------------------------------------",
+        "Ran 18 tests in 28.048s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "labs.cases.test_replay"
+      ],
+      "exit": 0,
+      "stdout": [],
+      "stderr": [
+        "....",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 0.000s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/evaluate.py",
+        "--self-test"
+      ],
+      "exit": 0,
+      "stdout": [
+        "T8A #1: PASS",
+        "T8B #1: PASS",
+        "T9A #1: PASS",
+        "T9B #1: PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "distribution/opencode/evaluation/reconciliation/suite.py",
+        "--output",
+        "offline.json"
+      ],
+      "exit": 0,
+      "stdout": [
+        "PASS"
+      ],
+      "stderr": []
+    }
+  ],
+  "offlineWithoutProviderOrOpenCode": {
+    "command": [
+      "python",
+      "-B",
+      "distribution/opencode/evaluation/reconciliation/suite.py"
+    ],
+    "exit": 0,
+    "result": "PASS",
+    "openCodeOnPath": false,
+    "providerCredentialsExported": false
+  }
+}

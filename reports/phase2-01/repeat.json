@@ -1,0 +1,16 @@
+{
+  "commit": "65e582b37b03dd7bb724bbe0bc434258760f7730",
+  "command": [
+    "python",
+    "-B",
+    "distribution/opencode/evaluation/reconciliation/suite.py",
+    "--output",
+    "<fresh report>"
+  ],
+  "runs": [
+    0,
+    0
+  ],
+  "exactReportSha256": "2a78e9604955bd7fcd672636dda1bf93633d03fbde9dc7cbbeb20e5a916e37ea",
+  "identical": true
+}
