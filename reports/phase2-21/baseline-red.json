@@ -1,0 +1,26 @@
+{
+  "commit": "80ed845704694f966a61ca59a4f3f2c0ba1fb9c4",
+  "clean": true,
+  "results": {
+    "AUD-21-01": {
+      "red": true,
+      "assertion": "distributed reference absent: synthetic-sqlite.md"
+    },
+    "AUD-21-02": {
+      "red": true,
+      "assertion": "Missing local workflow passed"
+    },
+    "AUD-21-03": {
+      "red": true,
+      "missingFixturePaths": [
+        "scripts/discover_skills.py",
+        "scripts/projection.py",
+        "scripts/sync.py",
+        "tests"
+      ],
+      "historicalSHA": "5863f353e45b89f2f538edd1bbe681005a456cda",
+      "historicalClean": false,
+      "historicalAdapterHashesPresent": false
+    }
+  }
+}

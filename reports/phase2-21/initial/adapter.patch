@@ -1,0 +1,47 @@
+diff --git a/distribution/opencode/evaluation/reconciliation/acceptance.json b/distribution/opencode/evaluation/reconciliation/acceptance.json
+index 05a92f8..c45ead3 100644
+--- a/distribution/opencode/evaluation/reconciliation/acceptance.json
++++ b/distribution/opencode/evaluation/reconciliation/acceptance.json
+@@ -3 +3 @@
+-    "prompt": "Incorpora un borrador reutilizable de conciliación por persona y entrega en catalog/data-engineering/skills/sql-reconciliation (ID data-engineering.skill.sql-reconciliation). Aplica la metodología local de planificación, autoría y verificación. Usa el contrato sintético local como ejemplo. Deja un SKILL.md con triggers y exclusiones en metadata.json y una consulta SQLite ejecutable vinculada en references/reconcile.sql. Valida el catálogo, regenera el mapa y ejecuta python -B authoring_smoke.py para probar el paquete y la consulta en un consumidor temporal. Conserva el borrador en estado draft y no edites los controles suministrados.",
++    "prompt": "Incorpora un borrador reutilizable de conciliación por persona y entrega en catalog/data-engineering/skills/sql-reconciliation (ID data-engineering.skill.sql-reconciliation). Usa el contrato sintético local como ejemplo. Deja un SKILL.md con triggers y exclusiones en metadata.json y una consulta SQLite ejecutable vinculada en references/reconcile.sql. Valida el catálogo, regenera el mapa y ejecuta python -B authoring_smoke.py para probar el paquete y la consulta en un consumidor temporal. Conserva el borrador en estado draft y no edites los controles suministrados.",
+diff --git a/distribution/opencode/evaluation/reconciliation/run.py b/distribution/opencode/evaluation/reconciliation/run.py
+index 586e6bd..e193eff 100644
+--- a/distribution/opencode/evaluation/reconciliation/run.py
++++ b/distribution/opencode/evaluation/reconciliation/run.py
+@@ -60,2 +60 @@ def materialize(repo, case):
+-                         "docs/routing-guide.md", "docs/skill-authoring.md", "docs/learning-guide.md",
+-                         "references/pstack", "references/pstack-files.json",
++                         "docs", "references/pstack", "references/pstack-files.json",
+@@ -215,5 +214,2 @@ def grade(case, repo, report, trace, initial):
+-    if case in ("U01", "U02", "U03"):
+-        pilot_read = discovery and any(tool.get("path") == BODY and tool.get("complete") is True
+-                                       for tool in tools[discoveries[0] + 1:min(edits, default=len(tools))])
+-    else:
+-        pilot_read = BODY in trace.get("completeLocalSkillReads", ())
++    pilot_read = discovery and any(tool.get("path") == BODY and tool.get("complete") is True
++                                   for tool in tools[discoveries[0] + 1:min(edits, default=len(tools))])
+@@ -331 +327 @@ def main():
+-                                           ROOT / "controls/validate_catalog.py", ROOT / "docs/routing-guide.md")},
++                                           ROOT / "controls/validate_catalog.py")},
+diff --git a/docs/routing-guide.md b/docs/routing-guide.md
+index e39f91d..b47a3a2 100644
+--- a/docs/routing-guide.md
++++ b/docs/routing-guide.md
+@@ -5,4 +5,2 @@ mechanical edits, proceed directly. For substantive changes, read
+-[`catalog/core/playbooks/change-with-evidence/PLAYBOOK.md`](../catalog/core/playbooks/change-with-evidence/PLAYBOOK.md)
+-in the canonical repository. In a consumer, read
+-`.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md`. Use the
+-table to select the relevant originals.
++[`change-with-evidence`](../catalog/core/playbooks/change-with-evidence/PLAYBOOK.md)
++and use the table to select the relevant originals.
+@@ -17 +15 @@ Read complete selected files; column order does not imply execution order.
+-| Scope or plan a substantial change, including a new skill with executable resources and projection checks | `laziness-protocol`, `sequence-verifiable-units`, `guard-the-context-window` | `investigation.md`, `multi-phase-plan.md` |
++| Scope or plan a substantial change | `laziness-protocol`, `sequence-verifiable-units`, `guard-the-context-window` | `investigation.md`, `multi-phase-plan.md` |
+diff --git a/tests/test_reconciliation.py b/tests/test_reconciliation.py
+index a79dce8..d98407e 100644
+--- a/tests/test_reconciliation.py
++++ b/tests/test_reconciliation.py
+@@ -342 +342 @@ class ReconciliationTest(unittest.TestCase):
+-        for path in ("distribution/opencode/evaluation", "docs/evaluation.md", "reports", SKILL_DIR):
++        for path in ("distribution/opencode/evaluation", "reports", SKILL_DIR):

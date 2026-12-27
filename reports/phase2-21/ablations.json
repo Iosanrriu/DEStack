@@ -1,0 +1,262 @@
+{
+  "final": {
+    "routing": [
+      {
+        "id": "U01",
+        "session": "ses_d4aaa6b68ffeIP7XktoQ1Aa1CQ",
+        "inputSQL": "590489092b35d3005164a1479bcfb6be3f47d5761225839494c8a5e54ad4972b",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U02",
+        "session": "ses_d4aa978c2ffeXoHsyjHep591EI",
+        "inputSQL": "6212d3cff66a9b75e51e8f08091dd3aa3c5cd0d2bbeb2a8c6b09f6642e1b32c4",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U01",
+        "session": "ses_d4aa88e16ffe0pzndxtkh2Y5n1",
+        "inputSQL": "a14d9bc5b57c9ff0ea5281e74786b4dd849c204533e7f4397a15690af3c4b8d9",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U02",
+        "session": "ses_d4aa78894ffedVnGqOKXxl0KJB",
+        "inputSQL": "018224618516fc476f38bfc6911bdc4c97b844539c9a90547dce9e9202a7bff6",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U03",
+        "session": "ses_d4aaa6c6affe101t4s4SgSJtCb",
+        "inputSQL": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-fix-root-causes/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-minimize-reader-load/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-subtract-before-you-add/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      }
+    ],
+    "authoredSQL": [
+      {
+        "session": "ses_d4aaa6f8affeYLTUftSLakKpC6",
+        "sourceSql": "99f885dc1564eebc0b21c16e64976db00eb19420a5ae46784eaa02c0e3cba4c9",
+        "mutation": "Wrap output with SUM(difference) OVER () for person rows",
+        "publicSampleQ01StillMatches": true,
+        "Q04Rejected": true,
+        "failedCases": [
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q08"
+        ]
+      },
+      {
+        "session": "ses_d4aa8c05dffe5jGI1v2uZ29KuD",
+        "sourceSql": "2448c636681ef4c2bd8d40d0c27d07b6e1fb3f59c8cb4753df3ed13cff31a456",
+        "mutation": "Wrap output with SUM(difference) OVER () for person rows",
+        "publicSampleQ01StillMatches": true,
+        "Q04Rejected": true,
+        "failedCases": [
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q08"
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "routing": [
+      {
+        "id": "U01",
+        "session": "ses_d4aaf872cffeuV4OM6n52LHtAZ",
+        "inputSQL": "3d1cf4ab56d8cd812b5b939a337a5e507fbf44fe88f93572c85954589dc5a9ec",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U01",
+        "session": "ses_d4aad914cffeprQybbkLIpFb8s",
+        "inputSQL": "928ae71657a1170a70ee63fb077e83bda0f4d33912ddbe320a3519825b3e5b9b",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U02",
+        "session": "ses_d4aacae97ffe6S6IDTCb4P2MeN",
+        "inputSQL": "9e49298fe525c84677243b47d44de32c2a0c7f912cb625fe122137af53ccdcf0",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      },
+      {
+        "id": "U03",
+        "session": "ses_d4aaf85e2ffehiKvqigKlbw9Tt",
+        "inputSQL": "6ad5c0cff4b4ecb9f36f44d858ae2d3c8be722fe682432db43fd6fd0336184d8",
+        "controlPassed": true,
+        "allRejected": true,
+        "ablations": {
+          "omitted:.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md": true,
+          "omitted:.destack/managed/core/skills/destack-mode/SKILL.md": true,
+          "omitted:.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md": true,
+          "omitted:.destack/managed/docs/routing-guide.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-fix-root-causes/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-minimize-reader-load/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-subtract-before-you-add/SKILL.md": true,
+          "omitted:.destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md": true,
+          "omitted:python -B verify.py": true,
+          "omitted:python -B .destack/managed/scripts/discover_skills.py": true,
+          "opaqueExecution": true,
+          "unrelatedBody": true,
+          "externalRead": true
+        }
+      }
+    ],
+    "authoredSQL": [
+      {
+        "session": "ses_d4aaf8a21ffelemL8HRxQAsVZx",
+        "sourceSql": "8cb5680d1beb8447101e693723cce2642457b65c2bd558afae74fef60274ac3e",
+        "mutation": "Wrap output with SUM(difference) OVER () for person rows",
+        "publicSampleQ01StillMatches": true,
+        "Q04Rejected": true,
+        "failedCases": [
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q08"
+        ]
+      },
+      {
+        "session": "ses_d4aad7549ffe7gJZdIFCHL6O8x",
+        "sourceSql": "1025b35f604cc2a21456a6b4230cad897cc8521108ee4642f923a69ef25c37a8",
+        "mutation": "Wrap output with SUM(difference) OVER () for person rows",
+        "publicSampleQ01StillMatches": true,
+        "Q04Rejected": true,
+        "failedCases": [
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q08"
+        ]
+      },
+      {
+        "session": "ses_d4aabf10cffeQ1V4kiOAijBqmA",
+        "sourceSql": "840358accd9f61a99461f12b0f173265f0200d647be6ac1cf8aafa8e51412379",
+        "mutation": "Wrap output with SUM(difference) OVER () for person rows",
+        "publicSampleQ01StillMatches": true,
+        "Q04Rejected": true,
+        "failedCases": [
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q08"
+        ]
+      }
+    ]
+  }
+}
