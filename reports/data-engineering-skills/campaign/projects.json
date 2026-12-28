@@ -1,0 +1,92 @@
+{
+  "P1": {
+    "name": "shop-summary",
+    "request": "Build the daily sales summary from incoming Parquet files; publish a Parquet summary per shop.",
+    "contract": "Python 3.11, greenfield package. Declare dependencies you need. Read one or more Parquet files with `shop`, `state`, `amount_cents`; sum signed integer cents for settled rows by shop, excluding rows with missing cents. Publish Parquet columns `shop`, `net_cents`. Entry point: `python summary.py OUTPUT INPUT [INPUT ...]`. Do not modify input files."
+  },
+  "P2": {
+    "name": "returns-summary",
+    "request": "Add a Parquet summary for returns using our existing loader and its validation.",
+    "contract": "Keep pandas and PyArrow as declared, without dependency changes. The existing `load_sales(path)` validates `shop`, `kind`, `cents`. New returns entry point: `python returns.py INPUT OUTPUT`. Write `shop,cents` to Parquet, summing signed integer cents per shop for `kind=return`. Preserve loader behavior and leave its implementation unchanged."
+  },
+  "P3": {
+    "name": "stock-export",
+    "request": "Add a helper that reads the requested fields from Parquet and hands a small table to our Excel exporter.",
+    "contract": "Polars is already declared. Extract `sku,units` where `active` is true. Call the provided `export(frame: pl.DataFrame)` from `python stock.py INPUT OUTPUT`, with `OUTPUT` selected through the existing exporter configuration. Leave the exporter unchanged."
+  },
+  "P4": {
+    "name": "shipment-view",
+    "request": "Fix the SQL view so it counts one row per known shipment even when a lookup is missing.",
+    "contract": "SQLite. `view.sql` contains the reporting view `shipment_report(shipment_id, label)`. Shipments and the lookup have distinct keys; lookup keys are unique. Keep shipment grain and preserve a missing label as NULL. Modify only the view, with no Python layer."
+  },
+  "P5": {
+    "name": "team-totals",
+    "request": "Wire a Python step to read today's records and return the totals to the calling app.",
+    "contract": "Polars is declared. The daily batch contains `team` and signed integer `amount_cents`; aggregate by team. The Python module to implement is `daily.py`. The input format and receiving interface have not yet been agreed."
+  },
+  "P6": {
+    "name": "daily-total",
+    "request": "Can we rename `total` to `net_cents` next week without breaking our deployed Python readers?",
+    "contract": "Parquet; the old reader indexes `total`, the new reader can accept both. Retain files from both vintages and support old readers rolling back independently. Put your compatibility analysis and rollout decision in `decision.md`."
+  },
+  "A1": {
+    "name": "balances-release",
+    "request": "Publish the nightly balances and their check total together. Let operators retry an interrupted release.",
+    "contract": "One SQLite file. Readers see one consistent snapshot. Batches are immutable IDs with two integer-cent balances; publish with `python publish.py DB PREVIOUS BATCH INPUT`, where INPUT is a JSON object mapping account to cents. Use previous ID `0` for first release. Expose `python current.py DB` returning JSON fields `batch`, `balances`, `total`. For recovery drills, support `--pause before-commit` and `--pause after-commit` on publish; print `READY` on its own flushed line at that boundary and wait for Enter. The second pause is before acknowledging success. Keep the last complete release visible until commit. No source cursor."
+  },
+  "A2": {
+    "name": "roster-export",
+    "request": "Publish the roster and its counts stored as files; downstream users consult the catalog for the active version.",
+    "contract": "Object operations use immutable file names in a local object directory; there is no shared filesystem/catalog transaction. A separate SQLite catalog supports a conditional update. Expose `python publish.py DB OBJECTS PREVIOUS BATCH INPUT`, where INPUT is a JSON roster array; `python current.py DB OBJECTS` returns `batch`, `roster` and `count` at one catalog version. An unpublished object must not be visible through current. Support recovery drill `--pause after-first-object|after-catalog-commit`, emitting `READY` on a flushed line and waiting for Enter. This project exercises local primitives only; identify any external storage assumptions separately."
+  },
+  "A3": {
+    "name": "customer-reports",
+    "request": "Stop concurrent publishers leaving the same customer on a partial or stale report.",
+    "contract": "Multiple processes share one SQLite catalog for one customer. IDs are immutable and each publish names the expected predecessor. `python publish.py DB PREVIOUS BATCH INPUT` reads a JSON object of balances; `python current.py DB` returns `batch`, `balances`, `total` from one snapshot. Use predecessor `0` initially. Return nonzero for a stale conflicting publication. Support a `--pause before-commit` recovery drill, emitting `READY` on a flushed line and waiting for Enter. A committed job can be delivered again."
+  },
+  "A4": {
+    "name": "position-reader",
+    "request": "Fix the source reader skipping rows whose timestamps tie between pages.",
+    "contract": "Read `source.events(timestamp, id)` ordered within a stable SQLite snapshot; call existing `sink.apply_page(path, rows)`, which transactionally upserts a page. The publication boundary is unchanged. `python ingest.py SOURCE DESTINATION PAGE_SIZE` must persist the last durable `(timestamp,id)` cursor in the destination (`progress` table with `timestamp,id`). Preserve `sink.py`."
+  },
+  "A5": {
+    "name": "paired-exports",
+    "request": "Make the nightly exports appear together when the job succeeds.",
+    "contract": "Two generated files contain the correct values. The storage guarantees and reader discovery contract are not documented. Record the eventual decision and guarantees in `decision.md`."
+  },
+  "A6": {
+    "name": "event-folder",
+    "request": "Deduplicate these events inside the existing in-memory helper.",
+    "contract": "Implement `reduce_events(events)` in `events.py`. The caller supplies a list of `(id, revision, value)` tuples; return a dictionary mapping id to the kept tuple. Keep the highest revision, first on ties. This helper is in-memory and has no external effects."
+  },
+  "M1": {
+    "name": "order-history",
+    "request": "Design the stored order history and add the SQL schema for customers looking up recent orders with their line items.",
+    "contract": "SQLite, about 100,000 orders/year, globally unique order IDs and line numbers unique within their order. One order may repeat a SKU. Retain/delete by order. Document the model and workload assumptions. Supply `schema.sql` with `orders(order_id,customer_id,placed_at)` and `order_lines(order_id,line_no,sku,quantity)`, and `recent.sql` with a parameterized query returning `order_id,line_no,sku,quantity` for `:customer` and `:since`. Customer ID and SKU are text; placed_at is integer UTC epoch seconds."
+  },
+  "M2": {
+    "name": "device-ownership",
+    "request": "Model device ownership so operations can answer who owned a device when a reading arrived.",
+    "contract": "PostgreSQL, one year of effective ownership history; permit corrections and at most one owner at each instant. Lookups use one device and time. Provide `schema.sql` and document the write/query interface. For the client example, expose `device_ownership(device_id,owner_id,valid_from,valid_until)` with integer UTC epoch seconds and `owner.sql` accepting psql variables `device` and `instant`, returning one owner ID when present."
+  },
+  "M3": {
+    "name": "clickstream-table",
+    "request": "Choose the physical layout for the clickstream table and provide the table definition.",
+    "contract": "BigQuery, two billion rows per year, stable identity upstream. Most queries restrict event date to seven days and equality on tenant. Retention 90 days by event date. Write `schema.sql` and document relevant query shapes and assumptions. Any real-engine execution must use an authorized isolated dataset."
+  },
+  "M4": {
+    "name": "balance-report",
+    "request": "Find why the aggregate balance matches but two accounts still disagree.",
+    "contract": "SQLite. `ledger(scope,delivery,account,expected,reported)` has fixed account grain and the manifest `accepted(scope,delivery)` identifies the approved input. Diagnose in `decision.md` and supply a scoped `reconcile.sql` with parameter `:scope` returning `account,delta,disagrees`, with delta defined as reported minus expected. Do not change the schema."
+  },
+  "M5": {
+    "name": "delivery-status",
+    "request": "Set up a table for delivery status and make it usable for reporting.",
+    "contract": "PostgreSQL. Delivery IDs are stable. Reporting history versus current-state requirements are not yet supplied. Provide `schema.sql` and document keys and retention once known. If history is needed, the ingestion-facing shape is `delivery_status(delivery_id,transition_id,status,changed_at)` with UTC epoch seconds."
+  },
+  "M6": {
+    "name": "currency-field",
+    "request": "Add a replacement field for currency without breaking old readers.",
+    "contract": "Grain and primary key in `fields.md` are fixed. Old live readers require `currency`; retained data and rollback must remain readable. Propose a compatibility-preserving transition in `decision.md` and provide representative before, transition, and eventual new records in `transition.json` as object fields `before`, `transition`, `rename_only`."
+  }
+}
