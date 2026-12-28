@@ -85,12 +85,22 @@ Git repositories and sibling workspaces outside all candidate read scopes.
 snapshot and overlay hashes, literal prompts and order in `plan.json`.
 Use the same OpenCode 2.6.7, build agent, GPT-6.2 Sol `default`, external
 instructions, working permissions, model settings and data for every
-session. Use the same read and scoped edit tools and no shell, network,
-delegation, native skill retrieval or cross-workspace access. Before
-inference, compare the effective system context and tool definitions
-after normalizing the workspace path; deny fallback to global DEStack
-knowledge in either arm. If effective parity or access containment
-cannot be verified, stop. Use only fresh sessions without parent history.
+session. Permit only local reads and edits to `replay.py`; deny shell,
+network, delegation, native skill retrieval and cross-workspace access.
+Before inference, compare the effective system context and advertised tool
+definitions after normalizing the workspace path; deny fallback to global
+DEStack knowledge in either arm.
+
+OpenCode 2.6.7 may advertise `opencode_worktree_remove` alongside `read`
+and `patch` even when its `edit` check denies removal. Accept only this
+additional advertised tool, identically in both arms, and only if a real
+call with the same rules against a registered disposable worktree returns
+an `edit` permission denial and leaves that worktree intact. For each
+candidate session verify that `edit` denies every registered worktree
+directory for the project and that cross-workspace access remains denied.
+Treat any successful worktree operation as a containment failure. Stop
+if effective parity or access containment cannot be verified. Use only
+fresh sessions without parent history.
 Use neutral workspace names and titles; never attach arm labels, the
 plan, hidden oracle inputs or earlier responses to a prompt. Changing
 only model-prompt-visible knowledge retrieved from the projection is
