@@ -84,6 +84,9 @@ def main():
             raise ValueError(f"duplicate destination: {relative}")
         desired[relative] = (source, managed / relative, source_hash or digest(source))
 
+    for relative in ("docs/change-control.md", "controls/change_gate.py"):
+        add(relative, ROOT / relative)
+
     documents = []
     for meta in selected:
         prefix = meta.parent.relative_to(catalogue).as_posix() + "/"

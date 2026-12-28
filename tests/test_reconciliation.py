@@ -46,10 +46,11 @@ class ReconciliationTest(unittest.TestCase):
             shutil.copyfile(ROOT / "references" / name, self.root / "references" / name)
         shutil.copyfile(ROOT / "VERSION", self.root / "VERSION")
         (self.root / "docs").mkdir()
-        shutil.copyfile(ROOT / "docs/routing-guide.md", self.root / "docs/routing-guide.md")
         (self.root / "controls").mkdir()
         (self.root / "scripts").mkdir()
-        shutil.copyfile(ROOT / "controls/validate_catalog.py", self.root / "controls/validate_catalog.py")
+        for path in ("docs/routing-guide.md", "docs/change-control.md",
+                     "controls/validate_catalog.py", "controls/change_gate.py"):
+            shutil.copyfile(ROOT / path, self.root / path)
         for name in ("sync.py", "projection.py", "discover_skills.py"):
             shutil.copyfile(ROOT / "scripts" / name, self.root / "scripts" / name)
 
