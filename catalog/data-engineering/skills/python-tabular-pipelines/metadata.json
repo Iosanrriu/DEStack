@@ -1,0 +1,32 @@
+{
+  "id": "data-engineering.skill.python-tabular-pipelines",
+  "type": "skill",
+  "scope": "data-engineering",
+  "version": "0.1.0",
+  "status": "draft",
+  "stage": "build",
+  "category": "tabular-processing",
+  "title": "Python tabular pipelines",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "related": ["data-engineering.skill.data-contract-evolution"],
+  "triggers": [
+    "Design or simplify Python transformations over tabular inputs and outputs",
+    "Choose when to materialize a Python data pipeline reading or writing Parquet",
+    "Add a tabular transform that must reuse an existing Python frame or I/O interface"
+  ],
+  "exclusions": [
+    "SQL-only view or query without a Python pipeline decision",
+    "Routine file I/O without a tabular transformation or materialization decision",
+    "Shared data contract evolution across deployed readers"
+  ],
+  "normativity": "MAY",
+  "sources": [
+    {
+      "kind": "own-proposal",
+      "project": "DEStack",
+      "locator": "Next-generation data engineering skills, approved capability A",
+      "adaptation": "Applies PStack boundary discipline and reader load to tabular interfaces and deferred execution."
+    }
+  ]
+}

@@ -172,6 +172,46 @@
       "path": "catalog/data-engineering/practices/idempotent-replay"
     },
     {
+      "id": "data-engineering.skill.atomic-job-publication",
+      "type": "skill",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "draft",
+      "stage": "design",
+      "category": "reliability",
+      "title": "Atomic job publication and recovery",
+      "depends_on": [
+        "core.playbook.change-with-evidence"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.skill.incremental-load-boundaries",
+        "data-engineering.practice.idempotent-replay"
+      ],
+      "triggers": [
+        "Readers must see a complete batch release across multiple outputs",
+        "A job must recover interrupted publication or recognize an already committed run",
+        "Concurrent publishers could replace a newer release or expose mixed versions"
+      ],
+      "exclusions": [
+        "Incremental source visibility, lateness or cursor boundaries with unchanged publication",
+        "Read-only transformation or in-memory deduplication",
+        "Synthetic replay exercise without a reader-visible commit"
+      ],
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "Next-generation data engineering skills, approved capability B",
+          "adaptation": "Applies PStack idempotency and writer isolation to the reader-visible publication boundary."
+        }
+      ],
+      "path": "catalog/data-engineering/skills/atomic-job-publication"
+    },
+    {
       "id": "data-engineering.skill.data-contract-evolution",
       "type": "skill",
       "scope": "data-engineering",
@@ -206,6 +246,46 @@
         }
       ],
       "path": "catalog/data-engineering/skills/data-contract-evolution"
+    },
+    {
+      "id": "data-engineering.skill.data-modeling",
+      "type": "skill",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "draft",
+      "stage": "design",
+      "category": "data-modeling",
+      "title": "Data modeling",
+      "depends_on": [
+        "core.playbook.change-with-evidence"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.skill.data-contract-evolution",
+        "data-engineering.skill.sql-business-grain-reconciliation"
+      ],
+      "triggers": [
+        "A schema or entity model needs a business grain, identity, cardinality or history decision",
+        "A data workload needs a physical layout justified by query patterns, volume or retention",
+        "An existing model must change materially to represent business facts or their lifecycle"
+      ],
+      "exclusions": [
+        "SQL reconciliation against an established business grain",
+        "Compatibility rollout of a known logical model without changing it",
+        "Routine query fix with existing keys, grain and layout"
+      ],
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "Next-generation data engineering skills, approved capability C",
+          "adaptation": "Applies PStack domain modeling and evidence discipline to logical and physical data decisions."
+        }
+      ],
+      "path": "catalog/data-engineering/skills/data-modeling"
     },
     {
       "id": "data-engineering.skill.data-replay-lab",
@@ -284,6 +364,45 @@
         }
       ],
       "path": "catalog/data-engineering/skills/incremental-load-boundaries"
+    },
+    {
+      "id": "data-engineering.skill.python-tabular-pipelines",
+      "type": "skill",
+      "scope": "data-engineering",
+      "version": "0.1.0",
+      "status": "draft",
+      "stage": "build",
+      "category": "tabular-processing",
+      "title": "Python tabular pipelines",
+      "depends_on": [
+        "core.playbook.change-with-evidence"
+      ],
+      "principles": [
+        "core.principle.evidence-before-assertion"
+      ],
+      "related": [
+        "data-engineering.skill.data-contract-evolution"
+      ],
+      "triggers": [
+        "Design or simplify Python transformations over tabular inputs and outputs",
+        "Choose when to materialize a Python data pipeline reading or writing Parquet",
+        "Add a tabular transform that must reuse an existing Python frame or I/O interface"
+      ],
+      "exclusions": [
+        "SQL-only view or query without a Python pipeline decision",
+        "Routine file I/O without a tabular transformation or materialization decision",
+        "Shared data contract evolution across deployed readers"
+      ],
+      "normativity": "MAY",
+      "sources": [
+        {
+          "kind": "own-proposal",
+          "project": "DEStack",
+          "locator": "Next-generation data engineering skills, approved capability A",
+          "adaptation": "Applies PStack boundary discipline and reader load to tabular interfaces and deferred execution."
+        }
+      ],
+      "path": "catalog/data-engineering/skills/python-tabular-pipelines"
     },
     {
       "id": "data-engineering.skill.sql-business-grain-reconciliation",

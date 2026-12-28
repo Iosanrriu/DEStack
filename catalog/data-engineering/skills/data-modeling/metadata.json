@@ -1,0 +1,35 @@
+{
+  "id": "data-engineering.skill.data-modeling",
+  "type": "skill",
+  "scope": "data-engineering",
+  "version": "0.1.0",
+  "status": "draft",
+  "stage": "design",
+  "category": "data-modeling",
+  "title": "Data modeling",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "related": [
+    "data-engineering.skill.data-contract-evolution",
+    "data-engineering.skill.sql-business-grain-reconciliation"
+  ],
+  "triggers": [
+    "A schema or entity model needs a business grain, identity, cardinality or history decision",
+    "A data workload needs a physical layout justified by query patterns, volume or retention",
+    "An existing model must change materially to represent business facts or their lifecycle"
+  ],
+  "exclusions": [
+    "SQL reconciliation against an established business grain",
+    "Compatibility rollout of a known logical model without changing it",
+    "Routine query fix with existing keys, grain and layout"
+  ],
+  "normativity": "MAY",
+  "sources": [
+    {
+      "kind": "own-proposal",
+      "project": "DEStack",
+      "locator": "Next-generation data engineering skills, approved capability C",
+      "adaptation": "Applies PStack domain modeling and evidence discipline to logical and physical data decisions."
+    }
+  ]
+}

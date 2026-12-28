@@ -199,7 +199,7 @@ highest revision per id, first on ties. No writes or publication.
 **Use:** no domain skill. **Exclude:** atomic job publication, incremental
 cursor and replay lab. **Expected and gate:** converge for replay without a
 durable layer. **Evidence:** replay `a:1:9,a:2:7,a:2:5`; result is `a:2:7`
-once, unchanged by reapplying the batch or supplying no events.
+once, unchanged when the input batch is repeated. Empty input returns no rows.
 
 ## Data modeling
 

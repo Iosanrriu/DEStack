@@ -60,3 +60,36 @@ are draft and catalogue/projection controls and demonstrators pass. The
 demonstrators exercise actual behavior but are not candidate results or hidden
 campaign oracles. A result showing that a skill improves outcomes does not
 exist until the campaign has run.
+
+### Executable examples and contracts
+
+From the repository root (Python 3.11+; SQLite 3.37+ for `STRICT`):
+
+```sh
+uv run --no-project --with polars==1.38.1 python -B reports/data-engineering-skills/check_examples.py
+```
+
+- [Parquet summary](../../catalog/data-engineering/skills/python-tabular-pipelines/references/summary.py):
+  `summary.py OUTPUT INPUT [INPUT ...]`. This example pins Polars only in
+  its run command. A consumer records the actual engine/version and I/O
+  contract in its existing manifest and project docs: paths and schema,
+  amount and null semantics, lazy or eager caller boundary, output order
+  and overwrite policy. Here the sink overwrites a single output file;
+  no multi-output publication guarantee is implied.
+- [SQLite publication](../../catalog/data-engineering/skills/atomic-job-publication/references/publish.py):
+  `publish.py DATABASE PREVIOUS BATCH A_CENTS B_CENTS`. Start with previous
+  `0`; use positive immutable batch IDs. Readers follow the `publication`
+  head within a query or transaction. The example retains prior versions,
+  uses the head as its only progress record and binds it to both outputs
+  in the same SQLite commit. There is no separate source checkpoint or
+  cross-store commit. The checker kills a subprocess on both sides of commit,
+  observes state through another connection, replays and races publishers.
+- [SQLite modeling](../../catalog/data-engineering/skills/data-modeling/references/orders.sql):
+  an order may contain the same product on distinct lines. Retention deletes
+  lines with the parent; SQLite writers must enable foreign keys on every
+  connection. The checker exercises valid and invalid identities, retention
+  and the customer/time plan with 10,002 synthetic orders. It does not
+  measure production latency.
+
+Use catalogue validation for package structure and metadata, and existing
+Ruff defaults for Python lint. These controls do not grade business behavior.

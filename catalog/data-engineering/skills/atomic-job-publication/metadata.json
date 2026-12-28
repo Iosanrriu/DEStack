@@ -1,0 +1,35 @@
+{
+  "id": "data-engineering.skill.atomic-job-publication",
+  "type": "skill",
+  "scope": "data-engineering",
+  "version": "0.1.0",
+  "status": "draft",
+  "stage": "design",
+  "category": "reliability",
+  "title": "Atomic job publication and recovery",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "related": [
+    "data-engineering.skill.incremental-load-boundaries",
+    "data-engineering.practice.idempotent-replay"
+  ],
+  "triggers": [
+    "Readers must see a complete batch release across multiple outputs",
+    "A job must recover interrupted publication or recognize an already committed run",
+    "Concurrent publishers could replace a newer release or expose mixed versions"
+  ],
+  "exclusions": [
+    "Incremental source visibility, lateness or cursor boundaries with unchanged publication",
+    "Read-only transformation or in-memory deduplication",
+    "Synthetic replay exercise without a reader-visible commit"
+  ],
+  "normativity": "MAY",
+  "sources": [
+    {
+      "kind": "own-proposal",
+      "project": "DEStack",
+      "locator": "Next-generation data engineering skills, approved capability B",
+      "adaptation": "Applies PStack idempotency and writer isolation to the reader-visible publication boundary."
+    }
+  ]
+}
