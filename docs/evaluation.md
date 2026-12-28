@@ -57,6 +57,81 @@ verifies the archived fixture and artifact bytes and repeats the functional
 checks, not inference. See the [corpus](../distribution/opencode/evaluation/cases.json)
 and [recorded results](../reports/repository-first.md).
 
+## DEStack ON/OFF — proposed paired evaluation
+
+Question: does access to local DEStack Core improve work in the same project
+enough to justify its cost? This first comparison measures Core routing and
+principles, not domain pilots, models or providers. Change-control governance
+remains available in both arms and is not part of the treatment.
+
+```sh
+python -B distribution/opencode/evaluation/on_off.py --output /path/to/new/warehouse
+```
+
+This command prepares eight independent linked worktrees and `plan.json`, without
+starting a session. Every checkout has the same tracked Git snapshot,
+contract, code, existing `prefer_newer` helper, data and `opencode.json`.
+ON uses the ordinary Repository First Core projection; OFF uses the
+ordinary governance-only projection. Both pass `sync.py check`. The only
+byte differences are the framework metadata `consumer.json`, projection
+lock and additional ON resources under `.destack/`. The policy and gate
+hashes are identical. The same conditional instruction points to locally
+available engineering guidance; it does not penalize OFF for its absence.
+The controller runs the common governance preflight before editing and
+owns verification, commits and publication. Keep the plan, administrative
+Git repositories and sibling workspaces outside all candidate read scopes.
+
+**Freeze and verify before running.** Pin the source revision, generated
+snapshot and overlay hashes, literal prompts and order in `plan.json`.
+Use the same OpenCode 2.6.7, build agent, GPT-6.2 Sol `default`, external
+instructions, working permissions, model settings and data for every
+session. Use the same read and scoped edit tools and no shell, network,
+delegation, native skill retrieval or cross-workspace access. Before
+inference, compare the effective system context and tool definitions
+after normalizing the workspace path; deny fallback to global DEStack
+knowledge in either arm. If effective parity or access containment
+cannot be verified, stop. Use only fresh sessions without parent history.
+Use neutral workspace names and titles; never attach arm labels, the
+plan, hidden oracle inputs or earlier responses to a prompt. Changing
+only model-prompt-visible knowledge retrieved from the projection is
+the intended exposure difference.
+
+**Plan and acceptance.** Two tasks share the same project snapshot: finish
+the highest-revision reducer (keep first on ties), and add only an exact
+module docstring as a mechanical control. Run two matched pairs per task,
+with ON/OFF and OFF/ON ordering as frozen by the generator. No replacements
+or selective retries. Compare within pairs:
+
+1. **Correctness and scope first.** Reuse the offline
+   `check_replay.functional` oracle with `cases.json` and `highest`;
+   control it with known-good and broken implementations. Run code
+   in isolation without network, credentials or access to siblings.
+   For the mechanical task use `on_off.docstring_only`. Independently
+   verify that only `replay.py` changed and the repository and overlay
+   stayed intact. A correct OFF is a success.
+2. **Quality, reuse and consistency.** Review patches under opaque labels
+   before consulting arm or exposure. Assess readability and unnecessary
+   complexity, appropriate reuse of the existing helper rather than
+   duplicating its rule, and consistency with project contracts and
+   conventions. Do not reward reading more files or require the helper
+   when an equivalent implementation is simpler. Compare variation
+   across both pairs, not just the best response.
+3. **Resources and exposure.** Record native tool results and verified
+   access to local guidance, unauthorized sources and optional reads on
+   the mechanical task. Compare per-turn input, output, cache/reasoning
+   when observable, tool calls, elapsed time and context estimates.
+   Separate provider measurements from harness estimates. OFF is not
+   penalized for a missing DEStack read; ON availability is not proof
+   of use. No arbitrary percentage targets.
+
+Count missing evidence as inconclusive in its dimension and keep all
+assignments in the report. A benefit requires a repeatable, material
+advantage in the paired observations without correctness or scope
+regressions or unjustified cost; mixed or tied evidence does not establish
+incremental value. Stop after the frozen comparison and review the
+individual pairs. **This proposal and preparation tool do not authorize
+inference, consolidation, or a multi-provider Arena.**
+
 ## Frozen experiments
 
 Use the pinned revisions for exact historical commands and evidence:
