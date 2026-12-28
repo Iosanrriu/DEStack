@@ -7,10 +7,13 @@ description: Route engineering decisions, diagnosis, contracts and data behavior
 
 1. Identify the intent, expected outcome, decisions, scope and missing requirements.
 2. If missing requirements could materially change the domain, approach or skill
-   selection, ask for clarification before opening domain skill bodies or optional
-   principles. You may run discovery first if descriptors help identify what to
-   ask; discovery does not authorize reading bodies automatically. Do not invent
-   missing requirements or make irreversible decisions without clarification.
+   selection, identify the plausible interpretations that would lead to different
+   outcomes. Ask what must hold for each interpretation; resolving one does not
+   rule out the others. Wait for the answer before proposing an approach or
+   opening domain skill bodies or optional principles. You may run discovery
+   first if descriptors help identify what to ask; discovery does not authorize
+   reading bodies automatically. Do not invent missing requirements or make
+   irreversible decisions without clarification.
 3. If the task needs specialized data-engineering knowledge, list authorized descriptors
    before reading domain skill bodies. At the repository root run
    `python -B scripts/discover_skills.py` for the canonical catalogue, supplying
@@ -24,7 +27,9 @@ description: Route engineering decisions, diagnosis, contracts and data behavior
    when each addresses a distinct responsibility the task actually requires.
    If none is authorized and relevant, continue without a domain skill.
 5. Consult `docs/routing-guide.md` for the PStack principles and other resources
-   needed for the identified decisions. For substantive changes use
+   needed for the identified decisions. Select each resource for a concrete
+   decision within its applicability; a matching guide row does not make its
+   whole list applicable. For substantive changes use
    [change-with-evidence](../../playbooks/change-with-evidence/PLAYBOOK.md).
    Resolve paths from the repository root in DEStack, or from `.destack/managed/`
    in a Repository First projection. Read complete selected originals under
