@@ -1,32 +1,43 @@
 ---
 name: destack-mode
-description: Select DEStack principles, skills and playbooks for a substantive engineering change or explicit routing request. Skip simple answers and mechanical edits with no workflow decision.
+description: Route engineering decisions, diagnosis, contracts and data behavior through DEStack, even without code changes. Also use for explicit routing requests.
 ---
 
 # DEStack mode
 
-1. Identify outcome, scope, risk and missing inputs. For a substantive change,
-   use [change-with-evidence](../../playbooks/change-with-evidence/PLAYBOOK.md).
-   A simple task needs no further routing.
-2. Open `docs/routing-guide.md` to choose the applicable originals. Resolve these
-   paths from the repository root in DEStack, or from `.destack/managed/` in a
-   Repository First projection. Read the complete selected files under
-   `references/pstack/skills/` before applying them; use the local files rather
-   than any similarly named external skill.
-   Follow the listed compatibility limits instead of translating Cursor
-   commands and permissions by guesswork.
-3. If the task needs data-engineering knowledge, list authorized descriptors
+1. Identify the intent, expected outcome, decisions, scope and missing requirements.
+2. If missing requirements could materially change the domain, approach or skill
+   selection, identify the plausible interpretations that would lead to different
+   outcomes. Ask what must hold for each interpretation; resolving one does not
+   rule out the others. Wait for the answer before proposing an approach or
+   opening domain skill bodies or optional principles. You may run discovery
+   first if descriptors help identify what to ask; discovery does not authorize
+   reading bodies automatically. Do not invent missing requirements or make
+   irreversible decisions without clarification.
+3. If the task needs specialized data-engineering knowledge, list authorized descriptors
    before reading domain skill bodies. At the repository root run
    `python -B scripts/discover_skills.py` for the canonical catalogue, supplying
    `--profile core+data-engineering` and `--allow ID` only if the project
    explicitly authorized that profile and pilot. In a consumer run
    `python -B .destack/managed/scripts/discover_skills.py`; it checks the local
-   projection and takes authorization from `consumer.json`. Compare the task's
-   business intent with triggers and exclusions; open only applicable bodies
-   from the listed paths. If authorization or relevance is absent, continue
-   without a domain skill. The map is not a discovery or authorization source.
-4. Verify the result and record the selected paths and evidence. If a required
-   capability is unavailable, use the documented manual path or report the gap.
+   projection and takes authorization from `consumer.json`. The map is not a
+   discovery or authorization source.
+4. Compare the intent and requirements with the returned triggers and exclusions.
+   Open only applicable bodies from the listed paths. Select multiple skills only
+   when each addresses a distinct responsibility the task actually requires.
+   If none is authorized and relevant, continue without a domain skill.
+5. Consult `docs/routing-guide.md` for the PStack principles and other resources
+   needed for the identified decisions. Select each resource for a concrete
+   decision within its applicability; a matching guide row does not make its
+   whole list applicable. For substantive changes use
+   [change-with-evidence](../../playbooks/change-with-evidence/PLAYBOOK.md).
+   Resolve paths from the repository root in DEStack, or from `.destack/managed/`
+   in a Repository First projection. Read complete selected originals under
+   `references/pstack/skills/` before applying them. Use these local files and
+   follow the listed compatibility limits for Cursor commands and permissions.
+6. Execute the task, verify the result, and record the selected paths and evidence.
+   If a required capability is unavailable, use the documented manual path or
+   report the gap.
 
 This procedure can be read directly or loaded through a configured harness.
 Selection alone is not evidence of activation.

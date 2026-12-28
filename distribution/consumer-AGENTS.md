@@ -4,9 +4,13 @@ For repository changes and publication, follow the mandatory
 [change-control policy](.destack/managed/docs/change-control.md) independently of skill routing.
 
 Use this checkout as the source of engineering principles, contracts, scope and
-acceptance checks. For substantive work, use `destack-mode` from
-`.destack/managed/core/skills/destack-mode/SKILL.md` and follow its local routing.
-Use that file directly if the registered skill is absent or resolves elsewhere.
+acceptance checks. For tasks requiring an engineering decision, including
+diagnosis, data semantics, correctness guarantees, compatibility, recovery or
+trade-offs, load the local `destack-mode` even if the answer or implementation is
+short. Skip additional routing only for simple explanations or mechanical tasks
+whose required behavior and acceptance are already established. Read
+`.destack/managed/core/skills/destack-mode/SKILL.md` directly if the registered
+skill is missing or resolves elsewhere.
 
 Authorized external capabilities may complement the work. Preserve repository
 requirements and mandatory checks when sources conflict. Report the conflict

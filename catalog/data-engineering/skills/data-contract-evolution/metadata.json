@@ -1,0 +1,31 @@
+{
+  "id": "data-engineering.skill.data-contract-evolution",
+  "type": "skill",
+  "scope": "data-engineering",
+  "version": "0.1.0",
+  "status": "pilot",
+  "stage": "design",
+  "category": "data-contracts",
+  "title": "Shared data contract evolution and compatibility",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "triggers": [
+    "A shared schema, record layout or field meaning changes while readers or writers coexist",
+    "A data contract migration needs directional compatibility, retained-data support or a rollback plan",
+    "A shared field rename, removal, type or nullability change can break consumers"
+  ],
+  "exclusions": [
+    "Private refactor with no data contract change",
+    "Incremental source progress or late arrivals without a reader/writer compatibility question",
+    "Balance reconciliation across grains with unchanged interfaces"
+  ],
+  "normativity": "MAY",
+  "sources": [
+    {
+      "kind": "own-proposal",
+      "project": "DEStack phase 3.1",
+      "locator": "Phase 3.1 brief §2",
+      "adaptation": "Format-neutral directional compatibility and rollout procedure; no claimed registry or client guarantees."
+    }
+  ]
+}

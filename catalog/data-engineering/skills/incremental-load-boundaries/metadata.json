@@ -1,0 +1,32 @@
+{
+  "id": "data-engineering.skill.incremental-load-boundaries",
+  "type": "skill",
+  "scope": "data-engineering",
+  "version": "0.1.0",
+  "status": "pilot",
+  "stage": "design",
+  "category": "incremental-processing",
+  "title": "Incremental load boundaries and late arrivals",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "related": ["data-engineering.practice.idempotent-replay"],
+  "triggers": [
+    "An incremental ingestion or transform needs durable progress and safe resumption",
+    "Paged changes skip timestamp ties, late records or out-of-order corrections",
+    "Event-time window closure must account for an explicit lateness policy"
+  ],
+  "exclusions": [
+    "Replay-only teaching exercise with no source progress or lateness decision",
+    "Schema or reader/writer compatibility without source progress",
+    "SQL balance reconciliation without an incremental load boundary"
+  ],
+  "normativity": "MAY",
+  "sources": [
+    {
+      "kind": "own-proposal",
+      "project": "DEStack phase 3.1",
+      "locator": "Phase 3.1 brief §2; catalog idempotent-replay practice",
+      "adaptation": "Extends the domain workflow to source visibility, late data and checkpoint decisions; no engine-specific guarantees."
+    }
+  ]
+}
