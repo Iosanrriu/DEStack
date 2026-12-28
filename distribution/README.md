@@ -33,8 +33,13 @@ keys, two-space indentation, UTF-8 and a single final LF. The projection hash
 is SHA-256 of those canonical lock bytes. A successful `apply` normalizes earlier
 locks; `check` still understands the legacy key format.
 
-Existing manifests without `repository_first` keep their catalogue-only
-projection. `labs/consumer` is the legacy opt-in data-engineering example.
+The change-control policy and its Git gate are always projected and
+lock-checked, regardless of profile, selected IDs or `repository_first`.
+When updating an existing consumer, add the policy link from
+[consumer-AGENTS.md](consumer-AGENTS.md) to its own `AGENTS.md` once.
+Sync does not rewrite the consumer's instructions. Manifests without
+`repository_first` otherwise keep their catalogue-only projection.
+`labs/consumer` is the legacy opt-in data-engineering example.
 
 For domain skills, opt into `core+data-engineering` and explicitly select the
 pilot ID in `consumer.json`. After sync, run

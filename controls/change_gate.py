@@ -1,4 +1,4 @@
-"""Authorize a local Git change and, optionally, record a check against HEAD."""
+"""Validate an approved Git change and report checks or remote publication."""
 
 import argparse
 import json
@@ -37,17 +37,36 @@ def checkout(branch):
     return root, head
 
 
+def verify_remote(root, remote, branch, head):
+    require(remote in git("remote").splitlines(), "use a configured remote name")
+    destinations = git("remote", "get-url", "--push", "--all", "--", remote).splitlines()
+    require(len(destinations) == 1, "the approved remote must have one push destination")
+    ref = f"refs/heads/{branch}"
+    process = subprocess.run(
+        ["git", "ls-remote", "--refs", "--exit-code", "--", destinations[0], ref],
+        cwd=root, capture_output=True, encoding="utf-8", errors="replace",
+    )
+    # Git's ref patterns can match suffixes; accept only the exact ref.
+    matches = re.findall(r"^([0-9a-f]{40})\t" + re.escape(ref) + r"$", process.stdout, re.MULTILINE)
+    observed = matches[0] if process.returncode == 0 and len(matches) == 1 else None
+    return {"remote": remote, "remoteRef": ref, "remoteCommit": observed,
+            "remoteQueryExit": process.returncode, "remoteVerified": observed == head}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("preflight", "check"))
+    parser.add_argument("mode", choices=("preflight", "check", "verify-push"))
     parser.add_argument("--branch", required=True, help="operator-authorized branch")
     parser.add_argument("--base", required=True, help="full SHA of the authorized base commit")
     parser.add_argument("--scope", action="append", required=True, metavar="PATH",
                         help="allowed repository path or directory; repeat as needed")
+    parser.add_argument("--remote", help="operator-authorized remote name for verify-push")
     options, extra = parser.parse_known_args()
     command = extra[1:] if extra[:1] == ["--"] else []
-    require((options.mode == "preflight" and not extra) or (options.mode == "check" and command),
+    require(bool(command) if options.mode == "check" else not extra,
             "pass -- COMMAND after the check options only")
+    require(bool(options.remote) == (options.mode == "verify-push"),
+            "pass --remote NAME for verify-push only")
 
     require(options.branch.casefold() != "main", "main is protected by project policy")
     require(re.fullmatch(r"[0-9a-f]{40}", options.base), "pin the full base commit SHA")
@@ -69,18 +88,23 @@ def main():
 
     report = {"base": options.base, "branch": options.branch, "scope": scope,
               "commit": head, "tree": git("rev-parse", f"{head}^{{tree}}")}
-    if command:
+    if options.mode == "preflight":
+        print(json.dumps(report, indent=2))
+        return 0
+    if options.mode == "check":
         process = subprocess.run(command, cwd=root, stdout=sys.stderr)
         report.update(command=command, exit=process.returncode)
-        try:
-            unchanged = checkout(options.branch)[1] == head
-        except ValueError:
-            unchanged = False
-        report["checkoutUnchanged"] = unchanged
-        print(json.dumps(report, indent=2))
-        return process.returncode if unchanged else 1
+        exit_code = process.returncode
+    else:
+        report.update(verify_remote(root, options.remote, options.branch, head))
+        exit_code = int(not report["remoteVerified"])
+    try:
+        unchanged = checkout(options.branch)[1] == head
+    except ValueError:
+        unchanged = False
+    report["checkoutUnchanged"] = unchanged
     print(json.dumps(report, indent=2))
-    return 0
+    return exit_code if unchanged else 1
 
 
 if __name__ == "__main__":

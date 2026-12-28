@@ -1,5 +1,8 @@
 # Project
 
+For repository changes and publication, follow the mandatory
+[change-control policy](.destack/managed/docs/change-control.md) independently of skill routing.
+
 Use this checkout as the source of engineering principles, contracts, scope and
 acceptance checks. For substantive work, use `destack-mode` from
 `.destack/managed/core/skills/destack-mode/SKILL.md` and follow its local routing.

@@ -92,3 +92,43 @@ class ChangeGateTest(unittest.TestCase):
                            mode="check", exit_code=1)
         self.assertEqual(report["exit"], 0)
         self.assertFalse(report["checkoutUnchanged"])
+
+    def test_verifies_exact_ref_on_push_destination(self):
+        fetch_repo = self.primary.with_name("fetch.git")
+        push_repo = self.primary.with_name("publish.git")
+        self.git(self.primary, "init", "--bare", str(fetch_repo))
+        self.git(self.primary, "init", "--bare", str(push_repo))
+        self.git(self.linked, "remote", "add", "origin", str(fetch_repo))
+        self.git(self.linked, "remote", "set-url", "--push", "origin", str(push_repo))
+        args = ("--remote", "origin")
+        ref = "refs/heads/work"
+
+        self.git(self.linked, "push", str(fetch_repo), f"HEAD:{ref}")
+        missing = self.gate(*args, mode="verify-push", exit_code=1)
+        self.assertFalse(missing["remoteVerified"])
+        self.assertIsNone(missing["remoteCommit"])
+        self.assertEqual(missing["remoteQueryExit"], 2)
+
+        self.git(self.linked, "push", "origin", "HEAD:refs/heads/other/refs/heads/work")
+        suffix = self.gate(*args, mode="verify-push", exit_code=1)
+        self.assertFalse(suffix["remoteVerified"])
+        self.assertIsNone(suffix["remoteCommit"])
+
+        self.git(self.linked, "push", "origin", f"HEAD:{ref}")
+        verified = self.gate(*args, mode="verify-push")
+        self.assertTrue(verified["remoteVerified"])
+        self.assertEqual(verified["remoteRef"], ref)
+        self.assertEqual(verified["remoteCommit"], self.base)
+        self.assertEqual(verified["commit"], self.base)
+        self.assertTrue(verified["checkoutUnchanged"])
+
+        (self.linked / "src").mkdir()
+        (self.linked / "src" / "new.txt").write_text("new\n", encoding="utf-8")
+        head = self.commit(self.linked)
+        stale = self.gate(*args, mode="verify-push", exit_code=1)
+        self.assertFalse(stale["remoteVerified"])
+        self.assertEqual(stale["remoteCommit"], self.base)
+        self.assertEqual(stale["commit"], head)
+
+        self.git(self.linked, "remote", "set-url", "--add", "--push", "origin", str(fetch_repo))
+        self.gate(*args, mode="verify-push", exit_code=1, error="one push destination")
