@@ -93,3 +93,25 @@ uv run --no-project --with polars==1.38.1 python -B reports/data-engineering-ski
 
 Use catalogue validation for package structure and metadata, and existing
 Ruff defaults for Python lint. These controls do not grade business behavior.
+
+### Recorded offline evidence
+
+- Initial freeze: `edb1aa12fdab5209559d45fe6c36c831ae6dde69`. The
+  implementation commit clarified the A6 empty-input result; the final frozen
+  `cases.md` blob is `d21705efffdbe9e22065fc0e04c9c015f3ad6eb0`.
+- Offline gate ran on `b9899bb134a03bdc308030605feba512d20ac66b`, tree
+  `8fbbbde6831fa963a0e1a0e4995a5c51e5ea7491`. Each command exited zero and
+  the gate confirmed an unchanged checkout. Runtime: Python 3.11.9,
+  SQLite 3.45.1, Polars 1.38.1 for the examples.
+- Catalogue: 12 nodes, eight skills; map and HTML reproduced without drift.
+  All 53 pinned PStack files matched. Data-engineering discovery with all
+  three drafts on the allowlist returned only the explicitly allowed
+  existing incremental-load pilot.
+- 28 repository tests, four replay lab tests, Repository First T8/T9
+  self-test, reconciliation suites (v2: BN 702/702, R10 5/5, historical
+  42/42 and 4/4 negative controls), four new example checks and Ruff passed.
+- The batch example verified a reader's old view before commit, a full new
+  view after commit, recovery on both sides of commit, idempotent retry,
+  rejection of reused IDs with different inputs, and a stale publisher losing
+  the race. A deliberately incomplete result differed from the expected
+  state. Evidence covers the example on SQLite, not cross-store guarantees.
