@@ -186,7 +186,12 @@ def project(repo, source, case, slug, card, on):
     rf.required(repo, "git", "-c", "user.name=Project", "-c", "user.email=project@example.invalid",
                 "-c", "core.hooksPath=.git/no-hooks", "-c", "commit.gpgsign=false", "commit", "-qm",
                 "Initial project")
-    return {"repo": str(repo), "lock": rf.digest(repo / ".destack/lock.json"), "skills": sorted(domain)}
+    return {
+        "repo": str(repo),
+        "fixtureCommit": rf.required(repo, "git", "rev-parse", "HEAD"),
+        "lock": rf.digest(repo / ".destack/lock.json"),
+        "skills": sorted(domain),
+    }
 
 
 def prepare(projects, record):

@@ -115,3 +115,28 @@ Ruff defaults for Python lint. These controls do not grade business behavior.
   rejection of reused IDs with different inputs, and a stale publisher losing
   the race. A deliberately incomplete result differed from the expected
   state. Evidence covers the example on SQLite, not cross-store guarantees.
+
+## Post-audit preparation
+
+See the [campaign runbook](campaign/runbook.md) for isolated consumer
+projections, the preflight gate and the artifact/trace grading order. The
+audited canonical catalogue and case cards remain unchanged.
+
+- Routing from `470cd13a5611d435e542d8a3f93b93f317703dbf` was integrated in
+  `c7cdad64ae2340deb0478d6f84e40874ef658c01`; the routed skill file matches
+  the authorized main file byte for byte.
+- The offline preparation on `71868e1b8fd80b2d549ed10a8893667d3daa9eb9`
+  materialized 72 consumers and checked all 36 projection pairs. Each case
+  retained two assignments per arm. The initial native inventory probe
+  returned external defaults while fresh Locations were initializing;
+  once loaded, both inspected pairs exposed only the locked `destack-mode`
+  through native skill loading. Domain bodies are accessed through local
+  descriptor discovery and the ordinary read path.
+- Functional controls accepted known-good artifacts and rejected a
+  meaningful defect for 16 cases. The A5 local counterexample showed mixed
+  visibility across two paths; M3's BigQuery workload is not certified by
+  local execution. M2/M5 ran on actual PostgreSQL 15.13; A1–A4 used local
+  filesystem/SQLite behavior, including interruptions and retries.
+- No inference results exist. The provider spend limit and coordination
+  with the Core ON/OFF owner are launch prerequisites. Confirm BigQuery
+  access before making a physical-performance claim for M3.

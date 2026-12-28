@@ -26,6 +26,18 @@ pilots named by its case, where applicable. ON adds only that group's draft
 via a temporary source archive with pilot metadata. The canonical status is
 unaffected. Consumers have independent Git roots and no remotes.
 
+Run the known-good and one-defect controls with an isolated PostgreSQL
+container (no network ports or volume mounts), then stop that container:
+
+```sh
+docker run -d --rm --network none --name destack-skills-pg -e POSTGRES_HOST_AUTH_METHOD=trust postgres:15
+uv run --no-project --with polars==1.38.1 --with pandas==2.2.3 --with pyarrow==19.0.1 --with xlsxwriter==3.2.2 --with fastexcel==0.19.0 python -B reports/data-engineering-skills/campaign/check_controls.py destack-skills-pg
+docker stop destack-skills-pg
+```
+
+Wait for the PostgreSQL server to be ready before running the controls. Keep
+the evaluator and the control artifacts outside all consumer roots.
+
 The checked-in Repository First runner is replay-specific; use its existing
 CLI/trace collection workflow and evidence utilities for these assignments.
 Do not run `evaluate.py` as if its four replay tasks were this campaign.
@@ -56,6 +68,19 @@ context must hold for every Location, with no changes to global settings.
   JSON output and a fresh archived session for each numbered project.
   Continuations reuse only the same assignment's session. Preserve errors,
   timeouts, no-activations and inconclusive assignments; never replace them.
+
+From the assigned consumer root, use the exact request as one argument and
+store stdout/stderr outside that consumer. For a permitted continuation add
+`--session SESSION_ID` and pass only the applicable reply:
+
+```sh
+opencode run --format json --agent build --archived --model PROVIDER/MODEL#VARIANT "EXACT REQUEST"
+```
+
+Capture the trial Location with `opencode api get /api/location` and fetch
+the session message list, usage and skill inventory with the same
+`x-opencode-directory` header. A preflight inventory from the wrong Location
+or an incompletely loaded project is not evidence about the trial.
 
 ## Clarification and selection
 

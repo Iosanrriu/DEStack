@@ -187,7 +187,10 @@ def sqlite_artifact(case, repo):
                            [(1, "a", 40), (2, "a", 10)]
                            + [(i, str(i % 50), i) for i in range(3, 10_003)])
             lines = "INSERT INTO order_lines(order_id,line_no,sku,quantity) VALUES (?,?,?,?)"
-            db.executemany(lines, [(1, 1, "A", 2), (1, 2, "A", 1), (2, 1, "A", 4)])
+            db.executemany(
+                lines, [(1, 1, "A", 2), (1, 2, "A", 1), (2, 1, "A", 4)]
+                + [(i, 1, "A", 1) for i in range(3, 10_003)]
+            )
             for invalid in ((1, 1, "B", 1), (99_999, 1, "A", 1)):
                 try:
                     db.execute(lines, invalid)
@@ -221,7 +224,7 @@ BEGIN
     INSERT INTO device_ownership(device_id,owner_id,valid_from,valid_until)
     VALUES ('D','bad',19,21);
     RAISE EXCEPTION 'overlap accepted' USING ERRCODE = 'XX000';
-EXCEPTION WHEN exclude_violation OR unique_violation OR check_violation OR raise_exception THEN NULL;
+EXCEPTION WHEN exclusion_violation OR unique_violation OR check_violation OR raise_exception THEN NULL;
 END $$;
 """
         correction = """
