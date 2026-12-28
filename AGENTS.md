@@ -3,9 +3,13 @@
 ## Repository First
 
 Use this checkout as the source of the project's engineering principles, contracts,
-scope and acceptance checks. For substantive work, load `destack-mode` from
-`catalog/core/skills/destack-mode/SKILL.md` and follow its filesystem routing.
-Use the local file directly if a registered skill is missing or resolves elsewhere.
+scope and acceptance checks. For tasks requiring an engineering decision, including
+diagnosis, data semantics, correctness guarantees, compatibility, recovery or
+trade-offs, load the local `destack-mode` even if the answer or implementation is
+short. Skip additional routing only for simple explanations or mechanical tasks
+whose required behavior and acceptance are already established. Read
+`catalog/core/skills/destack-mode/SKILL.md` directly if the registered skill is
+missing or resolves elsewhere.
 
 Authorized external capabilities may complement the work. If an external
 instruction conflicts with a project requirement, preserve the requirement and
