@@ -1,11 +1,9 @@
 # Routing guide
 
-Choose the smallest route that can meet the task. For ordinary answers and
-mechanical edits, proceed directly. For substantive changes, read
-[`catalog/core/playbooks/change-with-evidence/PLAYBOOK.md`](../catalog/core/playbooks/change-with-evidence/PLAYBOOK.md)
-in the canonical repository. In a consumer, read
-`.destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md`. Use the
-table to select the relevant originals.
+Route by engineering decisions and risks, regardless of implementation size.
+Simple explanations and mechanical tasks with established behavior and acceptance
+can proceed directly. Use the table to select the originals needed for the
+decisions at hand.
 
 Names in the **Principles** column resolve to
 `references/pstack/skills/principle-<name>/SKILL.md`; other skills omit
@@ -29,7 +27,7 @@ Its keyword matches do not load instructions. OpenCode normally advertises
 the local `destack-mode` alongside any configured compatible skills. Read the
 selected originals from disk; registration of every principle is unnecessary.
 
-For domain work, `destack-mode` links to the generic local discovery command.
-It lists only eligible metadata descriptors; project authorization and
-semantic relevance are separate from catalogue visibility. Execute it from
-the repository root so consumer discovery can check the local lock.
+Data-engineering work does not automatically need a domain skill. When a domain
+decision requires specialized knowledge, evaluate the authorized descriptors
+through `destack-mode`. If missing requirements could change the selection, ask
+for clarification before opening skill bodies.
