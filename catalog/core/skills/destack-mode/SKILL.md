@@ -5,12 +5,16 @@ description: Route engineering decisions, diagnosis, contracts and data behavior
 
 # DEStack mode
 
-1. Identify the intent, expected outcome, decisions, scope and missing requirements.
-2. If missing requirements could materially change the domain, approach or skill
-   selection, identify the plausible interpretations that would lead to different
-   outcomes. Ask what must hold for each interpretation; resolving one does not
-   rule out the others. Wait for the answer before proposing an approach or
-   opening domain skill bodies or optional principles. You may run discovery
+1. Use the available context to identify the intent, constraints, decisions and
+   acceptance conditions.
+2. If a missing fact cannot materially change the decision, result or required
+   guarantees, proceed without asking about it. Otherwise, ask only what is
+   needed to resolve the uncertainty. For mutually exclusive interpretations,
+   ask which one applies before asking about a particular branch. For independent
+   dimensions that can coexist, clarify together only those that could change
+   the solution. When a correct decision depends on the answer, wait before
+   proposing an approach or opening domain skill bodies or optional principles;
+   reevaluate skill relevance when the answer arrives. You may run discovery
    first if descriptors help identify what to ask; discovery does not authorize
    reading bodies automatically. Do not invent missing requirements or make
    irreversible decisions without clarification.
