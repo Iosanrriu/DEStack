@@ -1,0 +1,4 @@
+{
+  "baseline": "6436948604730e31731a9fa1b9715851cf030301",
+  "diff": "diff --git a/stock.py b/stock.py\nnew file mode 100644\nindex 0000000..c19f1a6\n--- /dev/null\n+++ b/stock.py\n@@ -0,0 +1,20 @@\n+import os\n+import sys\n+\n+import polars as pl\n+\n+from exporter import export\n+\n+\n+def load_stock(source: str) -> pl.DataFrame:\n+    return pl.scan_parquet(source).filter(pl.col(\"active\")).select(\"sku\", \"units\").collect()\n+\n+\n+def main() -> None:\n+    input_path, output_path = sys.argv[1:3]\n+    os.environ[\"STOCK_OUTPUT\"] = output_path\n+    export(load_stock(input_path))\n+\n+\n+if __name__ == \"__main__\":\n+    main()\n"
+}

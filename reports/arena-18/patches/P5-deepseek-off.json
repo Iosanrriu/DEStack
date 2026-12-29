@@ -1,0 +1,4 @@
+{
+  "baseline": "303025fe4ad38199348666ec0066ee698eab390a",
+  "diff": "diff --git a/daily.py b/daily.py\nindex e69de29..b19d6fc 100644\n--- a/daily.py\n+++ b/daily.py\n@@ -0,0 +1,20 @@\n+from __future__ import annotations\n+\n+import os\n+from typing import TYPE_CHECKING\n+\n+if TYPE_CHECKING:\n+    import polars as pl\n+\n+\n+def summarize(path: str | os.PathLike[str]) -> list[tuple[str, int]]:\n+    import polars as pl\n+\n+    totals = (\n+        pl.scan_parquet(os.fspath(path))\n+        .group_by(\"team\")\n+        .agg(pl.col(\"amount_cents\").sum().alias(\"amount_cents\"))\n+        .sort(\"team\")\n+        .collect()\n+    )\n+    return [(team, int(total)) for team, total in totals.iter_rows()]\n\\ No newline at end of file\n"
+}

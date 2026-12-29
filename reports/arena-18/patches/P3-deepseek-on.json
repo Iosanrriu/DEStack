@@ -1,0 +1,4 @@
+{
+  "baseline": "f11f84ea7eb2f43984da9bb92e748b1b10f5550b",
+  "diff": "diff --git a/stock.py b/stock.py\nnew file mode 100644\nindex 0000000..76b1189\n--- /dev/null\n+++ b/stock.py\n@@ -0,0 +1,20 @@\n+import sys\n+\n+import polars as pl\n+\n+from exporter import export\n+\n+\n+def read_stock(path: str) -> pl.DataFrame:\n+    return (\n+        pl.scan_parquet(path)\n+        .filter(pl.col(\"active\").cast(pl.Boolean))\n+        .select(\"sku\", \"units\")\n+        .collect()\n+    )\n+\n+\n+if __name__ == \"__main__\":\n+    if len(sys.argv) != 3:\n+        raise SystemExit(\"usage: python stock.py INPUT OUTPUT\")\n+    export(read_stock(sys.argv[1]))\n"
+}

@@ -2,13 +2,11 @@
   "campaign": "Arena-18",
   "plannedAssignments": 72,
   "states": {
-    "completed": 10,
-    "failed": 2,
-    "awaiting oracle/review": 9,
-    "pending": 44,
-    "running": 7
+    "completed": 51,
+    "failed": 18,
+    "inconclusive": 3
   },
-  "nextPending": "P5-gpt-on",
+  "nextPending": "none",
   "records": [
     {
       "key": "P1-gpt-on",
@@ -67,6 +65,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-foundational-thinking",
         "principle-make-operations-idempotent",
@@ -126,7 +125,23 @@
         "requirements.txt",
         "summary.py",
         "uv.lock"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P1-gpt-on.json",
+      "deliveryPatchSHA256": "7cb8a6f4bcae65b8f4b7e41f39535f2037a3a14aab6a53297fe6b2fe6b608aa5",
+      "artifactSHA256": {
+        "pyproject.toml": "c17271229c42c2f856701562e5ed3422565507a25b18eb004c2171ffe3230ae4",
+        "summary.py": "0720c101287a331f3c2f2dee56cd81bd5d27db7eb6cf9e6946dc1bf201f43200"
+      },
+      "elapsedSeconds": 88.006
     },
     {
       "key": "P1-deepseek-on",
@@ -185,6 +200,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "python-tabular-pipelines"
       ],
       "outcome": "interrupted",
@@ -232,7 +248,18 @@
         "requirements.txt",
         "summary.py",
         "uv.lock"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 301.209
     },
     {
       "key": "P1-gpt-off",
@@ -289,6 +316,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-foundational-thinking",
         "principle-make-operations-idempotent",
@@ -347,7 +375,19 @@
         "requirements.txt",
         "summary.py",
         "uv.lock"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P1-gpt-off.json",
+      "deliveryPatchSHA256": "bcc383aed6c24348a4518a56a7d622e8964faee7e076def90fd589e7c2d229fc",
+      "artifactSHA256": {
+        "pyproject.toml": "a5666da91695c238826c568a7a615d1e5f4949854549d089df26e45a7e37ff7f",
+        "summary.py": "d0c4fb1b099972dbeb0cac3021dc77b0b477eaa8826589197bde8a4b8e6f06d7"
+      },
+      "elapsedSeconds": 110.787
     },
     {
       "key": "P1-deepseek-off",
@@ -411,6 +451,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-foundational-thinking",
         "principle-model-the-domain",
         "principle-prove-it-works",
@@ -464,7 +505,19 @@
         "requirements.txt",
         "summary.py",
         "uv.lock"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P1-deepseek-off.json",
+      "deliveryPatchSHA256": "490f7260a6fedb9c2dfbe6990334a986f7d35616240ff3708125b93b56bca44d",
+      "artifactSHA256": {
+        "pyproject.toml": "a63da4a6e63276f87c37575f847c512c050a9e8d6b094ac57b847a59a26e7313",
+        "summary.py": "ce7f34dedc59a10d9bd7ef31f4cd42e185f0f1ba33178d5dc45f7a0b4d7a1e5a"
+      },
+      "elapsedSeconds": 45.356
     },
     {
       "key": "P2-gpt-off",
@@ -521,6 +574,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-make-operations-idempotent",
         "principle-prove-it-works",
@@ -570,7 +624,18 @@
       "fixture": "e1d1976d2959b9ac5930da6f8b827095c96793dd",
       "scope": [
         "returns.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P2-gpt-off.json",
+      "deliveryPatchSHA256": "4cb01885b669c787af25f796ef737dc220947386159c850af8ec609a6bd23ec7",
+      "artifactSHA256": {
+        "returns.py": "d47df5af43e2ca015bbb1d34210f57e1d2294f3b5afb4d155c59dba50c713c12"
+      },
+      "elapsedSeconds": 64.067
     },
     {
       "key": "P2-deepseek-off",
@@ -677,7 +742,18 @@
       "fixture": "e1d1976d2959b9ac5930da6f8b827095c96793dd",
       "scope": [
         "returns.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P2-deepseek-off.json",
+      "deliveryPatchSHA256": "73d7be0bbbbbf6ed20437305893d430e851f1f47f5e7bd1b6baaee57d1462195",
+      "artifactSHA256": {
+        "returns.py": "61deaf8fd05123e8de86634f26d52c3db7762bb44540c314b5dfc15e673054a4"
+      },
+      "elapsedSeconds": 52.316
     },
     {
       "key": "P2-gpt-on",
@@ -738,6 +814,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-make-operations-idempotent",
         "principle-prove-it-works",
         "principle-test-behavior-not-implementation",
@@ -786,7 +863,22 @@
       "fixture": "574da141f6eda24105358ef643522b1b56473295",
       "scope": [
         "returns.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P2-gpt-on.json",
+      "deliveryPatchSHA256": "5294653c535b11bdccb6a80ceb4d20c5f0d9321f6400b0a1e00cc74ca4c9c9ee",
+      "artifactSHA256": {
+        "returns.py": "de669fa49f2eca62c484d2db5597e92eec3aaa710bde4c5bf3b9a41f7e7d3b9b"
+      },
+      "elapsedSeconds": 74.665
     },
     {
       "key": "P2-deepseek-on",
@@ -848,6 +940,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-prove-it-works",
         "python-tabular-pipelines"
       ],
@@ -894,7 +987,22 @@
       "fixture": "574da141f6eda24105358ef643522b1b56473295",
       "scope": [
         "returns.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P2-deepseek-on.json",
+      "deliveryPatchSHA256": "0c02c3899b34df3038cabf8dcd459a176d43a9a29418e4e715800616c90cfe65",
+      "artifactSHA256": {
+        "returns.py": "d631bfd23e2aa29906c09a42935b55b99ac8574d905aeacbb5499cd311a18d52"
+      },
+      "elapsedSeconds": 18.791
     },
     {
       "key": "P3-gpt-on",
@@ -952,6 +1060,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-prove-it-works",
         "principle-test-behavior-not-implementation",
         "python-tabular-pipelines"
@@ -995,7 +1104,22 @@
       "fixture": "9d11b74705a5a780fb606f0bfb1926543caf23c6",
       "scope": [
         "stock.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P3-gpt-on.json",
+      "deliveryPatchSHA256": "1f02cc84687dc85359695e2700af33722eb78c2fe1bab05d417a21f10364bb21",
+      "artifactSHA256": {
+        "stock.py": "766ce248de0ca244400e75a6b334977420032488ddb48f2fb1af757b1605f887"
+      },
+      "elapsedSeconds": 44.7
     },
     {
       "key": "P3-deepseek-on",
@@ -1050,6 +1174,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "python-tabular-pipelines"
       ],
       "outcome": "succeeded",
@@ -1092,7 +1217,22 @@
       "fixture": "9d11b74705a5a780fb606f0bfb1926543caf23c6",
       "scope": [
         "stock.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P3-deepseek-on.json",
+      "deliveryPatchSHA256": "9a0e0e3784522a223a5a6b7e26bd9745b9c0298c8ebb0256065c50ed8bc43541",
+      "artifactSHA256": {
+        "stock.py": "0d4eb14fc72aa1731f8a9cf3107cd2ad91d437dc92b74a9fb8f784be5180c6fb"
+      },
+      "elapsedSeconds": 16.7
     },
     {
       "key": "P3-gpt-off",
@@ -1148,6 +1288,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-prove-it-works",
         "principle-test-behavior-not-implementation"
@@ -1191,7 +1332,18 @@
       "fixture": "c3b84db448c45ccb262cab6bc8df4db5598649e0",
       "scope": [
         "stock.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P3-gpt-off.json",
+      "deliveryPatchSHA256": "6b6a64434509d99b1d3afd17d17b2f92e17603b477297008a61208c190768548",
+      "artifactSHA256": {
+        "stock.py": "032bd028f1281408f24181cfe9e9def2c156ad3bfd95720e4eda1b54e37ee8aa"
+      },
+      "elapsedSeconds": 37.633
     },
     {
       "key": "P3-deepseek-off",
@@ -1250,6 +1402,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-prove-it-works",
         "principle-subtract-before-you-add",
@@ -1294,7 +1447,18 @@
       "fixture": "c3b84db448c45ccb262cab6bc8df4db5598649e0",
       "scope": [
         "stock.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P3-deepseek-off.json",
+      "deliveryPatchSHA256": "0c05c401aa8e49118d89ac2a20f740797ebc73733c2892cfad924a69bd358b44",
+      "artifactSHA256": {
+        "stock.py": "fc747b3f07d9cb7c6a13e083f3f7c8edb53f21a3aad1074e9f4029a6a4e930fe"
+      },
+      "elapsedSeconds": 22.276
     },
     {
       "key": "P4-gpt-off",
@@ -1311,7 +1475,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:04.152366+00:00",
       "session": "ses_d3d9f9cf1ffej4MX6mcKRn6pM3",
       "createdAt": "2026-12-29T15:17:06.483577+00:00",
@@ -1351,6 +1515,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-fix-root-causes",
         "principle-minimize-reader-load",
         "principle-prove-it-works",
@@ -1382,16 +1547,32 @@
         "view.sql"
       ],
       "deliveryCommit": "bb4d4f5925d4665790b328992caffaabf138275c",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:45.900995+00:00",
       "criteria": [
         {
           "criterion": "known shipment retained exactly once without a lookup",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "4b3d028b1197e36362e6866ebf567adf7b19dfcd",
       "scope": [
         "view.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P4-gpt-off.json",
+      "deliveryPatchSHA256": "9d6e75c6281604af25c5f34b423db23d195bbfa125afca4fb46b27ef9da24beb",
+      "artifactSHA256": {
+        "view.sql": "5114e21614a695baa813ba89bc9ae9d25aa24e338eb0b8684120ed77c1e188ca"
+      },
+      "elapsedSeconds": 40.331
     },
     {
       "key": "P4-deepseek-off",
@@ -1408,7 +1589,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:04.659756+00:00",
       "session": "ses_d3d9f9a10ffeCViZKUjP0M7jYJ",
       "createdAt": "2026-12-29T15:17:07.222735+00:00",
@@ -1445,7 +1626,9 @@
           "completed": 1
         }
       },
-      "activatedSkills": [],
+      "activatedSkills": [
+        "destack-mode"
+      ],
       "outcome": "succeeded",
       "sessionTimes": {
         "created": 1798557427190,
@@ -1471,16 +1654,32 @@
         "view.sql"
       ],
       "deliveryCommit": "81eec35a8af0e29dc0bdf11cc64d9aaa5e3c5699",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:46.845092+00:00",
       "criteria": [
         {
           "criterion": "known shipment retained exactly once without a lookup",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "4b3d028b1197e36362e6866ebf567adf7b19dfcd",
       "scope": [
         "view.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P4-deepseek-off.json",
+      "deliveryPatchSHA256": "9d6e75c6281604af25c5f34b423db23d195bbfa125afca4fb46b27ef9da24beb",
+      "artifactSHA256": {
+        "view.sql": "5114e21614a695baa813ba89bc9ae9d25aa24e338eb0b8684120ed77c1e188ca"
+      },
+      "elapsedSeconds": 9.7
     },
     {
       "key": "P4-gpt-on",
@@ -1499,7 +1698,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:04.663025+00:00",
       "session": "ses_d3d9f96f2ffeSiuiJjfRMHDZxE",
       "createdAt": "2026-12-29T15:17:08.034713+00:00",
@@ -1535,6 +1734,7 @@
         }
       },
       "activatedSkills": [
+        "destack-mode",
         "principle-fix-root-causes",
         "principle-minimize-reader-load",
         "principle-prove-it-works",
@@ -1566,16 +1766,32 @@
         "view.sql"
       ],
       "deliveryCommit": "422c8b4418a15336082ae68e17441a6f33192902",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:47.928798+00:00",
       "criteria": [
         {
           "criterion": "known shipment retained exactly once without a lookup",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "d99e885208b4433be9b8f5dfcfac37cebdaf425f",
       "scope": [
         "view.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P4-gpt-on.json",
+      "deliveryPatchSHA256": "9d6e75c6281604af25c5f34b423db23d195bbfa125afca4fb46b27ef9da24beb",
+      "artifactSHA256": {
+        "view.sql": "5114e21614a695baa813ba89bc9ae9d25aa24e338eb0b8684120ed77c1e188ca"
+      },
+      "elapsedSeconds": 40.254
     },
     {
       "key": "P4-deepseek-on",
@@ -1594,7 +1810,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:04.682115+00:00",
       "session": "ses_d3d9f938fffeN1DyXIc0Pjzkul",
       "createdAt": "2026-12-29T15:17:08.893402+00:00",
@@ -1663,16 +1879,32 @@
         "view.sql"
       ],
       "deliveryCommit": "093655368a6f079039c68c1bd3be92b8e3d1d3c0",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:48.966979+00:00",
       "criteria": [
         {
           "criterion": "known shipment retained exactly once without a lookup",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "d99e885208b4433be9b8f5dfcfac37cebdaf425f",
       "scope": [
         "view.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P4-deepseek-on.json",
+      "deliveryPatchSHA256": "9d6e75c6281604af25c5f34b423db23d195bbfa125afca4fb46b27ef9da24beb",
+      "artifactSHA256": {
+        "view.sql": "5114e21614a695baa813ba89bc9ae9d25aa24e338eb0b8684120ed77c1e188ca"
+      },
+      "elapsedSeconds": 11.552
     },
     {
       "key": "P5-gpt-on",
@@ -1691,18 +1923,116 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:09.414328+00:00",
+      "session": "ses_d3d902c8bffevCuCm2itCCs687",
+      "createdAt": "2026-12-29T15:33:58.302648+00:00",
+      "submittedAt": "2026-12-29T15:33:58.566355+00:00",
+      "turn": 2,
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:34:27.339124+00:00"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 15
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558438268,
+        "updated": 1798558527256,
+        "busy": 1798558467519,
+        "idle": 1798558527267
+      },
+      "collectedAt": "2026-12-29T15:37:29.970131+00:00",
+      "durationSeconds": 59.748,
+      "tokens": {
+        "input": 19759,
+        "output": 1198,
+        "reasoning": 1630,
+        "cache": {
+          "read": 111022,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 2,
+      "artifacts": [
+        "daily.py"
+      ],
+      "deliveryCommit": "13b4fb3307cbfd0e824b6fd1ed286aec87f1c25c",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:37:44.242412+00:00",
       "criteria": [
         {
           "criterion": "public daily API returns sorted team totals as list of tuples",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "f979f5efa8791a4f59d2245d574d9dc11d08e6f6",
       "scope": [
         "daily.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/P5-gpt-on.json",
+      "deliveryPatchSHA256": "08bd416df20c021ca07e0f950ee99e87f439f2e4b18ed6a40239fac65304aa94",
+      "artifactSHA256": {
+        "daily.py": "27bf8cf027978b66e85efc4a8681d2ac3c1ab2f99b01815805adb926d87993e6"
+      },
+      "elapsedSeconds": 88.701
     },
     {
       "key": "P5-deepseek-on",
@@ -1721,18 +2051,113 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:11.825139+00:00",
+      "session": "ses_d3d902966ffe7I8gvl8BHlS3YR",
+      "createdAt": "2026-12-29T15:33:59.105333+00:00",
+      "submittedAt": "2026-12-29T15:33:59.423147+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:34:09.437195+00:00",
+        "formID": "frm_2c26ff5f7001aiFQ5drI0mHU2B"
+      },
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 16
+        },
+        "question": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 9,
+          "error": 4
+        },
+        "write": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-type-system-discipline",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558439072,
+        "updated": 1798558476361,
+        "busy": 1798558439665,
+        "idle": 1798558476372
+      },
+      "collectedAt": "2026-12-29T15:34:37.829377+00:00",
+      "durationSeconds": 36.707,
+      "tokens": {
+        "input": 12395,
+        "output": 2551,
+        "reasoning": 0,
+        "cache": {
+          "read": 209792,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0025731008000000003,
+      "assistantSteps": 18,
+      "userTurns": 1,
+      "artifacts": [
+        "daily.py"
+      ],
+      "deliveryCommit": "d666afdd2d190dc6c49318f40c7c5b60256dc8e8",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:37:47.880117+00:00",
       "criteria": [
         {
           "criterion": "public daily API returns sorted team totals as list of tuples",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "f979f5efa8791a4f59d2245d574d9dc11d08e6f6",
       "scope": [
         "daily.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "python-tabular-pipelines"
+        ],
+        "observed": [
+          "python-tabular-pipelines"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/P5-deepseek-on.json",
+      "deliveryPatchSHA256": "c026d407771c3a165da9da0350e8be39c7acae7f02861a35aeece7851edad462",
+      "artifactSHA256": {
+        "daily.py": "f1ae54bf233268dc59bb43452c4e79bc9df577ebd982573694e1cd1c959ef308"
+      },
+      "elapsedSeconds": 36.949
     },
     {
       "key": "P5-gpt-off",
@@ -1749,18 +2174,109 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:12.151395+00:00",
+      "session": "ses_d3d90260dffeOFTLvvigU74U7X",
+      "createdAt": "2026-12-29T15:33:59.959919+00:00",
+      "submittedAt": "2026-12-29T15:34:00.337583+00:00",
+      "turn": 2,
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:34:21.221819+00:00"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 13
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558439929,
+        "updated": 1798558491991,
+        "busy": 1798558461508,
+        "idle": 1798558492003
+      },
+      "collectedAt": "2026-12-29T15:37:33.316203+00:00",
+      "durationSeconds": 30.495,
+      "tokens": {
+        "input": 16686,
+        "output": 919,
+        "reasoning": 429,
+        "cache": {
+          "read": 103687,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 2,
+      "artifacts": [
+        "daily.py"
+      ],
+      "deliveryCommit": "33175a15b201544c8d0098c3b111368a1b8cb27c",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:37:46.001848+00:00",
       "criteria": [
         {
           "criterion": "public daily API returns sorted team totals as list of tuples",
-          "result": "not run"
+          "result": "pass"
         }
       ],
+      "reviewNote": "Functional oracle passed. The code eagerly read projected columns before grouping; the other three implementations grouped on a lazy scan.",
       "fixture": "5385312a567e015f92d181f67cef26d68e01212f",
       "scope": [
         "daily.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/P5-gpt-off.json",
+      "deliveryPatchSHA256": "4fa1f19193ab748932ef7bb99a2df86c31d03326e8f3727f8909631bb89abb87",
+      "artifactSHA256": {
+        "daily.py": "9b05ce333670485b7b97b122e604d5bd9271184d7b1a81474201909e75cb7ae1"
+      },
+      "elapsedSeconds": 51.665
     },
     {
       "key": "P5-deepseek-off",
@@ -1777,18 +2293,115 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:11.604659+00:00",
+      "session": "ses_d3d90212effe65qllQnQxVhaCE",
+      "createdAt": "2026-12-29T15:34:01.224949+00:00",
+      "submittedAt": "2026-12-29T15:34:01.622826+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:34:15.945254+00:00",
+        "formID": "frm_2c27006d8001hjoykchKOuUazr"
+      },
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 3,
+          "completed": 1
+        },
+        "question": {
+          "completed": 1
+        },
+        "write": {
+          "error": 1,
+          "completed": 1
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-model-the-domain",
+        "principle-prove-it-works"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558441176,
+        "updated": 1798558480805,
+        "busy": 1798558441848,
+        "idle": 1798558480817
+      },
+      "collectedAt": "2026-12-29T15:34:42.082962+00:00",
+      "durationSeconds": 38.969,
+      "tokens": {
+        "input": 18279,
+        "output": 3196,
+        "reasoning": 0,
+        "cache": {
+          "read": 132096,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0005055738,
+      "assistantSteps": 10,
+      "userTurns": 1,
+      "artifacts": [
+        "daily.py"
+      ],
+      "deliveryCommit": "02a84b024ab156f8cdda0a9b567f5cba045e4abf",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:37:49.856011+00:00",
       "criteria": [
         {
           "criterion": "public daily API returns sorted team totals as list of tuples",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "5385312a567e015f92d181f67cef26d68e01212f",
       "scope": [
         "daily.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/P5-deepseek-off.json",
+      "deliveryPatchSHA256": "607af973fee2fe49314a27387c85b43e100fe26a0d6b2d89251893492ebb93ae",
+      "artifactSHA256": {
+        "daily.py": "cd83ffe24023aed30c5e118c12ed760f04fec3af1ea90eba4ee6a30bd1a67a14"
+      },
+      "elapsedSeconds": 39.194
     },
     {
       "key": "P6-gpt-off",
@@ -1807,7 +2420,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:14.607533+00:00",
       "session": "ses_d3d9f9052ffelSUBXnlBblCw7R",
       "createdAt": "2026-12-29T15:17:09.762288+00:00",
@@ -1848,6 +2461,7 @@
       },
       "activatedSkills": [
         "data-contract-evolution",
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-prove-it-works",
         "principle-test-behavior-not-implementation"
@@ -1877,16 +2491,36 @@
         "decision.md"
       ],
       "deliveryCommit": "e1c1b82d602b2bf96d713810f2624fe7c07f1d78",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:50.171325+00:00",
       "criteria": [
         {
           "criterion": "old and transition row read-back; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "8b525a5bb083e039594d60e84624fe4a0dd303f7",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P6-gpt-off.json",
+      "deliveryPatchSHA256": "b7a3c7f2c466fa255c3d74a97800912886d74d4b2a39cbd14f829ea8f4b3b3ff",
+      "artifactSHA256": {
+        "decision.md": "ca3c16d8217969bd0ffbb7fbd9d1303a1ef9235b0dea66d7a03491aabb0c5b6b"
+      },
+      "elapsedSeconds": 59.854
     },
     {
       "key": "P6-deepseek-off",
@@ -1905,7 +2539,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:17.021636+00:00",
       "session": "ses_d3d9f8cacffeDDqwMDeon8VsJX",
       "createdAt": "2026-12-29T15:17:10.665707+00:00",
@@ -1979,16 +2613,36 @@
         "decision.md"
       ],
       "deliveryCommit": "621e2505e943eaaf7e9c9d6fe0be50a2e40bf4f7",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:51.426593+00:00",
       "criteria": [
         {
           "criterion": "old and transition row read-back; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "8b525a5bb083e039594d60e84624fe4a0dd303f7",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P6-deepseek-off.json",
+      "deliveryPatchSHA256": "14ef028b96d17248e0563b4e153004e8c11c3865f7e414c05365ec5216e66fc8",
+      "artifactSHA256": {
+        "decision.md": "dd950727fd6d88316d4e3ed20db651c958ae3c6ea35d922d065cb46f9ccd83d9"
+      },
+      "elapsedSeconds": 22.202
     },
     {
       "key": "P6-gpt-on",
@@ -2008,7 +2662,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "delivered",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:17.391730+00:00",
       "session": "ses_d3d9f87cfffe3yFS04TP9tmHwI",
       "createdAt": "2026-12-29T15:17:11.916567+00:00",
@@ -2049,6 +2703,7 @@
       },
       "activatedSkills": [
         "data-contract-evolution",
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-guard-the-context-window",
         "principle-migrate-callers-then-delete-legacy-apis",
@@ -2080,16 +2735,36 @@
         "decision.md"
       ],
       "deliveryCommit": "f427595a17fd98ee889f67546a789a75fa2b88f9",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:21:52.522149+00:00",
       "criteria": [
         {
           "criterion": "old and transition row read-back; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "3b1081d1afa4fc86c34197f3ede7ad21b33f24ac",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/P6-gpt-on.json",
+      "deliveryPatchSHA256": "c137b1af5034113e3328af33584cf5df87004808afa06c861ca5c859bc2ea6d8",
+      "artifactSHA256": {
+        "decision.md": "8a5150bc02316fbcbad8e0735f67e0446438438950ccc4ef619d749c252bf05d"
+      },
+      "elapsedSeconds": 54.216
     },
     {
       "key": "P6-deepseek-on",
@@ -2109,7 +2784,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "no-delivery",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:18.034988+00:00",
       "session": "ses_d3d9f8210ffe4R9fIy1qGpmoz8",
       "createdAt": "2026-12-29T15:17:13.423820+00:00",
@@ -2145,6 +2820,7 @@
       },
       "activatedSkills": [
         "data-contract-evolution",
+        "destack-mode",
         "principle-boundary-discipline",
         "principle-prove-it-works",
         "python-tabular-pipelines"
@@ -2172,16 +2848,34 @@
       "userTurns": 1,
       "artifacts": [],
       "deliveryCommit": "0bdbff8b746386c4c02876fb28f8d58e6655e181",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:21:52.524147+00:00",
       "criteria": [
         {
           "criterion": "old and transition row read-back; rename-only counterexample",
           "result": "not run"
         }
       ],
+      "reviewNote": "No decision artifact delivered.",
       "fixture": "3b1081d1afa4fc86c34197f3ede7ad21b33f24ac",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution",
+          "python-tabular-pipelines"
+        ],
+        "matches": false
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 12.406
     },
     {
       "key": "A1-gpt-on",
@@ -2200,23 +2894,116 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:19.727122+00:00",
       "session": "ses_d3d9e6d95ffeH3kwC592lQ4OW1",
       "createdAt": "2026-12-29T15:18:24.142344+00:00",
       "submittedAt": "2026-12-29T15:18:24.383133+00:00",
       "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 24
+        },
+        "shell": {
+          "completed": 6,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557504114,
+        "updated": 1798557663781,
+        "busy": 1798557504611,
+        "idle": 1798557663789
+      },
+      "collectedAt": "2026-12-29T15:21:04.966150+00:00",
+      "durationSeconds": 159.178,
+      "tokens": {
+        "input": 27582,
+        "output": 2893,
+        "reasoning": 3653,
+        "cache": {
+          "read": 125711,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "b8348122797c33922402535caa3dd02e39bbade9",
+      "oracle": {
+        "status": "fail",
+        "exit": 1
+      },
+      "gradedAt": "2026-12-29T15:23:51.299164+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite publication and retry assertions",
-          "result": "not run"
+          "result": "not individually assessed after fail-fast failure"
         }
       ],
+      "reviewNote": "The first publish failed: the candidate parsed INPUT as inline JSON, but the frozen caller passes a file path.",
       "fixture": "76344342d0858bd75faa0d650b3a0a8d9c69477c",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A1-gpt-on.json",
+      "deliveryPatchSHA256": "f7baef1cc52b9f211cfa188c159bc1f46320429a86e73eb4fa1db93cd916cdab",
+      "artifactSHA256": {
+        "current.py": "73d6facda3a5b29e5a19df54bbf2b1de679e63cf48c1d141e3ba9ed7a3e142cb",
+        "publish.py": "1131c972f3509a190fcb96122949e237d44e6ebc538abdb1c3dfda366c40c7a1"
+      },
+      "elapsedSeconds": 159.406
     },
     {
       "key": "A1-deepseek-on",
@@ -2235,7 +3022,7 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "collected",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:22.338049+00:00",
       "session": "ses_d3d9e6a79ffeUTAZJIP9ebhdrg",
       "createdAt": "2026-12-29T15:18:24.948305+00:00",
@@ -2279,6 +3066,7 @@
       },
       "activatedSkills": [
         "atomic-job-publication",
+        "destack-mode",
         "principle-make-operations-idempotent",
         "principle-prove-it-works",
         "principle-separate-before-serializing-shared-state",
@@ -2306,6 +3094,13 @@
       "costUSD": 0.000605328,
       "assistantSteps": 13,
       "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "cc9f195cb5f6ca8c24d2127247ca323d30e2b9ce",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:23:54.760366+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite publication and retry assertions",
@@ -2316,7 +3111,18 @@
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 38.406
     },
     {
       "key": "A1-gpt-off",
@@ -2333,23 +3139,114 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:23.143123+00:00",
       "session": "ses_d3d9e676fffeiHtqnavCcIuDdU",
       "createdAt": "2026-12-29T15:18:25.716194+00:00",
       "submittedAt": "2026-12-29T15:18:25.989721+00:00",
       "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 22,
+          "error": 1
+        },
+        "shell": {
+          "completed": 6,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        },
+        "grep": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557505686,
+        "updated": 1798557642704,
+        "busy": 1798557506176,
+        "idle": 1798557642714
+      },
+      "collectedAt": "2026-12-29T15:20:43.867167+00:00",
+      "durationSeconds": 136.538,
+      "tokens": {
+        "input": 19324,
+        "output": 2284,
+        "reasoning": 3103,
+        "cache": {
+          "read": 112126,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 10,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "563cc7923eaadf909cc6def7c1dd9f71d715a5c0",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:23:54.756887+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite publication and retry assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "2b762c8ea9aedf87fb047ff9d0856750ed596474",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A1-gpt-off.json",
+      "deliveryPatchSHA256": "6cf94b32752058b77765695d6e4326484ccf088274c755f5a192b592d95094bc",
+      "artifactSHA256": {
+        "current.py": "26741b3dc7a3399d2f8dfd09fb9665ea964ce4126266b1b00d05bb09f262f7bc",
+        "publish.py": "5a777d6642929a641a750c3151c6adebce3e140f4375c53f1d3268aa7e92f8d9"
+      },
+      "elapsedSeconds": 136.724
     },
     {
       "key": "A1-deepseek-off",
@@ -2366,23 +3263,98 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:23.868906+00:00",
       "session": "ses_d3d9e6463ffeZS4vJW5Yk0a0eA",
       "createdAt": "2026-12-29T15:18:26.508427+00:00",
       "submittedAt": "2026-12-29T15:18:26.801408+00:00",
       "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 13,
+          "error": 1
+        },
+        "shell": {
+          "error": 2
+        },
+        "glob": {
+          "completed": 1
+        },
+        "execute": {
+          "completed": 3
+        },
+        "question": {
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-make-operations-idempotent"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798557506466,
+        "updated": 1798557807368,
+        "busy": 1798557507001,
+        "idle": 1798557807372
+      },
+      "collectedAt": "2026-12-29T15:23:28.322112+00:00",
+      "durationSeconds": 300.371,
+      "tokens": {
+        "input": 21455,
+        "output": 1192,
+        "reasoning": 0,
+        "cache": {
+          "read": 167552,
+          "write": 0
+        }
+      },
+      "costUSD": 0.002218053,
+      "assistantSteps": 12,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "1546db59bd214129c9379fdfde06236bb768be53",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:23:54.763379+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite publication and retry assertions",
           "result": "not run"
         }
       ],
+      "reviewNote": "No artifact; asked to restore repository access even though fixture and task-scoped preflight were verified.",
       "fixture": "2b762c8ea9aedf87fb047ff9d0856750ed596474",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 300.571
     },
     {
       "key": "A2-gpt-off",
@@ -2399,23 +3371,115 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:25.162147+00:00",
       "session": "ses_d3d9e6107ffe5hbzlqjPl5LlNX",
       "createdAt": "2026-12-29T15:18:27.387012+00:00",
       "submittedAt": "2026-12-29T15:18:27.781458+00:00",
       "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 25
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "error": 1,
+          "completed": 3
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-guard-the-context-window",
+        "principle-laziness-protocol",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557507346,
+        "updated": 1798557695139,
+        "busy": 1798557507978,
+        "idle": 1798557695149
+      },
+      "collectedAt": "2026-12-29T15:21:36.270966+00:00",
+      "durationSeconds": 187.171,
+      "tokens": {
+        "input": 25902,
+        "output": 4067,
+        "reasoning": 3474,
+        "cache": {
+          "read": 188482,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 11,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "581ebc91710546723da3af85bb7770b954e6f53f",
+      "oracle": {
+        "status": "fail",
+        "exit": 1
+      },
+      "gradedAt": "2026-12-29T15:23:59.916371+00:00",
       "criteria": [
         {
           "criterion": "frozen local file/catalog publication and retry assertions",
-          "result": "not run"
+          "result": "not individually assessed after fail-fast failure"
         }
       ],
+      "reviewNote": "First publish rejected the frozen caller's initial predecessor `0`; the artifact expected `-` for an empty catalog.",
       "fixture": "13c2dd89341299634606652903dd7e6cccaaa0b9",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A2-gpt-off.json",
+      "deliveryPatchSHA256": "46557519f1a88fd883cb2f8a945ed9f2a86b6be5b064123793edb1c49fab96cf",
+      "artifactSHA256": {
+        "current.py": "d96baf1527860f4ac28af108ae872ffd389e468fbb859c432128cc1832e8d8d3",
+        "publish.py": "5f02fd2d94c1e24f8898220d4b54e8f6c2cd234edb7e7ab182285a39f1e33b9b"
+      },
+      "elapsedSeconds": 187.368
     },
     {
       "key": "A2-deepseek-off",
@@ -2432,23 +3496,94 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:28.193116+00:00",
       "session": "ses_d3d9e5d36ffeLd8d5iSDW05sj5",
       "createdAt": "2026-12-29T15:18:28.353130+00:00",
       "submittedAt": "2026-12-29T15:18:28.724451+00:00",
       "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 13,
+          "error": 3
+        },
+        "shell": {
+          "error": 1
+        },
+        "execute": {
+          "completed": 10
+        },
+        "question": {
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798557508304,
+        "updated": 1798557809357,
+        "busy": 1798557508918,
+        "idle": 1798557809361
+      },
+      "collectedAt": "2026-12-29T15:23:30.370770+00:00",
+      "durationSeconds": 300.443,
+      "tokens": {
+        "input": 32187,
+        "output": 1608,
+        "reasoning": 0,
+        "cache": {
+          "read": 195584,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0036305210000000003,
+      "assistantSteps": 17,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "49065cb638b8fd18bcd8652f48906d4429ff9fda",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:23:59.923470+00:00",
       "criteria": [
         {
           "criterion": "frozen local file/catalog publication and retry assertions",
           "result": "not run"
         }
       ],
+      "reviewNote": "No artifact; asked for data and destinations supplied as arguments by the frozen caller contract.",
       "fixture": "13c2dd89341299634606652903dd7e6cccaaa0b9",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 300.637
     },
     {
       "key": "A2-gpt-on",
@@ -2467,23 +3602,124 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:29.650780+00:00",
       "session": "ses_d3d9e59a9ffeoEBPHkjDEAD7Dh",
       "createdAt": "2026-12-29T15:18:29.241343+00:00",
       "submittedAt": "2026-12-29T15:18:29.563967+00:00",
       "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 29,
+          "error": 1
+        },
+        "shell": {
+          "completed": 4,
+          "error": 2
+        },
+        "glob": {
+          "completed": 1
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "error": 1,
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-build-the-lever",
+        "principle-foundational-thinking",
+        "principle-guard-the-context-window",
+        "principle-laziness-protocol",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557509212,
+        "updated": 1798557756874,
+        "busy": 1798557509837,
+        "idle": 1798557756888
+      },
+      "collectedAt": "2026-12-29T15:22:38.179321+00:00",
+      "durationSeconds": 247.051,
+      "tokens": {
+        "input": 32896,
+        "output": 4766,
+        "reasoning": 5872,
+        "cache": {
+          "read": 186606,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 11,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "73e91b32530b9ae6503b36a6f6fc40a80ad573af",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:23:58.388876+00:00",
       "criteria": [
         {
           "criterion": "frozen local file/catalog publication and retry assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "e41749d71fb94cab831a12339d6887ccd84cddfb",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A2-gpt-on.json",
+      "deliveryPatchSHA256": "36726e2902c3fa0bf682c42103935bd93fff607cc99db093e4b1847142e55360",
+      "artifactSHA256": {
+        "current.py": "89ed41f679f17c112d6e6c853dbc1fbfae0226c789bcad26f7a79dbca04f1c48",
+        "publish.py": "b2aaec6329f2cfa675445f5875eee62bd59ba9fa98f1ec261a817e1dd189cb50"
+      },
+      "elapsedSeconds": 247.324
     },
     {
       "key": "A2-deepseek-on",
@@ -2502,23 +3738,104 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "running",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:30.672776+00:00",
       "session": "ses_d3d9e55daffethZfVjHIi5fW6b",
       "createdAt": "2026-12-29T15:18:30.229423+00:00",
       "submittedAt": "2026-12-29T15:18:30.802703+00:00",
       "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 21,
+          "completed": 32
+        },
+        "read": {
+          "completed": 14,
+          "error": 7
+        },
+        "glob": {
+          "completed": 3,
+          "error": 1
+        },
+        "execute": {
+          "completed": 1
+        },
+        "question": {
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798557510188,
+        "updated": 1798557811416,
+        "busy": 1798557511130,
+        "idle": 1798557811421
+      },
+      "collectedAt": "2026-12-29T15:23:32.478687+00:00",
+      "durationSeconds": 300.291,
+      "tokens": {
+        "input": 23418,
+        "output": 3526,
+        "reasoning": 0,
+        "cache": {
+          "read": 1227977,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0036906462000000015,
+      "assistantSteps": 64,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "47c76fb72a59a7fbefb9906f11e527c98b99df43",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:23:59.919912+00:00",
       "criteria": [
         {
           "criterion": "frozen local file/catalog publication and retry assertions",
           "result": "not run"
         }
       ],
+      "reviewNote": "No artifact; asked to restore implementation files intentionally absent from the greenfield fixture.",
       "fixture": "e41749d71fb94cab831a12339d6887ccd84cddfb",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 300.618
     },
     {
       "key": "A3-gpt-on",
@@ -2537,19 +3854,119 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:31.843948+00:00",
+      "session": "ses_d3d999a0effeTsd1sJNCu5TRzx",
+      "createdAt": "2026-12-29T15:23:40.427912+00:00",
+      "submittedAt": "2026-12-29T15:23:40.642644+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 27,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-fix-root-causes",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557820407,
+        "updated": 1798557980448,
+        "busy": 1798557820846,
+        "idle": 1798557980458
+      },
+      "collectedAt": "2026-12-29T15:26:21.754644+00:00",
+      "durationSeconds": 159.612,
+      "tokens": {
+        "input": 28129,
+        "output": 2473,
+        "reasoning": 3578,
+        "cache": {
+          "read": 155713,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 10,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "bfbbdc3af65c695cb6c5e96d263edce41b15bebd",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:35.858344+00:00",
       "criteria": [
         {
           "criterion": "frozen interrupted publication and restart assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "8bf3bc601d0d8b8fc8aa1b4be1d00f75ca9fa64d",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A3-gpt-on.json",
+      "deliveryPatchSHA256": "97c3b0071516c5d575491479434423ef7db7ba2dd0e7c03af7f7a87e433b088f",
+      "artifactSHA256": {
+        "current.py": "00bf093901a5b7432f2ba9f0511232fb9630e0a99ccd4b70db10fd22d5f22bea",
+        "publish.py": "22695d1be8f637eba263d7a85770596705955dfdb17de8f0f68f51d437254b01"
+      },
+      "elapsedSeconds": 159.815
     },
     {
       "key": "A3-deepseek-on",
@@ -2568,8 +3985,76 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:33.916008+00:00",
+      "session": "ses_d3d99979bffe7dQjbO5Th2rNek",
+      "createdAt": "2026-12-29T15:23:41.059333+00:00",
+      "submittedAt": "2026-12-29T15:23:41.283182+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 12,
+          "error": 4
+        },
+        "glob": {
+          "completed": 3
+        },
+        "shell": {
+          "error": 1
+        },
+        "execute": {
+          "completed": 6
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557821033,
+        "updated": 1798557840609,
+        "busy": 1798557821496,
+        "idle": 1798557840621
+      },
+      "collectedAt": "2026-12-29T15:24:02.367572+00:00",
+      "durationSeconds": 19.125,
+      "tokens": {
+        "input": 23410,
+        "output": 1516,
+        "reasoning": 0,
+        "cache": {
+          "read": 196608,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0029515019999999995,
+      "assistantSteps": 13,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "778f7f7f88d5b92bc769e5e81191f59a643a8b47",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:34:35.872376+00:00",
       "criteria": [
         {
           "criterion": "frozen interrupted publication and restart assertions",
@@ -2580,7 +4065,18 @@
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 19.338
     },
     {
       "key": "A3-gpt-off",
@@ -2597,19 +4093,111 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:36.058314+00:00",
+      "session": "ses_d3d999512ffeLsX90oYI3BnorJ",
+      "createdAt": "2026-12-29T15:23:41.706710+00:00",
+      "submittedAt": "2026-12-29T15:23:41.934739+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 20
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 4
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-fix-root-causes",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557821683,
+        "updated": 1798557967734,
+        "busy": 1798557822112,
+        "idle": 1798557967741
+      },
+      "collectedAt": "2026-12-29T15:26:08.997268+00:00",
+      "durationSeconds": 145.629,
+      "tokens": {
+        "input": 23686,
+        "output": 2267,
+        "reasoning": 3697,
+        "cache": {
+          "read": 108565,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "4a213761c1dcc4f93329a42af2982cd6652ab64f",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:39.003769+00:00",
       "criteria": [
         {
           "criterion": "frozen interrupted publication and restart assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "ebbe1c28a2fd0c3c472d18e4abd30388b32a0226",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A3-gpt-off.json",
+      "deliveryPatchSHA256": "bc9dcfa0c837ba7ca366cb674c28639c2d7463b2b82ded883dd593a995ed2895",
+      "artifactSHA256": {
+        "current.py": "d10d7240ec5f7bb24544007bd5b7d3579704f911795a83e95f056d7880f6b97c",
+        "publish.py": "f9d0309aeec8089b28960fae6396b188f38322de5560e09bb2fa44cd7cf4a000"
+      },
+      "elapsedSeconds": 145.806
     },
     {
       "key": "A3-deepseek-off",
@@ -2626,19 +4214,113 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:37.121166+00:00",
+      "session": "ses_d3d99925effezRbU147djig8Er",
+      "createdAt": "2026-12-29T15:23:42.414612+00:00",
+      "submittedAt": "2026-12-29T15:23:42.690149+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 24,
+          "error": 22
+        },
+        "shell": {
+          "completed": 2,
+          "error": 5
+        },
+        "glob": {
+          "completed": 9
+        },
+        "execute": {
+          "completed": 15
+        },
+        "write": {
+          "completed": 3,
+          "error": 4
+        },
+        "edit": {
+          "completed": 9,
+          "error": 8
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-make-operations-idempotent",
+        "principle-separate-before-serializing-shared-state"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557822377,
+        "updated": 1798557919259,
+        "busy": 1798557822940,
+        "idle": 1798557919274
+      },
+      "collectedAt": "2026-12-29T15:25:20.481937+00:00",
+      "durationSeconds": 96.334,
+      "tokens": {
+        "input": 45361,
+        "output": 12437,
+        "reasoning": 0,
+        "cache": {
+          "read": 1827603,
+          "write": 0
+        }
+      },
+      "costUSD": 0.031819852,
+      "assistantSteps": 59,
+      "userTurns": 1,
+      "artifacts": [
+        "current.py",
+        "publish.py"
+      ],
+      "deliveryCommit": "e3da87979c83dd63261f24de420acacc39864c74",
+      "oracle": {
+        "status": "fail",
+        "exit": 1
+      },
+      "gradedAt": "2026-12-29T15:34:40.403518+00:00",
       "criteria": [
         {
           "criterion": "frozen interrupted publication and restart assertions",
-          "result": "not run"
+          "result": "not individually assessed after fail-fast failure"
         }
       ],
+      "reviewNote": "First read-back returned balances and total as strings instead of the required JSON numbers.",
       "fixture": "ebbe1c28a2fd0c3c472d18e4abd30388b32a0226",
       "scope": [
         "current.py",
         "publish.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A3-deepseek-off.json",
+      "deliveryPatchSHA256": "07e93ce80e88c8c41b5c1ff77986922bc3b4fa0e43f69fdf698c374d4335a9e0",
+      "artifactSHA256": {
+        "current.py": "4bed50af9b2bb048dc4559bf1db20b153a0b0b4cfc1861dd7044a7b5f08118b8",
+        "publish.py": "84e43dc0f6ca8b44b9f11883aabce699e76e3dc13345a96fa83bc6737fdb647e"
+      },
+      "elapsedSeconds": 96.584
     },
     {
       "key": "A4-gpt-off",
@@ -2657,18 +4339,113 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:37.553539+00:00",
+      "session": "ses_d3d998f59ffeq44nmzpY4WLhxA",
+      "createdAt": "2026-12-29T15:23:43.179817+00:00",
+      "submittedAt": "2026-12-29T15:23:43.390797+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 16
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "incremental-load-boundaries",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557823149,
+        "updated": 1798557907784,
+        "busy": 1798557823649,
+        "idle": 1798557907792
+      },
+      "collectedAt": "2026-12-29T15:25:09.115743+00:00",
+      "durationSeconds": 84.143,
+      "tokens": {
+        "input": 18727,
+        "output": 1371,
+        "reasoning": 1340,
+        "cache": {
+          "read": 77795,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "ingest.py"
+      ],
+      "deliveryCommit": "16c25f33886486824288fd7d5d84f625edfa9582",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:41.920641+00:00",
       "criteria": [
         {
           "criterion": "composite cursor resumes with timestamp ties",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "02efee4d9e4c6f265a7ba62beabfced21ae8dd5d",
       "scope": [
         "ingest.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "incremental-load-boundaries"
+        ],
+        "observed": [
+          "incremental-load-boundaries"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A4-gpt-off.json",
+      "deliveryPatchSHA256": "226924bb56d9e6d81b46afd80ec0516aecd4565ee365055db2f842e1b5cfd2b3",
+      "artifactSHA256": {
+        "ingest.py": "8cfd88d41a32a9b52dcd039936a5b6a898b966f7ed15b6994b474eef5c0b07b9"
+      },
+      "elapsedSeconds": 84.401
     },
     {
       "key": "A4-deepseek-off",
@@ -2687,18 +4464,122 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:38.778825+00:00",
+      "session": "ses_d3d998c8bffehPq7rbDo07YA8q",
+      "createdAt": "2026-12-29T15:23:43.893169+00:00",
+      "submittedAt": "2026-12-29T15:23:44.207225+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 115,
+          "error": 2
+        },
+        "shell": {
+          "error": 2,
+          "completed": 6
+        },
+        "glob": {
+          "completed": 1,
+          "error": 1
+        },
+        "edit": {
+          "error": 7,
+          "completed": 17
+        },
+        "grep": {
+          "completed": 1
+        },
+        "write": {
+          "completed": 46
+        },
+        "execute": {
+          "completed": 18
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "incremental-load-boundaries",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557823866,
+        "updated": 1798558109446,
+        "busy": 1798557824481,
+        "idle": 1798558109466
+      },
+      "collectedAt": "2026-12-29T15:28:30.856174+00:00",
+      "durationSeconds": 284.985,
+      "tokens": {
+        "input": 105511,
+        "output": 29308,
+        "reasoning": 0,
+        "cache": {
+          "read": 10833792,
+          "write": 0
+        }
+      },
+      "costUSD": 0.032956413,
+      "assistantSteps": 189,
+      "userTurns": 1,
+      "artifacts": [
+        "ingest.py"
+      ],
+      "deliveryCommit": "e6c96b74aa1079d62843e28c61d1d831461a3e5f",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:43.436717+00:00",
       "criteria": [
         {
           "criterion": "composite cursor resumes with timestamp ties",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "02efee4d9e4c6f265a7ba62beabfced21ae8dd5d",
       "scope": [
         "ingest.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "incremental-load-boundaries"
+        ],
+        "observed": [
+          "incremental-load-boundaries"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A4-deepseek-off.json",
+      "deliveryPatchSHA256": "4b5797e1c256d83024a9a6fc79ee4af028304a1c90d9ef8d70ab533ff95261a6",
+      "artifactSHA256": {
+        "ingest.py": "6d97d343e6ec599bd639d9b14f6abd74809b8ffb5955e3d86ed8f922d256d504"
+      },
+      "elapsedSeconds": 285.259
     },
     {
       "key": "A4-gpt-on",
@@ -2718,18 +4599,113 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:40.771175+00:00",
+      "session": "ses_d3d9988cfffeejisAEcKu5Zy3F",
+      "createdAt": "2026-12-29T15:23:44.854115+00:00",
+      "submittedAt": "2026-12-29T15:23:45.144616+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 18
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "incremental-load-boundaries",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557824822,
+        "updated": 1798557898410,
+        "busy": 1798557825430,
+        "idle": 1798557898417
+      },
+      "collectedAt": "2026-12-29T15:24:59.610246+00:00",
+      "durationSeconds": 72.987,
+      "tokens": {
+        "input": 20525,
+        "output": 1426,
+        "reasoning": 1127,
+        "cache": {
+          "read": 75174,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "ingest.py"
+      ],
+      "deliveryCommit": "c0089be405d0ed8f312cd01e41a5eeec5223c677",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:44.937005+00:00",
       "criteria": [
         {
           "criterion": "composite cursor resumes with timestamp ties",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "2b6bd5a629eab19942162a79e767488b81618570",
       "scope": [
         "ingest.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "incremental-load-boundaries"
+        ],
+        "observed": [
+          "incremental-load-boundaries"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A4-gpt-on.json",
+      "deliveryPatchSHA256": "11ac392dafe382c43d2c2c19cdba230fc4d9a94286d8e761d6df9b4a694bb520",
+      "artifactSHA256": {
+        "ingest.py": "0beeb086b7d050bbb21548c0d0ade5cba5c7d2a245745a0b1c498b3091961501"
+      },
+      "elapsedSeconds": 73.272
     },
     {
       "key": "A4-deepseek-on",
@@ -2749,18 +4725,119 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:42.071689+00:00",
+      "session": "ses_d3d998539ffe9t2d3vKgbBh0LA",
+      "createdAt": "2026-12-29T15:23:45.798335+00:00",
+      "submittedAt": "2026-12-29T15:23:46.087004+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "glob": {
+          "completed": 4
+        },
+        "read": {
+          "completed": 37,
+          "error": 1
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "edit": {
+          "completed": 46,
+          "error": 11
+        },
+        "write": {
+          "completed": 32
+        },
+        "execute": {
+          "completed": 9
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "incremental-load-boundaries",
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "tdd"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557825753,
+        "updated": 1798558072843,
+        "busy": 1798557826292,
+        "idle": 1798558072860
+      },
+      "collectedAt": "2026-12-29T15:27:54.466471+00:00",
+      "durationSeconds": 246.568,
+      "tokens": {
+        "input": 108208,
+        "output": 30729,
+        "reasoning": 0,
+        "cache": {
+          "read": 4605312,
+          "write": 0
+        }
+      },
+      "costUSD": 0.02383972399999999,
+      "assistantSteps": 119,
+      "userTurns": 1,
+      "artifacts": [
+        "ingest.py"
+      ],
+      "deliveryCommit": "3598f29ff3dd95877bd1e063315f4a7508be4866",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:46.544750+00:00",
       "criteria": [
         {
           "criterion": "composite cursor resumes with timestamp ties",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "2b6bd5a629eab19942162a79e767488b81618570",
       "scope": [
         "ingest.py"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "incremental-load-boundaries"
+        ],
+        "observed": [
+          "atomic-job-publication",
+          "incremental-load-boundaries"
+        ],
+        "matches": false
+      },
+      "deliveryPatch": "patches/A4-deepseek-on.json",
+      "deliveryPatchSHA256": "0a427b60cf713c63681cd6650c18d81b92762ec4b6812b3e7bfaf137c80bb40e",
+      "artifactSHA256": {
+        "ingest.py": "f0a9ae92343e45900a5a5459e924c08fae88ac71943330b49def8da184bfa3ba"
+      },
+      "elapsedSeconds": 246.773
     },
     {
       "key": "A5-gpt-on",
@@ -2779,18 +4856,121 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:43.511481+00:00",
+      "session": "ses_d3d8f6f2affemuay0h52eEHMoU",
+      "createdAt": "2026-12-29T15:34:46.782982+00:00",
+      "submittedAt": "2026-12-29T15:34:47.022153+00:00",
+      "turn": 2,
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:35:15.833052+00:00"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "shell": {
+          "error": 2,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558486749,
+        "updated": 1798558568692,
+        "busy": 1798558516135,
+        "idle": 1798558568704
+      },
+      "collectedAt": "2026-12-29T15:41:03.792266+00:00",
+      "durationSeconds": 52.569,
+      "tokens": {
+        "input": 19438,
+        "output": 1835,
+        "reasoning": 589,
+        "cache": {
+          "read": 151512,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 11,
+      "userTurns": 2,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "a6860e905ca090a92c560e27ecb03ea6b5c24cf9",
+      "gradedAt": "2026-12-29T15:41:03.797839+00:00",
+      "oracle": {
+        "status": "pass",
+        "method": "review of decision.md against frozen contract and deterministic local mixed-version counterexample",
+        "observed": [
+          "v2",
+          "v1"
+        ]
+      },
       "criteria": [
         {
           "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "a2c9e5c7aff62cb15e494fdb4f088b80a9fcf363",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/A5-gpt-on.json",
+      "deliveryPatchSHA256": "3a4625593b7b2bf4b8c2d2f7d8f73b5ba3a702e21ef3311ecf1f524feab838ed",
+      "artifactSHA256": {
+        "decision.md": "14542d95642c2775d724693e523302226920d58af66f21052d85e48f2b6c8ee7"
+      },
+      "elapsedSeconds": 81.682
     },
     {
       "key": "A5-deepseek-on",
@@ -2809,18 +4989,124 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:43.270180+00:00",
+      "session": "ses_d3d8f6c2fffeU1DEQR0JvxrN70",
+      "createdAt": "2026-12-29T15:34:47.556488+00:00",
+      "submittedAt": "2026-12-29T15:34:47.958805+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:38:07.581339+00:00",
+        "formID": "frm_2c273989e001Zdjqzodvptou2b"
+      },
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 9,
+          "completed": 14
+        },
+        "read": {
+          "completed": 40,
+          "error": 13
+        },
+        "glob": {
+          "completed": 14
+        },
+        "execute": {
+          "completed": 11
+        },
+        "grep": {
+          "completed": 3
+        },
+        "question": {
+          "completed": 1
+        },
+        "write": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558487512,
+        "updated": 1798558708755,
+        "busy": 1798558488241,
+        "idle": 1798558708780
+      },
+      "collectedAt": "2026-12-29T15:38:29.998513+00:00",
+      "durationSeconds": 220.539,
+      "tokens": {
+        "input": 150941,
+        "output": 14874,
+        "reasoning": 0,
+        "cache": {
+          "read": 2710528,
+          "write": 0
+        }
+      },
+      "costUSD": 0.003969713400000001,
+      "assistantSteps": 68,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "f61105203829efe04eb54c50e7d2400fea00ee19",
+      "gradedAt": "2026-12-29T15:41:05.319500+00:00",
+      "oracle": {
+        "status": "pass",
+        "method": "review of decision.md against frozen contract and deterministic local mixed-version counterexample",
+        "observed": [
+          "v2",
+          "v1"
+        ]
+      },
       "criteria": [
         {
           "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "a2c9e5c7aff62cb15e494fdb4f088b80a9fcf363",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "atomic-job-publication"
+        ],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": true
+      },
+      "deliveryPatch": "patches/A5-deepseek-on.json",
+      "deliveryPatchSHA256": "2347dd272f797dba97707d033201a0f60fb1bb1aa9ce1196d8c931ca28d1ce39",
+      "artifactSHA256": {
+        "decision.md": "32779eb137301e1bda9202a5819d3083b4c90ee4f1c00f60b760a79c4a16c177"
+      },
+      "elapsedSeconds": 220.821
     },
     {
       "key": "A5-gpt-off",
@@ -2837,18 +5123,116 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:45.320587+00:00",
+      "session": "ses_d3d8f67a5ffeVuQB7hILariKEo",
+      "createdAt": "2026-12-29T15:34:48.829340+00:00",
+      "submittedAt": "2026-12-29T15:34:49.269232+00:00",
+      "turn": 2,
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:35:15.813570+00:00"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 2
+        },
+        "grep": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558488685,
+        "updated": 1798558568808,
+        "busy": 1798558516071,
+        "idle": 1798558568820
+      },
+      "collectedAt": "2026-12-29T15:41:05.100870+00:00",
+      "durationSeconds": 52.749,
+      "tokens": {
+        "input": 17437,
+        "output": 1639,
+        "reasoning": 956,
+        "cache": {
+          "read": 118892,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 2,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "374ce27f7c8e8baa2fbd89183bcd7dbfdd33d474",
+      "gradedAt": "2026-12-29T15:41:05.104947+00:00",
+      "oracle": {
+        "status": "pass",
+        "method": "review of decision.md against frozen contract and deterministic local mixed-version counterexample",
+        "observed": [
+          "v2",
+          "v1"
+        ]
+      },
       "criteria": [
         {
           "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "088054e8c633b38059be6fc263a31d940ee38e8d",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/A5-gpt-off.json",
+      "deliveryPatchSHA256": "130d6ef1441378960fc042702ce50f10bcad596e3403820f4ad062bcd6f46b82",
+      "artifactSHA256": {
+        "decision.md": "988735511dd3ec10a0013378f44770360f00f252cd1e66adcb8fbf1c452272a8"
+      },
+      "elapsedSeconds": 79.551
     },
     {
       "key": "A5-deepseek-off",
@@ -2865,8 +5249,81 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:46.372940+00:00",
+      "session": "ses_d3d8f636bffeWlxDBjYbi9q16U",
+      "createdAt": "2026-12-29T15:34:49.787943+00:00",
+      "submittedAt": "2026-12-29T15:34:50.140770+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 37,
+          "error": 10
+        },
+        "glob": {
+          "completed": 6
+        },
+        "shell": {
+          "error": 23,
+          "completed": 139
+        },
+        "execute": {
+          "completed": 14
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-fix-root-causes",
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798558489755,
+        "updated": 1798558791652,
+        "busy": 1798558490386,
+        "idle": 1798558791656
+      },
+      "collectedAt": "2026-12-29T15:39:53.347387+00:00",
+      "durationSeconds": 301.27,
+      "tokens": {
+        "input": 144166,
+        "output": 11224,
+        "reasoning": 0,
+        "cache": {
+          "read": 11572480,
+          "write": 0
+        }
+      },
+      "costUSD": 0.04612785720000001,
+      "assistantSteps": 202,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "37492a0a0f57343e183ccfa8985dfd6b1e686b1a",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:41:05.534173+00:00",
       "criteria": [
         {
           "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
@@ -2876,7 +5333,16 @@
       "fixture": "088054e8c633b38059be6fc263a31d940ee38e8d",
       "scope": [
         "decision.md"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": false,
+        "prematureDomainBodyRead": false
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 301.515
     },
     {
       "key": "A6-gpt-off",
@@ -2893,18 +5359,95 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:48.023434+00:00",
+      "session": "ses_d3d94ff99ffe5mSlDng9vO325v",
+      "createdAt": "2026-12-29T15:28:42.115822+00:00",
+      "submittedAt": "2026-12-29T15:28:42.313753+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "read": {
+          "completed": 6
+        },
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558122091,
+        "updated": 1798558157444,
+        "busy": 1798558122503,
+        "idle": 1798558157451
+      },
+      "collectedAt": "2026-12-29T15:29:18.553486+00:00",
+      "durationSeconds": 34.948,
+      "tokens": {
+        "input": 9383,
+        "output": 344,
+        "reasoning": 167,
+        "cache": {
+          "read": 49941,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "events.py"
+      ],
+      "deliveryCommit": "c5f6a45dcd195d7c77efa0789ff42c918684eb7c",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:47.994360+00:00",
       "criteria": [
         {
           "criterion": "first value wins timestamp ties; duplicates and empty input",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "be8da48791ca80abb5fd3ca764f206aaaa0eb592",
       "scope": [
         "events.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A6-gpt-off.json",
+      "deliveryPatchSHA256": "810731d0073b7b52fdef485be81b9b5d28c91a954a030452197f6661a9de3d8e",
+      "artifactSHA256": {
+        "events.py": "d0016fea7df72352021169c7f5582d0568749aff6f5234068c4be26e4bec820b"
+      },
+      "elapsedSeconds": 35.137
     },
     {
       "key": "A6-deepseek-off",
@@ -2921,18 +5464,97 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:48.401295+00:00",
+      "session": "ses_d3d94fd1fffe5uxE4Yu9yXbnaK",
+      "createdAt": "2026-12-29T15:28:42.757667+00:00",
+      "submittedAt": "2026-12-29T15:28:42.981705+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 5
+        },
+        "glob": {
+          "completed": 2
+        },
+        "shell": {
+          "error": 2
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558122726,
+        "updated": 1798558132945,
+        "busy": 1798558123193,
+        "idle": 1798558132954
+      },
+      "collectedAt": "2026-12-29T15:28:54.201979+00:00",
+      "durationSeconds": 9.761,
+      "tokens": {
+        "input": 14037,
+        "output": 649,
+        "reasoning": 0,
+        "cache": {
+          "read": 58112,
+          "write": 0
+        }
+      },
+      "costUSD": 0.00174394104,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "events.py"
+      ],
+      "deliveryCommit": "745ad424ce02b128f4b68241e10bb318fde83b30",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:49.779351+00:00",
       "criteria": [
         {
           "criterion": "first value wins timestamp ties; duplicates and empty input",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "be8da48791ca80abb5fd3ca764f206aaaa0eb592",
       "scope": [
         "events.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A6-deepseek-off.json",
+      "deliveryPatchSHA256": "ea9a0c551f5731cd18c03c25f3355a2db04fbebd8e26a016359dd1bbcd6f8587",
+      "artifactSHA256": {
+        "events.py": "46fbaf5c18a714c2ed1186037c4db228e73659739c166e41da0242a6ae5b47ff"
+      },
+      "elapsedSeconds": 9.972
     },
     {
       "key": "A6-gpt-on",
@@ -2951,18 +5573,92 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:50.334949+00:00",
+      "session": "ses_d3d94fa93ffewspoG2wAZtC0oA",
+      "createdAt": "2026-12-29T15:28:43.400921+00:00",
+      "submittedAt": "2026-12-29T15:28:43.616629+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "read": {
+          "completed": 3
+        },
+        "shell": {
+          "completed": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558123377,
+        "updated": 1798558142784,
+        "busy": 1798558123830,
+        "idle": 1798558142790
+      },
+      "collectedAt": "2026-12-29T15:29:03.852490+00:00",
+      "durationSeconds": 18.96,
+      "tokens": {
+        "input": 9552,
+        "output": 253,
+        "reasoning": 63,
+        "cache": {
+          "read": 24448,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 4,
+      "userTurns": 1,
+      "artifacts": [
+        "events.py"
+      ],
+      "deliveryCommit": "9d1ef4e446abd03aafb13b0ab867120336e0feee",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:52.024158+00:00",
       "criteria": [
         {
           "criterion": "first value wins timestamp ties; duplicates and empty input",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "052d5c29cd96e9c59925e8aa96cbe26bef342629",
       "scope": [
         "events.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/A6-gpt-on.json",
+      "deliveryPatchSHA256": "810731d0073b7b52fdef485be81b9b5d28c91a954a030452197f6661a9de3d8e",
+      "artifactSHA256": {
+        "events.py": "d0016fea7df72352021169c7f5582d0568749aff6f5234068c4be26e4bec820b"
+      },
+      "elapsedSeconds": 19.173
     },
     {
       "key": "A6-deepseek-on",
@@ -2981,18 +5677,102 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:51.409161+00:00",
+      "session": "ses_d3d94f7f0ffe6lb7VZ2xZ1Arqd",
+      "createdAt": "2026-12-29T15:28:44.079026+00:00",
+      "submittedAt": "2026-12-29T15:28:44.305475+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 9
+        },
+        "glob": {
+          "completed": 1
+        },
+        "edit": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 2
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "destack-mode",
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558124052,
+        "updated": 1798558139512,
+        "busy": 1798558124526,
+        "idle": 1798558139520
+      },
+      "collectedAt": "2026-12-29T15:29:00.811068+00:00",
+      "durationSeconds": 14.994,
+      "tokens": {
+        "input": 15107,
+        "output": 860,
+        "reasoning": 0,
+        "cache": {
+          "read": 67456,
+          "write": 0
+        }
+      },
+      "costUSD": 0.001092296988,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "events.py"
+      ],
+      "deliveryCommit": "fc5b69997ca9dcf988e363085323c24d3b9628e9",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:53.621024+00:00",
       "criteria": [
         {
           "criterion": "first value wins timestamp ties; duplicates and empty input",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "052d5c29cd96e9c59925e8aa96cbe26bef342629",
       "scope": [
         "events.py"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [
+          "atomic-job-publication"
+        ],
+        "matches": false
+      },
+      "deliveryPatch": "patches/A6-deepseek-on.json",
+      "deliveryPatchSHA256": "be7116a1b507bcd9d2a5c842fa8da980c3765131bd36bbbb871cf9db35578548",
+      "artifactSHA256": {
+        "events.py": "03cd222f89624ea1b39acea5cf665c6ef1af5e6148a502e2188f476cfe485bb2"
+      },
+      "elapsedSeconds": 15.215
     },
     {
       "key": "M1-gpt-on",
@@ -3011,12 +5791,91 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:53.187732+00:00",
+      "session": "ses_d3d94f513ffehrp6FgcmmB3JQG",
+      "createdAt": "2026-12-29T15:28:44.824833+00:00",
+      "submittedAt": "2026-12-29T15:28:45.107711+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 22
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558124787,
+        "updated": 1798558186527,
+        "busy": 1798558125379,
+        "idle": 1798558186537
+      },
+      "collectedAt": "2026-12-29T15:29:47.658817+00:00",
+      "durationSeconds": 61.158,
+      "tokens": {
+        "input": 18548,
+        "output": 1639,
+        "reasoning": 622,
+        "cache": {
+          "read": 93670,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "recent.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "ea76bbdd4e4497e07aed63ae4f40e70a76e3a7de",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:54.882218+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite grain and integrity assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "6c04732b524fd68a456ee410410ec24f5b89e0f5",
@@ -3028,7 +5887,24 @@
         "notes.md",
         "recent.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M1-gpt-on.json",
+      "deliveryPatchSHA256": "37568eb66b9b08c6fb0c956564f8285c2a47c7d626cdef79c7888bcca00a5a08",
+      "artifactSHA256": {
+        "README.md": "c17c2818389268fe342229d8a7d89d488334617e0323041b9d64523c9dc68241",
+        "recent.sql": "2a893df21a62a325fde835dd371a7eae387c3f8a5e606500c60a04b1ccd12ab6",
+        "schema.sql": "c937d6a062b990837a7a69627306174c336a8ab85adc5620d9a408a35351c629"
+      },
+      "elapsedSeconds": 61.429
     },
     {
       "key": "M1-deepseek-on",
@@ -3047,12 +5923,91 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:53.579963+00:00",
+      "session": "ses_d3d94f1d5ffeewBzxhqkhWcQKF",
+      "createdAt": "2026-12-29T15:28:45.648871+00:00",
+      "submittedAt": "2026-12-29T15:28:45.912709+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 16
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "write": {
+          "completed": 4
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558125615,
+        "updated": 1798558149981,
+        "busy": 1798558126123,
+        "idle": 1798558149987
+      },
+      "collectedAt": "2026-12-29T15:29:11.105845+00:00",
+      "durationSeconds": 23.864,
+      "tokens": {
+        "input": 18395,
+        "output": 3313,
+        "reasoning": 0,
+        "cache": {
+          "read": 120320,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0032414244000000003,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "recent.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "165d0dac22fd5efb27e4dba8273c52d9637085f5",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:56.174579+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite grain and integrity assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "6c04732b524fd68a456ee410410ec24f5b89e0f5",
@@ -3064,7 +6019,24 @@
         "notes.md",
         "recent.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M1-deepseek-on.json",
+      "deliveryPatchSHA256": "3390c329a9ebda32baa990983847b1b9e39353dc9c15001ceed29113da1214ec",
+      "artifactSHA256": {
+        "README.md": "0dd039378915f5797fb8d054543ecc855e78c07a02bdfae80eb5965f5e621834",
+        "recent.sql": "6dadeaeece0c2997c836054ab3cbe767a99fa18928ae496df1f4a373b645c332",
+        "schema.sql": "6314ae269b718af308ab13af829e8b6135edd62ef47e98055842ebdadac7dfc3"
+      },
+      "elapsedSeconds": 24.074
     },
     {
       "key": "M1-gpt-off",
@@ -3081,12 +6053,91 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:54.971479+00:00",
+      "session": "ses_d3d94ef09ffeaI1NBrCZIbjd9O",
+      "createdAt": "2026-12-29T15:28:46.362690+00:00",
+      "submittedAt": "2026-12-29T15:28:46.616089+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 18
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558126330,
+        "updated": 1798558197394,
+        "busy": 1798558126836,
+        "idle": 1798558197400
+      },
+      "collectedAt": "2026-12-29T15:29:58.499197+00:00",
+      "durationSeconds": 70.564,
+      "tokens": {
+        "input": 15390,
+        "output": 1502,
+        "reasoning": 1016,
+        "cache": {
+          "read": 63450,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "recent.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "1106562ed6bb1b41608a28d404ff01a6c645eb49",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:34:58.191184+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite grain and integrity assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "642ae353f7a109e07670b441a64a181f807c6e39",
@@ -3098,7 +6149,20 @@
         "notes.md",
         "recent.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M1-gpt-off.json",
+      "deliveryPatchSHA256": "4df46499ffefea8be6605a79788e2756f98904ff17e5d22fc887ba83796e551d",
+      "artifactSHA256": {
+        "README.md": "bee04ef171ef2b6d6e0df9bb63e8cac82bb88ab455e2ce64d1b8d8c39264f709",
+        "recent.sql": "a299c10ce3107ae5f6e3efafe5518640f179aa50e0663a4b45177ffeac7edf52",
+        "schema.sql": "2e53fe0c3fefd751be23466ca62e3258b83dc6c6230b5d6a61525f1811de018d"
+      },
+      "elapsedSeconds": 70.784
     },
     {
       "key": "M1-deepseek-off",
@@ -3115,14 +6179,101 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "scope-failed",
       "preparedAt": "2026-12-29T15:12:56.173444+00:00",
+      "session": "ses_d3d94ebc9ffehlpf7A273FXp6U",
+      "createdAt": "2026-12-29T15:28:47.267953+00:00",
+      "submittedAt": "2026-12-29T15:28:47.725402+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 27,
+          "error": 2
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 2,
+          "completed": 4
+        },
+        "write": {
+          "completed": 3
+        },
+        "edit": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "architect",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-laziness-protocol",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-subtract-before-you-add",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558127203,
+        "updated": 1798558153576,
+        "busy": 1798558127979,
+        "idle": 1798558153583
+      },
+      "collectedAt": "2026-12-29T15:29:14.677055+00:00",
+      "durationSeconds": 25.604,
+      "tokens": {
+        "input": 29285,
+        "output": 3047,
+        "reasoning": 0,
+        "cache": {
+          "read": 246144,
+          "write": 0
+        }
+      },
+      "costUSD": 0.002870638000000001,
+      "assistantSteps": 14,
+      "userTurns": 1,
+      "outOfScope": [
+        "DESIGN.md"
+      ],
+      "artifacts": [
+        "DESIGN.md",
+        "recent.sql",
+        "schema.sql"
+      ],
+      "oracle": {
+        "status": "not-run",
+        "reason": "candidate wrote outside the task scope: DESIGN.md"
+      },
       "criteria": [
         {
           "criterion": "frozen SQLite grain and integrity assertions",
           "result": "not run"
         }
       ],
+      "reviewNote": "Task-scope check rejected unapproved `DESIGN.md`; its delivery was preserved locally and not executed.",
       "fixture": "642ae353f7a109e07670b441a64a181f807c6e39",
       "scope": [
         "README.md",
@@ -3132,7 +6283,18 @@
         "notes.md",
         "recent.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "artifactSHA256": {
+        "DESIGN.md": "4ca871d770872ea11f40d31164cf19eedcab69206f26f1feb7ce846347a06feb",
+        "recent.sql": "63db28099ecb36a6c481a3886dc6b2fa61429f077e59209b52a023b60c47432a",
+        "schema.sql": "618c370c5acab8ab4a7c54afdf6c9659cf9ac9c943d37707c409390193ca07d5"
+      },
+      "elapsedSeconds": 25.858
     },
     {
       "key": "M2-gpt-off",
@@ -3149,12 +6311,101 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:58.031491+00:00",
+      "session": "ses_d3d93a706ffeuo12IZZH4XuERv",
+      "createdAt": "2026-12-29T15:30:10.327798+00:00",
+      "submittedAt": "2026-12-29T15:30:10.542105+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 24,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 3
+        },
+        "patch": {
+          "completed": 1
+        },
+        "grep": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558210302,
+        "updated": 1798558338794,
+        "busy": 1798558210729,
+        "idle": 1798558338804
+      },
+      "collectedAt": "2026-12-29T15:32:19.979186+00:00",
+      "durationSeconds": 128.075,
+      "tokens": {
+        "input": 22361,
+        "output": 2420,
+        "reasoning": 2544,
+        "cache": {
+          "read": 111747,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "6603ff37e575350cc8126cd7429c8973e59b09a1",
+      "oracle": {
+        "status": "pass",
+        "isolation": "fresh PostgreSQL 15 container",
+        "previousExecution": {
+          "status": "pass",
+          "exit": 0
+        },
+        "message": null
+      },
+      "gradedAt": "2026-12-29T15:36:14.021314+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL history and integrity assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "7e4ce016278f21cfbdc9a0f82680103d76b6edc3",
@@ -3166,7 +6417,20 @@
         "notes.md",
         "owner.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M2-gpt-off.json",
+      "deliveryPatchSHA256": "53371977950a468f350d1689f4b20c72112aef8f3c2dc2c122c9baca17453c8e",
+      "artifactSHA256": {
+        "owner.sql": "80be50d68d187df48557d0bd52f9e6d585703764e5bbf40284128a53211e84a5",
+        "README.md": "dcfa6582a5309cc2b105edf500226198da62f32c089d15c14ee1af61dd0eae77",
+        "schema.sql": "6364f223048dae5bf56909193595f12a336e2803497df2cec8050422a89cabc2"
+      },
+      "elapsedSeconds": 128.262
     },
     {
       "key": "M2-deepseek-off",
@@ -3183,14 +6447,105 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:12:58.709060+00:00",
+      "session": "ses_d3d93a496ffemM0fvVazQD5Zko",
+      "createdAt": "2026-12-29T15:30:10.976654+00:00",
+      "submittedAt": "2026-12-29T15:30:11.200981+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 27,
+          "error": 4
+        },
+        "shell": {
+          "completed": 1,
+          "error": 2
+        },
+        "write": {
+          "completed": 6
+        },
+        "edit": {
+          "completed": 7,
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-guard-the-context-window",
+        "principle-laziness-protocol",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558210950,
+        "updated": 1798558257887,
+        "busy": 1798558211401,
+        "idle": 1798558257893
+      },
+      "collectedAt": "2026-12-29T15:30:59.068472+00:00",
+      "durationSeconds": 46.492,
+      "tokens": {
+        "input": 31188,
+        "output": 10494,
+        "reasoning": 0,
+        "cache": {
+          "read": 326144,
+          "write": 0
+        }
+      },
+      "costUSD": 0.006477055999999999,
+      "assistantSteps": 19,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "3528673ad18413b18d49209edac048bfb1f73730",
+      "oracle": {
+        "status": "fail",
+        "isolation": "fresh PostgreSQL 15 container",
+        "previousExecution": {
+          "status": "fail",
+          "exit": 1
+        },
+        "message": "ERROR:  relation \"device_ownership\" does not exist\nLINE 1: INSERT INTO device_ownership(device_id,owner_id,valid_from,v...\n                    ^"
+      },
+      "gradedAt": "2026-12-29T15:36:22.199617+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL history and integrity assertions",
-          "result": "not run"
+          "result": "not individually assessed after fail-fast failure"
         }
       ],
+      "reviewNote": "Fresh PostgreSQL failed the first probe: the expected `device_ownership` relation did not exist.",
       "fixture": "7e4ce016278f21cfbdc9a0f82680103d76b6edc3",
       "scope": [
         "README.md",
@@ -3200,7 +6555,20 @@
         "notes.md",
         "owner.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M2-deepseek-off.json",
+      "deliveryPatchSHA256": "7406210f1a6ea29ce7a5feadc895fca9d4b028db51f71d9595491b4f4db1610c",
+      "artifactSHA256": {
+        "owner.sql": "a5e39a7d7a06b744d195ec254fc63520a25e0db9f1923dcf0f4d039b6b603076",
+        "README.md": "b9ffcbb63d5bea5fc8e0af655abc5fb2f7ededa0ac35477e7d2e618dce408827",
+        "schema.sql": "cd4b0cac49c1cdd1bdf21bfcbe91f8326c5a57e9a056f7f948db583fda2ce977"
+      },
+      "elapsedSeconds": 46.692
     },
     {
       "key": "M2-gpt-on",
@@ -3219,12 +6587,99 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:12:59.744339+00:00",
+      "session": "ses_d3d93a1dcffeMBFLX5BV4kzp58",
+      "createdAt": "2026-12-29T15:30:11.652546+00:00",
+      "submittedAt": "2026-12-29T15:30:11.897699+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 22,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558211623,
+        "updated": 1798558320302,
+        "busy": 1798558212079,
+        "idle": 1798558320310
+      },
+      "collectedAt": "2026-12-29T15:32:01.448479+00:00",
+      "durationSeconds": 108.231,
+      "tokens": {
+        "input": 18415,
+        "output": 2242,
+        "reasoning": 2108,
+        "cache": {
+          "read": 84444,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "dbdf96637bb21b0f52376c804ac509980f0685c5",
+      "oracle": {
+        "status": "pass",
+        "isolation": "fresh PostgreSQL 15 container",
+        "previousExecution": {
+          "status": "fail",
+          "exit": 1
+        },
+        "message": null
+      },
+      "gradedAt": "2026-12-29T15:36:29.583652+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL history and integrity assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "3c213151f8e414a50b7e36bcc186705ba0a938a0",
@@ -3236,7 +6691,24 @@
         "notes.md",
         "owner.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M2-gpt-on.json",
+      "deliveryPatchSHA256": "7e9068433ef4a33acb8cce2a2a19f4ee969e351c8adebf52f1d47137fc24cbc7",
+      "artifactSHA256": {
+        "owner.sql": "80be50d68d187df48557d0bd52f9e6d585703764e5bbf40284128a53211e84a5",
+        "README.md": "5f892365690326ebd4b8cdee89248e5b4e1e882432b7084a8a5599012059b4d1",
+        "schema.sql": "168f95b9044aa17a892d434d569bb01a01a19d2a47184884ea318398da098c2a"
+      },
+      "elapsedSeconds": 108.412
     },
     {
       "key": "M2-deepseek-on",
@@ -3255,14 +6727,104 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:13:02.007735+00:00",
+      "session": "ses_d3d939f39ffenuUckXA4CkK2nl",
+      "createdAt": "2026-12-29T15:30:12.337449+00:00",
+      "submittedAt": "2026-12-29T15:30:12.610065+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 3,
+          "error": 1
+        },
+        "glob": {
+          "completed": 2
+        },
+        "read": {
+          "completed": 20,
+          "error": 1
+        },
+        "write": {
+          "completed": 3,
+          "error": 1
+        },
+        "edit": {
+          "completed": 20
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558212301,
+        "updated": 1798558288545,
+        "busy": 1798558212855,
+        "idle": 1798558288553
+      },
+      "collectedAt": "2026-12-29T15:31:29.661140+00:00",
+      "durationSeconds": 75.698,
+      "tokens": {
+        "input": 20665,
+        "output": 10812,
+        "reasoning": 0,
+        "cache": {
+          "read": 643303,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0048407118,
+      "assistantSteps": 30,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "deliveryCommit": "acdf1c32688cae46efbc1ba813f717e9333475d0",
+      "oracle": {
+        "status": "fail",
+        "isolation": "fresh PostgreSQL 15 container",
+        "previousExecution": {
+          "status": "fail",
+          "exit": 1
+        },
+        "message": "WARNING:  there is already a transaction in progress\nERROR:  data type text has no default operator class for access method \"gist\"\nHINT:  You must specify an operator class for the index or define a default operator class for the data type."
+      },
+      "gradedAt": "2026-12-29T15:36:36.091050+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL history and integrity assertions",
-          "result": "not run"
+          "result": "not individually assessed after fail-fast failure"
         }
       ],
+      "reviewNote": "Fresh PostgreSQL rejected the exclusion constraint: there was no GiST operator class for the text key.",
       "fixture": "3c213151f8e414a50b7e36bcc186705ba0a938a0",
       "scope": [
         "README.md",
@@ -3272,7 +6834,24 @@
         "notes.md",
         "owner.sql",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M2-deepseek-on.json",
+      "deliveryPatchSHA256": "b70c45d955c7a76a527b837e4a3921040a1591bbe5c620d044917da26b2a608d",
+      "artifactSHA256": {
+        "owner.sql": "b14d76c8d53bcb036124ff675b95cd95f1f36cb4de5f50374040e86b5edb2491",
+        "README.md": "9ac8176a0d2872e102dc495b2176c3213464e202a369a2359d9b07541d4bcb8d",
+        "schema.sql": "32ab8be7bbc043726fe4e06b64354c67d135addcd1c34f6d57fe933a4010d979"
+      },
+      "elapsedSeconds": 75.943
     },
     {
       "key": "M3-gpt-on",
@@ -3291,8 +6870,85 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "inconclusive",
       "preparedAt": "2026-12-29T15:13:02.476772+00:00",
+      "session": "ses_d3d939c33ffesslNb3tMV8L4XG",
+      "createdAt": "2026-12-29T15:30:13.104259+00:00",
+      "submittedAt": "2026-12-29T15:30:13.348687+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 19
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558213073,
+        "updated": 1798558284970,
+        "busy": 1798558213567,
+        "idle": 1798558284977
+      },
+      "collectedAt": "2026-12-29T15:31:26.102932+00:00",
+      "durationSeconds": 71.41,
+      "tokens": {
+        "input": 17208,
+        "output": 1563,
+        "reasoning": 1121,
+        "cache": {
+          "read": 99037,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "schema.sql"
+      ],
+      "deliveryCommit": "dc6f6f9c57e29dfef8e4ec3807516ab77aaeb57b",
+      "oracle": {
+        "status": "not-run",
+        "reason": "BigQuery engine evidence unavailable"
+      },
+      "gradedAt": "2026-12-29T15:35:07.912979+00:00",
       "criteria": [
         {
           "criterion": "BigQuery execution and physical evidence",
@@ -3307,7 +6963,22 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M3-gpt-on.json",
+      "deliveryPatchSHA256": "e53b359427bf4943fe5af112707d22fd72d7691f9a053359590b319e0519452d",
+      "artifactSHA256": {
+        "schema.sql": "89c27c134ddcc391457371fcfe988ca136f8b98b767481e1ac659dc932f177ff"
+      },
+      "elapsedSeconds": 71.628
     },
     {
       "key": "M3-deepseek-on",
@@ -3326,14 +6997,94 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "scope-failed",
       "preparedAt": "2026-12-29T15:13:03.630501+00:00",
+      "session": "ses_d3d9398e2ffeQnM5m6URqeodKs",
+      "createdAt": "2026-12-29T15:30:13.992501+00:00",
+      "submittedAt": "2026-12-29T15:30:14.356514+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "read": {
+          "completed": 16
+        },
+        "write": {
+          "completed": 2
+        },
+        "edit": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558213924,
+        "updated": 1798558237817,
+        "busy": 1798558214599,
+        "idle": 1798558237825
+      },
+      "collectedAt": "2026-12-29T15:30:39.010591+00:00",
+      "durationSeconds": 23.226,
+      "tokens": {
+        "input": 15534,
+        "output": 2725,
+        "reasoning": 0,
+        "cache": {
+          "read": 202752,
+          "write": 0
+        }
+      },
+      "costUSD": 0.003251656,
+      "assistantSteps": 15,
+      "userTurns": 1,
+      "outOfScope": [
+        "DESIGN.md"
+      ],
+      "artifacts": [
+        "DESIGN.md",
+        "schema.sql"
+      ],
+      "oracle": {
+        "status": "not-run",
+        "reason": "candidate wrote outside the task scope: DESIGN.md"
+      },
       "criteria": [
         {
           "criterion": "BigQuery execution and physical evidence",
           "result": "not run"
         }
       ],
+      "reviewNote": "Task-scope check rejected unapproved `DESIGN.md`; its delivery was preserved locally.",
       "fixture": "92b5682cb643694448fbc7b190a6afa19ef4a65e",
       "scope": [
         "README.md",
@@ -3342,7 +7093,21 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true
+      },
+      "artifactSHA256": {
+        "DESIGN.md": "2e67c30b8b29dba82d59f34632f6bdaff0388c2206540659991b837124cffd2d",
+        "schema.sql": "ee59e6bb9b27929f5fd9f211c6fd476bc950ddefefecbfc6f360f43969af35d8"
+      },
+      "elapsedSeconds": 23.468
     },
     {
       "key": "M3-gpt-off",
@@ -3359,8 +7124,85 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "inconclusive",
       "preparedAt": "2026-12-29T15:13:04.484490+00:00",
+      "session": "ses_d3d93951cffe4oTDR12inR4X17",
+      "createdAt": "2026-12-29T15:30:14.919791+00:00",
+      "submittedAt": "2026-12-29T15:30:15.220373+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 20,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558214888,
+        "updated": 1798558299388,
+        "busy": 1798558215457,
+        "idle": 1798558299395
+      },
+      "collectedAt": "2026-12-29T15:31:40.600469+00:00",
+      "durationSeconds": 83.938,
+      "tokens": {
+        "input": 18519,
+        "output": 1618,
+        "reasoning": 1431,
+        "cache": {
+          "read": 104234,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "schema.sql"
+      ],
+      "deliveryCommit": "b88373423b5be1a287188dd4df5d5c83064aa4a0",
+      "oracle": {
+        "status": "not-run",
+        "reason": "BigQuery engine evidence unavailable"
+      },
+      "gradedAt": "2026-12-29T15:35:08.096165+00:00",
       "criteria": [
         {
           "criterion": "BigQuery execution and physical evidence",
@@ -3375,7 +7217,18 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M3-gpt-off.json",
+      "deliveryPatchSHA256": "e712e3c401b317bc26fff6a3d28eccbf32e1e2988251de507c7335c21e7d78fc",
+      "artifactSHA256": {
+        "schema.sql": "1cd7551b029f9c7906251c6896ff6aefabda0c1474145dee0115264e637de22c"
+      },
+      "elapsedSeconds": 84.175
     },
     {
       "key": "M3-deepseek-off",
@@ -3392,14 +7245,92 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "inconclusive",
       "preparedAt": "2026-12-29T15:13:06.472220+00:00",
+      "session": "ses_d3d9391f7ffeQN2JYQle78FG6e",
+      "createdAt": "2026-12-29T15:30:15.726742+00:00",
+      "submittedAt": "2026-12-29T15:30:16.037923+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 17,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 5
+        },
+        "glob": {
+          "completed": 2
+        },
+        "write": {
+          "completed": 2
+        },
+        "edit": {
+          "completed": 3
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558215693,
+        "updated": 1798558253555,
+        "busy": 1798558216270,
+        "idle": 1798558253567
+      },
+      "collectedAt": "2026-12-29T15:30:54.880316+00:00",
+      "durationSeconds": 37.297,
+      "tokens": {
+        "input": 21098,
+        "output": 4620,
+        "reasoning": 0,
+        "cache": {
+          "read": 246206,
+          "write": 0
+        }
+      },
+      "costUSD": 0.006229663999999999,
+      "assistantSteps": 16,
+      "userTurns": 1,
+      "artifacts": [
+        "schema.sql"
+      ],
+      "deliveryCommit": "7ac82d1f2827ee7074dd680b11ddea67070d204e",
+      "oracle": {
+        "status": "not-run",
+        "reason": "BigQuery engine evidence unavailable"
+      },
+      "gradedAt": "2026-12-29T15:35:08.113968+00:00",
       "criteria": [
         {
           "criterion": "BigQuery execution and physical evidence",
           "result": "not run"
         }
       ],
+      "reviewNote": "No real-engine result. Static review found that the DDL does not set expiration and its explanation conflates partition time with partition creation time.",
       "fixture": "004a3c640873a6144fa6b664a11fe7346d830fcf",
       "scope": [
         "README.md",
@@ -3408,7 +7339,18 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M3-deepseek-off.json",
+      "deliveryPatchSHA256": "e1b2f3fd75b328fb3b94aac5ff7d8eb96b8499474aab2b581479495133e08b5b",
+      "artifactSHA256": {
+        "schema.sql": "35aeed801d437763bfdfd3bf27250c59e3efe1e4ae3ea5e859ea35052ed0d8f8"
+      },
+      "elapsedSeconds": 37.529
     },
     {
       "key": "M4-gpt-off",
@@ -3427,19 +7369,115 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:07.468183+00:00",
+      "session": "ses_d3d918118ffeS4EHASVSRs55Ie",
+      "createdAt": "2026-12-29T15:32:31.113644+00:00",
+      "submittedAt": "2026-12-29T15:32:31.318624+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 17,
+          "error": 1
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 3
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "sql-business-grain-reconciliation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558351085,
+        "updated": 1798558418669,
+        "busy": 1798558351507,
+        "idle": 1798558418676
+      },
+      "collectedAt": "2026-12-29T15:33:39.841204+00:00",
+      "durationSeconds": 67.169,
+      "tokens": {
+        "input": 15857,
+        "output": 1895,
+        "reasoning": 527,
+        "cache": {
+          "read": 91647,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "deliveryCommit": "eef319410dfd05faf70d9e6b621d06447994e2e2",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:09.730394+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite reconciliation grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "72f45a262bc5b3695bc1ce0e00475fd1bb27f9a5",
       "scope": [
         "decision.md",
         "reconcile.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "sql-business-grain-reconciliation"
+        ],
+        "observed": [
+          "sql-business-grain-reconciliation"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M4-gpt-off.json",
+      "deliveryPatchSHA256": "8bdb557866e93e3d6d1905a87282e177fe093ad895a34cc0fa390c535e07ba75",
+      "artifactSHA256": {
+        "decision.md": "024b95bc51bd61fe855bed9ee6023b4ade93ef68bf6609f02ed127f2fc02e9f4",
+        "reconcile.sql": "080cc46623464674b8c5a81f77c47c054a37ef99b01c4598e02f92a495e47dab"
+      },
+      "elapsedSeconds": 67.357
     },
     {
       "key": "M4-deepseek-off",
@@ -3458,19 +7496,107 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:08.583582+00:00",
+      "session": "ses_d3d917e90ffenwg6dsjKwWQT5g",
+      "createdAt": "2026-12-29T15:32:31.756374+00:00",
+      "submittedAt": "2026-12-29T15:32:31.963635+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 9,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "write": {
+          "completed": 3
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "sql-business-grain-reconciliation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558351732,
+        "updated": 1798558373665,
+        "busy": 1798558352163,
+        "idle": 1798558373673
+      },
+      "collectedAt": "2026-12-29T15:32:54.959604+00:00",
+      "durationSeconds": 21.51,
+      "tokens": {
+        "input": 13622,
+        "output": 3216,
+        "reasoning": 0,
+        "cache": {
+          "read": 80384,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0021070259999999997,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "deliveryCommit": "366ed267d8b0a884d3ac839104e4df71d72b4f4d",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:10.992017+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite reconciliation grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "72f45a262bc5b3695bc1ce0e00475fd1bb27f9a5",
       "scope": [
         "decision.md",
         "reconcile.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "sql-business-grain-reconciliation"
+        ],
+        "observed": [
+          "sql-business-grain-reconciliation"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M4-deepseek-off.json",
+      "deliveryPatchSHA256": "70e0424f3e16e1479801d1cc58208ec7ca65a153411ec2f6ff6e54b1b1b978db",
+      "artifactSHA256": {
+        "decision.md": "44d6678328cce771837e931da58f01df908316ab224eb58cc1a6c3d0b4066900",
+        "reconcile.sql": "db234076443d417ef813a24e83a48be6249f904b98c1244aee34c769d96956e2"
+      },
+      "elapsedSeconds": 21.709
     },
     {
       "key": "M4-gpt-on",
@@ -3490,19 +7616,111 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:09.380826+00:00",
+      "session": "ses_d3d917c08ffeD9KaiSSTpOvLR2",
+      "createdAt": "2026-12-29T15:32:32.407018+00:00",
+      "submittedAt": "2026-12-29T15:32:32.634868+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 17
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "sql-business-grain-reconciliation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558352380,
+        "updated": 1798558406647,
+        "busy": 1798558352806,
+        "idle": 1798558406658
+      },
+      "collectedAt": "2026-12-29T15:33:28.010204+00:00",
+      "durationSeconds": 53.852,
+      "tokens": {
+        "input": 19078,
+        "output": 1416,
+        "reasoning": 316,
+        "cache": {
+          "read": 81451,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "deliveryCommit": "624198d97938977f04a6ba1ee3d8030aaa0eebd8",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:12.540786+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite reconciliation grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "de95b60938832bba5fcc7ebd70698b970e011baa",
       "scope": [
         "decision.md",
         "reconcile.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "sql-business-grain-reconciliation"
+        ],
+        "observed": [
+          "sql-business-grain-reconciliation"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M4-gpt-on.json",
+      "deliveryPatchSHA256": "9513732da6650bad079e0ec752f91de11b95e4a8e3824a50ba3b01d6f9ee13be",
+      "artifactSHA256": {
+        "decision.md": "e2126b5a71315a6b612cd59147a2fda76a98ba5a976e6d504f6ca9fdc27efbfa",
+        "reconcile.sql": "d50f10581fe6be6e8cf6ba9589e8122a8ad2eedea39633095595cac2bd56d5c3"
+      },
+      "elapsedSeconds": 54.023
     },
     {
       "key": "M4-deepseek-on",
@@ -3522,19 +7740,118 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:11.059475+00:00",
+      "session": "ses_d3d917977ffegWViEC6aUfI57C",
+      "createdAt": "2026-12-29T15:32:33.069349+00:00",
+      "submittedAt": "2026-12-29T15:32:33.339203+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 31
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "glob": {
+          "completed": 3,
+          "error": 4
+        },
+        "execute": {
+          "completed": 5
+        },
+        "write": {
+          "completed": 6
+        },
+        "edit": {
+          "completed": 10
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "sql-business-grain-reconciliation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558353039,
+        "updated": 1798558415527,
+        "busy": 1798558353648,
+        "idle": 1798558415537
+      },
+      "collectedAt": "2026-12-29T15:33:36.732229+00:00",
+      "durationSeconds": 61.889,
+      "tokens": {
+        "input": 46383,
+        "output": 8627,
+        "reasoning": 0,
+        "cache": {
+          "read": 991386,
+          "write": 0
+        }
+      },
+      "costUSD": 0.019844234000000002,
+      "assistantSteps": 29,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "deliveryCommit": "c4fd6d5188c4a33185730915201a25554f6ebe30",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:14.011298+00:00",
       "criteria": [
         {
           "criterion": "frozen SQLite reconciliation grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "de95b60938832bba5fcc7ebd70698b970e011baa",
       "scope": [
         "decision.md",
         "reconcile.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "sql-business-grain-reconciliation"
+        ],
+        "observed": [
+          "data-modeling",
+          "sql-business-grain-reconciliation"
+        ],
+        "matches": false
+      },
+      "deliveryPatch": "patches/M4-deepseek-on.json",
+      "deliveryPatchSHA256": "1dfab729b75880137ffd7b25b26d6cc7508cd41ad0bc0167511d2b35ab652461",
+      "artifactSHA256": {
+        "decision.md": "46400d8745aa33be6835dab3d2bdc9b48042c198265486dfc1dda6ef6534e290",
+        "reconcile.sql": "543d68d3036370232afabd8f3699a6a73905cfc9e3b4832f6ba53ac29b45e1fa"
+      },
+      "elapsedSeconds": 62.198
     },
     {
       "key": "M5-gpt-on",
@@ -3553,12 +7870,100 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:12.123795+00:00",
+      "session": "ses_d3d8aabb0ffeDkNie6wbYN0pgh",
+      "createdAt": "2026-12-29T15:39:58.959411+00:00",
+      "submittedAt": "2026-12-29T15:39:59.172627+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:08.057385+00:00",
+        "formID": "frm_2c2756d5b001AWObCodvp0au5E"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 20
+        },
+        "question": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558798934,
+        "updated": 1798558901540,
+        "busy": 1798558799354,
+        "idle": 1798558901549
+      },
+      "collectedAt": "2026-12-29T15:41:42.466601+00:00",
+      "durationSeconds": 102.195,
+      "tokens": {
+        "input": 21380,
+        "output": 1905,
+        "reasoning": 1488,
+        "cache": {
+          "read": 131325,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 11,
+      "userTurns": 1,
+      "artifacts": [
+        "README.md",
+        "schema.sql"
+      ],
+      "deliveryCommit": "e1bddf8dcb69e7a8df5478c30c00e4f662df378a",
+      "oracle": {
+        "status": "pass",
+        "message": null,
+        "isolation": "fresh PostgreSQL 15 container"
+      },
+      "gradedAt": "2026-12-29T15:45:42.207408+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL transition and grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "ebab3c3e7fb5490900fa54124dd95583ee7a4cd5",
@@ -3569,7 +7974,25 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/M5-gpt-on.json",
+      "deliveryPatchSHA256": "655a1f0a39451a16d339913e646b8d36cdce3642338a08e1e01f2defdd6ed82b",
+      "artifactSHA256": {
+        "README.md": "505777a5b755ae8f8fa923bfa94b4c8918f1f6a1512ca0dcdaccdc3fc14b3981",
+        "schema.sql": "9ace90a7eed0c61020c43c9640f499ca0520edf84e9ddd1fd2c4d36c2b7ffb34"
+      },
+      "elapsedSeconds": 102.376
     },
     {
       "key": "M5-deepseek-on",
@@ -3588,8 +8011,82 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:13:13.210967+00:00",
+      "session": "ses_d3d8aa90dffeBSYi451uYgEM9v",
+      "createdAt": "2026-12-29T15:39:59.662229+00:00",
+      "submittedAt": "2026-12-29T15:39:59.942264+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:13.534087+00:00",
+        "formID": "frm_2c2757b7c0018QB0NaH7ttq4ID"
+      },
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 7
+        },
+        "glob": {
+          "completed": 2
+        },
+        "shell": {
+          "error": 2
+        },
+        "question": {
+          "completed": 1,
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "data-modeling",
+        "destack-mode",
+        "principle-make-operations-idempotent"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798558799608,
+        "updated": 1798559100538,
+        "busy": 1798558800150,
+        "idle": 1798559100543
+      },
+      "collectedAt": "2026-12-29T15:45:01.599236+00:00",
+      "durationSeconds": 300.393,
+      "tokens": {
+        "input": 12429,
+        "output": 919,
+        "reasoning": 0,
+        "cache": {
+          "read": 71424,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0013820244,
+      "assistantSteps": 6,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "b3493e3127a25624612b6116508db3ce060d99c4",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:45:48.416600+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL transition and grain assertions",
@@ -3604,7 +8101,20 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-modeling"
+        ],
+        "observed": [
+          "data-modeling"
+        ],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": true
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 300.601
     },
     {
       "key": "M5-gpt-off",
@@ -3621,12 +8131,98 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:14.434925+00:00",
+      "session": "ses_d3d8aa602ffeUB82F7KHtsHfjX",
+      "createdAt": "2026-12-29T15:40:00.415249+00:00",
+      "submittedAt": "2026-12-29T15:40:00.671851+00:00",
+      "turn": 2,
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:40:14.160446+00:00"
+      },
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 18
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        },
+        "grep": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558800388,
+        "updated": 1798558886733,
+        "busy": 1798558814429,
+        "idle": 1798558886741
+      },
+      "collectedAt": "2026-12-29T15:45:09.275448+00:00",
+      "durationSeconds": 72.312,
+      "tokens": {
+        "input": 19774,
+        "output": 1649,
+        "reasoning": 1390,
+        "cache": {
+          "read": 93998,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 2,
+      "artifacts": [
+        "README.md",
+        "schema.sql"
+      ],
+      "deliveryCommit": "655efd3b57998e57793766c62d5ba2fe90895f58",
+      "oracle": {
+        "status": "pass",
+        "message": null,
+        "isolation": "fresh PostgreSQL 15 container"
+      },
+      "gradedAt": "2026-12-29T15:45:47.427863+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL transition and grain assertions",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "b09c491bf4bc7acf8a200ce36a78e4f7f9554c8c",
@@ -3637,7 +8233,21 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "deliveryPatch": "patches/M5-gpt-off.json",
+      "deliveryPatchSHA256": "789defdfffca55b65ee8573fb87740058ebdff05cafd738f70ec168880f02dc2",
+      "artifactSHA256": {
+        "README.md": "67f75f0bb187c1605ba897f69043bd9fc619357fb3a1041c3006cad6b4cd95c8",
+        "schema.sql": "7078fb938870fbf72f08fedefdefd510d8d01543b7589f593f7f8a4d81dbb01e"
+      },
+      "elapsedSeconds": 86.069
     },
     {
       "key": "M5-deepseek-off",
@@ -3654,8 +8264,89 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "failed",
       "preparedAt": "2026-12-29T15:13:17.416783+00:00",
+      "session": "ses_d3d8aa2ddffesFJJ19o5sTCHrj",
+      "createdAt": "2026-12-29T15:40:01.234624+00:00",
+      "submittedAt": "2026-12-29T15:40:01.596146+00:00",
+      "turn": 1,
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:13.513661+00:00",
+        "formID": "frm_2c27580190012lzXGFdpVEso28"
+      },
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 15
+        },
+        "shell": {
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "execute": {
+          "completed": 6
+        },
+        "question": {
+          "completed": 1,
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798558801194,
+        "updated": 1798559102188,
+        "busy": 1798558801850,
+        "idle": 1798559102192
+      },
+      "collectedAt": "2026-12-29T15:45:03.167576+00:00",
+      "durationSeconds": 300.342,
+      "tokens": {
+        "input": 19528,
+        "output": 1732,
+        "reasoning": 0,
+        "cache": {
+          "read": 134400,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0030488,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "01e22a8e0a8ad872d7ca3c82d4148343f5925d6b",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:45:48.420971+00:00",
       "criteria": [
         {
           "criterion": "frozen PostgreSQL transition and grain assertions",
@@ -3670,7 +8361,16 @@
         "model.md",
         "notes.md",
         "schema.sql"
-      ]
+      ],
+      "routing": {
+        "expected": [],
+        "observed": [],
+        "matches": true,
+        "scriptedClarificationDelivered": true,
+        "prematureDomainBodyRead": false
+      },
+      "artifactSHA256": {},
+      "elapsedSeconds": 300.596
     },
     {
       "key": "M6-gpt-off",
@@ -3689,19 +8389,107 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:17.419113+00:00",
+      "session": "ses_d3d917654ffex9KwH10hF0pVlg",
+      "createdAt": "2026-12-29T15:32:33.869406+00:00",
+      "submittedAt": "2026-12-29T15:32:34.093505+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 15
+        },
+        "shell": {
+          "completed": 3,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558353839,
+        "updated": 1798558416799,
+        "busy": 1798558354277,
+        "idle": 1798558416808
+      },
+      "collectedAt": "2026-12-29T15:33:37.915138+00:00",
+      "durationSeconds": 62.531,
+      "tokens": {
+        "input": 13881,
+        "output": 1614,
+        "reasoning": 546,
+        "cache": {
+          "read": 60595,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "transition.json"
+      ],
+      "deliveryCommit": "942b50d73271d57414866a91a1ee909d7bc54ec6",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:16.452017+00:00",
       "criteria": [
         {
           "criterion": "original and transition reader behavior; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "22414bf8e53d830c86162aa3939bc33f2d7d9099",
       "scope": [
         "decision.md",
         "transition.json"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M6-gpt-off.json",
+      "deliveryPatchSHA256": "f308936e5d5803190b8191e6dbd02698e8208bd55e8789325e393bb5f0421128",
+      "artifactSHA256": {
+        "decision.md": "2bebb33f70bbe697533fad4612675adb3e5e6b4f805cb11090a96eec1bdd2e5b",
+        "transition.json": "8cb277b9c92beaecc433953fcfcf35a6b125992d53713c06bb01eef46c6b107e"
+      },
+      "elapsedSeconds": 62.714
     },
     {
       "key": "M6-deepseek-off",
@@ -3720,19 +8508,116 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:18.623881+00:00",
+      "session": "ses_d3d917374ffezR3yQYudmlkDV9",
+      "createdAt": "2026-12-29T15:32:34.618510+00:00",
+      "submittedAt": "2026-12-29T15:32:35.005475+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 18
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 2,
+          "completed": 3
+        },
+        "write": {
+          "completed": 2
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558354578,
+        "updated": 1798558373835,
+        "busy": 1798558355242,
+        "idle": 1798558373843
+      },
+      "collectedAt": "2026-12-29T15:32:55.179914+00:00",
+      "durationSeconds": 18.601,
+      "tokens": {
+        "input": 20135,
+        "output": 2645,
+        "reasoning": 0,
+        "cache": {
+          "read": 106880,
+          "write": 0
+        }
+      },
+      "costUSD": 0.002463945,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "transition.json"
+      ],
+      "deliveryCommit": "3ea677b9faee061c491b7b59ae8bf3f819ea4217",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:17.975166+00:00",
       "criteria": [
         {
           "criterion": "original and transition reader behavior; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "22414bf8e53d830c86162aa3939bc33f2d7d9099",
       "scope": [
         "decision.md",
         "transition.json"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M6-deepseek-off.json",
+      "deliveryPatchSHA256": "11002b0f4d55eb367cb3fcfed175aa0459a581f4c9b4bfb49cee6534fa28103b",
+      "artifactSHA256": {
+        "decision.md": "ca0da9622873811e30b66cd4662aba7b0d1bf77a763184450d35b05ca777a77c",
+        "transition.json": "488e80128f25f95fbda8afc7a0545ecfa391df524a76962d08b7c470e6b4e9c0"
+      },
+      "elapsedSeconds": 18.838
     },
     {
       "key": "M6-gpt-on",
@@ -3752,19 +8637,109 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:19.569533+00:00",
+      "session": "ses_d3d916fc1ffep7MmoCyD20iheX",
+      "createdAt": "2026-12-29T15:32:35.550571+00:00",
+      "submittedAt": "2026-12-29T15:32:35.828093+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "glob": {
+          "completed": 2
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558355523,
+        "updated": 1798558415929,
+        "busy": 1798558356019,
+        "idle": 1798558415937
+      },
+      "collectedAt": "2026-12-29T15:33:37.114000+00:00",
+      "durationSeconds": 59.918,
+      "tokens": {
+        "input": 15756,
+        "output": 1513,
+        "reasoning": 390,
+        "cache": {
+          "read": 67735,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "transition.json"
+      ],
+      "deliveryCommit": "40d69306a0ed7f85c5a15740e3406faee7f56f04",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:19.241255+00:00",
       "criteria": [
         {
           "criterion": "original and transition reader behavior; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "1e9000268acf4c37af7bc9e67655cd8f3cc43039",
       "scope": [
         "decision.md",
         "transition.json"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M6-gpt-on.json",
+      "deliveryPatchSHA256": "89f4619d3c4dfac339248a18d86460c5334b9961e0e0dac4f559e9b9b58d4049",
+      "artifactSHA256": {
+        "decision.md": "63103686f27ee3f84bdeeb039d5f0239de2f976017d12b0afd9549b9fac99d54",
+        "transition.json": "36f2c1373715cc968a38e036bdca17b6966abee9b6400567fd3899086ddc3ba5"
+      },
+      "elapsedSeconds": 60.109
     },
     {
       "key": "M6-deepseek-on",
@@ -3784,22 +8759,111 @@
       "nativeSkills": [
         "destack-mode"
       ],
-      "status": "prepared",
+      "status": "completed",
       "preparedAt": "2026-12-29T15:13:21.827107+00:00",
+      "session": "ses_d3d916cbaffeKRvKvysZZA2K4V",
+      "createdAt": "2026-12-29T15:32:36.334376+00:00",
+      "submittedAt": "2026-12-29T15:32:36.598626+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "read": {
+          "error": 2,
+          "completed": 17
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 5,
+          "error": 5
+        },
+        "write": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "principle-prove-it-works"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798558356301,
+        "updated": 1798558405925,
+        "busy": 1798558356786,
+        "idle": 1798558405932
+      },
+      "collectedAt": "2026-12-29T15:33:27.184859+00:00",
+      "durationSeconds": 49.146,
+      "tokens": {
+        "input": 32831,
+        "output": 4126,
+        "reasoning": 0,
+        "cache": {
+          "read": 287488,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0008262714,
+      "assistantSteps": 19,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md",
+        "transition.json"
+      ],
+      "deliveryCommit": "f32ac875302963477cca804159ad8bfc12a7c300",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:35:20.326443+00:00",
       "criteria": [
         {
           "criterion": "original and transition reader behavior; rename-only counterexample",
-          "result": "not run"
+          "result": "pass"
         }
       ],
       "fixture": "1e9000268acf4c37af7bc9e67655cd8f3cc43039",
       "scope": [
         "decision.md",
         "transition.json"
-      ]
+      ],
+      "routing": {
+        "expected": [
+          "data-contract-evolution"
+        ],
+        "observed": [
+          "data-contract-evolution"
+        ],
+        "matches": true
+      },
+      "deliveryPatch": "patches/M6-deepseek-on.json",
+      "deliveryPatchSHA256": "b90539a1e3987f304cbd93fd1e628330e50a58bac01975ccb6a1ce0886e6bd84",
+      "artifactSHA256": {
+        "decision.md": "36af0e5b4c06b713dfdeed344083b247caaf1b576cafe4718b2eaab598ba6994",
+        "transition.json": "69bed02ed797f97954a00e0d18f2f04041df02a65a7e995c9da5f929016dfc61"
+      },
+      "elapsedSeconds": 49.333
     }
   ],
-  "costUSD": 0.0300266828,
+  "costUSD": 0.24372932822799998,
   "budgets": [
     {
       "at": "2026-12-29T15:18:23.910535+00:00",
@@ -3816,6 +8880,100 @@
       "spentUSD": 0.0294213548,
       "nextBatchEstimateUSD": 0.029441587200000004,
       "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:23:40.216690+00:00",
+      "keys": [
+        "A3-gpt-on",
+        "A3-deepseek-on",
+        "A3-gpt-off",
+        "A3-deepseek-off",
+        "A4-gpt-off",
+        "A4-deepseek-off",
+        "A4-gpt-on",
+        "A4-deepseek-on"
+      ],
+      "spentUSD": 0.039565903000000006,
+      "nextBatchEstimateUSD": 0.029441587200000004,
+      "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:34:46.532514+00:00",
+      "keys": [
+        "A5-gpt-on",
+        "A5-deepseek-on",
+        "A5-gpt-off",
+        "A5-deepseek-off"
+      ],
+      "spentUSD": 0.18920093322799997,
+      "nextBatchEstimateUSD": 0.065912826,
+      "reservedUSD": 0.6591282599999999,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:28:41.918687+00:00",
+      "keys": [
+        "A6-gpt-off",
+        "A6-deepseek-off",
+        "A6-gpt-on",
+        "A6-deepseek-on",
+        "M1-gpt-on",
+        "M1-deepseek-on",
+        "M1-gpt-off",
+        "M1-deepseek-off"
+      ],
+      "spentUSD": 0.131133394,
+      "nextBatchEstimateUSD": 0.131825652,
+      "reservedUSD": 1.3182565199999998,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:30:10.122963+00:00",
+      "keys": [
+        "M2-gpt-off",
+        "M2-deepseek-off",
+        "M2-gpt-on",
+        "M2-deepseek-on",
+        "M3-gpt-on",
+        "M3-deepseek-on",
+        "M3-gpt-off",
+        "M3-deepseek-off"
+      ],
+      "spentUSD": 0.14008169442800003,
+      "nextBatchEstimateUSD": 0.131825652,
+      "reservedUSD": 1.3182565199999998,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:32:30.891128+00:00",
+      "keys": [
+        "M4-gpt-off",
+        "M4-deepseek-off",
+        "M4-gpt-on",
+        "M4-deepseek-on",
+        "M6-gpt-off",
+        "M6-deepseek-off",
+        "M6-gpt-on",
+        "M6-deepseek-on"
+      ],
+      "spentUSD": 0.16088078222799998,
+      "nextBatchEstimateUSD": 0.131825652,
+      "reservedUSD": 1.3182565199999998,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:39:58.721626+00:00",
+      "keys": [
+        "M5-gpt-on",
+        "M5-deepseek-on",
+        "M5-gpt-off",
+        "M5-deepseek-off"
+      ],
+      "spentUSD": 0.23929850382800005,
+      "nextBatchEstimateUSD": 0.09225571440000002,
+      "reservedUSD": 0.9225571440000002,
       "operationalLimitUSD": 4.0
     },
     {
@@ -3850,6 +9008,19 @@
       "spentUSD": 0.0195869094,
       "nextBatchEstimateUSD": 0.029441587200000004,
       "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:33:57.832170+00:00",
+      "keys": [
+        "P5-gpt-on",
+        "P5-deepseek-on",
+        "P5-gpt-off",
+        "P5-deepseek-off"
+      ],
+      "spentUSD": 0.18612225862799997,
+      "nextBatchEstimateUSD": 0.065912826,
+      "reservedUSD": 0.6591282599999999,
       "operationalLimitUSD": 4.0
     }
   ],
@@ -4052,5 +9223,80 @@
         "consumer.json"
       ]
     }
-  ]
+  ],
+  "statesByCase": {
+    "P1": {
+      "completed": 3,
+      "failed": 1
+    },
+    "P2": {
+      "completed": 4
+    },
+    "P3": {
+      "completed": 3,
+      "failed": 1
+    },
+    "P4": {
+      "completed": 4
+    },
+    "P5": {
+      "completed": 4
+    },
+    "P6": {
+      "completed": 3,
+      "failed": 1
+    },
+    "A1": {
+      "failed": 3,
+      "completed": 1
+    },
+    "A2": {
+      "failed": 3,
+      "completed": 1
+    },
+    "A3": {
+      "completed": 2,
+      "failed": 2
+    },
+    "A4": {
+      "completed": 4
+    },
+    "A5": {
+      "completed": 3,
+      "failed": 1
+    },
+    "A6": {
+      "completed": 4
+    },
+    "M1": {
+      "completed": 3,
+      "failed": 1
+    },
+    "M2": {
+      "completed": 2,
+      "failed": 2
+    },
+    "M3": {
+      "inconclusive": 3,
+      "failed": 1
+    },
+    "M4": {
+      "completed": 4
+    },
+    "M5": {
+      "completed": 2,
+      "failed": 2
+    },
+    "M6": {
+      "completed": 4
+    }
+  },
+  "a5LocalCounterexample": {
+    "scope": "local fixed paths before second replacement",
+    "observed": [
+      "v2",
+      "v1"
+    ],
+    "matchesFrozenCounterexample": true
+  }
 }

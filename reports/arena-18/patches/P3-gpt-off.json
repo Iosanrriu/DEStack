@@ -1,0 +1,4 @@
+{
+  "baseline": "6436948604730e31731a9fa1b9715851cf030301",
+  "diff": "diff --git a/stock.py b/stock.py\nnew file mode 100644\nindex 0000000..8353379\n--- /dev/null\n+++ b/stock.py\n@@ -0,0 +1,30 @@\n+import argparse\n+import os\n+\n+import polars as pl\n+\n+from exporter import export\n+\n+\n+def read_active_stock(path: str) -> pl.DataFrame:\n+    return (\n+        pl.scan_parquet(path, glob=False)\n+        .filter(pl.col(\"active\"))\n+        .select(\"sku\", \"units\")\n+        .collect()\n+    )\n+\n+\n+def main() -> None:\n+    parser = argparse.ArgumentParser(description=\"Export active stock to Excel.\")\n+    parser.add_argument(\"input\", help=\"Input Parquet file\")\n+    parser.add_argument(\"output\", help=\"Output Excel workbook\")\n+    args = parser.parse_args()\n+\n+    frame = read_active_stock(args.input)\n+    os.environ[\"STOCK_OUTPUT\"] = args.output\n+    export(frame)\n+\n+\n+if __name__ == \"__main__\":\n+    main()\n"
+}
