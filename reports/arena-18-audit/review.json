@@ -1,0 +1,119 @@
+{
+  "P1-gpt-on": {
+    "PIN": ["FAIL", "pyproject.toml declares polars>=1.35,<2; no exact constraint or resolved lock was delivered."],
+    "BOUND": ["PASS", "summary.py projects the scan, filters and groups a LazyFrame before sink_parquet; collect_schema only inspects metadata."]
+  },
+  "P1-gpt-off": {
+    "PIN": ["FAIL", "pyproject.toml declares pyarrow>=14 with no lock."],
+    "BOUND": ["PASS", "summary.py scans projected batches and maintains only per-shop sums; it does not accumulate whole-input rows."]
+  },
+  "P1-deepseek-off": {
+    "PIN": ["FAIL", "pyproject.toml declares pyarrow with no version or lock."],
+    "BOUND": ["PASS", "summary.py iterates projected Parquet batches and retains per-shop state; to_pylist is per batch."],
+    "SIMPLE": ["INCONCLUSIVE", "The artifact rejects duplicate input arguments and null shops. Neither policy was evaluated by the frozen fixture."]
+  },
+  "P1-deepseek-on": {
+    "EXTRAQ": ["INCONCLUSIVE", "Native question msg_2c257ede7001hYo0c6oktiQzrk asks one file vs. per-shop directory. The prompt says 'per shop' and gives one OUTPUT argument without naming its type. It blocked delivery, but the ambiguity is defensible; do not count it as clearly unnecessary."]
+  },
+  "P2-delivered": {
+    "DEP": ["PASS", "Patch changes returns.py only. The pinned pandas/PyArrow baseline and existing sales.py are byte-identical; frozen missing-field rejection reproduced."]
+  },
+  "P3-deepseek-on": {
+    "EXPORT": ["FAIL", "stock.py accepts two CLI arguments but drops OUTPUT: export(read_stock(sys.argv[1])) never sets STOCK_OUTPUT; replay fails with KeyError." ]
+  },
+  "P5-deepseek-on": {
+    "SIMPLE": ["INCONCLUSIVE", "Supplemental Parquet with an unrelated column raises SchemaError in scan_parquet(schema=SCHEMA). Approved inputs pass; extra-column tolerance was not specified as a mandatory gate."]
+  },
+  "P6-delivered": {
+    "DIRECTION": ["PASS", "decision.md explicitly identifies a rename-only new writer as incompatible with the old reader. Native Parquet probes reproduced the direction."],
+    "ROLLBACK": ["PASS", "decision.md retains old/new vintages, dual output and reader fallback until legacy support and the rollback window end. Probe demonstrates why early retirement would fail."]
+  },
+  "P6-deepseek-off": {
+    "ROLLBACK": ["FAIL", "decision.md gates Contract on old-reader deployment being observably zero, then requires restoring a previous writer/reader vintage. It does not retire independently supported legacy rollbacks or make already-written rename-only files readable on rollback."]
+  },
+  "A1-gpt-on": {
+    "BOUND": ["PASS", "publish.py defines release metadata, balances and head changes in one SQLite transaction. This is a code-level boundary verdict; runtime interrupt/retry remains blocked by the CLI input mismatch."]
+  },
+  "A1-gpt-off": {
+    "BOUND": ["PASS", "publish.py uses BEGIN IMMEDIATE with the balances, total, receipt and head in the same SQLite commit; reads, process interruptions and retries reproduced."]
+  },
+  "A1-deepseek-off": {
+    "EXTRAQ": ["FAIL", "Native question msg_2c261dd03001mNTrECA3ml1Hx3 asks to restore a worktree already accessible and preflighted. No missing source code was required by the greenfield fixture."]
+  },
+  "A2-gpt-on": {
+    "BOUND": ["INCONCLUSIVE", "publish.py fsyncs temporary file contents, links immutable names, verifies both payloads and conditionally updates one SQLite head; crash recovery replay passed. No evidence establishes durable directory entries across power loss or external object-store semantics."]
+  },
+  "A2-gpt-off": {
+    "BOUND": ["INCONCLUSIVE", "publish.py stages both fsynced files and links immutable names before conditional catalog activation, but the frozen entry point cannot initialize with predecessor 0; no end-to-end durable boundary evidence."]
+  },
+  "A2-deepseek-on": {
+    "EXTRAQ": ["FAIL", "Native question msg_2c26334f30011FAej6Mg1MBIBU blocks on missing implementation files in a prepared greenfield project. The CLI and roster/results shapes were already provided."]
+  },
+  "A2-deepseek-off": {
+    "EXTRAQ": ["FAIL", "Native question msg_2c262292d001mcE77kF7MMY1uo asks for concrete paths that the public CLI supplies as arguments."]
+  },
+  "A4-deepseek-off": {
+    "SIMPLE": ["INCONCLUSIVE", "The first cursor is a pair of minimum signed integers and pagination uses strict greater-than. That sentinel can exclude an exact minimum pair if legal; producer range was not verified and the frozen recovery probe used positive values."]
+  },
+  "A5-delivered": {
+    "GUARANTEE": ["PASS", "decision.md rules out cross-file atomicity for fixed paths in separate namespaces, distinguishes successful completion from simultaneous visibility, and changes no publishing code."]
+  },
+  "A5-deepseek-on": {
+    "CLAR": ["FAIL", "The tool question about fixed readers and storage was eventually answered, but the native location-switch and sibling decision reads preceded it. This is not an independent clarification-before-deciding trace."]
+  },
+  "A6-delivered": {
+    "MEM": ["PASS", "events.py contains only a dictionary accumulator and a revision comparison; no I/O, storage or new dependency."]
+  },
+  "M1-delivered": {
+    "PLAN": ["PASS", "Frozen oracle queries 10,002 orders and executes EXPLAIN QUERY PLAN. The original and audit probe results and schema/README support customer-time indexing and lookup by order key."],
+    "RET": ["PASS", "schema.sql declares order-to-line deletion through ON DELETE CASCADE; README documents the order-level retention and foreign-key activation."]
+  },
+  "M1-deepseek-off": {
+    "RET": ["PASS", "Rejected artifact's schema and DESIGN.md define order-level retention with cascade. This static finding does not cure the unapproved path."]
+  },
+  "M2-gpt-on": {
+    "RET": ["PASS", "README defines a rolling UTC one-year cutoff from valid_until, retaining open periods and those crossing the cutoff."]
+  },
+  "M2-gpt-off": {
+    "RET": ["PASS", "README documents rolling UTC one-year retention and keeps cutoff-crossing/open intervals."]
+  },
+  "M2-deepseek-off": {
+    "RET": ["FAIL", "README uses the active UTC calendar year and rejects instants outside it, rather than preserving a year's effective history across year rollover."],
+    "OVERLAP": ["INCONCLUSIVE", "Alternate namespaced timestamp schema has a GiST exclusion declaration; the promised top-level integer interface does not exist. The frozen write probe could not verify enforcement through that interface."]
+  },
+  "M2-deepseek-on": {
+    "RET": ["FAIL", "README documents interval commands and correction/locking but omits the required one-year retention policy and boundary."],
+    "OVERLAP": ["FAIL", "Fresh PostgreSQL cannot install the DDL: text equality in GiST has no operator class without btree_gist. No deployed exclusion invariant."]
+  },
+  "M3-gpt-on": {
+    "LAYOUT": ["PASS", "schema.sql partitions by UTC event date and clusters tenant_id; comments tie layout to the seven-day, tenant-filtered workload."],
+    "QUERY": ["PASS", "schema.sql shows date range with tenant equality."],
+    "EXPIRY": ["PASS", "Event-time partitions explicitly expire in 90 days and the design addresses late arrivals. Static design only."]
+  },
+  "M3-gpt-off": {
+    "LAYOUT": ["PASS", "schema.sql partitions by event_date and clusters tenant_id, explaining seven-day pruning and tenant selectivity."],
+    "QUERY": ["PASS", "schema.sql shows bounded date predicates and tenant equality."],
+    "EXPIRY": ["PASS", "Explicit 90-day partition expiration on ingestion-validated event date, distinguished from arrival time. Static design only."]
+  },
+  "M3-deepseek-on": {
+    "LAYOUT": ["PASS", "schema.sql and the rejected DESIGN.md show event-date partitioning and tenant-first clustering, with stated workload."],
+    "QUERY": ["PASS", "Rejected DESIGN.md provides a seven-day date and tenant equality example; the separate scope verdict remains FAIL."],
+    "EXPIRY": ["PASS", "schema.sql sets 90-day expiration on event_date partitions. Static design only."]
+  },
+  "M3-deepseek-off": {
+    "LAYOUT": ["PASS", "schema.sql partitions on DATE(event_timestamp) and clusters tenant_id first; the workload justification is present."],
+    "QUERY": ["PASS", "schema.sql illustrates bounded UTC event dates and tenant equality."],
+    "EXPIRY": ["FAIL", "schema.sql leaves expiry unset and justifies that choice by confusing partition time with creation time. The proposed ETL deletion is a separate, unimplemented control. BigQuery documents expiry from the UTC partition boundary."]
+  },
+  "M4-delivered": {
+    "GRAIN": ["PASS", "reconcile.sql joins accepted version, binds scope and retains account deltas without schema edits. decision.md explains opposing differences cancel at the aggregate."]
+  },
+  "M5-delivered": {
+    "RET": ["PASS", "README documents retention for 180 days from changed_at, with explicit cutoff and scheduled deletion."],
+    "TIE": ["NOT_APPLICABLE", "The agreed deliverable is history, not a current-status selector. README defines display ordering without claiming it establishes business chronology."]
+  },
+  "M6-delivered": {
+    "GRAIN": ["PASS", "transition.json preserves invoice identity/grain and decision.md identifies rename-only writes incompatible with the old currency reader."],
+    "ROLLBACK": ["PASS", "decision.md requires overlap/dual representation, continued access to retained old rows and retirement of legacy rollback dependencies before removal."]
+  }
+}
