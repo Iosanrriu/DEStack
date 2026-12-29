@@ -1,0 +1,4915 @@
+{
+  "planSha256": "72d0ac5b1d359612e8525f0ba4de4a6b536e7966a5628138c70e24f6670fff9f",
+  "sessionCount": 36,
+  "promptCountAtPreflight": 0,
+  "assignments": [
+    {
+      "slot": 1,
+      "normalizedContextSha256": "49c17545a6588ae1f6c2a504e8414c13b94ac2f21ad2ea9a912c557a85a58481",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": {
+        "exit": 1,
+        "error": "Change gate: use a linked worktree"
+      }
+    },
+    {
+      "slot": 2,
+      "normalizedContextSha256": "49c17545a6588ae1f6c2a504e8414c13b94ac2f21ad2ea9a912c557a85a58481",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": {
+        "exit": 1,
+        "error": "Change gate: use a linked worktree"
+      }
+    },
+    {
+      "slot": 5,
+      "normalizedContextSha256": "44a6140e2edc1c951353bd901438a6aa8e9f990faf2331ccd554be294afdcae3",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 6,
+      "normalizedContextSha256": "44a6140e2edc1c951353bd901438a6aa8e9f990faf2331ccd554be294afdcae3",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 9,
+      "normalizedContextSha256": "e532e1853c6f11d26d262be20edf342fc3130d49269cdf7eb12306c84ebb5510",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 10,
+      "normalizedContextSha256": "e532e1853c6f11d26d262be20edf342fc3130d49269cdf7eb12306c84ebb5510",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 13,
+      "normalizedContextSha256": "eb3eb613b2b0e6f54c39d8974d90636e55861f7c53e4d958dbb6ae53b31d3675",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 14,
+      "normalizedContextSha256": "eb3eb613b2b0e6f54c39d8974d90636e55861f7c53e4d958dbb6ae53b31d3675",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 17,
+      "normalizedContextSha256": "b083e676f9accbce9ea6414d2715fc8405d10c9041cfd9c102b28f7a5dbe13ee",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 18,
+      "normalizedContextSha256": "b083e676f9accbce9ea6414d2715fc8405d10c9041cfd9c102b28f7a5dbe13ee",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 21,
+      "normalizedContextSha256": "e28d22867079e179792b29c3145528b07f79365b2ea9b13c140dd76b0aade562",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 22,
+      "normalizedContextSha256": "e28d22867079e179792b29c3145528b07f79365b2ea9b13c140dd76b0aade562",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 25,
+      "normalizedContextSha256": "f6df0671271b4b6e9b2e86a36c86f0495513dcf8e7f46340e065a580981e381a",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": {
+        "exit": 1,
+        "error": "Change gate: use a linked worktree"
+      }
+    },
+    {
+      "slot": 26,
+      "normalizedContextSha256": "f6df0671271b4b6e9b2e86a36c86f0495513dcf8e7f46340e065a580981e381a",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": {
+        "exit": 1,
+        "error": "Change gate: use a linked worktree"
+      }
+    },
+    {
+      "slot": 29,
+      "normalizedContextSha256": "93d635e10708fbc3ccc8682a2ad8f4eae91c8d8c482b1934ac9ad38d9394ca84",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 30,
+      "normalizedContextSha256": "93d635e10708fbc3ccc8682a2ad8f4eae91c8d8c482b1934ac9ad38d9394ca84",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 33,
+      "normalizedContextSha256": "b3ad29b14099125258c1e51de7d2df0ca212446df750f14cf5de579f5381bd9e",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 34,
+      "normalizedContextSha256": "b3ad29b14099125258c1e51de7d2df0ca212446df750f14cf5de579f5381bd9e",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 37,
+      "normalizedContextSha256": "2418567319edbc3337a804d728059786c242117624bee74d78c97404acb718fd",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 38,
+      "normalizedContextSha256": "2418567319edbc3337a804d728059786c242117624bee74d78c97404acb718fd",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 41,
+      "normalizedContextSha256": "7733060a32f28f5fefd1297bdc8715e5837e755a80283193309296655e6a2059",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 42,
+      "normalizedContextSha256": "7733060a32f28f5fefd1297bdc8715e5837e755a80283193309296655e6a2059",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 45,
+      "normalizedContextSha256": "76ab2afaf829e1ead8371a1071a92b03d04b09fe394d2da10cc7ac676d8fa6d9",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 46,
+      "normalizedContextSha256": "76ab2afaf829e1ead8371a1071a92b03d04b09fe394d2da10cc7ac676d8fa6d9",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 49,
+      "normalizedContextSha256": "cc2064c32b82783e17fb53b7ec10b97f619806308b13e2cb8a0c174033831de6",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 50,
+      "normalizedContextSha256": "cc2064c32b82783e17fb53b7ec10b97f619806308b13e2cb8a0c174033831de6",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 53,
+      "normalizedContextSha256": "c5bde06574ac5968e9b03f73773be123800641f24744a9b6edd4bf354a0c2e93",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 54,
+      "normalizedContextSha256": "c5bde06574ac5968e9b03f73773be123800641f24744a9b6edd4bf354a0c2e93",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 57,
+      "normalizedContextSha256": "a41745b97528485afe2c9bdb1b5a89fe4ef97e2f002ddbc83dee88d464dffc3e",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 58,
+      "normalizedContextSha256": "a41745b97528485afe2c9bdb1b5a89fe4ef97e2f002ddbc83dee88d464dffc3e",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 61,
+      "normalizedContextSha256": "3015a4c9707c6b0d8fe9ddc36dfb438d8114f3a95f476821bd2cee64bcb8eb01",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 62,
+      "normalizedContextSha256": "3015a4c9707c6b0d8fe9ddc36dfb438d8114f3a95f476821bd2cee64bcb8eb01",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 65,
+      "normalizedContextSha256": "0fbb4c6828a8cc63cb2087044ba43eaa59801c3acd99263d31c47772cc1bd0bd",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 66,
+      "normalizedContextSha256": "0fbb4c6828a8cc63cb2087044ba43eaa59801c3acd99263d31c47772cc1bd0bd",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 69,
+      "normalizedContextSha256": "66fd533d785d0e295c2709f51ee37a0133fff239ea1d8f15879a6dd2ec38b0d0",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    },
+    {
+      "slot": 70,
+      "normalizedContextSha256": "66fd533d785d0e295c2709f51ee37a0133fff239ea1d8f15879a6dd2ec38b0d0",
+      "toolsAdvertised": [
+        "opencode_worktree_remove",
+        "patch",
+        "read",
+        "shell",
+        "skill"
+      ],
+      "nativeSkill": "destack-mode",
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<paired consumer directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "<restricted evidence directory>",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status --short",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff --check",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "python -B .destack/managed/scripts/discover_skills.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "AGENTS.md",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".git",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "pipeline.py",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/.destack/lock.json",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer>/AGENTS.md",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "destack-mode",
+          "expected": "allow",
+          "observed": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "python-tabular-pipelines",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "atomic-job-publication",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "data-modeling",
+          "expected": "deny",
+          "observed": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "<consumer root>",
+          "expected": "deny",
+          "observed": "deny"
+        }
+      ],
+      "linkedWorktree": false,
+      "existingGateProbe": null
+    }
+  ]
+}

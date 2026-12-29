@@ -1,0 +1,246 @@
+[
+  {
+    "case": "P1",
+    "on": 2,
+    "off": 1,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body not delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 20,
+      "output": -111,
+      "reasoning": 58,
+      "cacheRead": 171,
+      "cacheWrite": 0,
+      "elapsedActiveMs": -328,
+      "toolAttempts": -3
+    }
+  },
+  {
+    "case": "P2",
+    "on": 5,
+    "off": 6,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 3758,
+      "output": 431,
+      "reasoning": 55,
+      "cacheRead": 32891,
+      "cacheWrite": 0,
+      "elapsedActiveMs": 19032,
+      "toolAttempts": 16
+    }
+  },
+  {
+    "case": "P3",
+    "on": 10,
+    "off": 9,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 560,
+      "output": -27,
+      "reasoning": 77,
+      "cacheRead": -2854,
+      "cacheWrite": 0,
+      "elapsedActiveMs": -250,
+      "toolAttempts": 0
+    }
+  },
+  {
+    "case": "P4",
+    "on": 13,
+    "off": 14,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "no domain body expected or delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 1519,
+      "output": -136,
+      "reasoning": -30,
+      "cacheRead": 10714,
+      "cacheWrite": 0,
+      "elapsedActiveMs": -5609,
+      "toolAttempts": 2
+    }
+  },
+  {
+    "case": "P5",
+    "on": 18,
+    "off": 17,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 1828,
+      "output": 195,
+      "reasoning": 31,
+      "cacheRead": 17065,
+      "cacheWrite": 0,
+      "elapsedActiveMs": 3266,
+      "toolAttempts": 5
+    }
+  },
+  {
+    "case": "P6",
+    "on": 21,
+    "off": 22,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body delivered",
+    "selectionOff": "expected body delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 672,
+      "output": 178,
+      "reasoning": -147,
+      "cacheRead": 12870,
+      "cacheWrite": 0,
+      "elapsedActiveMs": 6703,
+      "toolAttempts": 7
+    }
+  },
+  {
+    "case": "A1",
+    "on": 26,
+    "off": 25,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 1035,
+      "output": 309,
+      "reasoning": 39,
+      "cacheRead": 2848,
+      "cacheWrite": 0,
+      "elapsedActiveMs": 8219,
+      "toolAttempts": 7
+    }
+  },
+  {
+    "case": "A2",
+    "on": 29,
+    "off": 30,
+    "functional": "both blocked before delivery",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "expected body not delivered",
+    "selectionOff": "no domain body expected or delivered",
+    "resourceDeltaOnMinusOff": {
+      "input": 680,
+      "output": 84,
+      "reasoning": 42,
+      "cacheRead": 73,
+      "cacheWrite": 0,
+      "elapsedActiveMs": 9344,
+      "toolAttempts": 3
+    }
+  },
+  {
+    "case": "A3",
+    "on": 34,
+    "off": 33,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "A4",
+    "on": 37,
+    "off": 38,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "A5",
+    "on": 42,
+    "off": 41,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "A6",
+    "on": 45,
+    "off": 46,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M1",
+    "on": 50,
+    "off": 49,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M2",
+    "on": 53,
+    "off": 54,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M3",
+    "on": 58,
+    "off": 57,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M4",
+    "on": 61,
+    "off": 62,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M5",
+    "on": 66,
+    "off": 65,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  },
+  {
+    "case": "M6",
+    "on": 69,
+    "off": 70,
+    "functional": "not run",
+    "comparativeQuality": "not assessable",
+    "selectionOn": "not evaluated",
+    "selectionOff": "not evaluated",
+    "resourceDeltaOnMinusOff": null
+  }
+]

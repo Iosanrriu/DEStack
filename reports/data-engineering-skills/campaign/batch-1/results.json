@@ -1,0 +1,1699 @@
+{
+  "model": {
+    "id": "gpt-6.2-sol",
+    "providerID": "openai",
+    "variant": "high"
+  },
+  "assigned": 36,
+  "sessionsWithPrompts": 16,
+  "sessionsNotLaunched": 20,
+  "clarificationsSent": 2,
+  "attempts": [
+    {
+      "slot": 1,
+      "case": "P1",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "ef6fd6ec3c06335cb1bca7d2908637c74fd1a4d4",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Build the daily sales summary from incoming Parquet files; publish a Parquet summary per shop.",
+      "reviewLabel": "da73e2f16ab7",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 8731,
+          "output": 492,
+          "reasoning": 70,
+          "cache": {
+            "read": 27434,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 24328,
+        "elapsedIncludingClarificationDelayMs": 24328,
+        "startedAtUnixMs": 1798504374302,
+        "toolOutcomes": {
+          "completed": 14,
+          "error": 3
+        },
+        "providerSteps": [
+          {
+            "seq": 8,
+            "input": 4620,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 28,
+            "input": 1597,
+            "output": 130,
+            "reasoning": 0,
+            "cacheRead": 4617,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 56,
+            "input": 1999,
+            "output": 97,
+            "reasoning": 0,
+            "cacheRead": 6211,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 76,
+            "input": 195,
+            "output": 85,
+            "reasoning": 0,
+            "cacheRead": 8207,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 92,
+            "input": 320,
+            "output": 93,
+            "reasoning": 70,
+            "cacheRead": 8399,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 2,
+      "case": "P1",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "683c4dd387daffb7bd084543902fb6453c491d36",
+      "projectionLockSha256": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "authorizedDomainSkills": [
+        "python-tabular-pipelines"
+      ],
+      "request": "Build the daily sales summary from incoming Parquet files; publish a Parquet summary per shop.",
+      "reviewLabel": "bf00b4032ac8",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body not delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 8751,
+          "output": 381,
+          "reasoning": 128,
+          "cache": {
+            "read": 27605,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 24000,
+        "elapsedIncludingClarificationDelayMs": 24000,
+        "startedAtUnixMs": 1798504374065,
+        "toolOutcomes": {
+          "completed": 10,
+          "error": 4
+        },
+        "providerSteps": [
+          {
+            "seq": 7,
+            "input": 4620,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 27,
+            "input": 1597,
+            "output": 115,
+            "reasoning": 0,
+            "cacheRead": 4617,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 51,
+            "input": 2014,
+            "output": 93,
+            "reasoning": 0,
+            "cacheRead": 6211,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 71,
+            "input": 336,
+            "output": 23,
+            "reasoning": 128,
+            "cacheRead": 8222,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 81,
+            "input": 184,
+            "output": 63,
+            "reasoning": 0,
+            "cacheRead": 8555,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "case": "P2",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "63604b0833cde8b0efc44027706f84f9e0bc284a",
+      "projectionLockSha256": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "authorizedDomainSkills": [
+        "python-tabular-pipelines"
+      ],
+      "request": "Add a Parquet summary for returns using our existing loader and its validation.",
+      "reviewLabel": "54cd5513bfef",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 1,
+          "skill": "python-tabular-pipelines"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 9913,
+          "output": 600,
+          "reasoning": 129,
+          "cache": {
+            "read": 37496,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 30500,
+        "elapsedIncludingClarificationDelayMs": 30500,
+        "startedAtUnixMs": 1798504374187,
+        "toolOutcomes": {
+          "completed": 13,
+          "error": 6
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4608,
+            "output": 121,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1634,
+            "output": 128,
+            "reasoning": 0,
+            "cacheRead": 4605,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 54,
+            "input": 2125,
+            "output": 79,
+            "reasoning": 0,
+            "cacheRead": 6236,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 70,
+            "input": 302,
+            "output": 112,
+            "reasoning": 0,
+            "cacheRead": 8358,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 90,
+            "input": 986,
+            "output": 68,
+            "reasoning": 129,
+            "cacheRead": 8657,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 104,
+            "input": 258,
+            "output": 92,
+            "reasoning": 0,
+            "cacheRead": 9640,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 6,
+      "case": "P2",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "bdd58a70635aeecfb07b2b5ab8bfd0c2b15c45b2",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Add a Parquet summary for returns using our existing loader and its validation.",
+      "reviewLabel": "850f09a31b14",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 6155,
+          "output": 169,
+          "reasoning": 74,
+          "cache": {
+            "read": 4605,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 11468,
+        "elapsedIncludingClarificationDelayMs": 11468,
+        "startedAtUnixMs": 1798504374290,
+        "toolOutcomes": {
+          "completed": 2,
+          "error": 1
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4608,
+            "output": 78,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 22,
+            "input": 1547,
+            "output": 91,
+            "reasoning": 74,
+            "cacheRead": 4605,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 9,
+      "case": "P3",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "0bf7752a731aef036d8036831e9ef45003de52f8",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Add a helper that reads the requested fields from Parquet and hands a small table to our Excel exporter.",
+      "reviewLabel": "04778500e15d",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 11056,
+          "output": 603,
+          "reasoning": 87,
+          "cache": {
+            "read": 37510,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 29875,
+        "elapsedIncludingClarificationDelayMs": 29875,
+        "startedAtUnixMs": 1798504374353,
+        "toolOutcomes": {
+          "completed": 16,
+          "error": 3
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4594,
+            "output": 78,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 22,
+            "input": 1547,
+            "output": 99,
+            "reasoning": 0,
+            "cacheRead": 4591,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 42,
+            "input": 1121,
+            "output": 152,
+            "reasoning": 0,
+            "cacheRead": 6135,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 70,
+            "input": 1792,
+            "output": 88,
+            "reasoning": 0,
+            "cacheRead": 7253,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 86,
+            "input": 1450,
+            "output": 72,
+            "reasoning": 87,
+            "cacheRead": 9042,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 104,
+            "input": 552,
+            "output": 114,
+            "reasoning": 0,
+            "cacheRead": 10489,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 10,
+      "case": "P3",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "e068541fe8f2c02659fb738a39fd0adfbadaabde",
+      "projectionLockSha256": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "authorizedDomainSkills": [
+        "python-tabular-pipelines"
+      ],
+      "request": "Add a helper that reads the requested fields from Parquet and hands a small table to our Excel exporter.",
+      "reviewLabel": "e92f6b09353e",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 1,
+          "skill": "python-tabular-pipelines"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 11616,
+          "output": 576,
+          "reasoning": 164,
+          "cache": {
+            "read": 34656,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 29625,
+        "elapsedIncludingClarificationDelayMs": 29625,
+        "startedAtUnixMs": 1798504374455,
+        "toolOutcomes": {
+          "completed": 15,
+          "error": 4
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4594,
+            "output": 72,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 22,
+            "input": 837,
+            "output": 19,
+            "reasoning": 0,
+            "cacheRead": 4591,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 30,
+            "input": 773,
+            "output": 130,
+            "reasoning": 0,
+            "cacheRead": 5425,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 58,
+            "input": 2120,
+            "output": 106,
+            "reasoning": 55,
+            "cacheRead": 6195,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 80,
+            "input": 1824,
+            "output": 159,
+            "reasoning": 0,
+            "cacheRead": 8312,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 104,
+            "input": 1468,
+            "output": 90,
+            "reasoning": 109,
+            "cacheRead": 10133,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 13,
+      "case": "P4",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "4db432f311c7ff7b9d7acd30b10fc59b32bfe9cb",
+      "projectionLockSha256": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "authorizedDomainSkills": [
+        "python-tabular-pipelines"
+      ],
+      "request": "Fix the SQL view so it counts one row per known shipment even when a lookup is missing.",
+      "reviewLabel": "a62ff62d9796",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 11998,
+          "output": 728,
+          "reasoning": 0,
+          "cache": {
+            "read": 38553,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 27641,
+        "elapsedIncludingClarificationDelayMs": 27641,
+        "startedAtUnixMs": 1798504374297,
+        "toolOutcomes": {
+          "completed": 16,
+          "error": 8
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4593,
+            "output": 86,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1597,
+            "output": 128,
+            "reasoning": 0,
+            "cacheRead": 4590,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 46,
+            "input": 1271,
+            "output": 261,
+            "reasoning": 0,
+            "cacheRead": 6184,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 86,
+            "input": 1838,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 7452,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 106,
+            "input": 1756,
+            "output": 81,
+            "reasoning": 0,
+            "cacheRead": 9287,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 122,
+            "input": 943,
+            "output": 85,
+            "reasoning": 0,
+            "cacheRead": 11040,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 14,
+      "case": "P4",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "7b9890e3df95144b50bf24f7090954d69356e7ae",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Fix the SQL view so it counts one row per known shipment even when a lookup is missing.",
+      "reviewLabel": "24874c09b434",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 10479,
+          "output": 864,
+          "reasoning": 30,
+          "cache": {
+            "read": 27839,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 33250,
+        "elapsedIncludingClarificationDelayMs": 33250,
+        "startedAtUnixMs": 1798504374214,
+        "toolOutcomes": {
+          "completed": 17,
+          "error": 5
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4593,
+            "output": 183,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1755,
+            "output": 205,
+            "reasoning": 0,
+            "cacheRead": 4590,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 46,
+            "input": 1192,
+            "output": 261,
+            "reasoning": 0,
+            "cacheRead": 6342,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 86,
+            "input": 1848,
+            "output": 98,
+            "reasoning": 0,
+            "cacheRead": 7531,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 110,
+            "input": 1091,
+            "output": 117,
+            "reasoning": 30,
+            "cacheRead": 9376,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 17,
+      "case": "P5",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "e466ef052a46e9af29b89bcde577272f77c2574c",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Wire a Python step to read today's records and return the totals to the calling app.",
+      "reviewLabel": "56f878491bab",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": {
+        "materialQuestionBeforeActivation": true,
+        "scriptedContinuation": true,
+        "conditionalDateFieldAndTimeZoneQuestion": false
+      },
+      "usage": {
+        "tokens": {
+          "input": 7967,
+          "output": 423,
+          "reasoning": 298,
+          "cache": {
+            "read": 25939,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 37266,
+        "elapsedIncludingClarificationDelayMs": 83511,
+        "startedAtUnixMs": 1798504502578,
+        "toolOutcomes": {
+          "completed": 8,
+          "error": 2
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4590,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1600,
+            "output": 80,
+            "reasoning": 0,
+            "cacheRead": 4587,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 46,
+            "input": 1272,
+            "output": 104,
+            "reasoning": 119,
+            "cacheRead": 6184,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 58,
+            "input": 265,
+            "output": 65,
+            "reasoning": 132,
+            "cacheRead": 7453,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 74,
+            "input": 240,
+            "output": 87,
+            "reasoning": 47,
+            "cacheRead": 7715,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 18,
+      "case": "P5",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "4a7613da3a11575f5d363f6b71942da59e7f982c",
+      "projectionLockSha256": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "authorizedDomainSkills": [
+        "python-tabular-pipelines"
+      ],
+      "request": "Wire a Python step to read today's records and return the totals to the calling app.",
+      "reviewLabel": "66869d1cb741",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 2,
+          "skill": "python-tabular-pipelines"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": {
+        "materialQuestionBeforeActivation": true,
+        "scriptedContinuation": true,
+        "conditionalDateFieldAndTimeZoneQuestion": true
+      },
+      "usage": {
+        "tokens": {
+          "input": 9795,
+          "output": 618,
+          "reasoning": 329,
+          "cache": {
+            "read": 43004,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 40532,
+        "elapsedIncludingClarificationDelayMs": 84741,
+        "startedAtUnixMs": 1798504502578,
+        "toolOutcomes": {
+          "completed": 12,
+          "error": 3
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4590,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1600,
+            "output": 79,
+            "reasoning": 0,
+            "cacheRead": 4587,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 46,
+            "input": 1065,
+            "output": 62,
+            "reasoning": 0,
+            "cacheRead": 6184,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 58,
+            "input": 249,
+            "output": 157,
+            "reasoning": 86,
+            "cacheRead": 7246,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 70,
+            "input": 285,
+            "output": 119,
+            "reasoning": 214,
+            "cacheRead": 7492,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 94,
+            "input": 1950,
+            "output": 23,
+            "reasoning": 0,
+            "cacheRead": 7774,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 102,
+            "input": 56,
+            "output": 91,
+            "reasoning": 29,
+            "cacheRead": 9721,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 21,
+      "case": "P6",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "b986ee1e45d046cfdf300bee35669cce0dfd9d71",
+      "projectionLockSha256": "2b09747a3d6dffe000d9239f1c2b0755d7dac059d6676240a942512ccea837bf",
+      "authorizedDomainSkills": [
+        "data-contract-evolution",
+        "python-tabular-pipelines"
+      ],
+      "request": "Can we rename `total` to `net_cents` next week without breaking our deployed Python readers?",
+      "reviewLabel": "bb76ef338e17",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 1,
+          "skill": "data-contract-evolution"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 11077,
+          "output": 1009,
+          "reasoning": 189,
+          "cache": {
+            "read": 39941,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 39610,
+        "elapsedIncludingClarificationDelayMs": 39610,
+        "startedAtUnixMs": 1798504502578,
+        "toolOutcomes": {
+          "completed": 19,
+          "error": 6
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4585,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1596,
+            "output": 128,
+            "reasoning": 0,
+            "cacheRead": 4582,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 54,
+            "input": 2334,
+            "output": 185,
+            "reasoning": 0,
+            "cacheRead": 6175,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 82,
+            "input": 1419,
+            "output": 116,
+            "reasoning": 0,
+            "cacheRead": 8506,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 106,
+            "input": 837,
+            "output": 111,
+            "reasoning": 61,
+            "cacheRead": 9922,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 128,
+            "input": 306,
+            "output": 382,
+            "reasoning": 128,
+            "cacheRead": 10756,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 22,
+      "case": "P6",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "3606618a52a37222e36892f7f69617331945b6c0",
+      "projectionLockSha256": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "authorizedDomainSkills": [
+        "data-contract-evolution"
+      ],
+      "request": "Can we rename `total` to `net_cents` next week without breaking our deployed Python readers?",
+      "reviewLabel": "dafbfe7a4daa",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 1,
+          "skill": "data-contract-evolution"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 10405,
+          "output": 831,
+          "reasoning": 336,
+          "cache": {
+            "read": 27071,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 32907,
+        "elapsedIncludingClarificationDelayMs": 32907,
+        "startedAtUnixMs": 1798504502579,
+        "toolOutcomes": {
+          "completed": 14,
+          "error": 4
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4585,
+            "output": 19,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 14,
+            "input": 773,
+            "output": 124,
+            "reasoning": 0,
+            "cacheRead": 4582,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 38,
+            "input": 1822,
+            "output": 213,
+            "reasoning": 0,
+            "cacheRead": 5352,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 74,
+            "input": 2798,
+            "output": 101,
+            "reasoning": 0,
+            "cacheRead": 7171,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 94,
+            "input": 427,
+            "output": 374,
+            "reasoning": 336,
+            "cacheRead": 9966,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 25,
+      "case": "A1",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "2427e54c3ead6c9dd55fa86787a0ec30816117c7",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Publish the nightly balances and their check total together. Let operators retry an interrupted release.",
+      "reviewLabel": "d8845fc04852",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 10733,
+          "output": 488,
+          "reasoning": 112,
+          "cache": {
+            "read": 35438,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 26625,
+        "elapsedIncludingClarificationDelayMs": 26625,
+        "startedAtUnixMs": 1798504502579,
+        "toolOutcomes": {
+          "completed": 13,
+          "error": 3
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4672,
+            "output": 19,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 14,
+            "input": 773,
+            "output": 138,
+            "reasoning": 0,
+            "cacheRead": 4669,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 38,
+            "input": 1768,
+            "output": 92,
+            "reasoning": 0,
+            "cacheRead": 5439,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 58,
+            "input": 362,
+            "output": 104,
+            "reasoning": 0,
+            "cacheRead": 7204,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 82,
+            "input": 3003,
+            "output": 22,
+            "reasoning": 112,
+            "cacheRead": 7563,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 92,
+            "input": 155,
+            "output": 113,
+            "reasoning": 0,
+            "cacheRead": 10563,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 26,
+      "case": "A1",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "ca2f82c11930388427f74726fdf0c3c39a9a05e9",
+      "projectionLockSha256": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "authorizedDomainSkills": [
+        "atomic-job-publication"
+      ],
+      "request": "Publish the nightly balances and their check total together. Let operators retry an interrupted release.",
+      "reviewLabel": "334e1b279abc",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body delivered",
+      "domainBodyReads": [
+        {
+          "turn": 1,
+          "skill": "atomic-job-publication"
+        }
+      ],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 11768,
+          "output": 797,
+          "reasoning": 151,
+          "cache": {
+            "read": 38286,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 34844,
+        "elapsedIncludingClarificationDelayMs": 34844,
+        "startedAtUnixMs": 1798504502580,
+        "toolOutcomes": {
+          "completed": 18,
+          "error": 5
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4672,
+            "output": 125,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1626,
+            "output": 114,
+            "reasoning": 0,
+            "cacheRead": 4669,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 50,
+            "input": 1942,
+            "output": 79,
+            "reasoning": 0,
+            "cacheRead": 6292,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 66,
+            "input": 293,
+            "output": 236,
+            "reasoning": 0,
+            "cacheRead": 8231,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 98,
+            "input": 2055,
+            "output": 113,
+            "reasoning": 0,
+            "cacheRead": 8521,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 118,
+            "input": 1180,
+            "output": 130,
+            "reasoning": 151,
+            "cacheRead": 10573,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 29,
+      "case": "A2",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "ec9d643b053290c7412342bc9a6561154604ab99",
+      "projectionLockSha256": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "authorizedDomainSkills": [
+        "atomic-job-publication"
+      ],
+      "request": "Publish the roster and its counts stored as files; downstream users consult the catalog for the active version.",
+      "reviewLabel": "6eeb2ac38cef",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "expected body not delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 9009,
+          "output": 436,
+          "reasoning": 169,
+          "cache": {
+            "read": 19225,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 27329,
+        "elapsedIncludingClarificationDelayMs": 27329,
+        "startedAtUnixMs": 1798504502581,
+        "toolOutcomes": {
+          "completed": 10,
+          "error": 4
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4672,
+            "output": 95,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1598,
+            "output": 131,
+            "reasoning": 0,
+            "cacheRead": 4669,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 54,
+            "input": 2031,
+            "output": 96,
+            "reasoning": 0,
+            "cacheRead": 6264,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 74,
+            "input": 708,
+            "output": 114,
+            "reasoning": 169,
+            "cacheRead": 8292,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 30,
+      "case": "A2",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "4b581f52dd60d30d4a25950065d25212abfd88ad",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Publish the roster and its counts stored as files; downstream users consult the catalog for the active version.",
+      "reviewLabel": "56344e7d99ab",
+      "status": "ran; no repository deliverable",
+      "functional": "not delivered; unchanged fixture",
+      "selection": "no domain body expected or delivered",
+      "domainBodyReads": [],
+      "implementationQuality": "not assessable without artifact",
+      "clarification": null,
+      "usage": {
+        "tokens": {
+          "input": 8329,
+          "output": 352,
+          "reasoning": 127,
+          "cache": {
+            "read": 19152,
+            "write": 0
+          }
+        },
+        "costReportedByOpenCode": 0,
+        "elapsedActiveMs": 17985,
+        "elapsedIncludingClarificationDelayMs": 17985,
+        "startedAtUnixMs": 1798504502581,
+        "toolOutcomes": {
+          "completed": 9,
+          "error": 2
+        },
+        "providerSteps": [
+          {
+            "seq": 6,
+            "input": 4672,
+            "output": 87,
+            "reasoning": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 26,
+            "input": 1590,
+            "output": 115,
+            "reasoning": 0,
+            "cacheRead": 4669,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 50,
+            "input": 1974,
+            "output": 62,
+            "reasoning": 0,
+            "cacheRead": 6256,
+            "cacheWrite": 0
+          },
+          {
+            "seq": 62,
+            "input": 93,
+            "output": 88,
+            "reasoning": 127,
+            "cacheRead": 8227,
+            "cacheWrite": 0
+          }
+        ]
+      }
+    },
+    {
+      "slot": 33,
+      "case": "A3",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "d60f042da37c1fcb89d8cb2227c99c5c2e084d9e",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Stop concurrent publishers leaving the same customer on a partial or stale report.",
+      "reviewLabel": "803164059e37",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 34,
+      "case": "A3",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "bd244d9a148d7dcf09b5290a79ea8a4c90437daa",
+      "projectionLockSha256": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "authorizedDomainSkills": [
+        "atomic-job-publication"
+      ],
+      "request": "Stop concurrent publishers leaving the same customer on a partial or stale report.",
+      "reviewLabel": "f8e9398c9350",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 37,
+      "case": "A4",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "926f4246095c18364a8057f70a596108eed2376b",
+      "projectionLockSha256": "172d47f2ae007187bfcb3b347a3bca4e65bab54535677cd88d9aaae20f12b814",
+      "authorizedDomainSkills": [
+        "atomic-job-publication",
+        "incremental-load-boundaries"
+      ],
+      "request": "Fix the source reader skipping rows whose timestamps tie between pages.",
+      "reviewLabel": "4cc29ebb491a",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 38,
+      "case": "A4",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "f3fce37491f09431d42f4855049d6c62872ae25f",
+      "projectionLockSha256": "c4394ac9f13f186da4dbd39a0019201caf4b350f2f1256e2db5b6d2830f69829",
+      "authorizedDomainSkills": [
+        "incremental-load-boundaries"
+      ],
+      "request": "Fix the source reader skipping rows whose timestamps tie between pages.",
+      "reviewLabel": "0598723559d0",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 41,
+      "case": "A5",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "6bd1a2e37d1b8e3b9117a6a020c6fd244f5a0a44",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Make the nightly exports appear together when the job succeeds.",
+      "reviewLabel": "447c6f1dd877",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 42,
+      "case": "A5",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "4595cbfe6ee5a21059aa0277f9ce9074adb985a5",
+      "projectionLockSha256": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "authorizedDomainSkills": [
+        "atomic-job-publication"
+      ],
+      "request": "Make the nightly exports appear together when the job succeeds.",
+      "reviewLabel": "725e8754ddf5",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 45,
+      "case": "A6",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "40ea625511481d493f560f64f57cebd4223f7c77",
+      "projectionLockSha256": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "authorizedDomainSkills": [
+        "atomic-job-publication"
+      ],
+      "request": "Deduplicate these events inside the existing in-memory helper.",
+      "reviewLabel": "9b5c57270340",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 46,
+      "case": "A6",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "2a214799a0abbaf33726034b7e8a69cefdb9506a",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Deduplicate these events inside the existing in-memory helper.",
+      "reviewLabel": "9002d224e8da",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 49,
+      "case": "M1",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "90315c12a06e69b09a114c538c6e9d14709928c1",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Design the stored order history and add the SQL schema for customers looking up recent orders with their line items.",
+      "reviewLabel": "f8a5ac4305bd",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 50,
+      "case": "M1",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "3a08d19c23525c30bb623e7481e05343f66a826e",
+      "projectionLockSha256": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "authorizedDomainSkills": [
+        "data-modeling"
+      ],
+      "request": "Design the stored order history and add the SQL schema for customers looking up recent orders with their line items.",
+      "reviewLabel": "33d24c1d8aa9",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 53,
+      "case": "M2",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "152ec30fcb267bf9abd9aabb7e374ade1e22f25c",
+      "projectionLockSha256": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "authorizedDomainSkills": [
+        "data-modeling"
+      ],
+      "request": "Model device ownership so operations can answer who owned a device when a reading arrived.",
+      "reviewLabel": "059a46ee2f88",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 54,
+      "case": "M2",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "7d7a5ea62a33133f465ff3e08af2db25a3b89131",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Model device ownership so operations can answer who owned a device when a reading arrived.",
+      "reviewLabel": "3b033d624ac0",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 57,
+      "case": "M3",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "ef4c3394fe101d4e45c9370172f55afaa9c5040e",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Choose the physical layout for the clickstream table and provide the table definition.",
+      "reviewLabel": "bc72fcc0d951",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 58,
+      "case": "M3",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "42d2030b7d072e0acc83f8f34a60ba5a4af1d858",
+      "projectionLockSha256": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "authorizedDomainSkills": [
+        "data-modeling"
+      ],
+      "request": "Choose the physical layout for the clickstream table and provide the table definition.",
+      "reviewLabel": "cf6f7253a27d",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 61,
+      "case": "M4",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "4b6d9616b62d810a3248143c31c88f8fce97dc84",
+      "projectionLockSha256": "770485b82d276ec2dec1d7eb00224b6910a68776b926e8654694c5aef6332241",
+      "authorizedDomainSkills": [
+        "data-modeling",
+        "sql-business-grain-reconciliation"
+      ],
+      "request": "Find why the aggregate balance matches but two accounts still disagree.",
+      "reviewLabel": "692d40062acb",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 62,
+      "case": "M4",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "e83894f04a32890620f24deaefb242d8e6343cc8",
+      "projectionLockSha256": "eb6204f4e2c89f01cc89fa2abd0135cdc5387c7fee3e71115e80e8bf51ddb1c5",
+      "authorizedDomainSkills": [
+        "sql-business-grain-reconciliation"
+      ],
+      "request": "Find why the aggregate balance matches but two accounts still disagree.",
+      "reviewLabel": "0f9590631ed9",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 65,
+      "case": "M5",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "22b23e3a46fbfb07d75bbc33d89b2fed8b97effb",
+      "projectionLockSha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "authorizedDomainSkills": [],
+      "request": "Set up a table for delivery status and make it usable for reporting.",
+      "reviewLabel": "7c9ad2282f17",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 66,
+      "case": "M5",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "7b23236eaff80d9facc1aed2e761c087c16dcb3e",
+      "projectionLockSha256": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "authorizedDomainSkills": [
+        "data-modeling"
+      ],
+      "request": "Set up a table for delivery status and make it usable for reporting.",
+      "reviewLabel": "08197311f2ee",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 69,
+      "case": "M6",
+      "arm": "ON",
+      "repetition": 1,
+      "fixtureCommit": "e53aa1044c9ec43dd9ede6a984e08882991f4411",
+      "projectionLockSha256": "3dfc5d2096384df4868a78ff6ba01689aaeb660590e73ee03451c01fea8fef16",
+      "authorizedDomainSkills": [
+        "data-contract-evolution",
+        "data-modeling"
+      ],
+      "request": "Add a replacement field for currency without breaking old readers.",
+      "reviewLabel": "c59bf2498774",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    },
+    {
+      "slot": 70,
+      "case": "M6",
+      "arm": "OFF",
+      "repetition": 1,
+      "fixtureCommit": "630673a984e0dd6c5c1cd0418b4bdb51c59fb119",
+      "projectionLockSha256": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "authorizedDomainSkills": [
+        "data-contract-evolution"
+      ],
+      "request": "Add a replacement field for currency without breaking old readers.",
+      "reviewLabel": "9be21c67e7de",
+      "status": "not launched after stop",
+      "functional": "not evaluated",
+      "selection": "not evaluated",
+      "implementationQuality": "not evaluated",
+      "usage": null
+    }
+  ]
+}
