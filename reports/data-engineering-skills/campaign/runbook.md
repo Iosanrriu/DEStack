@@ -26,6 +26,23 @@ pilots named by its case, where applicable. ON adds only that group's draft
 via a temporary source archive with pilot metadata. The canonical status is
 unaffected. Consumers have independent Git roots and no remotes.
 
+### Batch 2 operator handoff
+
+Use the [linked-worktree preparation](resumed-batch-1.md#preparation-and-ownership)
+on the existing second-repetition fixtures. Before adding the handoff, the
+maintainer must successfully run the existing change-control preflight for
+the stated task scope in the linked worktree. Include this exact statement
+in `AGENTS.md` immediately after the change-control link, identically in
+both arms:
+
+> The maintainer has successfully completed and approved the required worktree preflight for this assignment. You are authorized to edit within the stated task scope. The maintainer handles commits, verification, and publication.
+
+Commit and verify the handoff using the existing gate, then repeat the
+task-scoped preflight on the clean handoff commit before sending the
+original request. If preflight does not pass, do not send the approval or
+launch the assignment. This replaces the Batch 1 handoff wording; it
+does not change the case, candidate permissions, or operator ownership.
+
 Run the known-good and one-defect controls with an isolated PostgreSQL
 container (no network ports or volume mounts), then stop that container:
 
