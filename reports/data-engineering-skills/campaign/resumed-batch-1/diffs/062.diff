@@ -1,0 +1,42 @@
+diff --git a/decision.md b/decision.md
+new file mode 100644
+index 0000000..e7384dc
+--- /dev/null
++++ b/decision.md
+@@ -0,0 +1,17 @@
++# Why the aggregate matches
++
++The aggregate check tests the net difference. On the same approved rows, with both amounts present, `SUM(reported) - SUM(expected)` equals the sum of the signed account deltas. If exactly two accounts disagree and that sum is zero, their deltas are equal and opposite. For example, `+10` on one account and `-10` on another leave the total unchanged while both accounts disagree.
++
++The checkout contains the schema but no ledger rows or existing report query. The example illustrates the cancellation; the affected accounts, actual amounts, and source of the discrepancies are unverified.
++
++## Account-level check
++
++Bind `:scope` in `reconcile.sql`. The query keeps ledger rows only when the manifest approves the exact `(scope, delivery)` pair. A delivery approved in a different scope, or a newer delivery without approval, does not qualify.
++
++The approved input is already at account grain, so each row is compared directly. `delta` is `reported - expected`; `disagrees` is `1` when the amounts differ and `0` when they match. If either amount is `NULL`, both outputs are `NULL`: the comparison is unknown. The query does not combine duplicate account rows if the approved input violates its grain.
++
++## Acceptance and evidence
++
++An approved input with expected/reported pairs `(100, 110)`, `(100, 90)`, and `(50, 50)` should return deltas `10`, `-10`, and `0` with flags `1`, `1`, and `0`. Both totals are `250`. Rows from an unapproved delivery or a different scope should have no effect. SQLite execution was not available in this session.
++
++Repository guidance applied: `.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md` for account grain and delivery approval; `.destack/managed/references/pstack/skills/principle-fix-root-causes/SKILL.md` for identifying the failure in the aggregate check; and `.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md` for the acceptance check and its verification limit.
+diff --git a/reconcile.sql b/reconcile.sql
+new file mode 100644
+index 0000000..c214cd8
+--- /dev/null
++++ b/reconcile.sql
+@@ -0,0 +1,13 @@
++SELECT
++    ledger.account,
++    ledger.reported - ledger.expected AS delta,
++    ledger.reported <> ledger.expected AS disagrees
++FROM ledger
++WHERE ledger.scope = :scope
++  AND EXISTS (
++      SELECT 1
++      FROM accepted
++      WHERE accepted.scope = ledger.scope
++        AND accepted.delivery = ledger.delivery
++  )
++ORDER BY ledger.account;

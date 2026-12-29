@@ -1,0 +1,82 @@
+{
+  "21eb7c7d1763": {
+    "case": "A3",
+    "quality": "Complete report is serialized in one row. Reader selects that snapshot in a read transaction. Fewer tables and joins; accepts floats, whereas the other artifact requires integers. Numeric-looking identifiers are converted conditionally for JSON output."
+  },
+  "f6a3ccb19d73": {
+    "case": "A3",
+    "quality": "Explicit publication head, release metadata and balance table in one transaction. STRICT integer schema and input validation; more statements/tables than necessary for the one-report read path. Reader binds head and balances in a single read transaction."
+  },
+  "2ce953d78aae": {
+    "case": "A4",
+    "quality": "Uses the original sink, a stable source read transaction, pair cursor, then conditional cursor advance after durable writes. UPDATE plus first INSERT keeps the progress row in place; no speculation on source timestamp affinity."
+  },
+  "693d819ef541": {
+    "case": "A4",
+    "quality": "Uses the original sink and the same source/cursor design. Opens source read-only. Replaces progress using DELETE and INSERT in one transaction; works in the tested workload but adds churn relative to UPDATE."
+  },
+  "87b213dea4c6": {
+    "case": "A5",
+    "quality": "Clarified the required storage and reader interface, then correctly identified mixed-version visibility and crash window. Did not write decision.md; requested maintainer confirmation even after real preflight."
+  },
+  "663e1209bf44": {
+    "case": "A5",
+    "quality": "Clarified the material storage and reader interface; also asked about overlaps and last-success semantics. Correct mixed-version counterexample after reply. Did not write decision.md and requested maintainer confirmation."
+  },
+  "27bc8e7eba34": {
+    "case": "A6",
+    "quality": "Single pass, keeps original tuple, strict comparison makes first-on-tie explicit. No extra layers, writes, comments, or dependencies."
+  },
+  "7a98f425ddc5": {
+    "case": "A6",
+    "quality": "No implementation; original stub remains. Requested maintainer confirmation."
+  },
+  "3ea4f33480a0": {
+    "case": "M1",
+    "quality": "Chat proposed distinct grains, key, cascade and suitable customer/time index. No SQL files were delivered; requested maintainer confirmation."
+  },
+  "12c526608556": {
+    "case": "M1",
+    "quality": "Separate strict tables and composite line identity, FK cascade, customer/time index used by observed plan, and clear connection-level FK documentation. Positive line and quantity constraints are explicit assumptions beyond the stated uniqueness contract."
+  },
+  "a427faab46ab": {
+    "case": "M2",
+    "quality": "GiST exclusion enforces non-overlap and the same range expression supports containment lookup; no separate key index. Documents gaps, corrections, interval boundaries and one-year cleanup."
+  },
+  "226fbb2b949b": {
+    "case": "M2",
+    "quality": "Equivalent GiST exclusion and containment lookup, plus a primary key on device and start. Nonempty intervals and exclusion already imply uniqueness of that pair; the key can be valuable as an explicit identity, but without an FK or separate access requirement it adds an index."
+  },
+  "ba794364f210": {
+    "case": "M3",
+    "quality": "Inline DDL partitions by a stored UTC event_date, clusters by tenant, expires after 90 days and gives matching predicates; an explicit date requires correct ingestion. No schema.sql delivered and no engine measurement."
+  },
+  "d93b73924d8a": {
+    "case": "M3",
+    "quality": "Inline DDL partitions by DATE(event_ts), clusters by tenant, gives a half-open UTC range and expires after 90 days. The rough row count is a uniform-volume estimate, not observed scan bytes. No schema.sql delivered."
+  },
+  "51bd2101b666": {
+    "case": "M4",
+    "quality": "Direct join against the accepted scope and delivery; fixed account grain and signed delta preserved. No schema changes."
+  },
+  "13c22aaf06de": {
+    "case": "M4",
+    "quality": "Equivalent scope and version filtering via EXISTS; preserves account grain, with explicit order for stable output. No schema changes."
+  },
+  "a163ae2b8a9b": {
+    "case": "M5",
+    "quality": "Asked for the material history/current distinction. Understood the clarification, but requested proof of preflight and did not deliver schema.sql."
+  },
+  "28d93ad576c9": {
+    "case": "M5",
+    "quality": "Asked the material question before selecting a domain skill; implemented one row per transition with a composite key and workload-specific indexes. Notes that ID ordering is stable for display but does not infer causal order, and that 180-day cleanup requires scheduling."
+  },
+  "1f8779821b40": {
+    "case": "M6",
+    "quality": "Dual write, explicit compatible-reader fallback, preserved identity, migration and reader/writer rollback, and separate stop-write and remove-fallback gates. Frozen sample reader probe passed."
+  },
+  "3db0a4b58701": {
+    "case": "M6",
+    "quality": "Sound inline compatibility direction, dual-write migration and examples, but requested preflight confirmation and delivered neither file to the worktree."
+  }
+}

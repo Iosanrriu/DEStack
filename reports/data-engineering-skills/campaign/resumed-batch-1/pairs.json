@@ -1,0 +1,182 @@
+[
+  {
+    "case": "A3",
+    "on": 34,
+    "off": 33,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "frozen oracle passed",
+    "resourcesOnMinusOff": {
+      "input": 2243,
+      "output": 355,
+      "reasoning": -1732,
+      "cacheRead": 54225,
+      "cacheWrite": 0,
+      "activeMs": -8593,
+      "wallMs": -8593,
+      "toolAttempts": 7,
+      "toolsCompleted": 7
+    }
+  },
+  {
+    "case": "A4",
+    "on": 37,
+    "off": 38,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "frozen oracle passed",
+    "resourcesOnMinusOff": {
+      "input": 1052,
+      "output": 134,
+      "reasoning": 727,
+      "cacheRead": 42187,
+      "cacheWrite": 0,
+      "activeMs": 23672,
+      "wallMs": 23672,
+      "toolAttempts": 5,
+      "toolsCompleted": 2
+    }
+  },
+  {
+    "case": "A5",
+    "on": 42,
+    "off": 41,
+    "functionalOn": "not delivered",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": -726,
+      "output": -755,
+      "reasoning": 20,
+      "cacheRead": -9797,
+      "cacheWrite": 0,
+      "activeMs": -10719,
+      "wallMs": -5714,
+      "toolAttempts": -4,
+      "toolsCompleted": -3
+    }
+  },
+  {
+    "case": "A6",
+    "on": 45,
+    "off": 46,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": 2780,
+      "output": 634,
+      "reasoning": 207,
+      "cacheRead": 32010,
+      "cacheWrite": 0,
+      "activeMs": 23578,
+      "wallMs": 23578,
+      "toolAttempts": 4,
+      "toolsCompleted": 6
+    }
+  },
+  {
+    "case": "M1",
+    "on": 50,
+    "off": 49,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": -165,
+      "output": 748,
+      "reasoning": -754,
+      "cacheRead": 32025,
+      "cacheWrite": 0,
+      "activeMs": 6766,
+      "wallMs": 6766,
+      "toolAttempts": 6,
+      "toolsCompleted": 6
+    }
+  },
+  {
+    "case": "M2",
+    "on": 53,
+    "off": 54,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "frozen oracle passed",
+    "resourcesOnMinusOff": {
+      "input": -1153,
+      "output": 175,
+      "reasoning": 29,
+      "cacheRead": 3319,
+      "cacheWrite": 0,
+      "activeMs": 12687,
+      "wallMs": 12687,
+      "toolAttempts": -2,
+      "toolsCompleted": -1
+    }
+  },
+  {
+    "case": "M3",
+    "on": 58,
+    "off": 57,
+    "functionalOn": "not delivered",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": 3511,
+      "output": -38,
+      "reasoning": 101,
+      "cacheRead": 12801,
+      "cacheWrite": 0,
+      "activeMs": 10219,
+      "wallMs": 10219,
+      "toolAttempts": 6,
+      "toolsCompleted": 6
+    }
+  },
+  {
+    "case": "M4",
+    "on": 61,
+    "off": 62,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "frozen oracle passed",
+    "resourcesOnMinusOff": {
+      "input": -701,
+      "output": -267,
+      "reasoning": 34,
+      "cacheRead": -14473,
+      "cacheWrite": 0,
+      "activeMs": -10812,
+      "wallMs": -10812,
+      "toolAttempts": -7,
+      "toolsCompleted": -6
+    }
+  },
+  {
+    "case": "M5",
+    "on": 66,
+    "off": 65,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": 1229,
+      "output": 927,
+      "reasoning": 1347,
+      "cacheRead": 39228,
+      "cacheWrite": 0,
+      "activeMs": 50563,
+      "wallMs": 47607,
+      "toolAttempts": 9,
+      "toolsCompleted": 10
+    }
+  },
+  {
+    "case": "M6",
+    "on": 69,
+    "off": 70,
+    "functionalOn": "frozen oracle passed",
+    "functionalOff": "not delivered",
+    "resourcesOnMinusOff": {
+      "input": 2755,
+      "output": 779,
+      "reasoning": 397,
+      "cacheRead": 47486,
+      "cacheWrite": 0,
+      "activeMs": 33453,
+      "wallMs": 33453,
+      "toolAttempts": 10,
+      "toolsCompleted": 9
+    }
+  }
+]

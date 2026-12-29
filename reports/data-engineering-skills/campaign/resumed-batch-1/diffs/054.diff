@@ -1,0 +1,132 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..1678aa1
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,89 @@
++# Device ownership at reading arrival
++
++Look up the owner using the device ID and the timestamp when the reading
++**arrived**. The result reflects the latest corrected ownership history.
++
++## Set up and look up
++
++Run `psql -X -v ON_ERROR_STOP=1 -f schema.sql` in the target PostgreSQL database
++with a role that can create the table and install `btree_gist` if needed.
++
++```sh
++psql -X -At -v ON_ERROR_STOP=1 -v device=device-42 -v instant=1785542400 -f owner.sql
++```
++
++`owner.sql` returns one row containing `owner_id` when an interval covers the
++supplied instant, or zero rows for an unknown device or a gap in its history.
++
++`device_ownership(device_id, owner_id, valid_from, valid_until)` stores text
++IDs and UTC Unix epoch seconds as `bigint`. The start is inclusive and the end
++is exclusive (`[valid_from, valid_until)`). A `NULL` end means open-ended. At
++an adjacent handoff, the new owner applies at the handoff second. PostgreSQL
++rejects empty, reversed, or overlapping intervals for a device, including
++overlapping writes from concurrent transactions.
++
++## Write and correct ownership
++
++Create an initial assignment with an explicit effective start:
++
++```sql
++INSERT INTO device_ownership (device_id, owner_id, valid_from, valid_until)
++VALUES ('device-42', 'owner-a', 1782864000, NULL);
++```
++
++To transfer ownership, close the expected open interval and write its
++successor atomically. In this example, the lookup above returns `owner-b`
++after the transfer and returns `owner-a` one second earlier.
++
++```sql
++WITH closed AS (
++    UPDATE device_ownership
++    SET valid_until = 1785542400
++    WHERE device_id = 'device-42'
++      AND owner_id = 'owner-a'
++      AND valid_from = 1782864000
++      AND valid_until IS NULL
++    RETURNING device_id, valid_until
++)
++INSERT INTO device_ownership (device_id, owner_id, valid_from, valid_until)
++SELECT device_id, 'owner-b', valid_until, NULL
++FROM closed;
++```
++
++If no row is inserted, reread the timeline: the transfer may already have
++been applied, or the prior assignment may have changed. If the insert fails,
++the close is rolled back with it.
++
++For a wrong owner on an existing interval, update it in place, matching the
++expected old values. For example, this corrects the closed interval above:
++
++```sql
++UPDATE device_ownership
++SET owner_id = 'owner-c'
++WHERE device_id = 'device-42'
++  AND owner_id = 'owner-a'
++  AND valid_from = 1782864000
++  AND valid_until = 1785542400;
++```
++
++For a correction that changes multiple intervals, read and verify the affected
++timeline in a `SERIALIZABLE` transaction, then shorten or remove the old
++intervals before inserting their replacements. Roll back if the expected
++timeline differs. After a serialization failure or write conflict, reread the
++timeline before reapplying the correction.
++
++## Retain one year of history
++
++Keep all intervals that cover any part of the trailing one-year window,
++measured from the current time in UTC. Operations can schedule this cleanup.
++It is safe to repeat and leaves intervals crossing the cutoff intact.
++
++```sql
++DELETE FROM device_ownership
++WHERE valid_until <= floor(extract(epoch FROM (
++    (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') - INTERVAL '1 year'
++)))::bigint;
++```
++
++Lookups within the retained window use the same interface after cleanup.
++Earlier instants can return zero rows once their intervals have been pruned.
+diff --git a/owner.sql b/owner.sql
+new file mode 100644
+index 0000000..a5a5f85
+--- /dev/null
++++ b/owner.sql
+@@ -0,0 +1,4 @@
++SELECT owner_id
++FROM device_ownership
++WHERE device_id = :'device'
++  AND int8range(valid_from, valid_until, '[)') @> :'instant'::bigint;
+diff --git a/schema.sql b/schema.sql
+new file mode 100644
+index 0000000..64c1a61
+--- /dev/null
++++ b/schema.sql
+@@ -0,0 +1,21 @@
++BEGIN;
++
++CREATE EXTENSION IF NOT EXISTS btree_gist;
++
++CREATE TABLE device_ownership (
++    device_id text NOT NULL,
++    owner_id text NOT NULL,
++    valid_from bigint NOT NULL,
++    valid_until bigint,
++
++    PRIMARY KEY (device_id, valid_from),
++    CONSTRAINT device_ownership_valid_interval
++        CHECK (valid_until IS NULL OR valid_until > valid_from),
++    CONSTRAINT device_ownership_no_overlap
++        EXCLUDE USING gist (
++            device_id WITH =,
++            (int8range(valid_from, valid_until, '[)')) WITH &&
++        )
++);
++
++COMMIT;

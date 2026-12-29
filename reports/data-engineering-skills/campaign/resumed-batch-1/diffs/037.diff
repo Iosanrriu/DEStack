@@ -1,0 +1,70 @@
+diff --git a/ingest.py b/ingest.py
+index 14b6833..630cdaf 100644
+--- a/ingest.py
++++ b/ingest.py
+@@ -1,5 +1,62 @@
+-def page(db, timestamp, limit):
++import argparse
++from contextlib import closing
++import sqlite3
++
++import sink
++
++
++def page(db, cursor, limit):
++    query = "SELECT timestamp, id FROM events"
++    params = ()
++    if cursor is not None:
++        query += " WHERE (timestamp, id) > (?, ?)"
++        params = cursor
+     return db.execute(
+-        "SELECT timestamp, id FROM events WHERE timestamp > ? ORDER BY timestamp, id LIMIT ?",
+-        (timestamp, limit),
++        query + " ORDER BY timestamp, id LIMIT ?",
++        (*params, limit),
+     ).fetchall()
++
++
++def ingest(source_path, destination_path, page_size):
++    with (
++        closing(sqlite3.connect(source_path)) as source,
++        closing(sqlite3.connect(destination_path)) as destination,
++    ):
++        # Keep the source timestamp's SQLite type when saving the cursor.
++        destination.execute(
++            "CREATE TABLE IF NOT EXISTS progress (timestamp NOT NULL, id INTEGER NOT NULL)"
++        )
++        cursor = destination.execute("SELECT timestamp, id FROM progress").fetchone()
++
++        source.execute("BEGIN")
++        while rows := page(source, cursor, page_size):
++            sink.apply_page(destination_path, rows)
++            cursor = rows[-1]
++
++            # If checkpointing fails, the sink can safely upsert this page again.
++            with destination:
++                destination.execute(
++                    "UPDATE progress SET (timestamp, id) = (?, ?) "
++                    "WHERE (timestamp, id) < (?, ?)",
++                    (*cursor, *cursor),
++                )
++                destination.execute(
++                    "INSERT INTO progress (timestamp, id) SELECT ?, ? "
++                    "WHERE NOT EXISTS (SELECT 1 FROM progress)",
++                    cursor,
++                )
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("source")
++    parser.add_argument("destination")
++    parser.add_argument("page_size", type=int)
++    args = parser.parse_args()
++    if args.page_size <= 0:
++        parser.error("page_size must be positive")
++    ingest(args.source, args.destination, args.page_size)
++
++
++if __name__ == "__main__":
++    main()

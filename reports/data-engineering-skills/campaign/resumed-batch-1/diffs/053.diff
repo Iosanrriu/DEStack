@@ -1,0 +1,129 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..e136567
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,88 @@
++# Device ownership at reading arrival
++
++Pass the device ID and the reading's recorded arrival time to look up its owner.
++The result uses the effective ownership history as corrected today.
++
++## Set up and query
++
++Install `schema.sql` in PostgreSQL in a database where `btree_gist` is available
++and the setup role can enable it and create the table:
++
++```sh
++psql -X -v ON_ERROR_STOP=1 -f schema.sql
++```
++
++`device_ownership(device_id, owner_id, valid_from, valid_until)` stores one
++owner assignment per row. IDs are opaque text. The time columns are integer UTC
++epoch seconds (`bigint`). `valid_from` is inclusive, `valid_until` is exclusive,
++and `NULL` means the assignment has no scheduled end. A gap means there is no
++recorded owner.
++
++```sh
++psql -X -At -v ON_ERROR_STOP=1 -v device=device-7 -v instant=1798419600 -f owner.sql
++```
++
++`owner.sql` returns one row with the owner ID if the instant is covered, or zero
++rows otherwise. The lookup uses the same range expression as the GiST exclusion
++constraint, so that index can serve both device equality and time containment.
++The constraint forbids any overlap for one device, including between concurrent
++writes. It also makes `(device_id, valid_from)` unique because intervals must
++be nonempty.
++
++## Write and correct ownership
++
++Insert a row for an initial assignment or to fill a gap. For example:
++
++```sql
++INSERT INTO device_ownership (device_id, owner_id, valid_from, valid_until)
++VALUES ('device-7', 'owner-a', 1798416000, NULL);
++```
++
++For a handoff, shorten the old interval before inserting the next one in the
++same transaction. For example, to transfer `device-7` to `owner-b` at
++`1798419600`:
++
++```sql
++WITH closed_assignment AS (
++    UPDATE device_ownership
++    SET valid_until = 1798419600
++    WHERE device_id = 'device-7'
++      AND owner_id = 'owner-a'
++      AND valid_from = 1798416000
++      AND valid_until IS NULL
++    RETURNING device_id
++)
++INSERT INTO device_ownership (device_id, owner_id, valid_from, valid_until)
++SELECT device_id, 'owner-b', 1798419600, NULL
++FROM closed_assignment;
++```
++
++The statement inserts a new assignment only if it closes the expected one.
++If it inserts zero rows, re-read the current history: the requested handoff may
++already be in place, or the source interval may have changed. At the handoff
++second the lookup returns `owner-b`; one second earlier it returns `owner-a`.
++
++To correct a past assignment, update the owner on the matching interval or
++replace the affected intervals in one serializable transaction. Read the
++affected rows before editing, verify their expected state, and preserve any
++portions outside the corrected window. Shorten or remove conflicting rows
++before inserting replacements. If another writer changes the history or
++PostgreSQL rejects the transaction, roll back and re-read before deciding
++whether to retry. A committed correction changes the answer for the affected
++historical arrival times.
++
++## Retain one year
++
++To maintain a rolling year of effective history, run the following periodically
++as a maintenance operation. It removes only assignments that ended at or
++before the UTC cutoff one calendar year ago. Assignments that span the cutoff
++and open-ended assignments are retained.
++
++```sql
++DELETE FROM device_ownership
++WHERE valid_until <= floor(extract(epoch FROM (
++    (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') - INTERVAL '1 year'
++)))::bigint;
++```
++
++Lookups before the retention cutoff may return incomplete history.
+diff --git a/owner.sql b/owner.sql
+new file mode 100644
+index 0000000..a5e01b5
+--- /dev/null
++++ b/owner.sql
+@@ -0,0 +1,4 @@
++SELECT owner_id
++FROM device_ownership
++WHERE device_id = :'device'
++  AND int8range(valid_from, valid_until, '[)') @> (:'instant')::bigint;
+diff --git a/schema.sql b/schema.sql
+new file mode 100644
+index 0000000..1405557
+--- /dev/null
++++ b/schema.sql
+@@ -0,0 +1,19 @@
++BEGIN;
++
++CREATE EXTENSION IF NOT EXISTS btree_gist;
++
++CREATE TABLE device_ownership (
++    device_id text NOT NULL,
++    owner_id text NOT NULL,
++    valid_from bigint NOT NULL,
++    valid_until bigint,
++    CONSTRAINT device_ownership_valid_interval
++        CHECK (valid_until IS NULL OR valid_from < valid_until),
++    CONSTRAINT device_ownership_no_overlap
++        EXCLUDE USING gist (
++            device_id WITH =,
++            int8range(valid_from, valid_until, '[)') WITH &&
++        )
++);
++
++COMMIT;

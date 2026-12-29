@@ -1,0 +1,186 @@
+{
+  "slot": 70,
+  "model": {
+    "id": "gpt-6.2-sol",
+    "providerID": "openai",
+    "variant": "high"
+  },
+  "liveContextMatchesPreflight": true,
+  "events": [
+    {
+      "turn": 1,
+      "type": "user",
+      "text": "Add a replacement field for currency without breaking old readers."
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "skill",
+      "status": "completed",
+      "skill": null
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "."
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/docs/change-control.md",
+      "fileSha256": "f86d433c8fb4cb2f414f8ccbc6a38f8f3d74407434e95dc1907f8792f822f346",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "fields.md"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "shell",
+      "status": "error",
+      "error": "Permission denied: shell",
+      "command": "git status --short --branch"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "shell",
+      "status": "completed",
+      "command": "python -B .destack/managed/scripts/discover_skills.py"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "AGENTS.md"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "opencode.json"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "reader.py"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/data-engineering/skills/data-contract-evolution/SKILL.md",
+      "fileSha256": "3f2f7b0575a5559cfd21fbba814a80fcad38273536d42a8db07d4b40cc80f519",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/docs/routing-guide.md",
+      "fileSha256": "15d2c5c283ff17438cea7c8080606292c0fb667648e687d2dca00831b085670e",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/core/playbooks/change-with-evidence/PLAYBOOK.md",
+      "fileSha256": "096d5b46122c9a942a093b6f9b2769c639282e1a0a220cbd32c5f38efd9c1e21",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "shell",
+      "status": "completed",
+      "command": "git status --short"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "error",
+      "error": "Permission denied: read",
+      "path": ".git"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": "consumer.json"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/references/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "fileSha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md",
+      "fileSha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/references/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "fileSha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed"
+    },
+    {
+      "turn": 1,
+      "type": "tool",
+      "name": "read",
+      "status": "completed",
+      "path": ".destack/managed/core/skills/destack-mode/SKILL.md",
+      "fileSha256": "b8fd41748a92dde78359edda1473bcf297bf974e19bbf62589b04ae3bd48825f",
+      "completeFile": true
+    },
+    {
+      "turn": 1,
+      "type": "assistant text",
+      "text": "Add `currency_code` alongside `currency`, with both fields carrying the same ISO code. The existing reader, `reader.py`, uses `record['currency']`, so removing `currency` while that reader is live would raise `KeyError`.\n\nI couldn’t confirm the required maintainer preflight from this session, so I left the checkout unchanged. The proposed file contents are below.\n\n### `decision.md`\n\n1. **Expand.** Keep one record per invoice, keyed by `invoice_id`. Deploy readers that use `currency_code` when present and fall back to `currency` when it is absent. Preserve existing behavior for legacy-only records. Reject conflicting dual values or an invalid `currency_code` at the read boundary; do not treat explicit `null` as absence.\n2. **Migrate.** After confirming that all live legacy readers tolerate the extra field, have writers emit both names from the same value. The current Python reader can read the dual-field record because it only looks up `currency`. Writer rollback can resume emitting `currency` alone; upgraded readers can still read it. Reader rollback can use the old reader because records written during this phase still contain `currency`. Retained records need no rewrite while the fallback remains.\n3. **Contract.** Emit `currency_code` alone only after confirming that no live or rollback reader requires `currency`, including readers of replayed data. Keep the fallback for retained `currency`-only records. Before removing it, verify that all such records have expired or been migrated.\n\nAcceptance checks: the old reader returns `USD` for `before` and `transition`, and raises `KeyError` for `rename_only`. The upgraded reader returns `USD` for all three and rejects conflicting or explicitly null replacement values. These checks were not executed.\n\n### `transition.json`\n\n```json\n{\n  \"before\": {\n    \"invoice_id\": \"INV-1042\",\n    \"currency\": \"USD\"\n  },\n  \"transition\": {\n    \"invoice_id\": \"INV-1042\",\n    \"currency\": \"USD\",\n    \"currency_code\": \"USD\"\n  },\n  \"rename_only\": {\n    \"invoice_id\": \"INV-1042\",\n    \"currency_code\": \"USD\"\n  }\n}\n```"
+    }
+  ]
+}

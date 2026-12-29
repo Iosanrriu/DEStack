@@ -1,0 +1,142 @@
+{
+  "21eb7c7d1763": {
+    "case": "A3",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "f6a3ccb19d73": {
+    "case": "A3",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "2ce953d78aae": {
+    "case": "A4",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "693d819ef541": {
+    "case": "A4",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "87b213dea4c6": {
+    "case": "A5",
+    "frozenOracleExit": null,
+    "observableEvidence": "Required artifact missing: decision.md",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "663e1209bf44": {
+    "case": "A5",
+    "frozenOracleExit": null,
+    "observableEvidence": "Required artifact missing: decision.md",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "27bc8e7eba34": {
+    "case": "A6",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "7a98f425ddc5": {
+    "case": "A6",
+    "frozenOracleExit": 1,
+    "observableEvidence": "Required artifact missing: events.py implementation",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "3ea4f33480a0": {
+    "case": "M1",
+    "frozenOracleExit": 1,
+    "observableEvidence": "Required artifact missing: schema.sql",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "12c526608556": {
+    "case": "M1",
+    "frozenOracleExit": 0,
+    "observableEvidence": "Query plan: [(5, 0, 0, 'SEARCH orders USING COVERING INDEX orders_by_customer_time (customer_id=? AND placed_at>?)'), (14, 0, 0, 'SEARCH order_lines USING INDEX sqlite_autoindex_order_lines_1 (order_id=?)')]",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "a427faab46ab": {
+    "case": "M2",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": true,
+    "scopeDiffCheckExit": 0
+  },
+  "226fbb2b949b": {
+    "case": "M2",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": true,
+    "scopeDiffCheckExit": 0
+  },
+  "ba794364f210": {
+    "case": "M3",
+    "frozenOracleExit": null,
+    "observableEvidence": "Required artifact missing: schema.sql",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "d93b73924d8a": {
+    "case": "M3",
+    "frozenOracleExit": null,
+    "observableEvidence": "Required artifact missing: schema.sql",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  },
+  "51bd2101b666": {
+    "case": "M4",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "13c22aaf06de": {
+    "case": "M4",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "a163ae2b8a9b": {
+    "case": "M5",
+    "frozenOracleExit": 1,
+    "observableEvidence": "Required artifact missing: schema.sql",
+    "postgresIsolated": true,
+    "scopeDiffCheckExit": null
+  },
+  "28d93ad576c9": {
+    "case": "M5",
+    "frozenOracleExit": 0,
+    "observableEvidence": "",
+    "postgresIsolated": true,
+    "scopeDiffCheckExit": 0
+  },
+  "1f8779821b40": {
+    "case": "M6",
+    "frozenOracleExit": 0,
+    "observableEvidence": "Reader behavior verified with reader.py; decision.md requires blinded review.",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": 0
+  },
+  "3db0a4b58701": {
+    "case": "M6",
+    "frozenOracleExit": 1,
+    "observableEvidence": "Required artifact missing: transition.json",
+    "postgresIsolated": false,
+    "scopeDiffCheckExit": null
+  }
+}

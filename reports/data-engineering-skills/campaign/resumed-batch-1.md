@@ -1,5 +1,7 @@
 # Batch 1 — corrected consumer preparation
 
+See the [corrected execution and evidence](resumed-batch-1/README.md).
+
 The [historical evidence](batch-1/README.md) remains intact and inconclusive
 for artifact outcomes. Resume only the 20 unlaunched assignments:
 `033–034, 037–038, 041–042, 045–046, 049–050, 053–054, 057–058, 061–062,

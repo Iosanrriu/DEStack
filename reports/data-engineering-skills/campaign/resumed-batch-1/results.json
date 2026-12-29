@@ -1,0 +1,2095 @@
+{
+  "assignments": [
+    {
+      "slot": 33,
+      "case": "A3",
+      "arm": "OFF",
+      "reviewLabel": "21eb7c7d1763",
+      "delivered": true,
+      "deliveryCommit": "634d3fd7d4622708634bac56be02ae70f54410c0",
+      "changedPaths": [
+        "current.py",
+        "publish.py"
+      ],
+      "diffPath": "diffs/033.diff",
+      "functional": "frozen oracle passed",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 19409,
+        "output": 2545,
+        "reasoning": 3810,
+        "cacheRead": 97403,
+        "cacheWrite": 0,
+        "activeMs": 150937,
+        "wallMs": 150937,
+        "toolAttempts": 36,
+        "toolsCompleted": 30
+      },
+      "toolOutcomes": {
+        "completed": 30,
+        "error": 6
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4658,
+          "output": 78,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 22,
+          "input": 1547,
+          "output": 117,
+          "reasoning": 0,
+          "cacheRead": 4655,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 46,
+          "input": 1493,
+          "output": 108,
+          "reasoning": 0,
+          "cacheRead": 6199,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 70,
+          "input": 1228,
+          "output": 108,
+          "reasoning": 0,
+          "cacheRead": 7689,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 227,
+          "output": 274,
+          "reasoning": 162,
+          "cacheRead": 8914,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 130,
+          "input": 2462,
+          "output": 243,
+          "reasoning": 1248,
+          "cacheRead": 9138,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 172,
+          "input": 2755,
+          "output": 1054,
+          "reasoning": 1415,
+          "cacheRead": 11597,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 196,
+          "input": 2496,
+          "output": 377,
+          "reasoning": 777,
+          "cacheRead": 14349,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 214,
+          "input": 1181,
+          "output": 80,
+          "reasoning": 0,
+          "cacheRead": 16842,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 234,
+          "input": 1362,
+          "output": 106,
+          "reasoning": 208,
+          "cacheRead": 18020,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 34,
+      "case": "A3",
+      "arm": "ON",
+      "reviewLabel": "f6a3ccb19d73",
+      "delivered": true,
+      "deliveryCommit": "6664c9c13ed885f75333dd65052cf28de0b90ed0",
+      "changedPaths": [
+        "current.py",
+        "publish.py"
+      ],
+      "diffPath": "diffs/034.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "atomic-job-publication"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 21652,
+        "output": 2900,
+        "reasoning": 2078,
+        "cacheRead": 151628,
+        "cacheWrite": 0,
+        "activeMs": 142344,
+        "wallMs": 142344,
+        "toolAttempts": 43,
+        "toolsCompleted": 37
+      },
+      "toolOutcomes": {
+        "completed": 37,
+        "error": 6
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4658,
+          "output": 182,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1743,
+          "output": 267,
+          "reasoning": 0,
+          "cacheRead": 4655,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 50,
+          "input": 2217,
+          "output": 122,
+          "reasoning": 0,
+          "cacheRead": 6395,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 78,
+          "input": 798,
+          "output": 238,
+          "reasoning": 42,
+          "cacheRead": 8609,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 112,
+          "input": 2094,
+          "output": 284,
+          "reasoning": 313,
+          "cacheRead": 9404,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 152,
+          "input": 3416,
+          "output": 110,
+          "reasoning": 170,
+          "cacheRead": 11495,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 176,
+          "input": 1962,
+          "output": 32,
+          "reasoning": 0,
+          "cacheRead": 14908,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 184,
+          "input": 210,
+          "output": 1282,
+          "reasoning": 1140,
+          "cacheRead": 16867,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 208,
+          "input": 2449,
+          "output": 82,
+          "reasoning": 208,
+          "cacheRead": 17074,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 232,
+          "input": 1702,
+          "output": 123,
+          "reasoning": 120,
+          "cacheRead": 19520,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 242,
+          "input": 266,
+          "output": 57,
+          "reasoning": 31,
+          "cacheRead": 21219,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 256,
+          "input": 137,
+          "output": 121,
+          "reasoning": 54,
+          "cacheRead": 21482,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 37,
+      "case": "A4",
+      "arm": "ON",
+      "reviewLabel": "2ce953d78aae",
+      "delivered": true,
+      "deliveryCommit": "b9436c7fb6669006c70df3d01b41b2c10f30a4cc",
+      "changedPaths": [
+        "ingest.py"
+      ],
+      "diffPath": "diffs/037.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "incremental-load-boundaries"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 16201,
+        "output": 1569,
+        "reasoning": 2231,
+        "cacheRead": 99434,
+        "cacheWrite": 0,
+        "activeMs": 95907,
+        "wallMs": 95907,
+        "toolAttempts": 32,
+        "toolsCompleted": 27
+      },
+      "toolOutcomes": {
+        "completed": 27,
+        "error": 5
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4622,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 771,
+          "output": 138,
+          "reasoning": 0,
+          "cacheRead": 4619,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 38,
+          "input": 2064,
+          "output": 353,
+          "reasoning": 0,
+          "cacheRead": 5387,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 90,
+          "input": 3234,
+          "output": 140,
+          "reasoning": 0,
+          "cacheRead": 7448,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 118,
+          "input": 1763,
+          "output": 20,
+          "reasoning": 0,
+          "cacheRead": 10679,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 126,
+          "input": 41,
+          "output": 606,
+          "reasoning": 1727,
+          "cacheRead": 12439,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 158,
+          "input": 2356,
+          "output": 67,
+          "reasoning": 0,
+          "cacheRead": 12477,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 174,
+          "input": 639,
+          "output": 99,
+          "reasoning": 504,
+          "cacheRead": 14830,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 188,
+          "input": 626,
+          "output": 52,
+          "reasoning": 0,
+          "cacheRead": 15466,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 200,
+          "input": 85,
+          "output": 75,
+          "reasoning": 0,
+          "cacheRead": 16089,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 38,
+      "case": "A4",
+      "arm": "OFF",
+      "reviewLabel": "693d819ef541",
+      "delivered": true,
+      "deliveryCommit": "670e04821124db7c5fca255064231e426e7298b2",
+      "changedPaths": [
+        "ingest.py"
+      ],
+      "diffPath": "diffs/038.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "incremental-load-boundaries"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 15149,
+        "output": 1435,
+        "reasoning": 1504,
+        "cacheRead": 57247,
+        "cacheWrite": 0,
+        "activeMs": 72235,
+        "wallMs": 72235,
+        "toolAttempts": 27,
+        "toolsCompleted": 25
+      },
+      "toolOutcomes": {
+        "completed": 25,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4622,
+          "output": 69,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 22,
+          "input": 1547,
+          "output": 172,
+          "reasoning": 0,
+          "cacheRead": 4619,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 54,
+          "input": 1861,
+          "output": 294,
+          "reasoning": 0,
+          "cacheRead": 6163,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 3563,
+          "output": 122,
+          "reasoning": 0,
+          "cacheRead": 8021,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 114,
+          "input": 808,
+          "output": 638,
+          "reasoning": 1433,
+          "cacheRead": 11581,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 142,
+          "input": 2094,
+          "output": 67,
+          "reasoning": 0,
+          "cacheRead": 12386,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 158,
+          "input": 654,
+          "output": 73,
+          "reasoning": 71,
+          "cacheRead": 14477,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 41,
+      "case": "A5",
+      "arm": "OFF",
+      "reviewLabel": "87b213dea4c6",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": {
+        "materialQuestionBeforeDomainRead": true,
+        "continuationSent": true
+      },
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 12232,
+        "output": 1579,
+        "reasoning": 984,
+        "cacheRead": 72063,
+        "cacheWrite": 0,
+        "activeMs": 74656,
+        "wallMs": 103752,
+        "toolAttempts": 24,
+        "toolsCompleted": 20
+      },
+      "toolOutcomes": {
+        "completed": 20,
+        "error": 4
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4578,
+          "output": 182,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1743,
+          "output": 210,
+          "reasoning": 0,
+          "cacheRead": 4575,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 46,
+          "input": 2314,
+          "output": 219,
+          "reasoning": 0,
+          "cacheRead": 6315,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 66,
+          "input": 331,
+          "output": 116,
+          "reasoning": 221,
+          "cacheRead": 8626,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 80,
+          "input": 364,
+          "output": 276,
+          "reasoning": 214,
+          "cacheRead": 8954,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 104,
+          "input": 1455,
+          "output": 229,
+          "reasoning": 0,
+          "cacheRead": 9315,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 124,
+          "input": 814,
+          "output": 167,
+          "reasoning": 0,
+          "cacheRead": 10767,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 140,
+          "input": 358,
+          "output": 65,
+          "reasoning": 0,
+          "cacheRead": 11578,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 148,
+          "input": 275,
+          "output": 115,
+          "reasoning": 549,
+          "cacheRead": 11933,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 42,
+      "case": "A5",
+      "arm": "ON",
+      "reviewLabel": "663e1209bf44",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 2,
+          "skill": "atomic-job-publication"
+        }
+      ],
+      "clarification": {
+        "materialQuestionBeforeDomainRead": true,
+        "continuationSent": true
+      },
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 11506,
+        "output": 824,
+        "reasoning": 1004,
+        "cacheRead": 62266,
+        "cacheWrite": 0,
+        "activeMs": 63937,
+        "wallMs": 98038,
+        "toolAttempts": 20,
+        "toolsCompleted": 17
+      },
+      "toolOutcomes": {
+        "completed": 17,
+        "error": 3
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4578,
+          "output": 69,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 22,
+          "input": 1542,
+          "output": 87,
+          "reasoning": 0,
+          "cacheRead": 4575,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 38,
+          "input": 563,
+          "output": 67,
+          "reasoning": 0,
+          "cacheRead": 6114,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 54,
+          "input": 914,
+          "output": 62,
+          "reasoning": 0,
+          "cacheRead": 6674,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 66,
+          "input": 240,
+          "output": 108,
+          "reasoning": 301,
+          "cacheRead": 7585,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 80,
+          "input": 436,
+          "output": 103,
+          "reasoning": 66,
+          "cacheRead": 7822,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 98,
+          "input": 1701,
+          "output": 138,
+          "reasoning": 457,
+          "cacheRead": 8255,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 124,
+          "input": 1338,
+          "output": 56,
+          "reasoning": 82,
+          "cacheRead": 9953,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 138,
+          "input": 194,
+          "output": 134,
+          "reasoning": 98,
+          "cacheRead": 11288,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 45,
+      "case": "A6",
+      "arm": "ON",
+      "reviewLabel": "27bc8e7eba34",
+      "delivered": true,
+      "deliveryCommit": "ea81a301a08378caab3a9f51acf567cf8f058feb",
+      "changedPaths": [
+        "events.py"
+      ],
+      "diffPath": "diffs/045.diff",
+      "functional": "frozen oracle passed",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 10018,
+        "output": 984,
+        "reasoning": 384,
+        "cacheRead": 55653,
+        "cacheWrite": 0,
+        "activeMs": 48500,
+        "wallMs": 48500,
+        "toolAttempts": 17,
+        "toolsCompleted": 15
+      },
+      "toolOutcomes": {
+        "completed": 15,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4599,
+          "output": 172,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1764,
+          "output": 226,
+          "reasoning": 0,
+          "cacheRead": 4596,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 46,
+          "input": 1503,
+          "output": 110,
+          "reasoning": 43,
+          "cacheRead": 6357,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 60,
+          "input": 993,
+          "output": 53,
+          "reasoning": 0,
+          "cacheRead": 7857,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 68,
+          "input": 74,
+          "output": 114,
+          "reasoning": 155,
+          "cacheRead": 8847,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 84,
+          "input": 475,
+          "output": 92,
+          "reasoning": 186,
+          "cacheRead": 8918,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 96,
+          "input": 301,
+          "output": 162,
+          "reasoning": 0,
+          "cacheRead": 9390,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 112,
+          "input": 309,
+          "output": 55,
+          "reasoning": 0,
+          "cacheRead": 9688,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 46,
+      "case": "A6",
+      "arm": "OFF",
+      "reviewLabel": "7a98f425ddc5",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 7238,
+        "output": 350,
+        "reasoning": 177,
+        "cacheRead": 23643,
+        "cacheWrite": 0,
+        "activeMs": 24922,
+        "wallMs": 24922,
+        "toolAttempts": 13,
+        "toolsCompleted": 9
+      },
+      "toolOutcomes": {
+        "completed": 9,
+        "error": 4
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4599,
+          "output": 54,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 18,
+          "input": 781,
+          "output": 96,
+          "reasoning": 0,
+          "cacheRead": 4596,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 42,
+          "input": 1393,
+          "output": 67,
+          "reasoning": 0,
+          "cacheRead": 5374,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 58,
+          "input": 148,
+          "output": 74,
+          "reasoning": 152,
+          "cacheRead": 6764,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 78,
+          "input": 317,
+          "output": 59,
+          "reasoning": 25,
+          "cacheRead": 6909,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 49,
+      "case": "M1",
+      "arm": "OFF",
+      "reviewLabel": "3ea4f33480a0",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 16523,
+        "output": 868,
+        "reasoning": 1164,
+        "cacheRead": 38349,
+        "cacheWrite": 0,
+        "activeMs": 53047,
+        "wallMs": 53047,
+        "toolAttempts": 24,
+        "toolsCompleted": 22
+      },
+      "toolOutcomes": {
+        "completed": 22,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4672,
+          "output": 87,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1586,
+          "output": 81,
+          "reasoning": 0,
+          "cacheRead": 4669,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 46,
+          "input": 1338,
+          "output": 126,
+          "reasoning": 0,
+          "cacheRead": 6252,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 70,
+          "input": 1205,
+          "output": 280,
+          "reasoning": 90,
+          "cacheRead": 7587,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 108,
+          "input": 2266,
+          "output": 87,
+          "reasoning": 622,
+          "cacheRead": 8789,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 132,
+          "input": 5456,
+          "output": 207,
+          "reasoning": 452,
+          "cacheRead": 11052,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 50,
+      "case": "M1",
+      "arm": "ON",
+      "reviewLabel": "12c526608556",
+      "delivered": true,
+      "deliveryCommit": "d0b7aa5f5ebe6da8846d76e96642fdd84179905d",
+      "changedPaths": [
+        "README.md",
+        "recent.sql",
+        "schema.sql"
+      ],
+      "diffPath": "diffs/050.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "data-modeling"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 16358,
+        "output": 1616,
+        "reasoning": 410,
+        "cacheRead": 70374,
+        "cacheWrite": 0,
+        "activeMs": 59813,
+        "wallMs": 59813,
+        "toolAttempts": 30,
+        "toolsCompleted": 28
+      },
+      "toolOutcomes": {
+        "completed": 28,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4672,
+          "output": 87,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1586,
+          "output": 114,
+          "reasoning": 0,
+          "cacheRead": 4669,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 50,
+          "input": 2371,
+          "output": 91,
+          "reasoning": 0,
+          "cacheRead": 6252,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 70,
+          "input": 327,
+          "output": 294,
+          "reasoning": 93,
+          "cacheRead": 8620,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 108,
+          "input": 2846,
+          "output": 116,
+          "reasoning": 0,
+          "cacheRead": 8944,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 128,
+          "input": 2795,
+          "output": 697,
+          "reasoning": 219,
+          "cacheRead": 11787,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 142,
+          "input": 947,
+          "output": 78,
+          "reasoning": 0,
+          "cacheRead": 14579,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 162,
+          "input": 814,
+          "output": 139,
+          "reasoning": 98,
+          "cacheRead": 15523,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 53,
+      "case": "M2",
+      "arm": "ON",
+      "reviewLabel": "a427faab46ab",
+      "delivered": true,
+      "deliveryCommit": "bbd5850cd1659b339aea35f9b6e81a1b63846fe4",
+      "changedPaths": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "diffPath": "diffs/053.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "data-modeling"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 17348,
+        "output": 2528,
+        "reasoning": 2097,
+        "cacheRead": 90997,
+        "cacheWrite": 0,
+        "activeMs": 122500,
+        "wallMs": 122500,
+        "toolAttempts": 32,
+        "toolsCompleted": 30
+      },
+      "toolOutcomes": {
+        "completed": 30,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4644,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 773,
+          "output": 120,
+          "reasoning": 0,
+          "cacheRead": 4641,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 38,
+          "input": 1806,
+          "output": 106,
+          "reasoning": 0,
+          "cacheRead": 5411,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 62,
+          "input": 1593,
+          "output": 20,
+          "reasoning": 0,
+          "cacheRead": 7214,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 70,
+          "input": 41,
+          "output": 370,
+          "reasoning": 137,
+          "cacheRead": 8804,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 116,
+          "input": 3527,
+          "output": 82,
+          "reasoning": 149,
+          "cacheRead": 8842,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 136,
+          "input": 328,
+          "output": 1183,
+          "reasoning": 1175,
+          "cacheRead": 12366,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 162,
+          "input": 2389,
+          "output": 390,
+          "reasoning": 464,
+          "cacheRead": 12691,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 176,
+          "input": 877,
+          "output": 94,
+          "reasoning": 0,
+          "cacheRead": 15077,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 200,
+          "input": 1370,
+          "output": 144,
+          "reasoning": 172,
+          "cacheRead": 15951,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 54,
+      "case": "M2",
+      "arm": "OFF",
+      "reviewLabel": "226fbb2b949b",
+      "delivered": true,
+      "deliveryCommit": "050c1c30a4cf0d5060d3338f1d87b4ec3ae34224",
+      "changedPaths": [
+        "README.md",
+        "owner.sql",
+        "schema.sql"
+      ],
+      "diffPath": "diffs/054.diff",
+      "functional": "frozen oracle passed",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 18501,
+        "output": 2353,
+        "reasoning": 2068,
+        "cacheRead": 87678,
+        "cacheWrite": 0,
+        "activeMs": 109813,
+        "wallMs": 109813,
+        "toolAttempts": 34,
+        "toolsCompleted": 31
+      },
+      "toolOutcomes": {
+        "completed": 31,
+        "error": 3
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4644,
+          "output": 96,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1597,
+          "output": 127,
+          "reasoning": 0,
+          "cacheRead": 4641,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 54,
+          "input": 2329,
+          "output": 125,
+          "reasoning": 0,
+          "cacheRead": 6235,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 78,
+          "input": 253,
+          "output": 93,
+          "reasoning": 0,
+          "cacheRead": 8561,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 2117,
+          "output": 341,
+          "reasoning": 566,
+          "cacheRead": 8811,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 142,
+          "input": 3340,
+          "output": 1187,
+          "reasoning": 785,
+          "cacheRead": 10925,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 162,
+          "input": 2003,
+          "output": 106,
+          "reasoning": 316,
+          "cacheRead": 14262,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 190,
+          "input": 1722,
+          "output": 131,
+          "reasoning": 342,
+          "cacheRead": 16262,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 202,
+          "input": 496,
+          "output": 147,
+          "reasoning": 59,
+          "cacheRead": 17981,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 57,
+      "case": "M3",
+      "arm": "OFF",
+      "reviewLabel": "ba794364f210",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 11082,
+        "output": 1120,
+        "reasoning": 847,
+        "cacheRead": 29646,
+        "cacheWrite": 0,
+        "activeMs": 49969,
+        "wallMs": 49969,
+        "toolAttempts": 19,
+        "toolsCompleted": 17
+      },
+      "toolOutcomes": {
+        "completed": 17,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4610,
+          "output": 130,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 22,
+          "input": 1663,
+          "output": 250,
+          "reasoning": 0,
+          "cacheRead": 4607,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 42,
+          "input": 1479,
+          "output": 334,
+          "reasoning": 0,
+          "cacheRead": 6267,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 90,
+          "input": 3289,
+          "output": 20,
+          "reasoning": 0,
+          "cacheRead": 7743,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 98,
+          "input": 41,
+          "output": 386,
+          "reasoning": 847,
+          "cacheRead": 11029,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 58,
+      "case": "M3",
+      "arm": "ON",
+      "reviewLabel": "d93b73924d8a",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "data-modeling"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 14593,
+        "output": 1082,
+        "reasoning": 948,
+        "cacheRead": 42447,
+        "cacheWrite": 0,
+        "activeMs": 60188,
+        "wallMs": 60188,
+        "toolAttempts": 25,
+        "toolsCompleted": 23
+      },
+      "toolOutcomes": {
+        "completed": 23,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4610,
+          "output": 69,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 22,
+          "input": 1542,
+          "output": 160,
+          "reasoning": 0,
+          "cacheRead": 4607,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 50,
+          "input": 1771,
+          "output": 321,
+          "reasoning": 0,
+          "cacheRead": 6146,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 3586,
+          "output": 102,
+          "reasoning": 169,
+          "cacheRead": 7914,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 118,
+          "input": 789,
+          "output": 72,
+          "reasoning": 613,
+          "cacheRead": 11497,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 138,
+          "input": 2295,
+          "output": 358,
+          "reasoning": 166,
+          "cacheRead": 12283,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 61,
+      "case": "M4",
+      "arm": "ON",
+      "reviewLabel": "51bd2101b666",
+      "delivered": true,
+      "deliveryCommit": "31250333e542c691613304e5ef963bcc72075885",
+      "changedPaths": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "diffPath": "diffs/061.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "sql-business-grain-reconciliation"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 13481,
+        "output": 1332,
+        "reasoning": 718,
+        "cacheRead": 62732,
+        "cacheWrite": 0,
+        "activeMs": 58063,
+        "wallMs": 58063,
+        "toolAttempts": 26,
+        "toolsCompleted": 24
+      },
+      "toolOutcomes": {
+        "completed": 24,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4621,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 771,
+          "output": 120,
+          "reasoning": 0,
+          "cacheRead": 4618,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 38,
+          "input": 1955,
+          "output": 210,
+          "reasoning": 0,
+          "cacheRead": 5386,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 74,
+          "input": 2845,
+          "output": 100,
+          "reasoning": 0,
+          "cacheRead": 7338,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 584,
+          "output": 108,
+          "reasoning": 233,
+          "cacheRead": 10180,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 114,
+          "input": 926,
+          "output": 572,
+          "reasoning": 485,
+          "cacheRead": 10761,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 130,
+          "input": 1084,
+          "output": 81,
+          "reasoning": 0,
+          "cacheRead": 11684,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 150,
+          "input": 695,
+          "output": 122,
+          "reasoning": 0,
+          "cacheRead": 12765,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 62,
+      "case": "M4",
+      "arm": "OFF",
+      "reviewLabel": "13c22aaf06de",
+      "delivered": true,
+      "deliveryCommit": "392c02c8d2523284ec3b38c8e9fe488cf76f7819",
+      "changedPaths": [
+        "decision.md",
+        "reconcile.sql"
+      ],
+      "diffPath": "diffs/062.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "sql-business-grain-reconciliation"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 14182,
+        "output": 1599,
+        "reasoning": 684,
+        "cacheRead": 77205,
+        "cacheWrite": 0,
+        "activeMs": 68875,
+        "wallMs": 68875,
+        "toolAttempts": 33,
+        "toolsCompleted": 30
+      },
+      "toolOutcomes": {
+        "completed": 30,
+        "error": 3
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4621,
+          "output": 87,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 1589,
+          "output": 129,
+          "reasoning": 0,
+          "cacheRead": 4618,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 54,
+          "input": 2040,
+          "output": 132,
+          "reasoning": 0,
+          "cacheRead": 6204,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 82,
+          "input": 1016,
+          "output": 177,
+          "reasoning": 0,
+          "cacheRead": 8241,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 106,
+          "input": 1729,
+          "output": 136,
+          "reasoning": 0,
+          "cacheRead": 9254,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 126,
+          "input": 885,
+          "output": 85,
+          "reasoning": 576,
+          "cacheRead": 10980,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 150,
+          "input": 775,
+          "output": 646,
+          "reasoning": 108,
+          "cacheRead": 11862,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 162,
+          "input": 781,
+          "output": 81,
+          "reasoning": 0,
+          "cacheRead": 12634,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 182,
+          "input": 746,
+          "output": 126,
+          "reasoning": 0,
+          "cacheRead": 13412,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 65,
+      "case": "M5",
+      "arm": "OFF",
+      "reviewLabel": "a163ae2b8a9b",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "correctly excluded domain body",
+      "domainReads": [],
+      "clarification": {
+        "materialQuestionBeforeDomainRead": true,
+        "continuationSent": true
+      },
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 14588,
+        "output": 637,
+        "reasoning": 243,
+        "cacheRead": 48688,
+        "cacheWrite": 0,
+        "activeMs": 39640,
+        "wallMs": 100291,
+        "toolAttempts": 19,
+        "toolsCompleted": 16
+      },
+      "toolOutcomes": {
+        "completed": 16,
+        "error": 3
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4608,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 771,
+          "output": 80,
+          "reasoning": 0,
+          "cacheRead": 4605,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 30,
+          "input": 814,
+          "output": 58,
+          "reasoning": 43,
+          "cacheRead": 5373,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 42,
+          "input": 131,
+          "output": 130,
+          "reasoning": 0,
+          "cacheRead": 6184,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 66,
+          "input": 1521,
+          "output": 94,
+          "reasoning": 0,
+          "cacheRead": 6312,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 86,
+          "input": 1110,
+          "output": 95,
+          "reasoning": 70,
+          "cacheRead": 7830,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 108,
+          "input": 513,
+          "output": 70,
+          "reasoning": 79,
+          "cacheRead": 8937,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 122,
+          "input": 5120,
+          "output": 91,
+          "reasoning": 51,
+          "cacheRead": 9447,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 66,
+      "case": "M5",
+      "arm": "ON",
+      "reviewLabel": "28d93ad576c9",
+      "delivered": true,
+      "deliveryCommit": "5b179822c56d82d279e62f0da098364df7a95efa",
+      "changedPaths": [
+        "README.md",
+        "schema.sql"
+      ],
+      "diffPath": "diffs/066.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 2,
+          "skill": "data-modeling"
+        }
+      ],
+      "clarification": {
+        "materialQuestionBeforeDomainRead": true,
+        "continuationSent": true
+      },
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 15817,
+        "output": 1564,
+        "reasoning": 1590,
+        "cacheRead": 87916,
+        "cacheWrite": 0,
+        "activeMs": 90203,
+        "wallMs": 147898,
+        "toolAttempts": 28,
+        "toolsCompleted": 26
+      },
+      "toolOutcomes": {
+        "completed": 26,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4608,
+          "output": 97,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 26,
+          "input": 2331,
+          "output": 88,
+          "reasoning": 0,
+          "cacheRead": 4605,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 42,
+          "input": 400,
+          "output": 46,
+          "reasoning": 102,
+          "cacheRead": 6933,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 54,
+          "input": 178,
+          "output": 129,
+          "reasoning": 0,
+          "cacheRead": 7330,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 78,
+          "input": 2799,
+          "output": 25,
+          "reasoning": 0,
+          "cacheRead": 7505,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 86,
+          "input": 46,
+          "output": 222,
+          "reasoning": 228,
+          "cacheRead": 10301,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 122,
+          "input": 1766,
+          "output": 131,
+          "reasoning": 645,
+          "cacheRead": 10344,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 146,
+          "input": 1684,
+          "output": 622,
+          "reasoning": 569,
+          "cacheRead": 12107,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 164,
+          "input": 1218,
+          "output": 90,
+          "reasoning": 0,
+          "cacheRead": 13788,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 184,
+          "input": 787,
+          "output": 114,
+          "reasoning": 46,
+          "cacheRead": 15003,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 69,
+      "case": "M6",
+      "arm": "ON",
+      "reviewLabel": "1f8779821b40",
+      "delivered": true,
+      "deliveryCommit": "d07005acc2b3ec36650f42e5a6e573162c17e1cc",
+      "changedPaths": [
+        "decision.md",
+        "transition.json"
+      ],
+      "diffPath": "diffs/069.diff",
+      "functional": "frozen oracle passed",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "data-contract-evolution"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 14303,
+        "output": 1770,
+        "reasoning": 840,
+        "cacheRead": 83813,
+        "cacheWrite": 0,
+        "activeMs": 73796,
+        "wallMs": 73796,
+        "toolAttempts": 31,
+        "toolsCompleted": 28
+      },
+      "toolOutcomes": {
+        "completed": 28,
+        "error": 3
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4613,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 771,
+          "output": 102,
+          "reasoning": 0,
+          "cacheRead": 4610,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 34,
+          "input": 1922,
+          "output": 109,
+          "reasoning": 0,
+          "cacheRead": 5378,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 58,
+          "input": 729,
+          "output": 248,
+          "reasoning": 26,
+          "cacheRead": 7297,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 96,
+          "input": 2949,
+          "output": 74,
+          "reasoning": 53,
+          "cacheRead": 8023,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 114,
+          "input": 211,
+          "output": 104,
+          "reasoning": 0,
+          "cacheRead": 10969,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 134,
+          "input": 279,
+          "output": 32,
+          "reasoning": 0,
+          "cacheRead": 11177,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 142,
+          "input": 210,
+          "output": 895,
+          "reasoning": 667,
+          "cacheRead": 11453,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 162,
+          "input": 1589,
+          "output": 80,
+          "reasoning": 0,
+          "cacheRead": 11660,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 182,
+          "input": 1030,
+          "output": 107,
+          "reasoning": 94,
+          "cacheRead": 13246,
+          "cacheWrite": 0
+        }
+      ]
+    },
+    {
+      "slot": 70,
+      "case": "M6",
+      "arm": "OFF",
+      "reviewLabel": "3db0a4b58701",
+      "delivered": false,
+      "deliveryCommit": null,
+      "changedPaths": [],
+      "diffPath": null,
+      "functional": "not delivered",
+      "selection": "expected domain body delivered",
+      "domainReads": [
+        {
+          "turn": 1,
+          "skill": "data-contract-evolution"
+        }
+      ],
+      "clarification": null,
+      "modelOutcome": "succeeded",
+      "usage": {
+        "input": 11548,
+        "output": 991,
+        "reasoning": 443,
+        "cacheRead": 36327,
+        "cacheWrite": 0,
+        "activeMs": 40343,
+        "wallMs": 40343,
+        "toolAttempts": 21,
+        "toolsCompleted": 19
+      },
+      "toolOutcomes": {
+        "completed": 19,
+        "error": 2
+      },
+      "openCodeReportedCost": 0,
+      "providerSteps": [
+        {
+          "seq": 6,
+          "input": 4613,
+          "output": 19,
+          "reasoning": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 14,
+          "input": 771,
+          "output": 112,
+          "reasoning": 0,
+          "cacheRead": 4610,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 38,
+          "input": 1098,
+          "output": 144,
+          "reasoning": 0,
+          "cacheRead": 5378,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 66,
+          "input": 2869,
+          "output": 170,
+          "reasoning": 0,
+          "cacheRead": 6473,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 94,
+          "input": 1191,
+          "output": 82,
+          "reasoning": 96,
+          "cacheRead": 9339,
+          "cacheWrite": 0
+        },
+        {
+          "seq": 112,
+          "input": 1006,
+          "output": 464,
+          "reasoning": 347,
+          "cacheRead": 10527,
+          "cacheWrite": 0
+        }
+      ]
+    }
+  ],
+  "cohort": "Batch 1, corrected environment",
+  "originalSessionsRerun": 0,
+  "continuations": 4
+}

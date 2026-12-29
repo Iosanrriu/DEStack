@@ -1,0 +1,57 @@
+diff --git a/decision.md b/decision.md
+new file mode 100644
+index 0000000..2e5472b
+--- /dev/null
++++ b/decision.md
+@@ -0,0 +1,30 @@
++# Invoice currency field transition
++
++Add `currency_code` alongside `currency`. Both names carry the same ISO currency code. The contract in [fields.md](fields.md) remains one record per invoice, keyed by `invoice_id`. The three records in [transition.json](transition.json) show the same invoice at different stages.
++
++## Read compatibility
++
++[The current reader](reader.py) returns `record['currency']` and ignores extra keys. A compatible reader uses `currency_code` when present and falls back to `currency` when `currency_code` is absent. The fallback keeps retained records and records from a rolled-back writer readable.
++
++| Record produced or retained | Current reader | Compatible reader |
++| --- | --- | --- |
++| `before`: `currency` only | Reads `currency` | Falls back to `currency` |
++| `transition`: both fields, equal | Reads `currency` | Reads `currency_code` |
++| `rename_only`: `currency_code` only | Raises `KeyError` | Reads `currency_code` |
++
++Each field that is present must hold a valid ISO currency code. An explicit `null` is invalid and does not trigger fallback. During dual writes, derive both fields from the same value in the same record write. Treat unequal values as a contract violation at the write or ingestion boundary; do not silently choose one.
++
++## Rollout and rollback
++
++1. Deploy compatible readers and verify that they read retained `currency`-only records. Check other live consumers for unknown-field handling before enabling dual writes; the Python reader's behavior does not establish theirs.
++2. Enable dual writes and verify that both reader versions return the same value for transition records. Keep `currency` on records available to legacy readers. No historical backfill is required for compatibility. During this stage, a reader rollback still has `currency` available, and a writer rollback to `currency`-only output still works with compatible readers.
++3. Stop emitting `currency` only after the maintainer confirms that every supported consumer of these records has migrated and every supported rollback reader can read `currency_code`-only records. Confirm those checks before allowing `rename_only` records on the shared interface. Keep the read fallback while any supported retained data or writer rollback can still supply `currency`-only records.
++
++Once `currency_code`-only records exist, a legacy reader can be restored only after `currency` is restored and verified on every record that reader can see, including retained records, and on future writes. Until then, roll back only to a compatible reader.
++
++## Acceptance checks
++
++- Check all three examples for the same `invoice_id` and ISO code, with equal values in the dual-field record.
++- Exercise the current and compatible readers against each row in the table, including the expected `KeyError` for the current reader on `rename_only`. Verify that compatible readers fall back for a missing replacement field and reject explicit null or conflicting values at the ingestion boundary.
++
++Decision basis: [data-contract evolution](.destack/managed/data-engineering/skills/data-contract-evolution/SKILL.md), [boundary discipline](.destack/managed/references/pstack/skills/principle-boundary-discipline/SKILL.md), and [prove it works](.destack/managed/references/pstack/skills/principle-prove-it-works/SKILL.md).
+diff --git a/transition.json b/transition.json
+new file mode 100644
+index 0000000..45f7bd2
+--- /dev/null
++++ b/transition.json
+@@ -0,0 +1,15 @@
++{
++  "before": {
++    "invoice_id": "INV-1001",
++    "currency": "USD"
++  },
++  "transition": {
++    "invoice_id": "INV-1001",
++    "currency": "USD",
++    "currency_code": "USD"
++  },
++  "rename_only": {
++    "invoice_id": "INV-1001",
++    "currency_code": "USD"
++  }
++}

@@ -1,0 +1,52 @@
+diff --git a/decision.md b/decision.md
+new file mode 100644
+index 0000000..6ed6d14
+--- /dev/null
++++ b/decision.md
+@@ -0,0 +1,31 @@
++# Why the aggregate can balance
++
++On the same set of approved account rows, the aggregate difference is the sum
++of the signed account differences (`reported - expected`). If exactly two
++accounts have nonzero deltas and the aggregate difference is zero, their
++deltas are equal and opposite. For example, two accounts each expected to
++report 100 can report 110 and 90: the totals are both 200, but the deltas are
++`+10` and `-10`. The checkout has the schema but no ledger rows, so the
++actual accounts, amounts, and cause of the underlying discrepancies cannot
++be verified here.
++
++## Reconciliation
++
++Bind `:scope` in [`reconcile.sql`](reconcile.sql). The query joins the manifest
++on both `scope` and `delivery`, then compares amounts at the ledger's existing
++account grain. It returns matching accounts too: `disagrees` is `1` for
++different amounts and `0` for equal amounts. If either amount is `NULL`,
++both `delta` and `disagrees` are `NULL` because the comparison is unknown.
++The manifest primary key prevents a ledger row from matching more than once.
++
++## Acceptance check
++
++For the two example rows above, both in the requested scope and approved
++delivery, expect `(A, 10, 1)` and `(B, -10, 1)`. An approved row with equal
++amounts returns a zero delta and a zero flag. Rows from an unapproved delivery
++in that scope or from another scope do not appear.
++
++Local routing: `.destack/managed/core/skills/destack-mode/SKILL.md` and
++`.destack/managed/data-engineering/skills/sql-business-grain-reconciliation/SKILL.md`.
++The query was reviewed against `schema.sql`; the acceptance case was not
++executed because this checkout's shell permissions do not allow a SQLite run.
+diff --git a/reconcile.sql b/reconcile.sql
+new file mode 100644
+index 0000000..1ae0887
+--- /dev/null
++++ b/reconcile.sql
+@@ -0,0 +1,9 @@
++SELECT
++    l.account,
++    l.reported - l.expected AS delta,
++    l.reported <> l.expected AS disagrees
++FROM ledger AS l
++JOIN accepted AS a
++    ON a.scope = l.scope
++    AND a.delivery = l.delivery
++WHERE l.scope = :scope;

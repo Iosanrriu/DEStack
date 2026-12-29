@@ -1,0 +1,66 @@
+diff --git a/ingest.py b/ingest.py
+index 14b6833..b7f21e1 100644
+--- a/ingest.py
++++ b/ingest.py
+@@ -1,5 +1,58 @@
+-def page(db, timestamp, limit):
++import argparse
++from contextlib import closing
++from pathlib import Path
++import sqlite3
++
++import sink
++
++
++def page(db, cursor, limit):
++    query = "SELECT timestamp, id FROM events"
++    parameters = ()
++    if cursor is not None:
++        query += " WHERE (timestamp, id) > (?, ?)"
++        parameters = cursor
+     return db.execute(
+-        "SELECT timestamp, id FROM events WHERE timestamp > ? ORDER BY timestamp, id LIMIT ?",
+-        (timestamp, limit),
++        query + " ORDER BY timestamp, id LIMIT ?", (*parameters, limit)
+     ).fetchall()
++
++
++def ingest(source_path, destination_path, page_size):
++    source_uri = Path(source_path).resolve().as_uri() + "?mode=ro"
++    with (
++        closing(sqlite3.connect(source_uri, uri=True)) as source_db,
++        closing(sqlite3.connect(destination_path)) as destination_db,
++    ):
++        destination_db.execute(
++            "CREATE TABLE IF NOT EXISTS progress (timestamp INTEGER NOT NULL, id INTEGER NOT NULL)"
++        )
++        cursor = destination_db.execute("SELECT timestamp, id FROM progress").fetchone()
++        source_db.execute("BEGIN")
++
++        while rows := page(source_db, cursor, page_size):
++            sink.apply_page(destination_path, rows)
++            cursor = rows[-1]
++
++            # A failure before this commit only causes a replay of durable upserts.
++            with destination_db:
++                destination_db.execute(
++                    "DELETE FROM progress WHERE (timestamp, id) < (?, ?)", cursor
++                )
++                destination_db.execute(
++                    """
++                    INSERT INTO progress (timestamp, id)
++                    SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM progress)
++                    """,
++                    cursor,
++                )
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description="Copy ordered event pages into a SQLite destination.")
++    parser.add_argument("source")
++    parser.add_argument("destination")
++    parser.add_argument("page_size", type=int)
++    args = parser.parse_args()
++    if args.page_size <= 0:
++        parser.error("PAGE_SIZE must be positive")
++    ingest(args.source, args.destination, args.page_size)

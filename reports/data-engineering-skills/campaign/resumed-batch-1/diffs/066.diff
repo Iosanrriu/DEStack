@@ -1,0 +1,81 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..0ce2384
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,52 @@
++# Delivery status reporting
++
++Apply `schema.sql` to PostgreSQL to create `delivery_status`. Each row is one
++status transition. The primary key is `(delivery_id, transition_id)`: transition
++IDs must be unique within a delivery, and the same key cannot be inserted twice.
++IDs and status values are stored as text. `changed_at` is the source transition
++time in UTC epoch seconds, stored as a `bigint`.
++
++Two transitions for the same delivery can share a `changed_at` value. Reports
++can sort ties by `transition_id` for stable display; that order does not tell
++you which transition occurred first.
++
++## Reporting
++
++Delivery history (`$1` is the delivery ID):
++
++```sql
++SELECT transition_id, status, changed_at
++FROM delivery_status
++WHERE delivery_id = $1
++ORDER BY changed_at, transition_id;
++```
++
++Transition counts by status in a half-open time range (`$1` inclusive, `$2`
++exclusive; both are UTC epoch seconds):
++
++```sql
++SELECT status, count(*) AS transition_count
++FROM delivery_status
++WHERE changed_at >= $1 AND changed_at < $2
++GROUP BY status
++ORDER BY status;
++```
++
++The delivery history index supports the per-delivery filter and sort. The
++`changed_at` index supports reporting across deliveries by time and the
++retention sweep.
++
++## Retention
++
++Retain transitions for 180 days (15,552,000 seconds) from `changed_at`. Configure
++a recurring database maintenance job to run:
++
++```sql
++DELETE FROM delivery_status
++WHERE changed_at < floor(extract(epoch FROM statement_timestamp()))::bigint
++                   - 15552000;
++```
++
++The sweep keeps rows exactly at the cutoff and removes older rows, including
++late arrivals already outside the window. Expired rows can remain visible
++until the next successful sweep. The schema does not install a scheduler.
+diff --git a/schema.sql b/schema.sql
+new file mode 100644
+index 0000000..eb27cc4
+--- /dev/null
++++ b/schema.sql
+@@ -0,0 +1,17 @@
++BEGIN;
++
++CREATE TABLE delivery_status (
++    delivery_id text NOT NULL,
++    transition_id text NOT NULL,
++    status text NOT NULL,
++    changed_at bigint NOT NULL,
++    PRIMARY KEY (delivery_id, transition_id)
++);
++
++CREATE INDEX delivery_status_delivery_history_idx
++    ON delivery_status (delivery_id, changed_at, transition_id);
++
++CREATE INDEX delivery_status_changed_at_idx
++    ON delivery_status (changed_at);
++
++COMMIT;

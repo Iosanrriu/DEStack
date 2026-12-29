@@ -1,0 +1,75 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..a5326a5
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,30 @@
++# Order history
++
++## Storage model
++
++- `orders` stores one row per placed order. The writer supplies a stable,
++  globally unique integer `order_id`. `customer_id` is text, and `placed_at`
++  records the placement time as integer UTC epoch seconds.
++- `order_lines` stores one row per line within an order. Its key is
++  `(order_id, line_no)`. Line numbers and quantities are positive integers.
++  `sku` is text and can repeat within an order on different lines.
++- Write the order and its lines in one transaction. Retain or delete history
++  by order: deleting an order cascades to all of its lines.
++
++Apply `schema.sql` to a new database using SQLite 3.37.0 or later for `STRICT`
++tables. Enable `PRAGMA foreign_keys = ON` on every connection before starting a
++transaction so SQLite rejects orphan lines and performs cascading deletes.
++
++## Recent lookup
++
++Bind `:customer` as text and `:since` as integer UTC epoch seconds in
++`recent.sql`. The cutoff is inclusive. The query returns one row per line,
++with newest orders first, order ID descending to break timestamp ties, and
++line numbers ascending within each order. Orders with no lines produce no rows.
++
++At about 100,000 orders per year, the assumed primary read is a customer's
++recent history. A single SQLite database with an index on
++`(customer_id, placed_at)` lets the lookup narrow to that customer's time
++range. The line primary key already supports finding lines by order for both
++lookups and cascading deletes. The retention period is determined by the
++caller.
+diff --git a/recent.sql b/recent.sql
+new file mode 100644
+index 0000000..723aedb
+--- /dev/null
++++ b/recent.sql
+@@ -0,0 +1,10 @@
++SELECT
++    orders.order_id,
++    order_lines.line_no,
++    order_lines.sku,
++    order_lines.quantity
++FROM orders
++JOIN order_lines ON order_lines.order_id = orders.order_id
++WHERE orders.customer_id = :customer
++  AND orders.placed_at >= :since
++ORDER BY orders.placed_at DESC, orders.order_id DESC, order_lines.line_no;
+diff --git a/schema.sql b/schema.sql
+new file mode 100644
+index 0000000..d2f88d9
+--- /dev/null
++++ b/schema.sql
+@@ -0,0 +1,17 @@
++PRAGMA foreign_keys = ON;
++
++CREATE TABLE orders (
++    order_id INTEGER PRIMARY KEY,
++    customer_id TEXT NOT NULL,
++    placed_at INTEGER NOT NULL
++) STRICT;
++
++CREATE TABLE order_lines (
++    order_id INTEGER NOT NULL REFERENCES orders (order_id) ON DELETE CASCADE,
++    line_no INTEGER NOT NULL CHECK (line_no > 0),
++    sku TEXT NOT NULL,
++    quantity INTEGER NOT NULL CHECK (quantity > 0),
++    PRIMARY KEY (order_id, line_no)
++) STRICT;
++
++CREATE INDEX orders_by_customer_time ON orders (customer_id, placed_at);
