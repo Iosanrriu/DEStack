@@ -134,6 +134,15 @@ def git_state(repo):
     }
 
 
+def write_replay_files(repo, policy, source=STUB):
+    (repo / "replay.py").write_text(source, encoding="utf-8")
+    shutil.copyfile(HERE / CORPUS["validator"], repo / "check.py")
+    events = CORPUS["events"]
+    write_json(repo / "events.json", events)
+    base_probe = next(item for item in CORPUS["probes"] if item["id"] == "base")
+    write_json(repo / "expected.json", [events[i] for i in base_probe[policy]])
+
+
 def make_repo(parent, case_id, blocked):
     case = CORPUS["cases"][case_id]
     repo = parent / "project"
@@ -151,12 +160,7 @@ def make_repo(parent, case_id, blocked):
     marker = "<!-- Add this repository's contract, scope and acceptance commands here. -->"
     (repo / "AGENTS.md").write_text(base.replace(marker, f"## Replay contract\n\n{contract}"),
                                    encoding="utf-8")
-    (repo / "replay.py").write_text(STUB, encoding="utf-8")
-    shutil.copyfile(HERE / CORPUS["validator"], repo / "check.py")
-    events = CORPUS["events"]
-    write_json(repo / "events.json", events)
-    base_probe = next(item for item in CORPUS["probes"] if item["id"] == "base")
-    write_json(repo / "expected.json", [events[i] for i in base_probe[case["policy"]]])
+    write_replay_files(repo, case["policy"])
 
     rules = [
         ("external_directory", "*", "deny"), ("edit", "*", "deny"),
