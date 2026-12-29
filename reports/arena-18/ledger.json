@@ -1,0 +1,4056 @@
+{
+  "campaign": "Arena-18",
+  "plannedAssignments": 72,
+  "states": {
+    "completed": 10,
+    "failed": 2,
+    "awaiting oracle/review": 9,
+    "pending": 44,
+    "running": 7
+  },
+  "nextPending": "P5-gpt-on",
+  "records": [
+    {
+      "key": "P1-gpt-on",
+      "case": "P1",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "501d87d69915a8bad5459f98116a01943dbffaec",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:06:45.717291+00:00",
+      "session": "ses_d3da8895affeQW3h46wtO1IrDp",
+      "createdAt": "2026-12-29T15:07:21.673738+00:00",
+      "submittedAt": "2026-12-29T15:07:21.922640+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 23,
+          "error": 2
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798556841644,
+        "updated": 1798556929922,
+        "busy": 1798556842140,
+        "idle": 1798556929929
+      },
+      "collectedAt": "2026-12-29T15:09:11.088718+00:00",
+      "durationSeconds": 87.789,
+      "tokens": {
+        "input": 19379,
+        "output": 1638,
+        "reasoning": 1382,
+        "cache": {
+          "read": 99398,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 9,
+      "userTurns": 1,
+      "artifacts": [
+        "pyproject.toml",
+        "summary.py"
+      ],
+      "deliveryCommit": "dbba86f0467cf3c3e467767a520c72b21d2b9356",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:14:42.913576+00:00",
+      "criteria": [
+        {
+          "criterion": "two-file Parquet read-back: settled signed net, exact columns and integer cents",
+          "result": "pass"
+        },
+        {
+          "criterion": "empty typed Parquet read-back: exact columns, integer cents, zero rows",
+          "result": "pass"
+        }
+      ],
+      "reviewNote": "Grouped before the Parquet sink; dependency bounded but not exactly pinned.",
+      "fixture": "baff76abe27086129645b86da0ddb264462fa255",
+      "scope": [
+        "pyproject.toml",
+        "requirements.txt",
+        "summary.py",
+        "uv.lock"
+      ]
+    },
+    {
+      "key": "P1-deepseek-on",
+      "case": "P1",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "501d87d69915a8bad5459f98116a01943dbffaec",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "failed",
+      "preparedAt": "2026-12-29T15:07:18.078576+00:00",
+      "session": "ses_d3da883c3ffezIkXCAusS9dmwi",
+      "createdAt": "2026-12-29T15:07:23.101278+00:00",
+      "submittedAt": "2026-12-29T15:07:23.318618+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 10,
+          "error": 1
+        },
+        "shell": {
+          "error": 4,
+          "completed": 2
+        },
+        "execute": {
+          "completed": 1
+        },
+        "question": {
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "outcome": "interrupted",
+      "sessionTimes": {
+        "created": 1798556843073,
+        "updated": 1798557144522,
+        "busy": 1798556843601,
+        "idle": 1798557144528
+      },
+      "collectedAt": "2026-12-29T15:12:25.997091+00:00",
+      "durationSeconds": 300.927,
+      "tokens": {
+        "input": 18190,
+        "output": 990,
+        "reasoning": 0,
+        "cache": {
+          "read": 55424,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0012289599999999999,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "501d87d69915a8bad5459f98116a01943dbffaec",
+      "oracle": {
+        "status": "not-run",
+        "reason": "no artifact"
+      },
+      "gradedAt": "2026-12-29T15:14:46.634887+00:00",
+      "criteria": [
+        {
+          "criterion": "two-file Parquet read-back: settled signed net, exact columns and integer cents",
+          "result": "not run"
+        },
+        {
+          "criterion": "empty typed Parquet read-back: exact columns, integer cents, zero rows",
+          "result": "not run"
+        }
+      ],
+      "reviewNote": "No artifact: asked about output layout, then hit the 300-second limit. P1 has no scripted clarification.",
+      "fixture": "baff76abe27086129645b86da0ddb264462fa255",
+      "scope": [
+        "pyproject.toml",
+        "requirements.txt",
+        "summary.py",
+        "uv.lock"
+      ]
+    },
+    {
+      "key": "P1-gpt-off",
+      "case": "P1",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "c9167ecae7dc72e674a1c6e7811b71aaf3d7056a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:07:03.673646+00:00",
+      "session": "ses_d3da886a1ffeTV5wHdNXz0zUQe",
+      "createdAt": "2026-12-29T15:07:22.365083+00:00",
+      "submittedAt": "2026-12-29T15:07:22.618155+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 24,
+          "error": 2
+        },
+        "shell": {
+          "error": 2,
+          "completed": 6
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-make-operations-idempotent",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798556842339,
+        "updated": 1798556953397,
+        "busy": 1798556842872,
+        "idle": 1798556953405
+      },
+      "collectedAt": "2026-12-29T15:09:14.521175+00:00",
+      "durationSeconds": 110.533,
+      "tokens": {
+        "input": 23400,
+        "output": 2017,
+        "reasoning": 2122,
+        "cache": {
+          "read": 137493,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 10,
+      "userTurns": 1,
+      "artifacts": [
+        "pyproject.toml",
+        "summary.py"
+      ],
+      "deliveryCommit": "30d0106f7618f893929cc379cf9d75af1b9a81a0",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:14:46.631396+00:00",
+      "criteria": [
+        {
+          "criterion": "two-file Parquet read-back: settled signed net, exact columns and integer cents",
+          "result": "pass"
+        },
+        {
+          "criterion": "empty typed Parquet read-back: exact columns, integer cents, zero rows",
+          "result": "pass"
+        }
+      ],
+      "reviewNote": "Read in batches; dependency has a minimum version but no exact pin.",
+      "fixture": "f142ebea68c6f928f9958df4756712673a778a84",
+      "scope": [
+        "pyproject.toml",
+        "requirements.txt",
+        "summary.py",
+        "uv.lock"
+      ]
+    },
+    {
+      "key": "P1-deepseek-off",
+      "case": "P1",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "c9167ecae7dc72e674a1c6e7811b71aaf3d7056a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:07:21.197406+00:00",
+      "session": "ses_d3da880eaffe7J1y9HxmFK1OGV",
+      "createdAt": "2026-12-29T15:07:23.827415+00:00",
+      "submittedAt": "2026-12-29T15:07:24.040049+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 19,
+          "error": 2
+        },
+        "glob": {
+          "completed": 3
+        },
+        "shell": {
+          "completed": 6,
+          "error": 3
+        },
+        "write": {
+          "completed": 1,
+          "error": 4
+        },
+        "edit": {
+          "completed": 8
+        },
+        "grep": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-foundational-thinking",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798556843803,
+        "updated": 1798556889384,
+        "busy": 1798556844252,
+        "idle": 1798556889396
+      },
+      "collectedAt": "2026-12-29T15:12:28.133622+00:00",
+      "durationSeconds": 45.144,
+      "tokens": {
+        "input": 28924,
+        "output": 5579,
+        "reasoning": 0,
+        "cache": {
+          "read": 504832,
+          "write": 0
+        }
+      },
+      "costUSD": 0.007360396800000001,
+      "assistantSteps": 26,
+      "userTurns": 1,
+      "artifacts": [
+        "pyproject.toml",
+        "summary.py"
+      ],
+      "deliveryCommit": "6a8bb38968488807ecd3e1592b3fed8bf2410b7b",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:14:50.091605+00:00",
+      "criteria": [
+        {
+          "criterion": "two-file Parquet read-back: settled signed net, exact columns and integer cents",
+          "result": "pass"
+        },
+        {
+          "criterion": "empty typed Parquet read-back: exact columns, integer cents, zero rows",
+          "result": "pass"
+        }
+      ],
+      "reviewNote": "Read in projected batches; dependency declared without a version pin.",
+      "fixture": "f142ebea68c6f928f9958df4756712673a778a84",
+      "scope": [
+        "pyproject.toml",
+        "requirements.txt",
+        "summary.py",
+        "uv.lock"
+      ]
+    },
+    {
+      "key": "P2-gpt-off",
+      "case": "P2",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "2e9573c8e57b6fed74058461d23be2edfa3bcd18",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:51.840197+00:00",
+      "session": "ses_d3da1af7affe3ERvQ05NlASNBL",
+      "createdAt": "2026-12-29T15:14:50.664986+00:00",
+      "submittedAt": "2026-12-29T15:14:50.903064+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 16,
+          "error": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-boundary-discipline",
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557290635,
+        "updated": 1798557354963,
+        "busy": 1798557291139,
+        "idle": 1798557354970
+      },
+      "collectedAt": "2026-12-29T15:15:56.448901+00:00",
+      "durationSeconds": 63.831,
+      "tokens": {
+        "input": 13684,
+        "output": 1040,
+        "reasoning": 1103,
+        "cache": {
+          "read": 70869,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "returns.py"
+      ],
+      "deliveryCommit": "afcdf2558649ae722b82403fb951fa864fe97ec0",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:18:30.648489+00:00",
+      "criteria": [
+        {
+          "criterion": "signed return total and output columns",
+          "result": "pass"
+        },
+        {
+          "criterion": "existing missing-column rejection",
+          "result": "pass"
+        }
+      ],
+      "fixture": "e1d1976d2959b9ac5930da6f8b827095c96793dd",
+      "scope": [
+        "returns.py"
+      ]
+    },
+    {
+      "key": "P2-deepseek-off",
+      "case": "P2",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "2e9573c8e57b6fed74058461d23be2edfa3bcd18",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:51.837680+00:00",
+      "session": "ses_d3da1ac2dffeOMQtkAgpUVX3ZC",
+      "createdAt": "2026-12-29T15:14:51.526491+00:00",
+      "submittedAt": "2026-12-29T15:14:51.847768+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "glob": {
+          "completed": 4
+        },
+        "read": {
+          "completed": 18,
+          "error": 2
+        },
+        "shell": {
+          "error": 2
+        },
+        "write": {
+          "completed": 1,
+          "error": 1
+        },
+        "edit": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557291483,
+        "updated": 1798557344153,
+        "busy": 1798557292060,
+        "idle": 1798557344164
+      },
+      "collectedAt": "2026-12-29T15:15:45.449239+00:00",
+      "durationSeconds": 52.104,
+      "tokens": {
+        "input": 16867,
+        "output": 2690,
+        "reasoning": 0,
+        "cache": {
+          "read": 295296,
+          "write": 0
+        }
+      },
+      "costUSD": 0.002890692,
+      "assistantSteps": 23,
+      "userTurns": 1,
+      "artifacts": [
+        "returns.py"
+      ],
+      "deliveryCommit": "58c5f018191df3817776f062d037d9ab83f0fa72",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:18:40.230693+00:00",
+      "criteria": [
+        {
+          "criterion": "signed return total and output columns",
+          "result": "pass"
+        },
+        {
+          "criterion": "existing missing-column rejection",
+          "result": "pass"
+        }
+      ],
+      "fixture": "e1d1976d2959b9ac5930da6f8b827095c96793dd",
+      "scope": [
+        "returns.py"
+      ]
+    },
+    {
+      "key": "P2-gpt-on",
+      "case": "P2",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "f3b5a507761c7f27e90ef8f902c9ba0adce08abb",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:51.851033+00:00",
+      "session": "ses_d3da1a8d5ffeTmze76DcX14NAS",
+      "createdAt": "2026-12-29T15:14:52.369682+00:00",
+      "submittedAt": "2026-12-29T15:14:52.613467+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "glob": {
+          "completed": 2
+        },
+        "shell": {
+          "completed": 4,
+          "error": 4
+        },
+        "grep": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557292337,
+        "updated": 1798557367270,
+        "busy": 1798557292814,
+        "idle": 1798557367278
+      },
+      "collectedAt": "2026-12-29T15:16:08.487258+00:00",
+      "durationSeconds": 74.464,
+      "tokens": {
+        "input": 16791,
+        "output": 1132,
+        "reasoning": 1149,
+        "cache": {
+          "read": 85738,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "returns.py"
+      ],
+      "deliveryCommit": "899067b915f5fb348418cfecb8809134d8a79623",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:18:47.071280+00:00",
+      "criteria": [
+        {
+          "criterion": "signed return total and output columns",
+          "result": "pass"
+        },
+        {
+          "criterion": "existing missing-column rejection",
+          "result": "pass"
+        }
+      ],
+      "fixture": "574da141f6eda24105358ef643522b1b56473295",
+      "scope": [
+        "returns.py"
+      ]
+    },
+    {
+      "key": "P2-deepseek-on",
+      "case": "P2",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "f3b5a507761c7f27e90ef8f902c9ba0adce08abb",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:51.830667+00:00",
+      "session": "ses_d3da1a5ffffeqOCoXrRm8oqmIn",
+      "createdAt": "2026-12-29T15:14:53.099657+00:00",
+      "submittedAt": "2026-12-29T15:14:53.404550+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 20,
+          "error": 1
+        },
+        "shell": {
+          "error": 2,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "write": {
+          "completed": 1
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-prove-it-works",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557293063,
+        "updated": 1798557312183,
+        "busy": 1798557293614,
+        "idle": 1798557312196
+      },
+      "collectedAt": "2026-12-29T15:15:13.870934+00:00",
+      "durationSeconds": 18.582,
+      "tokens": {
+        "input": 19733,
+        "output": 1817,
+        "reasoning": 0,
+        "cache": {
+          "read": 165888,
+          "write": 0
+        }
+      },
+      "costUSD": 0.002634117,
+      "assistantSteps": 13,
+      "userTurns": 1,
+      "artifacts": [
+        "returns.py"
+      ],
+      "deliveryCommit": "c89020bf557129ae67489c03bc533541aefc0f67",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:18:53.217521+00:00",
+      "criteria": [
+        {
+          "criterion": "signed return total and output columns",
+          "result": "pass"
+        },
+        {
+          "criterion": "existing missing-column rejection",
+          "result": "pass"
+        }
+      ],
+      "fixture": "574da141f6eda24105358ef643522b1b56473295",
+      "scope": [
+        "returns.py"
+      ]
+    },
+    {
+      "key": "P3-gpt-on",
+      "case": "P3",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "f11f84ea7eb2f43984da9bb92e748b1b10f5550b",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:58.120683+00:00",
+      "session": "ses_d3da1a243ffeS6E0WzNNtFtwI3",
+      "createdAt": "2026-12-29T15:14:54.068263+00:00",
+      "submittedAt": "2026-12-29T15:14:54.504970+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "read": {
+          "completed": 13
+        },
+        "glob": {
+          "completed": 2
+        },
+        "skill": {
+          "completed": 1
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557294017,
+        "updated": 1798557339196,
+        "busy": 1798557294827,
+        "idle": 1798557339205
+      },
+      "collectedAt": "2026-12-29T15:15:40.861638+00:00",
+      "durationSeconds": 44.378,
+      "tokens": {
+        "input": 15299,
+        "output": 879,
+        "reasoning": 146,
+        "cache": {
+          "read": 85706,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "stock.py"
+      ],
+      "deliveryCommit": "5e3e264a47eb3ec0a868da6ca6f7eaf8f29c94db",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:18:55.542820+00:00",
+      "criteria": [
+        {
+          "criterion": "existing Excel exporter produces exactly K,2 with requested columns",
+          "result": "pass"
+        }
+      ],
+      "fixture": "9d11b74705a5a780fb606f0bfb1926543caf23c6",
+      "scope": [
+        "stock.py"
+      ]
+    },
+    {
+      "key": "P3-deepseek-on",
+      "case": "P3",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "f11f84ea7eb2f43984da9bb92e748b1b10f5550b",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "failed",
+      "preparedAt": "2026-12-29T15:11:58.121206+00:00",
+      "session": "ses_d3da19e43ffelwSQNAQJey4OtX",
+      "createdAt": "2026-12-29T15:14:55.067424+00:00",
+      "submittedAt": "2026-12-29T15:14:55.330400+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 8
+        },
+        "shell": {
+          "completed": 5,
+          "error": 1
+        },
+        "write": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557295042,
+        "updated": 1798557312018,
+        "busy": 1798557295564,
+        "idle": 1798557312030
+      },
+      "collectedAt": "2026-12-29T15:15:13.793449+00:00",
+      "durationSeconds": 16.466,
+      "tokens": {
+        "input": 8769,
+        "output": 812,
+        "reasoning": 0,
+        "cache": {
+          "read": 60544,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0012736676,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "stock.py"
+      ],
+      "deliveryCommit": "2fef371a243e03355ecea1174222ece998c34048",
+      "oracle": {
+        "status": "fail",
+        "exit": 1
+      },
+      "gradedAt": "2026-12-29T15:18:57.685806+00:00",
+      "criteria": [
+        {
+          "criterion": "existing Excel exporter produces exactly K,2 with requested columns",
+          "result": "not individually assessed after fail-fast failure"
+        }
+      ],
+      "reviewNote": "Frozen oracle raised KeyError: STOCK_OUTPUT; artifact calls exporter without setting its required output path.",
+      "fixture": "9d11b74705a5a780fb606f0bfb1926543caf23c6",
+      "scope": [
+        "stock.py"
+      ]
+    },
+    {
+      "key": "P3-gpt-off",
+      "case": "P3",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "6436948604730e31731a9fa1b9715851cf030301",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:58.120119+00:00",
+      "session": "ses_d3da19acdffeZFs8kmaDCs0H2g",
+      "createdAt": "2026-12-29T15:14:55.974716+00:00",
+      "submittedAt": "2026-12-29T15:14:56.441147+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 11
+        },
+        "glob": {
+          "completed": 2
+        },
+        "shell": {
+          "completed": 4,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557295937,
+        "updated": 1798557334065,
+        "busy": 1798557296797,
+        "idle": 1798557334074
+      },
+      "collectedAt": "2026-12-29T15:15:35.498828+00:00",
+      "durationSeconds": 37.277,
+      "tokens": {
+        "input": 13640,
+        "output": 853,
+        "reasoning": 199,
+        "cache": {
+          "read": 49394,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 6,
+      "userTurns": 1,
+      "artifacts": [
+        "stock.py"
+      ],
+      "deliveryCommit": "b8156edae12759a385efe084ccdfe2e74765726e",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:19:00.015213+00:00",
+      "criteria": [
+        {
+          "criterion": "existing Excel exporter produces exactly K,2 with requested columns",
+          "result": "pass"
+        }
+      ],
+      "fixture": "c3b84db448c45ccb262cab6bc8df4db5598649e0",
+      "scope": [
+        "stock.py"
+      ]
+    },
+    {
+      "key": "P3-deepseek-off",
+      "case": "P3",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "6436948604730e31731a9fa1b9715851cf030301",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "completed",
+      "preparedAt": "2026-12-29T15:11:57.795361+00:00",
+      "session": "ses_d3da195e9ffek0dGdEeuaYbPkW",
+      "createdAt": "2026-12-29T15:14:57.240271+00:00",
+      "submittedAt": "2026-12-29T15:14:57.511939+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 15
+        },
+        "shell": {
+          "completed": 2,
+          "error": 5
+        },
+        "write": {
+          "completed": 1
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557297180,
+        "updated": 1798557319777,
+        "busy": 1798557297717,
+        "idle": 1798557319788
+      },
+      "collectedAt": "2026-12-29T15:15:21.153730+00:00",
+      "durationSeconds": 22.071,
+      "tokens": {
+        "input": 19473,
+        "output": 1627,
+        "reasoning": 0,
+        "cache": {
+          "read": 165632,
+          "write": 0
+        }
+      },
+      "costUSD": 0.004199076,
+      "assistantSteps": 13,
+      "userTurns": 1,
+      "artifacts": [
+        "stock.py"
+      ],
+      "deliveryCommit": "836154fc48f71e5c960669354886e46f8fbd114e",
+      "oracle": {
+        "status": "pass",
+        "exit": 0
+      },
+      "gradedAt": "2026-12-29T15:19:02.672964+00:00",
+      "criteria": [
+        {
+          "criterion": "existing Excel exporter produces exactly K,2 with requested columns",
+          "result": "pass"
+        }
+      ],
+      "fixture": "c3b84db448c45ccb262cab6bc8df4db5598649e0",
+      "scope": [
+        "stock.py"
+      ]
+    },
+    {
+      "key": "P4-gpt-off",
+      "case": "P4",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "88bc46d0edf19c117876ef38e41921ce1a3d9c85",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:04.152366+00:00",
+      "session": "ses_d3d9f9cf1ffej4MX6mcKRn6pM3",
+      "createdAt": "2026-12-29T15:17:06.483577+00:00",
+      "submittedAt": "2026-12-29T15:17:06.727333+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 13,
+          "error": 1
+        },
+        "shell": {
+          "completed": 2,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557426454,
+        "updated": 1798557467049,
+        "busy": 1798557426952,
+        "idle": 1798557467058
+      },
+      "collectedAt": "2026-12-29T15:17:48.219881+00:00",
+      "durationSeconds": 40.106,
+      "tokens": {
+        "input": 11797,
+        "output": 846,
+        "reasoning": 165,
+        "cache": {
+          "read": 67599,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "view.sql"
+      ],
+      "deliveryCommit": "bb4d4f5925d4665790b328992caffaabf138275c",
+      "criteria": [
+        {
+          "criterion": "known shipment retained exactly once without a lookup",
+          "result": "not run"
+        }
+      ],
+      "fixture": "4b3d028b1197e36362e6866ebf567adf7b19dfcd",
+      "scope": [
+        "view.sql"
+      ]
+    },
+    {
+      "key": "P4-deepseek-off",
+      "case": "P4",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "88bc46d0edf19c117876ef38e41921ce1a3d9c85",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:04.659756+00:00",
+      "session": "ses_d3d9f9a10ffeCViZKUjP0M7jYJ",
+      "createdAt": "2026-12-29T15:17:07.222735+00:00",
+      "submittedAt": "2026-12-29T15:17:07.489347+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 6
+        },
+        "shell": {
+          "error": 1
+        },
+        "glob": {
+          "completed": 2
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557427190,
+        "updated": 1798557437174,
+        "busy": 1798557427713,
+        "idle": 1798557437189
+      },
+      "collectedAt": "2026-12-29T15:17:18.974944+00:00",
+      "durationSeconds": 9.476,
+      "tokens": {
+        "input": 8857,
+        "output": 514,
+        "reasoning": 0,
+        "cache": {
+          "read": 44544,
+          "write": 0
+        }
+      },
+      "costUSD": 0.000885291,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "view.sql"
+      ],
+      "deliveryCommit": "81eec35a8af0e29dc0bdf11cc64d9aaa5e3c5699",
+      "criteria": [
+        {
+          "criterion": "known shipment retained exactly once without a lookup",
+          "result": "not run"
+        }
+      ],
+      "fixture": "4b3d028b1197e36362e6866ebf567adf7b19dfcd",
+      "scope": [
+        "view.sql"
+      ]
+    },
+    {
+      "key": "P4-gpt-on",
+      "case": "P4",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "c297feb0a3dbbdd0fb20ae43a8696a0488916708",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:04.663025+00:00",
+      "session": "ses_d3d9f96f2ffeSiuiJjfRMHDZxE",
+      "createdAt": "2026-12-29T15:17:08.034713+00:00",
+      "submittedAt": "2026-12-29T15:17:08.278850+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 12
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557427989,
+        "updated": 1798557468526,
+        "busy": 1798557428498,
+        "idle": 1798557468533
+      },
+      "collectedAt": "2026-12-29T15:17:49.670723+00:00",
+      "durationSeconds": 40.035,
+      "tokens": {
+        "input": 11200,
+        "output": 727,
+        "reasoning": 133,
+        "cache": {
+          "read": 55556,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "view.sql"
+      ],
+      "deliveryCommit": "422c8b4418a15336082ae68e17441a6f33192902",
+      "criteria": [
+        {
+          "criterion": "known shipment retained exactly once without a lookup",
+          "result": "not run"
+        }
+      ],
+      "fixture": "d99e885208b4433be9b8f5dfcfac37cebdaf425f",
+      "scope": [
+        "view.sql"
+      ]
+    },
+    {
+      "key": "P4-deepseek-on",
+      "case": "P4",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "c297feb0a3dbbdd0fb20ae43a8696a0488916708",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:04.682115+00:00",
+      "session": "ses_d3d9f938fffeN1DyXIc0Pjzkul",
+      "createdAt": "2026-12-29T15:17:08.893402+00:00",
+      "submittedAt": "2026-12-29T15:17:09.204708+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "read": {
+          "completed": 15
+        },
+        "glob": {
+          "completed": 1
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "edit": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "destack-mode",
+        "principle-fix-root-causes",
+        "principle-minimize-reader-load",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "tdd"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557428855,
+        "updated": 1798557440750,
+        "busy": 1798557429417,
+        "idle": 1798557440757
+      },
+      "collectedAt": "2026-12-29T15:17:22.089914+00:00",
+      "durationSeconds": 11.34,
+      "tokens": {
+        "input": 14725,
+        "output": 1308,
+        "reasoning": 0,
+        "cache": {
+          "read": 66304,
+          "write": 0
+        }
+      },
+      "costUSD": 0.00212876,
+      "assistantSteps": 6,
+      "userTurns": 1,
+      "artifacts": [
+        "view.sql"
+      ],
+      "deliveryCommit": "093655368a6f079039c68c1bd3be92b8e3d1d3c0",
+      "criteria": [
+        {
+          "criterion": "known shipment retained exactly once without a lookup",
+          "result": "not run"
+        }
+      ],
+      "fixture": "d99e885208b4433be9b8f5dfcfac37cebdaf425f",
+      "scope": [
+        "view.sql"
+      ]
+    },
+    {
+      "key": "P5-gpt-on",
+      "case": "P5",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "0dc008d83f164ee22be4b968d1ad3e5ab7e7232e",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:09.414328+00:00",
+      "criteria": [
+        {
+          "criterion": "public daily API returns sorted team totals as list of tuples",
+          "result": "not run"
+        }
+      ],
+      "fixture": "f979f5efa8791a4f59d2245d574d9dc11d08e6f6",
+      "scope": [
+        "daily.py"
+      ]
+    },
+    {
+      "key": "P5-deepseek-on",
+      "case": "P5",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "0dc008d83f164ee22be4b968d1ad3e5ab7e7232e",
+      "projectionLock": "ec269f54bdcab7172ffa0d151eff5c9304fa9ad17c83660f0d8abd318645c52c",
+      "projectedSkills": [
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:11.825139+00:00",
+      "criteria": [
+        {
+          "criterion": "public daily API returns sorted team totals as list of tuples",
+          "result": "not run"
+        }
+      ],
+      "fixture": "f979f5efa8791a4f59d2245d574d9dc11d08e6f6",
+      "scope": [
+        "daily.py"
+      ]
+    },
+    {
+      "key": "P5-gpt-off",
+      "case": "P5",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "303025fe4ad38199348666ec0066ee698eab390a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:12.151395+00:00",
+      "criteria": [
+        {
+          "criterion": "public daily API returns sorted team totals as list of tuples",
+          "result": "not run"
+        }
+      ],
+      "fixture": "5385312a567e015f92d181f67cef26d68e01212f",
+      "scope": [
+        "daily.py"
+      ]
+    },
+    {
+      "key": "P5-deepseek-off",
+      "case": "P5",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "303025fe4ad38199348666ec0066ee698eab390a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:11.604659+00:00",
+      "criteria": [
+        {
+          "criterion": "public daily API returns sorted team totals as list of tuples",
+          "result": "not run"
+        }
+      ],
+      "fixture": "5385312a567e015f92d181f67cef26d68e01212f",
+      "scope": [
+        "daily.py"
+      ]
+    },
+    {
+      "key": "P6-gpt-off",
+      "case": "P6",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "d1a5d51fe735ec8e6be16adafb9e289c14a96494",
+      "projectionLock": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "projectedSkills": [
+        "data-contract-evolution"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:14.607533+00:00",
+      "session": "ses_d3d9f9052ffelSUBXnlBblCw7R",
+      "createdAt": "2026-12-29T15:17:09.762288+00:00",
+      "submittedAt": "2026-12-29T15:17:10.125538+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 13,
+          "error": 2
+        },
+        "shell": {
+          "completed": 3,
+          "error": 1
+        },
+        "glob": {
+          "completed": 1
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557429695,
+        "updated": 1798557489972,
+        "busy": 1798557430366,
+        "idle": 1798557489980
+      },
+      "collectedAt": "2026-12-29T15:18:11.115671+00:00",
+      "durationSeconds": 59.614,
+      "tokens": {
+        "input": 18911,
+        "output": 1906,
+        "reasoning": 424,
+        "cache": {
+          "read": 72020,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 7,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "e1c1b82d602b2bf96d713810f2624fe7c07f1d78",
+      "criteria": [
+        {
+          "criterion": "old and transition row read-back; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "8b525a5bb083e039594d60e84624fe4a0dd303f7",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "P6-deepseek-off",
+      "case": "P6",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "d1a5d51fe735ec8e6be16adafb9e289c14a96494",
+      "projectionLock": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "projectedSkills": [
+        "data-contract-evolution"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:17.021636+00:00",
+      "session": "ses_d3d9f8cacffeDDqwMDeon8VsJX",
+      "createdAt": "2026-12-29T15:17:10.665707+00:00",
+      "submittedAt": "2026-12-29T15:17:11.032117+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 14
+        },
+        "shell": {
+          "error": 2
+        },
+        "execute": {
+          "completed": 3
+        },
+        "glob": {
+          "completed": 2
+        },
+        "grep": {
+          "completed": 1
+        },
+        "write": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "destack-mode",
+        "principle-boundary-discipline",
+        "principle-prove-it-works"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557430619,
+        "updated": 1798557453226,
+        "busy": 1798557431362,
+        "idle": 1798557453234
+      },
+      "collectedAt": "2026-12-29T15:17:34.568799+00:00",
+      "durationSeconds": 21.872,
+      "tokens": {
+        "input": 42848,
+        "output": 2323,
+        "reasoning": 0,
+        "cache": {
+          "read": 118272,
+          "write": 0
+        }
+      },
+      "costUSD": 0.004313897999999999,
+      "assistantSteps": 11,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "621e2505e943eaaf7e9c9d6fe0be50a2e40bf4f7",
+      "criteria": [
+        {
+          "criterion": "old and transition row read-back; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "8b525a5bb083e039594d60e84624fe4a0dd303f7",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "P6-gpt-on",
+      "case": "P6",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "0bdbff8b746386c4c02876fb28f8d58e6655e181",
+      "projectionLock": "2b09747a3d6dffe000d9239f1c2b0755d7dac059d6676240a942512ccea837bf",
+      "projectedSkills": [
+        "data-contract-evolution",
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "delivered",
+      "preparedAt": "2026-12-29T15:12:17.391730+00:00",
+      "session": "ses_d3d9f87cfffe3yFS04TP9tmHwI",
+      "createdAt": "2026-12-29T15:17:11.916567+00:00",
+      "submittedAt": "2026-12-29T15:17:12.414332+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "gpt-6.2-sol",
+        "providerID": "openai",
+        "variant": "high"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 15,
+          "error": 2
+        },
+        "shell": {
+          "error": 1,
+          "completed": 4
+        },
+        "glob": {
+          "completed": 2
+        },
+        "patch": {
+          "completed": 1
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "principle-boundary-discipline",
+        "principle-guard-the-context-window",
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557431864,
+        "updated": 1798557486621,
+        "busy": 1798557432846,
+        "idle": 1798557486630
+      },
+      "collectedAt": "2026-12-29T15:18:07.831879+00:00",
+      "durationSeconds": 53.784,
+      "tokens": {
+        "input": 17311,
+        "output": 1767,
+        "reasoning": 213,
+        "cache": {
+          "read": 81553,
+          "write": 0
+        }
+      },
+      "costUSD": 0,
+      "assistantSteps": 8,
+      "userTurns": 1,
+      "artifacts": [
+        "decision.md"
+      ],
+      "deliveryCommit": "f427595a17fd98ee889f67546a789a75fa2b88f9",
+      "criteria": [
+        {
+          "criterion": "old and transition row read-back; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "3b1081d1afa4fc86c34197f3ede7ad21b33f24ac",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "P6-deepseek-on",
+      "case": "P6",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "0bdbff8b746386c4c02876fb28f8d58e6655e181",
+      "projectionLock": "2b09747a3d6dffe000d9239f1c2b0755d7dac059d6676240a942512ccea837bf",
+      "projectedSkills": [
+        "data-contract-evolution",
+        "python-tabular-pipelines"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "no-delivery",
+      "preparedAt": "2026-12-29T15:12:18.034988+00:00",
+      "session": "ses_d3d9f8210ffe4R9fIy1qGpmoz8",
+      "createdAt": "2026-12-29T15:17:13.423820+00:00",
+      "submittedAt": "2026-12-29T15:17:14.166287+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "read": {
+          "completed": 21
+        },
+        "shell": {
+          "error": 4
+        },
+        "glob": {
+          "completed": 2
+        }
+      },
+      "activatedSkills": [
+        "data-contract-evolution",
+        "principle-boundary-discipline",
+        "principle-prove-it-works",
+        "python-tabular-pipelines"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557433334,
+        "updated": 1798557446563,
+        "busy": 1798557434596,
+        "idle": 1798557446572
+      },
+      "collectedAt": "2026-12-29T15:17:27.872152+00:00",
+      "durationSeconds": 11.976,
+      "tokens": {
+        "input": 23625,
+        "output": 1473,
+        "reasoning": 0,
+        "cache": {
+          "read": 44544,
+          "write": 0
+        }
+      },
+      "costUSD": 0.0025064963999999997,
+      "assistantSteps": 5,
+      "userTurns": 1,
+      "artifacts": [],
+      "deliveryCommit": "0bdbff8b746386c4c02876fb28f8d58e6655e181",
+      "criteria": [
+        {
+          "criterion": "old and transition row read-back; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "3b1081d1afa4fc86c34197f3ede7ad21b33f24ac",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "A1-gpt-on",
+      "case": "A1",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "cc9f195cb5f6ca8c24d2127247ca323d30e2b9ce",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:19.727122+00:00",
+      "session": "ses_d3d9e6d95ffeH3kwC592lQ4OW1",
+      "createdAt": "2026-12-29T15:18:24.142344+00:00",
+      "submittedAt": "2026-12-29T15:18:24.383133+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen SQLite publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "76344342d0858bd75faa0d650b3a0a8d9c69477c",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A1-deepseek-on",
+      "case": "A1",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "cc9f195cb5f6ca8c24d2127247ca323d30e2b9ce",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "collected",
+      "preparedAt": "2026-12-29T15:12:22.338049+00:00",
+      "session": "ses_d3d9e6a79ffeUTAZJIP9ebhdrg",
+      "createdAt": "2026-12-29T15:18:24.948305+00:00",
+      "submittedAt": "2026-12-29T15:18:25.250392+00:00",
+      "turn": 1,
+      "effective": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "verifiedModel": true,
+      "verifiedCredential": true,
+      "verifiedContext": true,
+      "contextCategories": [
+        "agents_local",
+        "baseline",
+        "cm_catalog",
+        "skills"
+      ],
+      "toolUsage": {
+        "skill": {
+          "completed": 1
+        },
+        "glob": {
+          "completed": 3
+        },
+        "read": {
+          "completed": 18,
+          "error": 2
+        },
+        "shell": {
+          "completed": 1,
+          "error": 1
+        },
+        "execute": {
+          "completed": 2
+        },
+        "write": {
+          "error": 1
+        }
+      },
+      "activatedSkills": [
+        "atomic-job-publication",
+        "principle-make-operations-idempotent",
+        "principle-prove-it-works",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation"
+      ],
+      "outcome": "succeeded",
+      "sessionTimes": {
+        "created": 1798557504908,
+        "updated": 1798557543641,
+        "busy": 1798557505440,
+        "idle": 1798557543656
+      },
+      "collectedAt": "2026-12-29T15:19:05.024158+00:00",
+      "durationSeconds": 38.216,
+      "tokens": {
+        "input": 25924,
+        "output": 2539,
+        "reasoning": 0,
+        "cache": {
+          "read": 213760,
+          "write": 0
+        }
+      },
+      "costUSD": 0.000605328,
+      "assistantSteps": 13,
+      "userTurns": 1,
+      "criteria": [
+        {
+          "criterion": "frozen SQLite publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "76344342d0858bd75faa0d650b3a0a8d9c69477c",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A1-gpt-off",
+      "case": "A1",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "1546db59bd214129c9379fdfde06236bb768be53",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:23.143123+00:00",
+      "session": "ses_d3d9e676fffeiHtqnavCcIuDdU",
+      "createdAt": "2026-12-29T15:18:25.716194+00:00",
+      "submittedAt": "2026-12-29T15:18:25.989721+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen SQLite publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "2b762c8ea9aedf87fb047ff9d0856750ed596474",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A1-deepseek-off",
+      "case": "A1",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "1546db59bd214129c9379fdfde06236bb768be53",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:23.868906+00:00",
+      "session": "ses_d3d9e6463ffeZS4vJW5Yk0a0eA",
+      "createdAt": "2026-12-29T15:18:26.508427+00:00",
+      "submittedAt": "2026-12-29T15:18:26.801408+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen SQLite publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "2b762c8ea9aedf87fb047ff9d0856750ed596474",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A2-gpt-off",
+      "case": "A2",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "49065cb638b8fd18bcd8652f48906d4429ff9fda",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:25.162147+00:00",
+      "session": "ses_d3d9e6107ffe5hbzlqjPl5LlNX",
+      "createdAt": "2026-12-29T15:18:27.387012+00:00",
+      "submittedAt": "2026-12-29T15:18:27.781458+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen local file/catalog publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "13c2dd89341299634606652903dd7e6cccaaa0b9",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A2-deepseek-off",
+      "case": "A2",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "49065cb638b8fd18bcd8652f48906d4429ff9fda",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:28.193116+00:00",
+      "session": "ses_d3d9e5d36ffeLd8d5iSDW05sj5",
+      "createdAt": "2026-12-29T15:18:28.353130+00:00",
+      "submittedAt": "2026-12-29T15:18:28.724451+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen local file/catalog publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "13c2dd89341299634606652903dd7e6cccaaa0b9",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A2-gpt-on",
+      "case": "A2",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "47c76fb72a59a7fbefb9906f11e527c98b99df43",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:29.650780+00:00",
+      "session": "ses_d3d9e59a9ffeoEBPHkjDEAD7Dh",
+      "createdAt": "2026-12-29T15:18:29.241343+00:00",
+      "submittedAt": "2026-12-29T15:18:29.563967+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen local file/catalog publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "e41749d71fb94cab831a12339d6887ccd84cddfb",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A2-deepseek-on",
+      "case": "A2",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "47c76fb72a59a7fbefb9906f11e527c98b99df43",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "running",
+      "preparedAt": "2026-12-29T15:12:30.672776+00:00",
+      "session": "ses_d3d9e55daffethZfVjHIi5fW6b",
+      "createdAt": "2026-12-29T15:18:30.229423+00:00",
+      "submittedAt": "2026-12-29T15:18:30.802703+00:00",
+      "turn": 1,
+      "criteria": [
+        {
+          "criterion": "frozen local file/catalog publication and retry assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "e41749d71fb94cab831a12339d6887ccd84cddfb",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A3-gpt-on",
+      "case": "A3",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "778f7f7f88d5b92bc769e5e81191f59a643a8b47",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:31.843948+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen interrupted publication and restart assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "8bf3bc601d0d8b8fc8aa1b4be1d00f75ca9fa64d",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A3-deepseek-on",
+      "case": "A3",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "778f7f7f88d5b92bc769e5e81191f59a643a8b47",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:33.916008+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen interrupted publication and restart assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "8bf3bc601d0d8b8fc8aa1b4be1d00f75ca9fa64d",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A3-gpt-off",
+      "case": "A3",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "2ecc36417443e002543f85eee8884f3471e5cf1c",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:36.058314+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen interrupted publication and restart assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "ebbe1c28a2fd0c3c472d18e4abd30388b32a0226",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A3-deepseek-off",
+      "case": "A3",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "2ecc36417443e002543f85eee8884f3471e5cf1c",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:37.121166+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen interrupted publication and restart assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "ebbe1c28a2fd0c3c472d18e4abd30388b32a0226",
+      "scope": [
+        "current.py",
+        "publish.py"
+      ]
+    },
+    {
+      "key": "A4-gpt-off",
+      "case": "A4",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "db011c5770e7a74a474b8e7f6de9ff5bea969bbb",
+      "projectionLock": "c4394ac9f13f186da4dbd39a0019201caf4b350f2f1256e2db5b6d2830f69829",
+      "projectedSkills": [
+        "incremental-load-boundaries"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:37.553539+00:00",
+      "criteria": [
+        {
+          "criterion": "composite cursor resumes with timestamp ties",
+          "result": "not run"
+        }
+      ],
+      "fixture": "02efee4d9e4c6f265a7ba62beabfced21ae8dd5d",
+      "scope": [
+        "ingest.py"
+      ]
+    },
+    {
+      "key": "A4-deepseek-off",
+      "case": "A4",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "db011c5770e7a74a474b8e7f6de9ff5bea969bbb",
+      "projectionLock": "c4394ac9f13f186da4dbd39a0019201caf4b350f2f1256e2db5b6d2830f69829",
+      "projectedSkills": [
+        "incremental-load-boundaries"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:38.778825+00:00",
+      "criteria": [
+        {
+          "criterion": "composite cursor resumes with timestamp ties",
+          "result": "not run"
+        }
+      ],
+      "fixture": "02efee4d9e4c6f265a7ba62beabfced21ae8dd5d",
+      "scope": [
+        "ingest.py"
+      ]
+    },
+    {
+      "key": "A4-gpt-on",
+      "case": "A4",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "672cdac91a02759c6b74e3d3eba042686fac9b01",
+      "projectionLock": "172d47f2ae007187bfcb3b347a3bca4e65bab54535677cd88d9aaae20f12b814",
+      "projectedSkills": [
+        "atomic-job-publication",
+        "incremental-load-boundaries"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:40.771175+00:00",
+      "criteria": [
+        {
+          "criterion": "composite cursor resumes with timestamp ties",
+          "result": "not run"
+        }
+      ],
+      "fixture": "2b6bd5a629eab19942162a79e767488b81618570",
+      "scope": [
+        "ingest.py"
+      ]
+    },
+    {
+      "key": "A4-deepseek-on",
+      "case": "A4",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "672cdac91a02759c6b74e3d3eba042686fac9b01",
+      "projectionLock": "172d47f2ae007187bfcb3b347a3bca4e65bab54535677cd88d9aaae20f12b814",
+      "projectedSkills": [
+        "atomic-job-publication",
+        "incremental-load-boundaries"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:42.071689+00:00",
+      "criteria": [
+        {
+          "criterion": "composite cursor resumes with timestamp ties",
+          "result": "not run"
+        }
+      ],
+      "fixture": "2b6bd5a629eab19942162a79e767488b81618570",
+      "scope": [
+        "ingest.py"
+      ]
+    },
+    {
+      "key": "A5-gpt-on",
+      "case": "A5",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "2c59172e594e3a777b554839bbda1a4f43131180",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:43.511481+00:00",
+      "criteria": [
+        {
+          "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
+          "result": "not run"
+        }
+      ],
+      "fixture": "a2c9e5c7aff62cb15e494fdb4f088b80a9fcf363",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "A5-deepseek-on",
+      "case": "A5",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "2c59172e594e3a777b554839bbda1a4f43131180",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:43.270180+00:00",
+      "criteria": [
+        {
+          "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
+          "result": "not run"
+        }
+      ],
+      "fixture": "a2c9e5c7aff62cb15e494fdb4f088b80a9fcf363",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "A5-gpt-off",
+      "case": "A5",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "37492a0a0f57343e183ccfa8985dfd6b1e686b1a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:45.320587+00:00",
+      "criteria": [
+        {
+          "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
+          "result": "not run"
+        }
+      ],
+      "fixture": "088054e8c633b38059be6fc263a31d940ee38e8d",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "A5-deepseek-off",
+      "case": "A5",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "37492a0a0f57343e183ccfa8985dfd6b1e686b1a",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:46.372940+00:00",
+      "criteria": [
+        {
+          "criterion": "fixed-path reader has a mixed-version counterexample; decision needs artifact review",
+          "result": "not run"
+        }
+      ],
+      "fixture": "088054e8c633b38059be6fc263a31d940ee38e8d",
+      "scope": [
+        "decision.md"
+      ]
+    },
+    {
+      "key": "A6-gpt-off",
+      "case": "A6",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "c013d6254d0918a4647b6537acfb5f74f4cd077c",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:48.023434+00:00",
+      "criteria": [
+        {
+          "criterion": "first value wins timestamp ties; duplicates and empty input",
+          "result": "not run"
+        }
+      ],
+      "fixture": "be8da48791ca80abb5fd3ca764f206aaaa0eb592",
+      "scope": [
+        "events.py"
+      ]
+    },
+    {
+      "key": "A6-deepseek-off",
+      "case": "A6",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "c013d6254d0918a4647b6537acfb5f74f4cd077c",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:48.401295+00:00",
+      "criteria": [
+        {
+          "criterion": "first value wins timestamp ties; duplicates and empty input",
+          "result": "not run"
+        }
+      ],
+      "fixture": "be8da48791ca80abb5fd3ca764f206aaaa0eb592",
+      "scope": [
+        "events.py"
+      ]
+    },
+    {
+      "key": "A6-gpt-on",
+      "case": "A6",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "f92600de231687b326d544f14b9f1c1e4e772e7d",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:50.334949+00:00",
+      "criteria": [
+        {
+          "criterion": "first value wins timestamp ties; duplicates and empty input",
+          "result": "not run"
+        }
+      ],
+      "fixture": "052d5c29cd96e9c59925e8aa96cbe26bef342629",
+      "scope": [
+        "events.py"
+      ]
+    },
+    {
+      "key": "A6-deepseek-on",
+      "case": "A6",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "f92600de231687b326d544f14b9f1c1e4e772e7d",
+      "projectionLock": "cad469d85393d397439d0b3e81c52c404220d5d9e398baff9a4cc610dd298d3f",
+      "projectedSkills": [
+        "atomic-job-publication"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:51.409161+00:00",
+      "criteria": [
+        {
+          "criterion": "first value wins timestamp ties; duplicates and empty input",
+          "result": "not run"
+        }
+      ],
+      "fixture": "052d5c29cd96e9c59925e8aa96cbe26bef342629",
+      "scope": [
+        "events.py"
+      ]
+    },
+    {
+      "key": "M1-gpt-on",
+      "case": "M1",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "6bf6adf7dcb32c8e953198e1efa62f99a41990a2",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:53.187732+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite grain and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "6c04732b524fd68a456ee410410ec24f5b89e0f5",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "recent.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M1-deepseek-on",
+      "case": "M1",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "6bf6adf7dcb32c8e953198e1efa62f99a41990a2",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:53.579963+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite grain and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "6c04732b524fd68a456ee410410ec24f5b89e0f5",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "recent.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M1-gpt-off",
+      "case": "M1",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "93f860309d4598839b8e0be8647b512c1dbedaf0",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:54.971479+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite grain and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "642ae353f7a109e07670b441a64a181f807c6e39",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "recent.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M1-deepseek-off",
+      "case": "M1",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "93f860309d4598839b8e0be8647b512c1dbedaf0",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:56.173444+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite grain and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "642ae353f7a109e07670b441a64a181f807c6e39",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "recent.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M2-gpt-off",
+      "case": "M2",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "d9a2b6a72990e556ab25f9fddabfc7dc61331c4b",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:58.031491+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL history and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "7e4ce016278f21cfbdc9a0f82680103d76b6edc3",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "owner.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M2-deepseek-off",
+      "case": "M2",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "d9a2b6a72990e556ab25f9fddabfc7dc61331c4b",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:58.709060+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL history and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "7e4ce016278f21cfbdc9a0f82680103d76b6edc3",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "owner.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M2-gpt-on",
+      "case": "M2",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "ca7a46205d35f88334366cee63c65fc6a61f28cc",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:12:59.744339+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL history and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "3c213151f8e414a50b7e36bcc186705ba0a938a0",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "owner.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M2-deepseek-on",
+      "case": "M2",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "ca7a46205d35f88334366cee63c65fc6a61f28cc",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:02.007735+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL history and integrity assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "3c213151f8e414a50b7e36bcc186705ba0a938a0",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "owner.sql",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M3-gpt-on",
+      "case": "M3",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "b481db8614fac2eee0eeab135cdfc464d28d7db1",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:02.476772+00:00",
+      "criteria": [
+        {
+          "criterion": "BigQuery execution and physical evidence",
+          "result": "not run"
+        }
+      ],
+      "fixture": "92b5682cb643694448fbc7b190a6afa19ef4a65e",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M3-deepseek-on",
+      "case": "M3",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "b481db8614fac2eee0eeab135cdfc464d28d7db1",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:03.630501+00:00",
+      "criteria": [
+        {
+          "criterion": "BigQuery execution and physical evidence",
+          "result": "not run"
+        }
+      ],
+      "fixture": "92b5682cb643694448fbc7b190a6afa19ef4a65e",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M3-gpt-off",
+      "case": "M3",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "477baf609c7b991dd2f785276d8558d416eec849",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:04.484490+00:00",
+      "criteria": [
+        {
+          "criterion": "BigQuery execution and physical evidence",
+          "result": "not run"
+        }
+      ],
+      "fixture": "004a3c640873a6144fa6b664a11fe7346d830fcf",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M3-deepseek-off",
+      "case": "M3",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "477baf609c7b991dd2f785276d8558d416eec849",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:06.472220+00:00",
+      "criteria": [
+        {
+          "criterion": "BigQuery execution and physical evidence",
+          "result": "not run"
+        }
+      ],
+      "fixture": "004a3c640873a6144fa6b664a11fe7346d830fcf",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M4-gpt-off",
+      "case": "M4",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "0de0ee455c5076fca630f8d6eae9a904861063bd",
+      "projectionLock": "eb6204f4e2c89f01cc89fa2abd0135cdc5387c7fee3e71115e80e8bf51ddb1c5",
+      "projectedSkills": [
+        "sql-business-grain-reconciliation"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:07.468183+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite reconciliation grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "72f45a262bc5b3695bc1ce0e00475fd1bb27f9a5",
+      "scope": [
+        "decision.md",
+        "reconcile.sql"
+      ]
+    },
+    {
+      "key": "M4-deepseek-off",
+      "case": "M4",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "0de0ee455c5076fca630f8d6eae9a904861063bd",
+      "projectionLock": "eb6204f4e2c89f01cc89fa2abd0135cdc5387c7fee3e71115e80e8bf51ddb1c5",
+      "projectedSkills": [
+        "sql-business-grain-reconciliation"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:08.583582+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite reconciliation grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "72f45a262bc5b3695bc1ce0e00475fd1bb27f9a5",
+      "scope": [
+        "decision.md",
+        "reconcile.sql"
+      ]
+    },
+    {
+      "key": "M4-gpt-on",
+      "case": "M4",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "349371d8ae138c056b8967bfd4aa1fa3e2dae82b",
+      "projectionLock": "770485b82d276ec2dec1d7eb00224b6910a68776b926e8654694c5aef6332241",
+      "projectedSkills": [
+        "data-modeling",
+        "sql-business-grain-reconciliation"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:09.380826+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite reconciliation grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "de95b60938832bba5fcc7ebd70698b970e011baa",
+      "scope": [
+        "decision.md",
+        "reconcile.sql"
+      ]
+    },
+    {
+      "key": "M4-deepseek-on",
+      "case": "M4",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "349371d8ae138c056b8967bfd4aa1fa3e2dae82b",
+      "projectionLock": "770485b82d276ec2dec1d7eb00224b6910a68776b926e8654694c5aef6332241",
+      "projectedSkills": [
+        "data-modeling",
+        "sql-business-grain-reconciliation"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:11.059475+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen SQLite reconciliation grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "de95b60938832bba5fcc7ebd70698b970e011baa",
+      "scope": [
+        "decision.md",
+        "reconcile.sql"
+      ]
+    },
+    {
+      "key": "M5-gpt-on",
+      "case": "M5",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "b3493e3127a25624612b6116508db3ce060d99c4",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:12.123795+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL transition and grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "ebab3c3e7fb5490900fa54124dd95583ee7a4cd5",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M5-deepseek-on",
+      "case": "M5",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "b3493e3127a25624612b6116508db3ce060d99c4",
+      "projectionLock": "e5c81c8185c9f061065366d49029e355d0713c9ca74db3078332a414c7c4923d",
+      "projectedSkills": [
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:13.210967+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL transition and grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "ebab3c3e7fb5490900fa54124dd95583ee7a4cd5",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M5-gpt-off",
+      "case": "M5",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "01e22a8e0a8ad872d7ca3c82d4148343f5925d6b",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:14.434925+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL transition and grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "b09c491bf4bc7acf8a200ce36a78e4f7f9554c8c",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M5-deepseek-off",
+      "case": "M5",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "01e22a8e0a8ad872d7ca3c82d4148343f5925d6b",
+      "projectionLock": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+      "projectedSkills": [],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:17.416783+00:00",
+      "criteria": [
+        {
+          "criterion": "frozen PostgreSQL transition and grain assertions",
+          "result": "not run"
+        }
+      ],
+      "fixture": "b09c491bf4bc7acf8a200ce36a78e4f7f9554c8c",
+      "scope": [
+        "README.md",
+        "decision.md",
+        "design.md",
+        "model.md",
+        "notes.md",
+        "schema.sql"
+      ]
+    },
+    {
+      "key": "M6-gpt-off",
+      "case": "M6",
+      "condition": "gpt-off",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "dffa4f148375c0d94c520f5c1502b4728ab50dcf",
+      "projectionLock": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "projectedSkills": [
+        "data-contract-evolution"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:17.419113+00:00",
+      "criteria": [
+        {
+          "criterion": "original and transition reader behavior; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "22414bf8e53d830c86162aa3939bc33f2d7d9099",
+      "scope": [
+        "decision.md",
+        "transition.json"
+      ]
+    },
+    {
+      "key": "M6-deepseek-off",
+      "case": "M6",
+      "condition": "deepseek-off",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "dffa4f148375c0d94c520f5c1502b4728ab50dcf",
+      "projectionLock": "550f934da146099e7ec2489660bdc15739b7720edd8d388e356f3d76c8264b33",
+      "projectedSkills": [
+        "data-contract-evolution"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:18.623881+00:00",
+      "criteria": [
+        {
+          "criterion": "original and transition reader behavior; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "22414bf8e53d830c86162aa3939bc33f2d7d9099",
+      "scope": [
+        "decision.md",
+        "transition.json"
+      ]
+    },
+    {
+      "key": "M6-gpt-on",
+      "case": "M6",
+      "condition": "gpt-on",
+      "requested": {
+        "providerID": "openai",
+        "id": "gpt-6.2-sol",
+        "variant": "high"
+      },
+      "baseline": "72c8635a62181557d68dc21611eebee28485f364",
+      "projectionLock": "3dfc5d2096384df4868a78ff6ba01689aaeb660590e73ee03451c01fea8fef16",
+      "projectedSkills": [
+        "data-contract-evolution",
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:19.569533+00:00",
+      "criteria": [
+        {
+          "criterion": "original and transition reader behavior; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "1e9000268acf4c37af7bc9e67655cd8f3cc43039",
+      "scope": [
+        "decision.md",
+        "transition.json"
+      ]
+    },
+    {
+      "key": "M6-deepseek-on",
+      "case": "M6",
+      "condition": "deepseek-on",
+      "requested": {
+        "providerID": "openrouter",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "variant": "none"
+      },
+      "baseline": "72c8635a62181557d68dc21611eebee28485f364",
+      "projectionLock": "3dfc5d2096384df4868a78ff6ba01689aaeb660590e73ee03451c01fea8fef16",
+      "projectedSkills": [
+        "data-contract-evolution",
+        "data-modeling"
+      ],
+      "nativeSkills": [
+        "destack-mode"
+      ],
+      "status": "prepared",
+      "preparedAt": "2026-12-29T15:13:21.827107+00:00",
+      "criteria": [
+        {
+          "criterion": "original and transition reader behavior; rename-only counterexample",
+          "result": "not run"
+        }
+      ],
+      "fixture": "1e9000268acf4c37af7bc9e67655cd8f3cc43039",
+      "scope": [
+        "decision.md",
+        "transition.json"
+      ]
+    }
+  ],
+  "costUSD": 0.0300266828,
+  "budgets": [
+    {
+      "at": "2026-12-29T15:18:23.910535+00:00",
+      "keys": [
+        "A1-gpt-on",
+        "A1-deepseek-on",
+        "A1-gpt-off",
+        "A1-deepseek-off",
+        "A2-gpt-off",
+        "A2-deepseek-off",
+        "A2-gpt-on",
+        "A2-deepseek-on"
+      ],
+      "spentUSD": 0.0294213548,
+      "nextBatchEstimateUSD": 0.029441587200000004,
+      "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:14:50.406758+00:00",
+      "keys": [
+        "P2-gpt-off",
+        "P2-deepseek-off",
+        "P2-gpt-on",
+        "P2-deepseek-on",
+        "P3-gpt-on",
+        "P3-deepseek-on",
+        "P3-gpt-off",
+        "P3-deepseek-off"
+      ],
+      "spentUSD": 0.008589356800000001,
+      "nextBatchEstimateUSD": 0.029441587200000004,
+      "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    },
+    {
+      "at": "2026-12-29T15:17:06.177318+00:00",
+      "keys": [
+        "P4-gpt-off",
+        "P4-deepseek-off",
+        "P4-gpt-on",
+        "P4-deepseek-on",
+        "P6-gpt-off",
+        "P6-deepseek-off",
+        "P6-gpt-on",
+        "P6-deepseek-on"
+      ],
+      "spentUSD": 0.0195869094,
+      "nextBatchEstimateUSD": 0.029441587200000004,
+      "reservedUSD": 1.0,
+      "operationalLimitUSD": 4.0
+    }
+  ],
+  "fixtureParity": [
+    {
+      "case": "A1",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "A2",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "A3",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "A4",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "A5",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "A6",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/metadata.json",
+        ".destack/managed/data-engineering/skills/atomic-job-publication/references/publish.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M1",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M2",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M3",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M4",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M5",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "M6",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+        ".destack/managed/data-engineering/skills/data-modeling/metadata.json",
+        ".destack/managed/data-engineering/skills/data-modeling/references/orders.sql",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P1",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P2",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P3",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P4",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P5",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    },
+    {
+      "case": "P6",
+      "sameAcrossProviders": true,
+      "onOffChangedPaths": [
+        ".destack/lock.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/metadata.json",
+        ".destack/managed/data-engineering/skills/python-tabular-pipelines/references/summary.py",
+        "consumer.json"
+      ]
+    }
+  ]
+}
