@@ -58,6 +58,20 @@ keeps raw command output and checkout/remote verification outside the topic
 worktree. The tests and [probe observations](#containment) are the published
 evidence; no real requests, invoices or credentials are included.
 
+### Validation results
+
+The repository change gate ran the full validation set on implementation
+commit `4b365f0cffea57ac619b5ebc577f04b20698c316`, tree
+`756aed5696f93a235c1149551891e1162fb4fc8b`. Every command exited `0` and
+left the checkout unchanged.
+
+| Check | Result |
+| --- | --- |
+| Root unit suite | 47 passed, 1 skipped (requires private retrospective input via `DESTACK_CONSUMPTION_AUDIT`) |
+| Contract, P0 accounting/recovery and lab replay | 4, 9 and 4 tests passed, respectively |
+| Catalogue, Pstack and generated map | Validators passed; rebuild produced no Git diff |
+| OpenCode evaluation self-test and reconciliation v1/v2 | Passed |
+
 ## Containment
 
 Read-only inspection of the installed OpenCode **2.6.7** via
