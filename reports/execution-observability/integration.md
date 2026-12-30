@@ -93,3 +93,23 @@ the [pilot report](README.md#reproduce). Set `DESTACK_CONSUMPTION_AUDIT` to that
 directory, then run `python -B -m unittest discover -s tests`. Both historical
 tests run with that setting. Their inputs were hash-checked against the pilot
 report before and after verification. No raw history is published by this branch.
+
+## CI bytecode regression
+
+[Run 52686424330](https://github.com/Iosanrriu/DEStack/actions/runs/52686424330)
+on `98971b53e10f0ca83bdee437b98956d1f2b00192` failed five root tests.
+To reproduce RED, use a fresh checkout of that SHA with Ubuntu 26.04 and
+CPython 3.11.18. Leave `PYTHONDONTWRITEBYTECODE` unset and run the workflow
+steps in order. `python -m unittest discover -s tests` imported the
+historical adapter and created `opencode_history.cpython-311.pyc` under the
+catalogue skill's `__pycache__` before the snapshot and projection tests ran.
+The strict path checks correctly rejected the resulting input.
+
+For CI-equivalent local validation, start from a fresh checkout, set
+`PYTHONDONTWRITEBYTECODE=1` in the shell (`export PYTHONDONTWRITEBYTECODE=1`
+in Bash or `$env:PYTHONDONTWRITEBYTECODE = '1'` in PowerShell), and run the
+updated [`validate.yml`](../../.github/workflows/validate.yml) commands in
+order. The job variable also reaches Python subprocesses; keep `-B` for the
+documented standalone commands. The workflow installs the pinned contract
+dependency before testing. The contract integration suite raises an import
+error when `jsonschema` is absent.
