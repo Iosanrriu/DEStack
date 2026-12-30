@@ -1,0 +1,9 @@
+{
+  "version": "opencode v2.6.7",
+  "configSourceTypes": ["directory", "document"],
+  "projectWarmingDisabled": true,
+  "openAIProviderWarmingDisabled": true,
+  "openRouterProviderWarmingDisabled": true,
+  "sessionArchiveParameterPresent": true,
+  "providerRequestsSentByProbe": 0
+}

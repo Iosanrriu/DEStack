@@ -1,0 +1,114 @@
+{
+  "after_completed_openai_arena": {
+    "max_rejections_in_one_session": 6,
+    "rejections": 70,
+    "sessions": 23,
+    "sessions_with_multiple": 20
+  },
+  "cache_maintenance_timing": {
+    "rejected.after_completed_and_idle": 70,
+    "scheduled.not_confirmed_terminal": 76,
+    "started.after_completed_and_idle": 476,
+    "started.after_last_retained_only": 44,
+    "started.not_confirmed_terminal": 12
+  },
+  "coordinator": {
+    "cumulative_prompt": 50285320,
+    "measured_prompt_only": {
+      "checkpoint": {
+        "assumed_reserve": 0,
+        "occupied": 106812,
+        "phase": "Resume",
+        "prompt_tokens": 106812,
+        "step": 40,
+        "threshold": 100000
+      },
+      "hard_limit": {
+        "assumed_reserve": 0,
+        "occupied": 125994,
+        "phase": "Arena-18 execution",
+        "prompt_tokens": 125994,
+        "step": 53,
+        "threshold": 125000
+      }
+    },
+    "native_compaction_reserve_sensitivity": {
+      "checkpoint": {
+        "assumed_reserve": 75000,
+        "occupied": 100985,
+        "phase": "Multiprovider capability test",
+        "prompt_tokens": 25985,
+        "step": 6,
+        "threshold": 100000
+      },
+      "hard_limit": {
+        "assumed_reserve": 75000,
+        "occupied": 125387,
+        "phase": "Multiprovider capability test",
+        "prompt_tokens": 50387,
+        "step": 16,
+        "threshold": 125000
+      }
+    },
+    "recorded_steps": 250,
+    "retained_usage": {
+      "cache_read": 49582275,
+      "cache_write": 0,
+      "input": 703045,
+      "output": 107810,
+      "reasoning": 29251
+    },
+    "steps_without_usage": 3,
+    "unattributed_residual": {
+      "cache_read": 363945,
+      "cache_write": 0,
+      "input": 1333,
+      "output": 1655,
+      "reasoning": 0
+    }
+  },
+  "event_count": 2337,
+  "events": {
+    "cache_maintenance.rejected": 70,
+    "cache_maintenance.scheduled": 76,
+    "cache_maintenance.started": 532,
+    "inference.aborted": 7,
+    "inference.completed": 1649,
+    "inference.rejected": 3
+  },
+  "explicit_retry_records": 0,
+  "inference_errors": {
+    "aborted": 7,
+    "provider.chatgpt-limit": 3
+  },
+  "interpretation": "Retrospective policy simulation only; no measured savings.",
+  "session_count": 77,
+  "sha256": {
+    "inference_events.jsonl": "c4f37c38bb68ce925ca2990ba2a069b530a2a5c7913b06ddae65568754231db6",
+    "sessions.json": "6174cf191ff8fa340f0989f4ef67f234c44903c315f5e2e94a9d785d96021bf9"
+  },
+  "warming_rejection_codes": {
+    "subscription_sharing_usage_limit_exceeded": 70
+  },
+  "worker_assumption": "Non-coordinator sessions with measured steps, as workers; no generation reserve. Catalog-only capacities are proxies, not eligible live measurements.",
+  "worker_cohorts": {
+    "installed_model_catalog_context_ceiling": {
+      "checkpoint": 0,
+      "hard_limit": 0,
+      "measured_steps": 1077,
+      "sessions": 36
+    },
+    "installed_model_catalog_input": {
+      "checkpoint": 0,
+      "hard_limit": 0,
+      "measured_steps": 302,
+      "sessions": 36
+    },
+    "native_session_window": {
+      "checkpoint": 0,
+      "hard_limit": 0,
+      "measured_steps": 29,
+      "sessions": 1
+    }
+  }
+}
