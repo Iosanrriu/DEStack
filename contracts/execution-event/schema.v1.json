@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iosanrriu.github.io/DEStack/contracts/execution-event/v1",
+  "title": "DEStack execution event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "producer", "run_id", "event_id", "kind", "subject_id", "session_id", "revision", "occurred_at", "observed_at", "evidence", "data"],
+  "properties": {
+    "version": {"const": 1},
+    "producer": {"$ref": "#/$defs/id"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "event_id": {"$ref": "#/$defs/id"},
+    "kind": {"enum": ["native_usage", "attempt_receipt", "provider_charge", "billing_close", "reservation", "execution_budget", "context_occupancy", "tool_execution", "task_progress", "session_lifecycle", "session_inventory", "checkpoint", "governance_decision", "containment_finding"]},
+    "subject_id": {"$ref": "#/$defs/id"},
+    "session_id": {"$ref": "#/$defs/maybe_id"},
+    "revision": {"$ref": "#/$defs/count"},
+    "occurred_at": {"$ref": "#/$defs/time"},
+    "observed_at": {"$ref": "#/$defs/time"},
+    "evidence": {"$ref": "#/$defs/ids", "minItems": 1},
+    "data": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"enum": ["native_usage", "billing_close", "reservation", "context_occupancy", "checkpoint"]}}}, "then": {"properties": {"session_id": {"$ref": "#/$defs/id"}}}},
+    {"if": {"properties": {"kind": {"const": "session_inventory"}}}, "then": {"properties": {"session_id": {"type": "null"}}}},
+    {"if": {"properties": {"kind": {"const": "native_usage"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/native_usage"}}}},
+    {"if": {"properties": {"kind": {"const": "attempt_receipt"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/attempt_receipt"}}}},
+    {"if": {"properties": {"kind": {"const": "provider_charge"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/provider_charge"}}}},
+    {"if": {"properties": {"kind": {"const": "billing_close"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/billing_close"}}}},
+    {"if": {"properties": {"kind": {"const": "reservation"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/reservation"}}}},
+    {"if": {"properties": {"kind": {"const": "execution_budget"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/execution_budget"}}}},
+    {"if": {"properties": {"kind": {"const": "context_occupancy"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/context_occupancy"}}}},
+    {"if": {"properties": {"kind": {"const": "tool_execution"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/tool_execution"}}}},
+    {"if": {"properties": {"kind": {"const": "task_progress"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/task_progress"}}}},
+    {"if": {"properties": {"kind": {"const": "session_lifecycle"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/session_lifecycle"}}}},
+    {"if": {"properties": {"kind": {"const": "session_inventory"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/session_inventory"}}}},
+    {"if": {"properties": {"kind": {"const": "checkpoint"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/checkpoint"}}}},
+    {"if": {"properties": {"kind": {"const": "governance_decision"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/governance_decision"}}}},
+    {"if": {"properties": {"kind": {"const": "containment_finding"}}}, "then": {"properties": {"data": {"$ref": "#/$defs/containment_finding"}}}}
+  ],
+  "$defs": {
+    "id": {"type": "string", "maxLength": 512, "pattern": "\\S"},
+    "maybe_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "count": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "maybe_count": {"anyOf": [{"$ref": "#/$defs/count"}, {"type": "null"}]},
+    "usd": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?(?![\\s\\S])", "maxLength": 64},
+    "maybe_usd": {"anyOf": [{"$ref": "#/$defs/usd"}, {"type": "null"}]},
+    "sha": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$"},
+    "maybe_sha": {"anyOf": [{"$ref": "#/$defs/sha"}, {"type": "null"}]},
+    "time": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z(?![\\s\\S])", "format": "date-time"},
+    "tokens": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["input", "output", "reasoning", "cache_read", "cache_write"],
+      "properties": {
+        "input": {"$ref": "#/$defs/maybe_count"}, "output": {"$ref": "#/$defs/maybe_count"},
+        "reasoning": {"$ref": "#/$defs/maybe_count"}, "cache_read": {"$ref": "#/$defs/maybe_count"},
+        "cache_write": {"$ref": "#/$defs/maybe_count"}
+      }
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {"status": {"enum": ["known", "none", "unknown"]}, "session_id": {"$ref": "#/$defs/id"}},
+      "if": {"properties": {"status": {"const": "known"}}},
+      "then": {"required": ["session_id"]}, "else": {"not": {"required": ["session_id"]}}
+    },
+    "native_usage": {
+      "additionalProperties": false, "required": ["native_usd", "tokens"],
+      "properties": {"native_usd": {"$ref": "#/$defs/maybe_usd"}, "tokens": {"$ref": "#/$defs/tokens"}}
+    },
+    "attempt_receipt": {
+      "additionalProperties": false, "required": ["request_sha256", "model", "purpose", "retry_of", "outcome", "tokens", "provider_request_id"],
+      "properties": {
+        "request_sha256": {"$ref": "#/$defs/maybe_sha"}, "model": {"$ref": "#/$defs/maybe_id"},
+        "purpose": {"enum": ["task", "cache_maintenance", "title", "compaction", "background", "other", null]},
+        "retry_of": {"$ref": "#/$defs/maybe_id"}, "outcome": {"enum": ["completed", "rejected", "aborted", "unknown"]},
+        "tokens": {"$ref": "#/$defs/tokens"}, "provider_request_id": {"$ref": "#/$defs/maybe_id"}
+      }
+    },
+    "provider_charge": {
+      "additionalProperties": false, "required": ["billed_usd", "provider_reference", "attempt_id"],
+      "properties": {"billed_usd": {"$ref": "#/$defs/usd"}, "provider_reference": {"$ref": "#/$defs/id"}, "attempt_id": {"$ref": "#/$defs/maybe_id"}}
+    },
+    "billing_close": {
+      "additionalProperties": false, "required": ["charge_ids", "provider_reference", "charge_cutoff_revision"],
+      "properties": {"charge_ids": {"$ref": "#/$defs/ids"}, "provider_reference": {"$ref": "#/$defs/id"}, "charge_cutoff_revision": {"$ref": "#/$defs/count"}}
+    },
+    "reservation": {
+      "additionalProperties": false, "required": ["assignment_id", "model", "max_usd", "bound_type"],
+      "properties": {
+        "assignment_id": {"$ref": "#/$defs/id"}, "model": {"$ref": "#/$defs/id"},
+        "max_usd": {"$ref": "#/$defs/maybe_usd"}, "bound_type": {"enum": ["isolated_provider_ceiling", "verified_no_charge", null]}
+      },
+      "allOf": [
+        {"if": {"properties": {"bound_type": {"type": "null"}}}, "then": {"properties": {"max_usd": {"type": "null"}}}, "else": {"properties": {"max_usd": {"$ref": "#/$defs/usd"}}}},
+        {"if": {"properties": {"bound_type": {"const": "verified_no_charge"}}}, "then": {"properties": {"max_usd": {"pattern": "^0(\\.0+)?(?![\\s\\S])"}}}}
+      ]
+    },
+    "execution_budget": {
+      "additionalProperties": false, "required": ["unit", "basis", "limit", "committed", "remaining"],
+      "properties": {"unit": {"enum": ["USD", "tokens"]}, "basis": {"enum": ["p0_bounded_exposure", "admitted_prompt_plus_generation_reserve"]}, "limit": {}, "committed": {}, "remaining": {}},
+      "if": {"properties": {"unit": {"const": "USD"}}},
+      "then": {"properties": {"basis": {"const": "p0_bounded_exposure"}, "limit": {"$ref": "#/$defs/usd"}, "committed": {"$ref": "#/$defs/maybe_usd"}, "remaining": {"$ref": "#/$defs/maybe_usd"}}},
+      "else": {"properties": {"basis": {"const": "admitted_prompt_plus_generation_reserve"}, "limit": {"$ref": "#/$defs/count"}, "committed": {"$ref": "#/$defs/maybe_count"}, "remaining": {"$ref": "#/$defs/maybe_count"}}}
+    },
+    "context_occupancy": {
+      "additionalProperties": false, "required": ["model", "prompt_tokens", "generation_reserve_tokens", "method", "hard_tokens", "proactive_tokens", "effective_input_tokens", "combined_tokens", "output_cap_tokens"],
+      "properties": {
+        "model": {"$ref": "#/$defs/maybe_id"}, "prompt_tokens": {"$ref": "#/$defs/maybe_count"},
+        "generation_reserve_tokens": {"$ref": "#/$defs/maybe_count"}, "method": {"enum": ["exact", "upper_bound", null]},
+        "hard_tokens": {"$ref": "#/$defs/maybe_count"}, "proactive_tokens": {"$ref": "#/$defs/maybe_count"},
+        "effective_input_tokens": {"$ref": "#/$defs/maybe_count"}, "combined_tokens": {"$ref": "#/$defs/maybe_count"},
+        "output_cap_tokens": {"$ref": "#/$defs/maybe_count"}
+      }
+    },
+    "tool_execution": {
+      "additionalProperties": false, "required": ["call_id", "tool", "status", "arguments_sha256", "result"],
+      "properties": {
+        "call_id": {"$ref": "#/$defs/id"}, "tool": {"$ref": "#/$defs/maybe_id"},
+        "status": {"enum": ["started", "returned", "failed", "blocked", "unknown"]},
+        "arguments_sha256": {"$ref": "#/$defs/maybe_sha"},
+        "result": {
+          "type": ["object", "null"], "additionalProperties": false, "required": ["sha256", "raw_bytes", "returned_bytes"],
+          "properties": {"sha256": {"$ref": "#/$defs/maybe_sha"}, "raw_bytes": {"$ref": "#/$defs/maybe_count"}, "returned_bytes": {"$ref": "#/$defs/maybe_count"}}
+        }
+      }
+    },
+    "task_progress": {
+      "additionalProperties": false, "required": ["status", "artifact_sha256", "verification"],
+      "properties": {
+        "status": {"enum": ["claimed", "requeued", "verified_complete"]},
+        "artifact_sha256": {"$ref": "#/$defs/maybe_sha"}, "verification": {"$ref": "#/$defs/maybe_id"}
+      },
+      "if": {"properties": {"status": {"const": "verified_complete"}}},
+      "then": {"properties": {"artifact_sha256": {"$ref": "#/$defs/sha"}, "verification": {"$ref": "#/$defs/id"}}}
+    },
+    "session_lifecycle": {
+      "additionalProperties": false, "required": ["state", "model", "parent", "initiator", "replaces"],
+      "properties": {
+        "state": {"enum": ["created", "running", "succeeded", "failed", "interrupted", "cancelled", "active", "limited", "retired", "completed", "unknown"]},
+        "model": {"$ref": "#/$defs/maybe_id"}, "parent": {"$ref": "#/$defs/relation"},
+        "initiator": {"$ref": "#/$defs/relation"}, "replaces": {"$ref": "#/$defs/relation"}
+      }
+    },
+    "session_inventory": {
+      "additionalProperties": false, "required": ["session_ids", "complete"],
+      "properties": {"session_ids": {"$ref": "#/$defs/ids"}, "complete": {"type": "boolean"}}
+    },
+    "checkpoint": {
+      "additionalProperties": false, "required": ["checkpoint_version", "reason", "checkpoint_reference", "in_flight_attempt_ids"],
+      "properties": {
+        "checkpoint_version": {"$ref": "#/$defs/count"}, "reason": {"$ref": "#/$defs/id"},
+        "checkpoint_reference": {"$ref": "#/$defs/id"}, "in_flight_attempt_ids": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "governance_decision": {
+      "additionalProperties": false, "required": ["decision", "reason_code", "target_id"],
+      "properties": {
+        "decision": {"enum": ["allowed", "blocked", "checkpointed", "reconciled", "recorded"]},
+        "reason_code": {"$ref": "#/$defs/id"}, "target_id": {"$ref": "#/$defs/maybe_id"}
+      }
+    },
+    "containment_finding": {
+      "additionalProperties": false, "required": ["boundary", "verdict", "reason_code"],
+      "properties": {
+        "boundary": {"$ref": "#/$defs/id"}, "verdict": {"enum": ["PASS", "FAIL", "BLOCKED"]}, "reason_code": {"$ref": "#/$defs/id"}
+      }
+    }
+  }
+}

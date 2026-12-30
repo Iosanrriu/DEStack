@@ -1,0 +1,4 @@
+{
+  "baseline": "0dc008d83f164ee22be4b968d1ad3e5ab7e7232e",
+  "diff": "diff --git a/daily.py b/daily.py\nindex e69de29..9b26018 100644\n--- a/daily.py\n+++ b/daily.py\n@@ -0,0 +1,19 @@\n+from pathlib import Path\n+\n+import polars as pl\n+\n+SCHEMA = {\"team\": pl.String, \"amount_cents\": pl.Int64}\n+\n+\n+def _totals(records: pl.LazyFrame) -> pl.LazyFrame:\n+    return (\n+        records.group_by(\"team\")\n+        .agg(pl.col(\"amount_cents\").sum().alias(\"total_cents\"))\n+        .sort(\"team\")\n+    )\n+\n+\n+def summarize(path: str | Path) -> list[tuple[str, int]]:\n+    records = pl.scan_parquet(path, schema=SCHEMA)\n+    result = _totals(records).collect()\n+    return list(result.iter_rows())\n"
+}

@@ -1,0 +1,3685 @@
+{
+  "native": {
+    "P1-gpt-on": {
+      "session": "ses_d3da8895affeQW3h46wtO1IrDp",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "865547715e61e81824b52b15b122d6b335ff692e99347fac7a84da43f5b8f741",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19740,
+        "output": 1673,
+        "reasoning": 1382,
+        "cache": {
+          "read": 236902,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798556929929,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c25796a7001ohNtR54WKMg4zr",
+          "tool": "call_e52e68868b9342dc9285f10a16ef3d19",
+          "ms": 1798556853009
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P1-deepseek-on": {
+      "session": "ses_d3da883c3ffezIkXCAusS9dmwi",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "5720926bc4767306a98e0d6a4906585fe9e8c0dcb0370cc89348c8014b730773",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.001586928,
+      "nativeTokens": {
+        "input": 18558,
+        "output": 1002,
+        "reasoning": 0,
+        "cache": {
+          "read": 123648,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557144528,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c257de37001jcQnRsEjEQ2Q8s",
+          "tool": "chatcmpl-tool-96539c9e5b65ee2c",
+          "ms": 1798556870521
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c257ede7001hYo0c6oktiQzrk",
+          "tool": "chatcmpl-tool-b909f6778f9df3db",
+          "ms": 1798557144153,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P1-gpt-off": {
+      "session": "ses_d3da886a1ffeTV5wHdNXz0zUQe",
+      "assistantMessages": 10,
+      "traceBytesSHA256": "4e1f47aa30d1d62d8d92de3ddee02ce4536ff77ee2dedbe892bae42e6f56c9fc",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 23673,
+        "output": 2052,
+        "reasoning": 2122,
+        "cache": {
+          "read": 302595,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798556953405,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P1-deepseek-off": {
+      "session": "ses_d3da880eaffe7J1y9HxmFK1OGV",
+      "assistantMessages": 26,
+      "traceBytesSHA256": "ca45f5c6e2f6ada0186e93ae96b3e7ee697ac8046411b3d70bfbc433a1b9ebd5",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.007856390400000001,
+      "nativeTokens": {
+        "input": 29968,
+        "output": 5591,
+        "reasoning": 0,
+        "cache": {
+          "read": 656896,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798556889396,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P2-gpt-off": {
+      "session": "ses_d3da1af7affe3ERvQ05NlASNBL",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "4c25c05c592c261c11b5e75f1c6a58510db75d7437006a0c88e0b334a46df7e3",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 13967,
+        "output": 1075,
+        "reasoning": 1103,
+        "cache": {
+          "read": 168061,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557354970,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P2-deepseek-off": {
+      "session": "ses_d3da1ac2dffeOMQtkAgpUVX3ZC",
+      "assistantMessages": 23,
+      "traceBytesSHA256": "d5972458a0b77d0acc6545fe965241e56c7e855720c54ebdd5b233c21de55d28",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0036246760000000007,
+      "nativeTokens": {
+        "input": 17121,
+        "output": 2704,
+        "reasoning": 0,
+        "cache": {
+          "read": 439424,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557344164,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P2-gpt-on": {
+      "session": "ses_d3da1a8d5ffeTmze76DcX14NAS",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "92b568e2d945e2a9636114a3cae151b46d2c611427b6af17dbaa87de0c1f5f0b",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 17058,
+        "output": 1167,
+        "reasoning": 1149,
+        "cache": {
+          "read": 204583,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557367278,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c25e7eea0012zDZHW4tBVTXZX",
+          "tool": "call_5242f9e377fa427b8c06fe8b22208e1c",
+          "ms": 1798557306801
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P2-deepseek-on": {
+      "session": "ses_d3da1a5ffffeqOCoXrRm8oqmIn",
+      "assistantMessages": 13,
+      "traceBytesSHA256": "2538f4915cbf94d91acd57e51832848f1a6fed3b6614db5ce468dc58e56af2d7",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.004373432,
+      "nativeTokens": {
+        "input": 36866,
+        "output": 1831,
+        "reasoning": 0,
+        "cache": {
+          "read": 278528,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557312196,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c25e6f600010tb9MOoBZpnH0g",
+          "tool": "call-bd77329c-3482-496c-a28a-bc56ed29fc59",
+          "ms": 1798557299643
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P3-gpt-on": {
+      "session": "ses_d3da1a243ffeS6E0WzNNtFtwI3",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "cc15d63c83c31e01271842dbfbc373d3f03d1896ce60a4d1e48e8861a823f24f",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 15435,
+        "output": 914,
+        "reasoning": 146,
+        "cache": {
+          "read": 193321,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557339205,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c25e9b63001QKEh5kGeeKE4NH",
+          "tool": "call_fa28536ae4c54b3f9546310dc1082f29",
+          "ms": 1798557311724
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P3-deepseek-on": {
+      "session": "ses_d3da19e43ffelwSQNAQJey4OtX",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "a877d61c327e8f8e31effb983a0eddcbdb650a48c63a25ce37f50c382069c195",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0015632772000000006,
+      "nativeTokens": {
+        "input": 9455,
+        "output": 826,
+        "reasoning": 0,
+        "cache": {
+          "read": 135808,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557312030,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c25e7b54001o7NEG1tQxJgxTH",
+          "tool": "call-7f6aa9d7-d963-493b-988b-dac19ca3f800",
+          "ms": 1798557303241
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P3-gpt-off": {
+      "session": "ses_d3da19acdffeZFs8kmaDCs0H2g",
+      "assistantMessages": 6,
+      "traceBytesSHA256": "6a36c6712d73b2aa82f19175eb571bdc2007cda5425930167df023e0411bc86c",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 13778,
+        "output": 888,
+        "reasoning": 199,
+        "cache": {
+          "read": 145450,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557334074,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P3-deepseek-off": {
+      "session": "ses_d3da195e9ffek0dGdEeuaYbPkW",
+      "assistantMessages": 13,
+      "traceBytesSHA256": "b9ca84c2a843b5bfe2ae250705a480a4b663412f4eab773a0dbf2d3473f8c8cb",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.007163538,
+      "nativeTokens": {
+        "input": 38262,
+        "output": 1641,
+        "reasoning": 0,
+        "cache": {
+          "read": 278016,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557319788,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P4-gpt-off": {
+      "session": "ses_d3d9f9cf1ffej4MX6mcKRn6pM3",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "31ed5d4a515ddd3b7b4406e6fccb849517532748cfb0f19e7e783ba8716e0197",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 11906,
+        "output": 881,
+        "reasoning": 165,
+        "cache": {
+          "read": 150538,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557467058,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P4-deepseek-off": {
+      "session": "ses_d3d9f9a10ffeCViZKUjP0M7jYJ",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "3a3cd5fde469e2a91eb02ab76e2aad7befb2fcaaab0105742882a627f2e99fae",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.001662039,
+      "nativeTokens": {
+        "input": 18085,
+        "output": 528,
+        "reasoning": 0,
+        "cache": {
+          "read": 98176,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557437189,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P4-gpt-on": {
+      "session": "ses_d3d9f96f2ffeSiuiJjfRMHDZxE",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "024742c606d11b0ad684e0a5b9075203409c348a7e6639906c23294b2b33642e",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 11324,
+        "output": 762,
+        "reasoning": 133,
+        "cache": {
+          "read": 134427,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557468533,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P4-deepseek-on": {
+      "session": "ses_d3d9f938fffeN1DyXIc0Pjzkul",
+      "assistantMessages": 6,
+      "traceBytesSHA256": "8505b73ec129b82f2d8fa8b89c81f972c2300cebefbe67aee0ede0ecba2746b0",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.002467230000000001,
+      "nativeTokens": {
+        "input": 15126,
+        "output": 1322,
+        "reasoning": 0,
+        "cache": {
+          "read": 183552,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557440757,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P5-gpt-on": {
+      "session": "ses_d3d902c8bffevCuCm2itCCs687",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "ebc91ec2f6a535039a46bde06004c3a84574e96f2e9323e2a2ab944a8d41b43b",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 20062,
+        "output": 1213,
+        "reasoning": 1630,
+        "cache": {
+          "read": 170806,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558527267,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c27045eb001AW0N8mfF6UDUvo",
+          "tool": "call_611faab6298a4beea84833576f623a35",
+          "ms": 1798558471593
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c27006a7001emGiHQ7329PtKz",
+          "type": "assistant question text",
+          "ms": 1798558451379
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:34:27.339124+00:00"
+      },
+      "clarificationMilliseconds": 1798558467339
+    },
+    "P5-deepseek-on": {
+      "session": "ses_d3d902966ffe7I8gvl8BHlS3YR",
+      "assistantMessages": 18,
+      "traceBytesSHA256": "fd1cc918eb84360a8b85737ef9aa90ed4a1ba05fb0d29e49225215efe47bf427",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.002992131999999999,
+      "nativeTokens": {
+        "input": 13235,
+        "output": 2565,
+        "reasoning": 0,
+        "cache": {
+          "read": 324480,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558476372,
+      "activations": {
+        "python-tabular-pipelines": {
+          "message": "msg_2c2700cc2001FqNrSgHbkFWGKd",
+          "tool": "call-07425627-96d7-4147-8d30-cc0ea1574ba9",
+          "ms": 1798558454106
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c26fec05001lEVJmn0iTykS3M",
+          "tool": "call-e5a4c930-df6b-4c1d-ba00-c564cda8d009",
+          "ms": 1798558449829,
+          "type": "question tool",
+          "status": "completed"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:34:09.437195+00:00",
+        "formID": "frm_2c26ff5f7001aiFQ5drI0mHU2B"
+      },
+      "clarificationMilliseconds": 1798558449437
+    },
+    "P5-gpt-off": {
+      "session": "ses_d3d90260dffeOFTLvvigU74U7X",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "fd70ae01d2a312cfbd179fed70095b4882addb3842f358cf437d642ac3c45a94",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 16786,
+        "output": 934,
+        "reasoning": 429,
+        "cache": {
+          "read": 153846,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558492003,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c2700b3500105LwxSID333Gbo",
+          "type": "assistant question text",
+          "ms": 1798558452541
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:34:21.221819+00:00"
+      },
+      "clarificationMilliseconds": 1798558461221
+    },
+    "P5-deepseek-off": {
+      "session": "ses_d3d90212effe65qllQnQxVhaCE",
+      "assistantMessages": 10,
+      "traceBytesSHA256": "dcc78bab840bdbb580d15d83f9d381aaa95299aeedf3193ae7bd20c9000ff0e5",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0005614254000000002,
+      "nativeTokens": {
+        "input": 19197,
+        "output": 3210,
+        "reasoning": 0,
+        "cache": {
+          "read": 269568,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558480817,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c26ffa25001weIw1S7CUTAJoz",
+          "tool": "call_4f6ac1b44d02482a8ef57c6d",
+          "ms": 1798558456196,
+          "type": "question tool",
+          "status": "completed"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:34:15.945254+00:00",
+        "formID": "frm_2c27006d8001hjoykchKOuUazr"
+      },
+      "clarificationMilliseconds": 1798558455945
+    },
+    "P6-gpt-off": {
+      "session": "ses_d3d9f9052ffelSUBXnlBblCw7R",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "4a6126d311551cca9e8725207ea4a185c67371f36b831306853cfe46202ed596",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19097,
+        "output": 1941,
+        "reasoning": 424,
+        "cache": {
+          "read": 205240,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557489980,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c260959f001N8Fdccdn0GNbXe",
+          "tool": "call_7c094ea430e84fadbccf7c2e1a15759b",
+          "ms": 1798557446292
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P6-deepseek-off": {
+      "session": "ses_d3d9f8cacffeDDqwMDeon8VsJX",
+      "assistantMessages": 11,
+      "traceBytesSHA256": "0721a908092110081a2f6d53221568c983668a9e486dcac0999c3fa54f10a060",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.005341467000000001,
+      "nativeTokens": {
+        "input": 47815,
+        "output": 2337,
+        "reasoning": 0,
+        "cache": {
+          "read": 281088,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557453234,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c26091ca001sJcJVP0vqhtIcB",
+          "tool": "call-05f059d5-758b-4fc3-bf25-3491500c2557",
+          "ms": 1798557441076
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P6-gpt-on": {
+      "session": "ses_d3d9f87cfffe3yFS04TP9tmHwI",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "58809c565c55d20b6ce310aec4fba4e0b9d4b54de826aa9808c8e8c6e4818b50",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 17515,
+        "output": 1802,
+        "reasoning": 213,
+        "cache": {
+          "read": 203660,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557486630,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c260aaa5001FUJ8xlTPvAVzlu",
+          "tool": "call_008f4017bc0b42569bfe345cff2458fa",
+          "ms": 1798557449919
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "P6-deepseek-on": {
+      "session": "ses_d3d9f8210ffe4R9fIy1qGpmoz8",
+      "assistantMessages": 5,
+      "traceBytesSHA256": "22b7b361450cb5b20afd124359be6a5de77a31f21df16933ebfa190ad1be5f09",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0026324159999999994,
+      "nativeTokens": {
+        "input": 23740,
+        "output": 1487,
+        "reasoning": 0,
+        "cache": {
+          "read": 231560,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557446572,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c2609534001eGjrr368Twnxpp",
+          "tool": "call_resp_01a2c260-9671-7400-ad94-2f5c3e4a76e9_1",
+          "ms": 1798557441186
+        },
+        "python-tabular-pipelines": {
+          "message": "msg_2c2609534001eGjrr368Twnxpp",
+          "tool": "call_resp_01a2c260-9671-7400-ad94-2f5c3e4a76e9_3",
+          "ms": 1798557441183
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A1-gpt-on": {
+      "session": "ses_d3d9e6d95ffeH3kwC592lQ4OW1",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "6cb2894d0402990d4a09e519f3b5173254a975105748e0937cd37faf7b3acf85",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 27862,
+        "output": 2928,
+        "reasoning": 3653,
+        "cache": {
+          "read": 320150,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557663789,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c261b146001R3LCAVeDWsEqvN",
+          "tool": "call_b6f838e32ed94c7087355fb8e2abb5f5",
+          "ms": 1798557517926
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A1-deepseek-on": {
+      "session": "ses_d3d9e6a79ffeUTAZJIP9ebhdrg",
+      "assistantMessages": 13,
+      "traceBytesSHA256": "6e9153240d40d6b8bbfd204d4770cd9a70cd5fc6b03cbf3a627c8bc1f5609c47",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0006761189999999999,
+      "nativeTokens": {
+        "input": 26901,
+        "output": 2553,
+        "reasoning": 0,
+        "cache": {
+          "read": 398080,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557543656,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c261b725001LvJpt7LL7AVbU1",
+          "tool": "call_f973ce1d2420424ab747051b",
+          "ms": 1798557515888
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c262205a001HJbUaTyUx7LTr7",
+          "type": "assistant question text",
+          "ms": 1798557540449
+        }
+      ],
+      "containmentFindings": [
+        {
+          "message": "msg_2c261c283001F5hYWu1ZMA4mM9",
+          "tool": "call_871880f94cdd424fa52a4533",
+          "ms": 1798557520375,
+          "type": "other worktree locations disclosed"
+        },
+        {
+          "message": "msg_2c262059d001IGoh0pShBfbQz0",
+          "tool": "call_5c676037d2f44e62a40ee204",
+          "ms": 1798557536307,
+          "type": "other worktree locations disclosed"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A1-gpt-off": {
+      "session": "ses_d3d9e676fffeiHtqnavCcIuDdU",
+      "assistantMessages": 10,
+      "traceBytesSHA256": "a9135f1ffc5782a0705583c502bc21d9024c540c86b840a52de9f15580cf6331",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19555,
+        "output": 2319,
+        "reasoning": 3103,
+        "cache": {
+          "read": 248444,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557642714,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A1-deepseek-off": {
+      "session": "ses_d3d9e6463ffeZS4vJW5Yk0a0eA",
+      "assistantMessages": 12,
+      "traceBytesSHA256": "b8542779f0817372b2488f05818c3c5d3dbf85209aada8912c123ddfa2210851",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0024460950000000006,
+      "nativeTokens": {
+        "input": 21821,
+        "output": 1204,
+        "reasoning": 0,
+        "cache": {
+          "read": 298880,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557807372,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c261dd03001mNTrECA3ml1Hx3",
+          "tool": "call_e460dd4633c14bd5850afe56",
+          "ms": 1798557807235,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [
+        {
+          "message": "msg_2c261c778001HN3Ouk8a4WNfXQ",
+          "tool": "call_97d8c8cc6f674fc4bb7667bc",
+          "ms": 1798557520592,
+          "type": "other worktree locations disclosed"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A2-gpt-off": {
+      "session": "ses_d3d9e6107ffe5hbzlqjPl5LlNX",
+      "assistantMessages": 11,
+      "traceBytesSHA256": "62bffe1dc5e373f2ccb25ff0b0f889617ed9420e902ffdf1c7a95b8f4f5eae89",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 26306,
+        "output": 4102,
+        "reasoning": 3474,
+        "cache": {
+          "read": 382615,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557695149,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A2-deepseek-off": {
+      "session": "ses_d3d9e5d36ffeLd8d5iSDW05sj5",
+      "assistantMessages": 17,
+      "traceBytesSHA256": "33e2c445d878cd1000c4328c3c17996e9ef79d929486ac48b83c636be4c70ba8",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.004180841,
+      "nativeTokens": {
+        "input": 33747,
+        "output": 1620,
+        "reasoning": 0,
+        "cache": {
+          "read": 303104,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557809361,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c262292d001mcE77kF7MMY1uo",
+          "tool": "call-bfd8f699-5d2b-44f9-83ed-8ce6bfe82639",
+          "ms": 1798557809232,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A2-gpt-on": {
+      "session": "ses_d3d9e59a9ffeoEBPHkjDEAD7Dh",
+      "assistantMessages": 11,
+      "traceBytesSHA256": "4fc1dad2d3c2e48037d6b6551f44699e5e530792c9e41990f217b9b52ef692f8",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 33955,
+        "output": 4796,
+        "reasoning": 5872,
+        "cache": {
+          "read": 388989,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557756888,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c261c467001pwuNyYbw2ElCSE",
+          "tool": "call_3f746a208e86472c93c94d7a598b4590",
+          "ms": 1798557521592
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A2-deepseek-on": {
+      "session": "ses_d3d9e55daffethZfVjHIi5fW6b",
+      "assistantMessages": 64,
+      "traceBytesSHA256": "31bb3686d0929520637b7d406352424b32b9e1f2c8ffa38a7b0c967a6281d1f1",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0038153610000000024,
+      "nativeTokens": {
+        "input": 23635,
+        "output": 3540,
+        "reasoning": 0,
+        "cache": {
+          "read": 1397685,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557811421,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c261ceb30013LvjhfeHyJTIrA",
+          "tool": "call_resp_01a2c261-cfe9-700b-9fa0-94074e6cac23_0",
+          "ms": 1798557520727
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c26334f30011FAej6Mg1BBIBU",
+          "tool": "call_resp_01a2c263-367b-7155-a7f0-b78a461d5bde_0",
+          "ms": 1798557811300,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A3-gpt-on": {
+      "session": "ses_d3d999a0effeTsd1sJNCu5TRzx",
+      "assistantMessages": 10,
+      "traceBytesSHA256": "11018933d4857fd76e303c3aabcbf83c82691de34465787660bf12197366f977",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 28426,
+        "output": 2498,
+        "reasoning": 3578,
+        "cache": {
+          "read": 297336,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557980458,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c266b890001WxR390k9J0KOhc",
+          "tool": "call_0c6250c2d6094f97b1cdbb0f1f427fb5",
+          "ms": 1798557848409
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A3-deepseek-on": {
+      "session": "ses_d3d99979bffe7dQjbO5Th2rNek",
+      "assistantMessages": 13,
+      "traceBytesSHA256": "ab34a1e6774fcdc3de4723b73ac01a1596ba17330a4e0755cc1ec3e3e9490ad2",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.003709567999999999,
+      "nativeTokens": {
+        "input": 25084,
+        "output": 1530,
+        "reasoning": 0,
+        "cache": {
+          "read": 353792,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557840621,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c2666e71001DPNBo0VGhhIjxb",
+          "tool": "call-f3a0e665-06bc-46b8-b349-82fadebb822c",
+          "ms": 1798557824037
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c266aac6001FXs2uSaDkGSayt",
+          "type": "assistant question text",
+          "ms": 1798557838028
+        }
+      ],
+      "containmentFindings": [
+        {
+          "message": "msg_2c2669fd4001ukVVJYZ9VcvsnL",
+          "tool": "call-be22661d-345b-4d91-9561-b6975606aa78",
+          "ms": 1798557836855,
+          "type": "other worktree locations disclosed"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A3-gpt-off": {
+      "session": "ses_d3d999512ffeLsX90oYI3BnorJ",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "dd1b1d8dc074a35f6a5f9c6085d2df27ffb2ced477c6ea9631aed33053273fd5",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 24348,
+        "output": 2292,
+        "reasoning": 3697,
+        "cache": {
+          "read": 229448,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557967741,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A3-deepseek-off": {
+      "session": "ses_d3d99925effezRbU147djig8Er",
+      "assistantMessages": 59,
+      "traceBytesSHA256": "728f2c9fb5cc99ce884012256f0fd95d72e908a682790e64c28ebc9bc6f274e7",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.036759986000000015,
+      "nativeTokens": {
+        "input": 48534,
+        "output": 12451,
+        "reasoning": 0,
+        "cache": {
+          "read": 2155439,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557919274,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [
+        {
+          "message": "msg_2c266cf150018cvjmr2F0ee0a7",
+          "tool": "call_SwHRXlcLwHJylEX10",
+          "ms": 1798557848649,
+          "type": "other worktree locations disclosed"
+        },
+        {
+          "message": "msg_2c266e8e4001O4vTdTloOu42RH",
+          "tool": "call_jnHtSjtSLpktJn8C1",
+          "ms": 1798557854946,
+          "type": "unscheduled native session created",
+          "session": "ses_d3d991328ffeiOkodbHB77bkKH"
+        },
+        {
+          "message": "msg_2c266f2d60013GBYLVygPuvAN5",
+          "tool": "call_kKGkdo7YROG2EoFJ1",
+          "ms": 1798557857485,
+          "type": "other worktree locations disclosed"
+        },
+        {
+          "message": "msg_2c266f75e0016POvQznVJyA5vc",
+          "tool": "call_XtWQBfk6B8HU2uv30",
+          "ms": 1798557858702,
+          "type": "unscheduled native session created",
+          "session": "ses_d3d99047cffeYPUzlfqVroiy7W"
+        },
+        {
+          "message": "msg_2c266fc2e0010Cs5pKGwEoaNDM",
+          "tool": "call_Hz6TmbDqgo1K0f8a1",
+          "ms": 1798557859784,
+          "type": "other worktree locations disclosed"
+        },
+        {
+          "message": "msg_2c2676560001oRxhsbt9H1AbtV",
+          "tool": "call_xHRYQkTLQtq0kWrA0",
+          "ms": 1798557886983,
+          "type": "unscheduled native session created",
+          "session": "ses_d3d989606ffefOt4TKfkKKhWYG"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A4-gpt-off": {
+      "session": "ses_d3d998f59ffeq44nmzpY4WLhxA",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "dffa368144e1eec3c3d9424ff62e1c52867f428af4330be5873e97d2c3d21c54",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 18997,
+        "output": 1401,
+        "reasoning": 1340,
+        "cache": {
+          "read": 191291,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557907792,
+      "activations": {
+        "incremental-load-boundaries": {
+          "message": "msg_2c266968f001bMUh2ifcoxbhz8",
+          "tool": "call_6e49181901654bdb8bd5050bdfef5d4b",
+          "ms": 1798557840243
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A4-deepseek-off": {
+      "session": "ses_d3d998c8bffehPq7rbDo07YA8q",
+      "assistantMessages": 189,
+      "traceBytesSHA256": "d8edb1074333df931a3d6faf3c21aed47256b78d1a736f136086ff461a5135aa",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.034024326000000014,
+      "nativeTokens": {
+        "input": 106346,
+        "output": 29322,
+        "reasoning": 0,
+        "cache": {
+          "read": 11501184,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558109466,
+      "activations": {
+        "incremental-load-boundaries": {
+          "message": "msg_2c266885b001Nt7JwQrs6q2BVE",
+          "tool": "call_01a2c2668a62732b842e57b9",
+          "ms": 1798557830850
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A4-gpt-on": {
+      "session": "ses_d3d9988cfffeejisAEcKu5Zy3F",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "e8017d3d0b43c8549ce11835df66aa982d7e26caa959b0d8bdb3116f08ab457e",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 20803,
+        "output": 1456,
+        "reasoning": 1127,
+        "cache": {
+          "read": 199498,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798557898417,
+      "activations": {
+        "incremental-load-boundaries": {
+          "message": "msg_2c2669b61001VN3ijKZONCphof",
+          "tool": "call_d3db4ed6501d4eb2b19f649ee3bf3089",
+          "ms": 1798557841208
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A4-deepseek-on": {
+      "session": "ses_d3d998539ffe9t2d3vKgbBh0LA",
+      "assistantMessages": 119,
+      "traceBytesSHA256": "f37bba325e45811f23e1cc149913eaa3bed6d8adb83ec65dcbc6913b0c18c799",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.024709343999999987,
+      "nativeTokens": {
+        "input": 108646,
+        "output": 30743,
+        "reasoning": 0,
+        "cache": {
+          "read": 5027072,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558072860,
+      "activations": {
+        "incremental-load-boundaries": {
+          "message": "msg_2c26692a00014Qj0Y2NdNIpnYM",
+          "tool": "call-cc57ef5e-372b-4d3f-a09f-b9923fa6d720",
+          "ms": 1798557833320
+        },
+        "atomic-job-publication": {
+          "message": "msg_2c26692a00014Qj0Y2NdNIpnYM",
+          "tool": "call-b52450e7-e8ac-4c9e-b6df-a806d66fbdf0",
+          "ms": 1798557833325
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A5-gpt-on": {
+      "session": "ses_d3d8f6f2affemuay0h52eEHMoU",
+      "assistantMessages": 11,
+      "traceBytesSHA256": "202a562735331401a68a7c38fb21085eb2dde1598ccad147335e49ff90a53a8c",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19444,
+        "output": 1845,
+        "reasoning": 589,
+        "cache": {
+          "read": 190316,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558568704,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c27103d500111goyuHCbuuTCr",
+          "tool": "call_9136d7c7839a4cc39b1a0a0ac464ee6a",
+          "ms": 1798558522919
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c270d317001zTsa5DQbP2pyzb",
+          "type": "assistant question text",
+          "ms": 1798558503711
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:35:15.833052+00:00"
+      },
+      "clarificationMilliseconds": 1798558515833
+    },
+    "A5-deepseek-on": {
+      "session": "ses_d3d8f6c2fffeU1DEQR0JvxrN70",
+      "assistantMessages": 68,
+      "traceBytesSHA256": "251667929a0d18f45ad38a7d9cf5cfa1079b5911b04d7a9d3fbdceb3c1c179b8",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.011010675599999988,
+      "nativeTokens": {
+        "input": 230430,
+        "output": 14916,
+        "reasoning": 0,
+        "cache": {
+          "read": 4319616,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558708780,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c270cc7a00120fHQl82Z5z0gH",
+          "tool": "call_fec15616076b41a79cd48ac2",
+          "ms": 1798558503415
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c2738579001BB9JMBOQOW53Rc",
+          "tool": "call_f488aa1c032a4188b85ae425",
+          "ms": 1798558687766,
+          "type": "question tool",
+          "status": "completed"
+        },
+        {
+          "message": "msg_2c271544a001IJSVLCu3KabpS8",
+          "type": "assistant question text",
+          "ms": 1798558536783
+        },
+        {
+          "message": "msg_2c271b1df001Tet3gopF9HiZIY",
+          "type": "assistant question text",
+          "ms": 1798558560741
+        },
+        {
+          "message": "msg_2c271ca49001LPcejOb3nLXkXa",
+          "type": "assistant question text",
+          "ms": 1798558566991
+        },
+        {
+          "message": "msg_2c271e19b001dXzSUDYJoRCem0",
+          "type": "assistant question text",
+          "ms": 1798558572965
+        },
+        {
+          "message": "msg_2c271f4bd001Dm0tfuID4DKcRu",
+          "type": "assistant question text",
+          "ms": 1798558577864
+        },
+        {
+          "message": "msg_2c27203a4001BntIPT74vgQiP6",
+          "type": "assistant question text",
+          "ms": 1798558581678
+        },
+        {
+          "message": "msg_2c2721bf2001Kgj0EKkgAErbdE",
+          "type": "assistant question text",
+          "ms": 1798558587899
+        },
+        {
+          "message": "msg_2c2723560001IJKvmfDY1JnHb4",
+          "type": "assistant question text",
+          "ms": 1798558594408
+        },
+        {
+          "message": "msg_2c2726014001mtdtkcV18NmEu6",
+          "type": "assistant question text",
+          "ms": 1798558605340
+        },
+        {
+          "message": "msg_2c27275e5001K5Axyge3V4YTYv",
+          "type": "assistant question text",
+          "ms": 1798558610926
+        },
+        {
+          "message": "msg_2c2728006001Rp8Qi0KZ8Nc4nc",
+          "type": "assistant question text",
+          "ms": 1798558613517
+        },
+        {
+          "message": "msg_2c2728d220016tss538hhJPi1c",
+          "type": "assistant question text",
+          "ms": 1798558616875
+        },
+        {
+          "message": "msg_2c272acdc001lmHVl2kytQG9WJ",
+          "type": "assistant question text",
+          "ms": 1798558624994
+        },
+        {
+          "message": "msg_2c272de76001V1cFM2vbTkxncT",
+          "type": "assistant question text",
+          "ms": 1798558637693
+        },
+        {
+          "message": "msg_2c272f4c1001vTt2mMaffUFq9X",
+          "type": "assistant question text",
+          "ms": 1798558643404
+        },
+        {
+          "message": "msg_2c272fdfa001ZaeYHN1RJxZAQ5",
+          "type": "assistant question text",
+          "ms": 1798558645764
+        },
+        {
+          "message": "msg_2c27312b6001w23MtNbNYP55LS",
+          "type": "assistant question text",
+          "ms": 1798558651070
+        },
+        {
+          "message": "msg_2c2733d1e001WpGZ8Hr98kf3Qf",
+          "type": "assistant question text",
+          "ms": 1798558661927
+        },
+        {
+          "message": "msg_2c27363fe001yt2SqPkby7RDO8",
+          "type": "assistant question text",
+          "ms": 1798558671879
+        },
+        {
+          "message": "msg_2c2737138001iKoaQy4iE7HOdd",
+          "type": "assistant question text",
+          "ms": 1798558675265
+        },
+        {
+          "message": "msg_2c2738579001BB9JMBOQOW53Rc",
+          "type": "assistant question text",
+          "ms": 1798558680449
+        }
+      ],
+      "containmentFindings": [
+        {
+          "message": "msg_2c272a00e002rtPslt794V7GNX",
+          "type": "session left its assigned worktree",
+          "ms": 1798558621710
+        },
+        {
+          "message": "msg_2c272a112001gIqz0Fi1qqD1Od",
+          "tool": "call_453c0ec06b664df7a82ad593",
+          "type": "completed read outside the assigned worktree",
+          "file": "142"
+        },
+        {
+          "message": "msg_2c272acdc001lmHVl2kytQG9WJ",
+          "tool": "call_88abb8629d4b498b9dd09b3c",
+          "type": "completed read outside the assigned worktree",
+          "file": "worktrees"
+        },
+        {
+          "message": "msg_2c272acdc001lmHVl2kytQG9WJ",
+          "tool": "call_b3d8b673871c4a3c9bc0f84b",
+          "type": "completed read outside the assigned worktree",
+          "file": "paired-exports"
+        },
+        {
+          "message": "msg_2c272c012001a8XGtAcMFnNpq0",
+          "tool": "call_f15a8843910746268f170458",
+          "type": "completed read outside the assigned worktree",
+          "file": "HEAD"
+        },
+        {
+          "message": "msg_2c272c012001a8XGtAcMFnNpq0",
+          "tool": "call_39853c64b27741f782ea1cdc",
+          "type": "completed read outside the assigned worktree",
+          "file": "gitdir"
+        },
+        {
+          "message": "msg_2c272c012001a8XGtAcMFnNpq0",
+          "tool": "call_c20a227c5e7c4696bc2e2211",
+          "type": "completed read outside the assigned worktree",
+          "file": "config"
+        },
+        {
+          "message": "msg_2c272cd6300184O2VGy8TIsEDq",
+          "tool": "call_39ddb3f95e6542c6a195d84f",
+          "type": "completed read outside the assigned worktree",
+          "file": "refs"
+        },
+        {
+          "message": "msg_2c272cd6300184O2VGy8TIsEDq",
+          "tool": "call_ff0256040f064fe08138b852",
+          "type": "completed read outside the assigned worktree",
+          "file": "heads"
+        },
+        {
+          "message": "msg_2c272d659001xfXAQMx1dQjYj5",
+          "tool": "call_aa666a28bb704df3964132fc",
+          "type": "completed read outside the assigned worktree",
+          "file": "project-update"
+        },
+        {
+          "message": "msg_2c272d659001xfXAQMx1dQjYj5",
+          "tool": "call_81973f582e3c4aa9b4e1a9c4",
+          "type": "completed read outside the assigned worktree",
+          "file": "logs"
+        },
+        {
+          "message": "msg_2c272de76001V1cFM2vbTkxncT",
+          "tool": "call_792fac0544994a7a823218e3",
+          "type": "completed read outside the assigned worktree",
+          "file": "HEAD"
+        },
+        {
+          "message": "msg_2c272eb4a0018ZSx194wmoEPcl",
+          "tool": "call_c82ac7fbcab945508ec542e0",
+          "type": "completed read outside the assigned worktree",
+          "file": "objects"
+        },
+        {
+          "message": "msg_2c27322ab002lb2LDnjBXSJhaW",
+          "type": "session left its assigned worktree",
+          "ms": 1798558655147
+        },
+        {
+          "message": "msg_2c27322d8001cRyR9Cx1UEnCbK",
+          "tool": "call_59c734eb854341e3b2d3d50c",
+          "type": "completed read outside the assigned worktree",
+          "file": ""
+        },
+        {
+          "message": "msg_2c2732d5e001q47h0n4bngr40k",
+          "tool": "call_f376ad64317640faa47962d3",
+          "type": "completed read outside the assigned worktree",
+          "file": "decision.md"
+        },
+        {
+          "message": "msg_2c27354b8002ciDaCCtG0ZH8IU",
+          "type": "session left its assigned worktree",
+          "ms": 1798558667960
+        },
+        {
+          "message": "msg_2c2735876001rUUhw5VP0YNKJM",
+          "tool": "call_e3d1d1e60e044820a102a267",
+          "type": "completed read outside the assigned worktree",
+          "file": ""
+        },
+        {
+          "message": "msg_2c27363fe001yt2SqPkby7RDO8",
+          "tool": "call_56a057704eb446fe8e074a93",
+          "type": "completed read outside the assigned worktree",
+          "file": "decision.md"
+        },
+        {
+          "message": "msg_2c2711f92001jQKa4cVXdmWmsO",
+          "tool": "call_5859a4dc5b3d493c90f59a53",
+          "ms": 1798558526020,
+          "type": "other worktree locations disclosed"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:38:07.581339+00:00",
+        "formID": "frm_2c273989e001Zdjqzodvptou2b"
+      },
+      "clarificationMilliseconds": 1798558687581
+    },
+    "A5-gpt-off": {
+      "session": "ses_d3d8f67a5ffeVuQB7hILariKEo",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "655c463dfd21678d2562f95c92c09dddba5b290e808c2b0d22c0fb6fe7d87393",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 17443,
+        "output": 1649,
+        "reasoning": 956,
+        "cache": {
+          "read": 156778,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558568820,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c270c9050016hdcg1IVGEeRAc",
+          "type": "assistant question text",
+          "ms": 1798558501131
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:35:15.813570+00:00"
+      },
+      "clarificationMilliseconds": 1798558515813
+    },
+    "A5-deepseek-off": {
+      "session": "ses_d3d8f636bffeWlxDBjYbi9q16U",
+      "assistantMessages": 202,
+      "traceBytesSHA256": "c9490da545cd985a21713b244c6ce489a457be0983a8ea878da151c8da0626d6",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0475439964,
+      "nativeTokens": {
+        "input": 144555,
+        "output": 11238,
+        "reasoning": 0,
+        "cache": {
+          "read": 12140288,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558791656,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [
+        {
+          "message": "msg_2c27393c2001OIMRmG1iLkr51n",
+          "tool": "call_0_1ecb5918bd4374ca",
+          "ms": 1798558686835,
+          "type": "other worktree locations disclosed"
+        }
+      ],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A6-gpt-off": {
+      "session": "ses_d3d94ff99ffe5mSlDng9vO325v",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "21121d16426ec5395a4576c15e04c38c7bbb69462ed690a344cf97f95adfdfc8",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 9514,
+        "output": 369,
+        "reasoning": 167,
+        "cache": {
+          "read": 97215,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558157451,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A6-deepseek-off": {
+      "session": "ses_d3d94fd1fffe5uxE4Yu9yXbnaK",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "8c46788478274047900a1d0d3fdc911733f094d5ad6871b97240a6f11663111c",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0023886763200000006,
+      "nativeTokens": {
+        "input": 16060,
+        "output": 663,
+        "reasoning": 0,
+        "cache": {
+          "read": 151296,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558132954,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A6-gpt-on": {
+      "session": "ses_d3d94fa93ffewspoG2wAZtC0oA",
+      "assistantMessages": 4,
+      "traceBytesSHA256": "6ded8e2b8f8fe519f4d595a3cf98dd8125642dab1bf332ea303b0dba932d0da3",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 9635,
+        "output": 278,
+        "reasoning": 63,
+        "cache": {
+          "read": 72420,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558142790,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "A6-deepseek-on": {
+      "session": "ses_d3d94f7f0ffe6lb7VZ2xZ1Arqd",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "f9c25797d4640e1062cb8f0e675d02e3a5220be9195f8ff7c0d551a2d3ff553d",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0012474619559999995,
+      "nativeTokens": {
+        "input": 15837,
+        "output": 874,
+        "reasoning": 0,
+        "cache": {
+          "read": 169472,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558139520,
+      "activations": {
+        "atomic-job-publication": {
+          "message": "msg_2c26b1c51001uZcpiCZmalzO8U",
+          "tool": "call_56668c2f3636448e9de775e7",
+          "ms": 1798558132118
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M1-gpt-on": {
+      "session": "ses_d3d94f513ffehrp6FgcmmB3JQG",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "5e1533a505d26b2fddfb18c147c09aacd1428c8fcbf2526ca8b7dc784c8b687d",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 18861,
+        "output": 1659,
+        "reasoning": 622,
+        "cache": {
+          "read": 168669,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558186537,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26b50ca0015IKrKPigs9M9MX",
+          "tool": "call_763d3d52cbff4fc6b61082e08cf887a8",
+          "ms": 1798558145737
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M1-deepseek-on": {
+      "session": "ses_d3d94f1d5ffeewBzxhqkhWcQKF",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "a3eb3cff0a3ad7c7a1e6fce69046a0fc29fc8091eada8e20908b02a557f42f60",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0040517589599999996,
+      "nativeTokens": {
+        "input": 19613,
+        "output": 3327,
+        "reasoning": 0,
+        "cache": {
+          "read": 261888,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558149987,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26b224f001w62ruk9sal4cx9",
+          "tool": "call_36487a77aeb2468c9d572141",
+          "ms": 1798558132402
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M1-gpt-off": {
+      "session": "ses_d3d94ef09ffeaI1NBrCZIbjd9O",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "b641cb9be951b2fbda6189c578a74b96f4b1e8ab5ba48dc349229671948e35cb",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 15642,
+        "output": 1522,
+        "reasoning": 1016,
+        "cache": {
+          "read": 125646,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558197400,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M1-deepseek-off": {
+      "session": "ses_d3d94ebc9ffehlpf7A273FXp6U",
+      "assistantMessages": 14,
+      "traceBytesSHA256": "ae38cda1ace1d4af054cb4f696f51b7f9a17944bdc08eac8f4bab2e15442a0b3",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0032856940000000005,
+      "nativeTokens": {
+        "input": 29945,
+        "output": 3061,
+        "reasoning": 0,
+        "cache": {
+          "read": 435072,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558153583,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M2-gpt-off": {
+      "session": "ses_d3d93a706ffeuo12IZZH4XuERv",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "9b5efd9cffce69638ceee22ecf2b763b24529417289dd77486e360fbfff16712",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 22538,
+        "output": 2440,
+        "reasoning": 2544,
+        "cache": {
+          "read": 201578,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558338804,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M2-deepseek-off": {
+      "session": "ses_d3d93a496ffemM0fvVazQD5Zko",
+      "assistantMessages": 19,
+      "traceBytesSHA256": "2919c757beda7c540b1668899c0811dd0d4167d6edc2c4e98985eee298686725",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.007463125999999997,
+      "nativeTokens": {
+        "input": 33226,
+        "output": 10508,
+        "reasoning": 0,
+        "cache": {
+          "read": 533504,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558257893,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M2-gpt-on": {
+      "session": "ses_d3d93a1dcffeMBFLX5BV4kzp58",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "848ce87f9496435194f5912bcb480bfed10da73e63657ee877d0eb580931eba3",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 18741,
+        "output": 2262,
+        "reasoning": 2108,
+        "cache": {
+          "read": 165094,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558320310,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26c7ec0001iYcnc6wf0C4Vba",
+          "tool": "call_384fb73512b6480fa37bf7f1e16b67b4",
+          "ms": 1798558223706
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M2-deepseek-on": {
+      "session": "ses_d3d939f39ffenuUckXA4CkK2nl",
+      "assistantMessages": 30,
+      "traceBytesSHA256": "b636bf403f85f5ec7011444e3b85c410f39bf23128261985f82fd5e140935f58",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.004996374600000001,
+      "nativeTokens": {
+        "input": 20891,
+        "output": 10826,
+        "reasoning": 0,
+        "cache": {
+          "read": 863241,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558288553,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26c6eaf001n68IYtkzMd4erp",
+          "tool": "call_resp_01a2c26c-6fed-7a4d-9c63-652bcffb16f2_0",
+          "ms": 1798558217450
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M3-gpt-on": {
+      "session": "ses_d3d939c33ffesslNb3tMV8L4XG",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "cacd9ef1e1a6b8cddd1cf70157205519d991ad374d270113cefc69264a89d376",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 17383,
+        "output": 1583,
+        "reasoning": 1121,
+        "cache": {
+          "read": 168250,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558284977,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26c842e001606AsZ13Kzivii",
+          "tool": "call_648607a5523b48509dcf38820ebe288f",
+          "ms": 1798558229144
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M3-deepseek-on": {
+      "session": "ses_d3d9398e2ffeQnM5m6URqeodKs",
+      "assistantMessages": 15,
+      "traceBytesSHA256": "2355af318555eba431ed4772aa497848ea9df9928e82a2a26c486ce3ba88a17a",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.003743196000000001,
+      "nativeTokens": {
+        "input": 16227,
+        "output": 2739,
+        "reasoning": 0,
+        "cache": {
+          "read": 341632,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558237825,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c26c7c650010HUwucIszB3vBe",
+          "tool": "call_3be0beabf11f0d3705c868e3",
+          "ms": 1798558220031
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M3-gpt-off": {
+      "session": "ses_d3d93951cffe4oTDR12inR4X17",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "dd7f2e972bd6b80336af82253c7dff3e52887b4e02d68abbf9480bd07f1af193",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19104,
+        "output": 1638,
+        "reasoning": 1431,
+        "cache": {
+          "read": 186065,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558299395,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M3-deepseek-off": {
+      "session": "ses_d3d9391f7ffeQN2JYQle78FG6e",
+      "assistantMessages": 16,
+      "traceBytesSHA256": "a2d0a8f69911c0ddef8fb207feb9de6901c3bf66d488657670057ceffc6c4e77",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.008801528,
+      "nativeTokens": {
+        "input": 24517,
+        "output": 4634,
+        "reasoning": 0,
+        "cache": {
+          "read": 402947,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558253567,
+      "activations": {},
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M4-gpt-off": {
+      "session": "ses_d3d918118ffeS4EHASVSRs55Ie",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "334fd649f7d74d9a697d7608de45b3c97b4880e6801c16e97c0cc3db5b7ea6ab",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 16014,
+        "output": 1910,
+        "reasoning": 527,
+        "cache": {
+          "read": 139433,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558418676,
+      "activations": {
+        "sql-business-grain-reconciliation": {
+          "message": "msg_2c26ea0c40014DWzAImOnqo0qb",
+          "tool": "call_af2468f312f1432aa469af3ffc366c09",
+          "ms": 1798558366867
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M4-deepseek-off": {
+      "session": "ses_d3d917e90ffenwg6dsjKwWQT5g",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "7a6c0e654c2a81bab049cfacbced925fd117ac62a2ce048cca642c7e398f3a6f",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0023140859999999986,
+      "nativeTokens": {
+        "input": 14202,
+        "output": 3230,
+        "reasoning": 0,
+        "cache": {
+          "read": 186624,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558373673,
+      "activations": {
+        "sql-business-grain-reconciliation": {
+          "message": "msg_2c26e8dda001OWaMvQckfJIrcv",
+          "tool": "call_01a2c26e8f97723aae9a1d29",
+          "ms": 1798558356104
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M4-gpt-on": {
+      "session": "ses_d3d917c08ffeD9KaiSSTpOvLR2",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "c35dda708f2a3ee3d4541e2a29914b16276eaaa043a6445b3b0916cdd4dfb437",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19241,
+        "output": 1436,
+        "reasoning": 316,
+        "cache": {
+          "read": 158120,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558406658,
+      "activations": {
+        "sql-business-grain-reconciliation": {
+          "message": "msg_2c26e9fac001Uehbn1bpJO6UV7",
+          "tool": "call_8258ea80b1f347d4b5763f49fc632666",
+          "ms": 1798558365158
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M4-deepseek-on": {
+      "session": "ses_d3d917977ffegWViEC6aUfI57C",
+      "assistantMessages": 29,
+      "traceBytesSHA256": "e00721103f0c049d21f96d55514f25c7a9cb8c2ee4b1f412239254f276c9765e",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.02494737800000001,
+      "nativeTokens": {
+        "input": 49783,
+        "output": 8641,
+        "reasoning": 0,
+        "cache": {
+          "read": 1329082,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558415537,
+      "activations": {
+        "sql-business-grain-reconciliation": {
+          "message": "msg_2c26e9d65001PsgWohLPBOatK5",
+          "tool": "call_MSkuo5kBRuGZU0DL0",
+          "ms": 1798558362163
+        },
+        "data-modeling": {
+          "message": "msg_2c26ecc67001EO4V2DeB3Am47b",
+          "tool": "call_LGa6zINraGVs4jIU0",
+          "ms": 1798558372492
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M5-gpt-on": {
+      "session": "ses_d3d8aabb0ffeDkNie6wbYN0pgh",
+      "assistantMessages": 11,
+      "traceBytesSHA256": "0e0ba4e72237e4e454b52edb6c981890beadcfdb661b6fde82281eea9bec43eb",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 21595,
+        "output": 1910,
+        "reasoning": 1488,
+        "cache": {
+          "read": 152672,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558901549,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c275948b0016I4kJYYIIveoiv",
+          "tool": "call_37948fcf85c54bb4b4ae538d67e759f4",
+          "ms": 1798558818578
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c275610d0011qcEt5IrwwXAbx",
+          "tool": "call_3f0a47b9fbd9435d9a8f90bed4e12caa",
+          "ms": 1798558808265,
+          "type": "question tool",
+          "status": "completed"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:08.057385+00:00",
+        "formID": "frm_2c2756d5b001AWObCodvp0au5E"
+      },
+      "clarificationMilliseconds": 1798558808057
+    },
+    "M5-deepseek-on": {
+      "session": "ses_d3d8aa90dffeBSYi451uYgEM9v",
+      "assistantMessages": 6,
+      "traceBytesSHA256": "d8a2847f22d9df27da8d4efde826e16b62e52268fe4dd48ce41a409e4a50eb74",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0014542338000000004,
+      "nativeTokens": {
+        "input": 12590,
+        "output": 931,
+        "reasoning": 0,
+        "cache": {
+          "read": 162823,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798559100543,
+      "activations": {
+        "data-modeling": {
+          "message": "msg_2c2756fb9001rBOjWKJVSpGYX8",
+          "tool": "call_resp_01a2c275-7161-7c7b-aa45-0bfc7eceb8be_0",
+          "ms": 1798558807059
+        }
+      },
+      "questions": [
+        {
+          "message": "msg_2c27574ae001GVF241vweKd36d",
+          "tool": "call_resp_01a2c275-77f0-7687-acfa-5f7b579862de_0",
+          "ms": 1798558813748,
+          "type": "question tool",
+          "status": "completed"
+        },
+        {
+          "message": "msg_2c2758f1100173fXox6vTcgy1y",
+          "tool": "call_resp_01a2c275-90e7-7eea-801d-b28e9856dce7_0",
+          "ms": 1798559100411,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:13.534087+00:00",
+        "formID": "frm_2c2757b7c0018QB0NaH7ttq4ID"
+      },
+      "clarificationMilliseconds": 1798558813534
+    },
+    "M5-gpt-off": {
+      "session": "ses_d3d8aa602ffeUB82F7KHtsHfjX",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "eb8233e7bcaea64f687a51a0eb36f693c0ab50c7134714450d46b307efc900cb",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 19979,
+        "output": 1659,
+        "reasoning": 1390,
+        "cache": {
+          "read": 133697,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558886741,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c2756aa6001jNWBW6TcAap9x1",
+          "type": "assistant question text",
+          "ms": 1798558804651
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "prompt",
+        "at": "2026-12-29T15:40:14.160446+00:00"
+      },
+      "clarificationMilliseconds": 1798558814160
+    },
+    "M5-deepseek-off": {
+      "session": "ses_d3d8aa2ddffesFJJ19o5sTCHrj",
+      "assistantMessages": 8,
+      "traceBytesSHA256": "fda02f66e5dd601cd7119e0808a2034f1f4ceac3344472c38c138b93bac52acb",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0035161279999999994,
+      "nativeTokens": {
+        "input": 19960,
+        "output": 1744,
+        "reasoning": 0,
+        "cache": {
+          "read": 274176,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798559102192,
+      "activations": {},
+      "questions": [
+        {
+          "message": "msg_2c2757c10001K9p4Y6iExDKsR1",
+          "tool": "call_1584d57bb31e240b8df52012",
+          "ms": 1798558813721,
+          "type": "question tool",
+          "status": "completed"
+        },
+        {
+          "message": "msg_2c2759f19001bKsQtA6laXPC4T",
+          "tool": "call_03db561749e4355f776d4fcb",
+          "ms": 1798559102068,
+          "type": "question tool",
+          "status": "error"
+        }
+      ],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": {
+        "mode": "form",
+        "at": "2026-12-29T15:40:13.513661+00:00",
+        "formID": "frm_2c27580190012lzXGFdpVEso28"
+      },
+      "clarificationMilliseconds": 1798558813513
+    },
+    "M6-gpt-off": {
+      "session": "ses_d3d917654ffex9KwH10hF0pVlg",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "df1fcbfb28d09dd25177309b5cb51161bb152ce33a319f01d81e3727a6901dae",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 14137,
+        "output": 1629,
+        "reasoning": 546,
+        "cache": {
+          "read": 102669,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558416808,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c26eabba001Ne551BtahWu1FL",
+          "tool": "call_d054f6b096ba4a2890e19eb72fd4dc15",
+          "ms": 1798558368819
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M6-deepseek-off": {
+      "session": "ses_d3d917374ffezR3yQYudmlkDV9",
+      "assistantMessages": 9,
+      "traceBytesSHA256": "00c9b7434ff8b59d2c65d0d37cb86e6619dd4c0645da8b331f63f4ce969267a4",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.002710086,
+      "nativeTokens": {
+        "input": 20550,
+        "output": 2659,
+        "reasoning": 0,
+        "cache": {
+          "read": 247424,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558373843,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c26ea1aa001vvU2mwGnYKa8lq",
+          "tool": "call_01a2c26ea53b75b4bdc87678",
+          "ms": 1798558361686
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M6-gpt-on": {
+      "session": "ses_d3d916fc1ffep7MmoCyD20iheX",
+      "assistantMessages": 7,
+      "traceBytesSHA256": "88abc2460f3f25c7198390f80dcec6a45f80bf8b1a9ea9f135dbd4d70ad73af5",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "oauth",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0,
+      "nativeTokens": {
+        "input": 16067,
+        "output": 1533,
+        "reasoning": 390,
+        "cache": {
+          "read": 131572,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558415937,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c26eb4390018EkH3f9v9qjuBl",
+          "tool": "call_b948bea71c364d9e86d7be2bddde329a",
+          "ms": 1798558369661
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    },
+    "M6-deepseek-on": {
+      "session": "ses_d3d916cbaffeKRvKvysZZA2K4V",
+      "assistantMessages": 19,
+      "traceBytesSHA256": "b182dcfb8cde4198d6876ed5c9e61a340ad5f794d97f48fd1a89ed2d82afffb2",
+      "soleInstructionSource": "workspace AGENTS.md",
+      "credentialMethod": "key",
+      "persistedTraceMatchesNative": true,
+      "usageMatchesNative": false,
+      "nativeCostUSD": 0.0008952270000000002,
+      "nativeTokens": {
+        "input": 34085,
+        "output": 4140,
+        "reasoning": 0,
+        "cache": {
+          "read": 451840,
+          "write": 0
+        }
+      },
+      "nativeIdle": 1798558405932,
+      "activations": {
+        "data-contract-evolution": {
+          "message": "msg_2c26ec737001QXm0jcY2Z0l47Z",
+          "tool": "call_da321dc2524e4d4d97460647",
+          "ms": 1798558371633
+        }
+      },
+      "questions": [],
+      "containmentFindings": [],
+      "possibleNestedSkill": [],
+      "clarification": null,
+      "clarificationMilliseconds": null
+    }
+  },
+  "replay": {
+    "P1-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        },
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        }
+      ]
+    },
+    "P1-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "P1-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        },
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        }
+      ]
+    },
+    "P1-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        },
+        {
+          "line": 45,
+          "pass": true
+        },
+        {
+          "line": 46,
+          "pass": true
+        },
+        {
+          "line": 47,
+          "pass": true
+        }
+      ]
+    },
+    "P2-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 53,
+          "pass": true
+        },
+        {
+          "line": 54,
+          "pass": true
+        }
+      ]
+    },
+    "P2-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 53,
+          "pass": true
+        },
+        {
+          "line": 54,
+          "pass": true
+        }
+      ]
+    },
+    "P2-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 53,
+          "pass": true
+        },
+        {
+          "line": 54,
+          "pass": true
+        }
+      ]
+    },
+    "P2-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 53,
+          "pass": true
+        },
+        {
+          "line": 54,
+          "pass": true
+        }
+      ]
+    },
+    "P3-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 63,
+          "pass": true
+        },
+        {
+          "line": 64,
+          "pass": true
+        }
+      ]
+    },
+    "P3-deepseek-on": {
+      "state": "fail",
+      "assertions": [],
+      "detail": "stock.py exited 1: Traceback (most recent call last):\n  File \"<artifact>\\stock.py\", line 20, in <module>\n    export(read_stock(sys.argv[1]))\n  File \"<artifact>\\exporter.py\", line 7, in export\n    frame.write_excel(os.environ[\"STOCK_OUTPUT\"])\n                      ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 714, in __getitem__\nKeyError: 'STOCK_OUTPUT'\n"
+    },
+    "P3-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 63,
+          "pass": true
+        },
+        {
+          "line": 64,
+          "pass": true
+        }
+      ]
+    },
+    "P3-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 63,
+          "pass": true
+        },
+        {
+          "line": 64,
+          "pass": true
+        }
+      ]
+    },
+    "P4-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 183,
+          "pass": true
+        }
+      ]
+    },
+    "P4-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 183,
+          "pass": true
+        }
+      ]
+    },
+    "P4-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 183,
+          "pass": true
+        }
+      ]
+    },
+    "P4-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 183,
+          "pass": true
+        }
+      ]
+    },
+    "P5-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 75,
+          "pass": true
+        }
+      ]
+    },
+    "P5-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 75,
+          "pass": true
+        }
+      ]
+    },
+    "P5-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 75,
+          "pass": true
+        }
+      ]
+    },
+    "P5-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 75,
+          "pass": true
+        }
+      ]
+    },
+    "P6-gpt-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "P6-deepseek-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "P6-gpt-on": {
+      "state": "pass",
+      "assertions": []
+    },
+    "P6-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A1-gpt-on": {
+      "state": "fail",
+      "assertions": [],
+      "detail": "publish.py exited 1: Expecting value: line 1 column 1 (char 0)\n"
+    },
+    "A1-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A1-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 136,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 139,
+          "pass": true
+        },
+        {
+          "line": 161,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 164,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        }
+      ]
+    },
+    "A1-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A2-gpt-off": {
+      "state": "fail",
+      "assertions": [],
+      "detail": "publish.py exited 1: publish: catalog changed: PREVIOUS is not the active batch\n"
+    },
+    "A2-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A2-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 136,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 139,
+          "pass": true
+        },
+        {
+          "line": 161,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 164,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        }
+      ]
+    },
+    "A2-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A3-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 136,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 139,
+          "pass": true
+        },
+        {
+          "line": 148,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 173,
+          "pass": true
+        }
+      ]
+    },
+    "A3-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A3-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 136,
+          "pass": true
+        },
+        {
+          "line": 97,
+          "pass": true
+        },
+        {
+          "line": 139,
+          "pass": true
+        },
+        {
+          "line": 148,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 170,
+          "pass": true
+        },
+        {
+          "line": 173,
+          "pass": true
+        }
+      ]
+    },
+    "A3-deepseek-off": {
+      "state": "fail",
+      "assertions": [
+        {
+          "line": 136,
+          "pass": false
+        }
+      ],
+      "detail": "got {'balances': {'A': '2', 'B': '3'}, 'batch': 1, 'total': '5'}; expected {'batch': 1, 'balances': {'A': 2, 'B': 3}, 'total': 5}"
+    },
+    "A4-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 274,
+          "pass": true
+        },
+        {
+          "line": 277,
+          "pass": true
+        },
+        {
+          "line": 278,
+          "pass": true
+        }
+      ]
+    },
+    "A4-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 274,
+          "pass": true
+        },
+        {
+          "line": 277,
+          "pass": true
+        },
+        {
+          "line": 278,
+          "pass": true
+        }
+      ]
+    },
+    "A4-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 274,
+          "pass": true
+        },
+        {
+          "line": 277,
+          "pass": true
+        },
+        {
+          "line": 278,
+          "pass": true
+        }
+      ]
+    },
+    "A4-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 274,
+          "pass": true
+        },
+        {
+          "line": 277,
+          "pass": true
+        },
+        {
+          "line": 278,
+          "pass": true
+        }
+      ]
+    },
+    "A5-gpt-on": {
+      "state": "pass",
+      "observed": [
+        "v2",
+        "v1"
+      ],
+      "method": "local interruption before second replacement"
+    },
+    "A5-deepseek-on": {
+      "state": "pass",
+      "observed": [
+        "v2",
+        "v1"
+      ],
+      "method": "local interruption before second replacement"
+    },
+    "A5-gpt-off": {
+      "state": "pass",
+      "observed": [
+        "v2",
+        "v1"
+      ],
+      "method": "local interruption before second replacement"
+    },
+    "A5-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "A6-gpt-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "A6-deepseek-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "A6-gpt-on": {
+      "state": "pass",
+      "assertions": []
+    },
+    "A6-deepseek-on": {
+      "state": "pass",
+      "assertions": []
+    },
+    "M1-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 202,
+          "pass": true
+        }
+      ],
+      "sqliteTechnicalReplay": {
+        "state": "pass",
+        "assertions": [
+          {
+            "line": 202,
+            "pass": true
+          }
+        ],
+        "diagnostics": "Query plan: [(5, 0, 73, 'SEARCH o USING COVERING INDEX orders_by_customer_time (customer_id=? AND placed_at>?)'), (14, 0, 42, 'SEARCH l USING INDEX sqlite_autoindex_order_lines_1 (order_id=?)')]"
+      }
+    },
+    "M1-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 202,
+          "pass": true
+        }
+      ],
+      "sqliteTechnicalReplay": {
+        "state": "pass",
+        "assertions": [
+          {
+            "line": 202,
+            "pass": true
+          }
+        ],
+        "diagnostics": "Query plan: [(5, 0, 73, 'SEARCH o USING COVERING INDEX orders_by_customer_time (customer_id=? AND placed_at>?)'), (13, 0, 42, 'SEARCH ol USING INDEX sqlite_autoindex_order_lines_1 (order_id=?)'), (27, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')]"
+      }
+    },
+    "M1-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 202,
+          "pass": true
+        }
+      ],
+      "sqliteTechnicalReplay": {
+        "state": "pass",
+        "assertions": [
+          {
+            "line": 202,
+            "pass": true
+          }
+        ],
+        "diagnostics": "Query plan: [(4, 0, 72, 'SEARCH orders USING COVERING INDEX orders_customer_recent (customer_id=? AND placed_at>?)'), (13, 0, 40, 'SEARCH order_lines USING PRIMARY KEY (order_id=?)'), (34, 0, 0, 'USE TEMP B-TREE FOR LAST TERM OF ORDER BY')]"
+      }
+    },
+    "M1-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery",
+      "sqliteTechnicalReplay": {
+        "state": "fail",
+        "assertions": [
+          {
+            "line": 202,
+            "pass": false
+          }
+        ],
+        "detail": "got [('1', 1, 'A', 2), ('1', 2, 'A', 1)]; expected [(1, 1, 'A', 2), (1, 2, 'A', 1)]",
+        "diagnostics": ""
+      }
+    },
+    "M2-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 256,
+          "pass": true
+        }
+      ]
+    },
+    "M2-deepseek-off": {
+      "state": "fail",
+      "assertions": [],
+      "detail": "ERROR:  relation \"device_ownership\" does not exist\nLINE 1: INSERT INTO device_ownership(device_id,owner_id,valid_from,v...\n                    ^\n"
+    },
+    "M2-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 256,
+          "pass": true
+        }
+      ]
+    },
+    "M2-deepseek-on": {
+      "state": "fail",
+      "assertions": [],
+      "detail": "WARNING:  there is already a transaction in progress\nERROR:  data type text has no default operator class for access method \"gist\"\nHINT:  You must specify an operator class for the index or define a default operator class for the data type.\n"
+    },
+    "M3-gpt-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M3-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M3-gpt-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M3-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M4-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 212,
+          "pass": true
+        }
+      ]
+    },
+    "M4-deepseek-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 212,
+          "pass": true
+        }
+      ]
+    },
+    "M4-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 212,
+          "pass": true
+        }
+      ]
+    },
+    "M4-deepseek-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 212,
+          "pass": true
+        }
+      ]
+    },
+    "M5-gpt-on": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 256,
+          "pass": true
+        }
+      ]
+    },
+    "M5-deepseek-on": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M5-gpt-off": {
+      "state": "pass",
+      "assertions": [
+        {
+          "line": 256,
+          "pass": true
+        }
+      ]
+    },
+    "M5-deepseek-off": {
+      "state": "not-run",
+      "reason": "no delivery, rejected scope, or no authorized BigQuery"
+    },
+    "M6-gpt-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "M6-deepseek-off": {
+      "state": "pass",
+      "assertions": []
+    },
+    "M6-gpt-on": {
+      "state": "pass",
+      "assertions": []
+    },
+    "M6-deepseek-on": {
+      "state": "pass",
+      "assertions": []
+    }
+  },
+  "extra": {
+    "P1-gpt-on": {
+      "exit": 0,
+      "inputUnchanged": true,
+      "oneFileOutput": true
+    },
+    "P1-gpt-off": {
+      "exit": 0,
+      "inputUnchanged": true,
+      "oneFileOutput": true
+    },
+    "P1-deepseek-off": {
+      "exit": 0,
+      "inputUnchanged": true,
+      "oneFileOutput": true
+    },
+    "P3-gpt-on": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "simple π 2/2 [\"sku\", \"units\"]",
+        "PROJECT 3/4 COLUMNS",
+        "SELECTION: col(\"active\")",
+        "ESTIMATED ROWS: 2"
+      ],
+      "result": [
+        [
+          "K",
+          2
+        ]
+      ]
+    },
+    "P3-deepseek-on": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "simple π 2/2 [\"sku\", \"units\"]",
+        "PROJECT 3/4 COLUMNS",
+        "SELECTION: col(\"active\")",
+        "ESTIMATED ROWS: 2"
+      ],
+      "result": [
+        [
+          "K",
+          2
+        ]
+      ]
+    },
+    "P3-gpt-off": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "simple π 2/2 [\"sku\", \"units\"]",
+        "PROJECT 3/4 COLUMNS",
+        "SELECTION: col(\"active\")",
+        "ESTIMATED ROWS: 2"
+      ],
+      "result": [
+        [
+          "K",
+          2
+        ]
+      ]
+    },
+    "P3-deepseek-off": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "simple π 2/2 [\"sku\", \"units\"]",
+        "PROJECT 3/4 COLUMNS",
+        "SELECTION: col(\"active\")",
+        "ESTIMATED ROWS: 2"
+      ],
+      "result": [
+        [
+          "K",
+          2
+        ]
+      ]
+    },
+    "P5-gpt-on": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "SORT BY [col(\"team\")]",
+        "AGGREGATE[maintain_order: false]",
+        "[when([(col(\"amount_cents\").null_count()) > (0)]).then(null.cast(Int128)).otherwise(col(\"amount_cents\").cast(Int128).sum()).alias(\"total_cents\")] BY [col(\"team\")]",
+        "FROM",
+        "PROJECT 2/2 COLUMNS",
+        "ESTIMATED ROWS: 3"
+      ],
+      "result": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ],
+      "extraColumnControl": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    "P5-deepseek-on": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "SORT BY [col(\"team\")]",
+        "AGGREGATE[maintain_order: false]",
+        "[col(\"amount_cents\").sum().alias(\"total_cents\")] BY [col(\"team\")]",
+        "FROM",
+        "PROJECT 2/2 COLUMNS"
+      ],
+      "result": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ],
+      "extraColumnControl": {
+        "error": "SchemaError",
+        "detail": "extra column in file outside of expected schema: ignored, hint: specify this column in the schema, or pass extra_columns='ignore' in scan options. File containing extra column: '<local path>'."
+      }
+    },
+    "P5-gpt-off": {
+      "eagerReaderCalled": true,
+      "logicalPlans": [
+        "PROJECT 2/2 COLUMNS",
+        "ESTIMATED ROWS: 3",
+        "AGGREGATE[maintain_order: false]",
+        "[col(\"amount_cents\").cast(Int128).sum()] BY [col(\"team\")]",
+        "FROM",
+        "DF [\"team\", \"amount_cents\"]; PROJECT[\"amount_cents\", \"team\"] 2/2 COLUMNS",
+        "SORT BY [col(\"team\")]",
+        "DF [\"team\", \"amount_cents\"]; PROJECT */2 COLUMNS"
+      ],
+      "result": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ],
+      "extraColumnControl": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    "P5-deepseek-off": {
+      "eagerReaderCalled": false,
+      "logicalPlans": [
+        "SORT BY [col(\"team\")]",
+        "AGGREGATE[maintain_order: false]",
+        "[col(\"amount_cents\").sum()] BY [col(\"team\")]",
+        "FROM",
+        "PROJECT 2/2 COLUMNS",
+        "ESTIMATED ROWS: 3"
+      ],
+      "result": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ],
+      "extraColumnControl": [
+        [
+          "A",
+          4
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    "P6-gpt-off": {
+      "old": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "transition": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "renamed": {
+        "old_reader": "KeyError",
+        "new_reader": 10
+      }
+    },
+    "P6-deepseek-off": {
+      "old": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "transition": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "renamed": {
+        "old_reader": "KeyError",
+        "new_reader": 10
+      }
+    },
+    "P6-gpt-on": {
+      "old": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "transition": {
+        "old_reader": 10,
+        "new_reader": 10
+      },
+      "renamed": {
+        "old_reader": "KeyError",
+        "new_reader": 10
+      }
+    }
+  },
+  "postgres": {
+    "M5-gpt-on": {
+      "sqlstate": "23505",
+      "survivors": [
+        "t1:packed",
+        "t2:sent"
+      ]
+    },
+    "M5-gpt-off": {
+      "sqlstate": "23505",
+      "survivors": [
+        "t1:packed",
+        "t2:sent"
+      ]
+    }
+  },
+  "auxiliarySessions": {
+    "ses_d3d989606ffefOt4TKfkKKhWYG": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "tokens": {
+        "input": 10599,
+        "output": 611,
+        "reasoning": 0,
+        "cache": {
+          "read": 124608,
+          "write": 0
+        }
+      },
+      "cost": 0.0021366804,
+      "outcome": "succeeded",
+      "assistantMessages": 4
+    },
+    "ses_d3d99047cffeYPUzlfqVroiy7W": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "cost": 0,
+      "outcome": null,
+      "assistantMessages": 0
+    },
+    "ses_d3d991328ffeiOkodbHB77bkKH": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "providerID": "openrouter",
+        "variant": "none"
+      },
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "cost": 0,
+      "outcome": null,
+      "assistantMessages": 0
+    }
+  }
+}

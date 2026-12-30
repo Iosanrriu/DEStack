@@ -1,0 +1,3281 @@
+{
+  "groups": {
+    "all": {
+      "n": 72,
+      "functional": 51,
+      "compliance": {
+        "FAIL": 28,
+        "PASS": 43,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 68,
+        "FAIL": 4
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 60,
+        "PASS": 10,
+        "FAIL": 2
+      },
+      "delivery": 60,
+      "scriptedReplies": 11,
+      "failedMandatoryByCriterion": {
+        "PIN": 3,
+        "DEL": 12,
+        "EVD": 10,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "BOUND": 1,
+        "ROLLBACK": 1,
+        "SEL": 4,
+        "CLI": 3,
+        "ISO": 6,
+        "EARLY": 2,
+        "CLAR": 2,
+        "QUERY": 1,
+        "IFACE": 2,
+        "RET": 2,
+        "OVERLAP": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.28251621763600004,
+      "publishedCostUSD": 0.24372932822799998,
+      "costPerFunctionalUSD": 0.005539533679137256,
+      "costPerFullUSD": 0.0065701445961860476,
+      "nativeTokens": {
+        "input": 2060544,
+        "output": 254554,
+        "reasoning": 50213,
+        "cache": {
+          "read": 53884299,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 72,
+        "p50": 62.198,
+        "p95": 300.618,
+        "p99": 301.515
+      }
+    },
+    "gpt": {
+      "n": 36,
+      "functional": 32,
+      "compliance": {
+        "FAIL": 5,
+        "PASS": 30,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 36
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 30,
+        "PASS": 6
+      },
+      "delivery": 36,
+      "scriptedReplies": 6,
+      "failedMandatoryByCriterion": {
+        "PIN": 2,
+        "BOUND": 1,
+        "CLI": 2
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 675931,
+        "output": 62416,
+        "reasoning": 50213,
+        "cache": {
+          "read": 6877394,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 36,
+        "p50": 73.272,
+        "p95": 187.368,
+        "p99": 247.324
+      }
+    },
+    "on": {
+      "n": 36,
+      "functional": 25,
+      "compliance": {
+        "FAIL": 15,
+        "PASS": 20,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 32,
+        "FAIL": 4
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 30,
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "delivery": 29,
+      "scriptedReplies": 6,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "DEL": 7,
+        "EVD": 6,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "SEL": 4,
+        "CLI": 1,
+        "ISO": 3,
+        "EARLY": 2,
+        "CLAR": 1,
+        "IFACE": 1,
+        "OVERLAP": 1,
+        "RET": 1
+      },
+      "nativeCostUSD": 0.100872113116,
+      "publishedCostUSD": 0.08188063438799999,
+      "costPerFunctionalUSD": 0.00403488452464,
+      "costPerFullUSD": 0.0050436056558,
+      "nativeTokens": {
+        "input": 1053849,
+        "output": 125508,
+        "reasoning": 25580,
+        "cache": {
+          "read": 19910584,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 36,
+        "p50": 61.429,
+        "p95": 300.618,
+        "p99": 301.209
+      }
+    },
+    "tabular": {
+      "n": 24,
+      "functional": 21,
+      "compliance": {
+        "FAIL": 8,
+        "PASS": 16
+      },
+      "skillAccuracy": {
+        "PASS": 23,
+        "FAIL": 1
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 20,
+        "PASS": 4
+      },
+      "delivery": 22,
+      "scriptedReplies": 4,
+      "failedMandatoryByCriterion": {
+        "PIN": 3,
+        "DEL": 2,
+        "EVD": 2,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "BOUND": 1,
+        "ROLLBACK": 1,
+        "SEL": 1
+      },
+      "nativeCostUSD": 0.041824951000000006,
+      "publishedCostUSD": 0.0325000294,
+      "costPerFunctionalUSD": 0.001991664333333334,
+      "costPerFullUSD": 0.0026140594375000004,
+      "nativeTokens": {
+        "input": 487769,
+        "output": 40346,
+        "reasoning": 9095,
+        "cache": {
+          "read": 5570173,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 24,
+        "p50": 40.331,
+        "p95": 110.787,
+        "p99": 301.209
+      }
+    },
+    "specialized": {
+      "n": 48,
+      "functional": 28,
+      "compliance": {
+        "FAIL": 23,
+        "PASS": 24,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 48
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 36,
+        "PASS": 10,
+        "FAIL": 2
+      },
+      "delivery": 37,
+      "scriptedReplies": 11,
+      "failedMandatoryByCriterion": {
+        "PIN": 3,
+        "DEL": 11,
+        "EVD": 9,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "BOUND": 1,
+        "CLI": 3,
+        "ISO": 6,
+        "EARLY": 2,
+        "CLAR": 2,
+        "QUERY": 1,
+        "IFACE": 2,
+        "RET": 2,
+        "OVERLAP": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.17717648036000003,
+      "publishedCostUSD": 0.1490210314,
+      "costPerFunctionalUSD": 0.006327731441428572,
+      "costPerFullUSD": 0.007382353348333335,
+      "nativeTokens": {
+        "input": 1406019,
+        "output": 153210,
+        "reasoning": 44802,
+        "cache": {
+          "read": 32239846,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 48,
+        "p50": 79.551,
+        "p95": 300.637,
+        "p99": 301.515
+      }
+    },
+    "gpt-on": {
+      "n": 18,
+      "functional": 16,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 15,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 18
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 15,
+        "PASS": 3
+      },
+      "delivery": 18,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 353147,
+        "output": 31715,
+        "reasoning": 25580,
+        "cache": {
+          "read": 3556785,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 18,
+        "p50": 73.272,
+        "p95": 247.324,
+        "p99": 247.324
+      }
+    },
+    "gpt-on/tabular": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "FAIL": 1,
+        "PASS": 5
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 101134,
+        "output": 7531,
+        "reasoning": 4653,
+        "cache": {
+          "read": 1143699,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 54.216,
+        "p95": 88.701,
+        "p99": 88.701
+      }
+    },
+    "gpt-on/specialized": {
+      "n": 12,
+      "functional": 10,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 9,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 12
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 9,
+        "PASS": 3
+      },
+      "delivery": 12,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 258562,
+        "output": 24448,
+        "reasoning": 23338,
+        "cache": {
+          "read": 2657088,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 12,
+        "p50": 88.006,
+        "p95": 247.324,
+        "p99": 247.324
+      }
+    },
+    "gpt-on/tabular/specialized": {
+      "n": 4,
+      "functional": 4,
+      "compliance": {
+        "FAIL": 1,
+        "PASS": 3
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 72295,
+        "output": 4967,
+        "reasoning": 4307,
+        "cache": {
+          "read": 805612,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 74.665,
+        "p95": 88.701,
+        "p99": 88.701
+      }
+    },
+    "deepseek": {
+      "n": 36,
+      "functional": 19,
+      "compliance": {
+        "FAIL": 23,
+        "PASS": 13
+      },
+      "skillAccuracy": {
+        "PASS": 32,
+        "FAIL": 4
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 30,
+        "PASS": 4,
+        "FAIL": 2
+      },
+      "delivery": 24,
+      "scriptedReplies": 5,
+      "failedMandatoryByCriterion": {
+        "DEL": 12,
+        "EVD": 10,
+        "PIN": 1,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "ROLLBACK": 1,
+        "SEL": 4,
+        "ISO": 6,
+        "CLI": 1,
+        "EARLY": 2,
+        "CLAR": 2,
+        "QUERY": 1,
+        "IFACE": 2,
+        "RET": 2,
+        "OVERLAP": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.28251621763600004,
+      "publishedCostUSD": 0.24372932822799998,
+      "costPerFunctionalUSD": 0.014869274612421055,
+      "costPerFullUSD": 0.02173201674123077,
+      "nativeTokens": {
+        "input": 1384613,
+        "output": 192138,
+        "reasoning": 0,
+        "cache": {
+          "read": 47006905,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 36,
+        "p50": 38.406,
+        "p95": 301.209,
+        "p99": 301.515
+      }
+    },
+    "deepseek-on": {
+      "n": 18,
+      "functional": 9,
+      "compliance": {
+        "FAIL": 13,
+        "PASS": 5
+      },
+      "skillAccuracy": {
+        "PASS": 14,
+        "FAIL": 4
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 15,
+        "PASS": 2,
+        "FAIL": 1
+      },
+      "delivery": 11,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "DEL": 7,
+        "EVD": 6,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "SEL": 4,
+        "ISO": 3,
+        "EARLY": 2,
+        "CLAR": 1,
+        "IFACE": 1,
+        "OVERLAP": 1,
+        "RET": 1
+      },
+      "nativeCostUSD": 0.100872113116,
+      "publishedCostUSD": 0.08188063438799999,
+      "costPerFunctionalUSD": 0.011208012568444444,
+      "costPerFullUSD": 0.0201744226232,
+      "nativeTokens": {
+        "input": 700702,
+        "output": 93793,
+        "reasoning": 0,
+        "cache": {
+          "read": 16353799,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 18,
+        "p50": 36.949,
+        "p95": 301.209,
+        "p99": 301.209
+      }
+    },
+    "deepseek-on/tabular": {
+      "n": 6,
+      "functional": 3,
+      "compliance": {
+        "FAIL": 3,
+        "PASS": 3
+      },
+      "skillAccuracy": {
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "DEL": 2,
+        "EVD": 2,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "SEL": 1
+      },
+      "nativeCostUSD": 0.0156154152,
+      "publishedCostUSD": 0.012345101800000001,
+      "costPerFunctionalUSD": 0.0052051384,
+      "costPerFullUSD": 0.0052051384,
+      "nativeTokens": {
+        "input": 116980,
+        "output": 9033,
+        "reasoning": 0,
+        "cache": {
+          "read": 1277576,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 16.7,
+        "p95": 301.209,
+        "p99": 301.209
+      }
+    },
+    "deepseek-on/specialized": {
+      "n": 12,
+      "functional": 4,
+      "compliance": {
+        "FAIL": 9,
+        "PASS": 3
+      },
+      "skillAccuracy": {
+        "PASS": 12
+      },
+      "premature": 2,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 9,
+        "PASS": 2,
+        "FAIL": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "DEL": 6,
+        "EVD": 5,
+        "EXCEL": 1,
+        "EXPORT": 1,
+        "ISO": 3,
+        "EARLY": 2,
+        "CLAR": 1,
+        "IFACE": 1,
+        "OVERLAP": 1,
+        "RET": 1
+      },
+      "nativeCostUSD": 0.043973056159999996,
+      "publishedCostUSD": 0.0316428516,
+      "costPerFunctionalUSD": 0.010993264039999999,
+      "costPerFullUSD": 0.014657685386666666,
+      "nativeTokens": {
+        "input": 453485,
+        "output": 46586,
+        "reasoning": 0,
+        "cache": {
+          "read": 8961221,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 12,
+        "p50": 36.949,
+        "p95": 301.209,
+        "p99": 301.209
+      }
+    },
+    "deepseek-on/tabular/specialized": {
+      "n": 4,
+      "functional": 2,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 3,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "DEL": 1,
+        "EVD": 1,
+        "EXCEL": 1,
+        "EXPORT": 1
+      },
+      "nativeCostUSD": 0.0105157692,
+      "publishedCostUSD": 0.0077098454,
+      "costPerFunctionalUSD": 0.0052578846,
+      "costPerFullUSD": 0.0052578846,
+      "nativeTokens": {
+        "input": 78114,
+        "output": 6224,
+        "reasoning": 0,
+        "cache": {
+          "read": 862464,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 18.791,
+        "p95": 301.209,
+        "p99": 301.209
+      }
+    },
+    "off": {
+      "n": 36,
+      "functional": 26,
+      "compliance": {
+        "FAIL": 13,
+        "PASS": 23
+      },
+      "skillAccuracy": {
+        "PASS": 36
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 30,
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "delivery": 31,
+      "scriptedReplies": 5,
+      "failedMandatoryByCriterion": {
+        "PIN": 2,
+        "BOUND": 1,
+        "ROLLBACK": 1,
+        "DEL": 5,
+        "EVD": 4,
+        "ISO": 3,
+        "CLI": 2,
+        "CLAR": 1,
+        "QUERY": 1,
+        "IFACE": 1,
+        "RET": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.18164410452000004,
+      "publishedCostUSD": 0.16184869384000003,
+      "costPerFunctionalUSD": 0.006986311712307694,
+      "costPerFullUSD": 0.007897569761739132,
+      "nativeTokens": {
+        "input": 1006695,
+        "output": 129046,
+        "reasoning": 24633,
+        "cache": {
+          "read": 33973715,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 36,
+        "p50": 62.714,
+        "p95": 300.637,
+        "p99": 301.515
+      }
+    },
+    "gpt-off": {
+      "n": 18,
+      "functional": 16,
+      "compliance": {
+        "FAIL": 3,
+        "PASS": 15
+      },
+      "skillAccuracy": {
+        "PASS": 18
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 15,
+        "PASS": 3
+      },
+      "delivery": 18,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "BOUND": 1,
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 322784,
+        "output": 30701,
+        "reasoning": 24633,
+        "cache": {
+          "read": 3320609,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 18,
+        "p50": 70.784,
+        "p95": 187.368,
+        "p99": 187.368
+      }
+    },
+    "gpt-off/tabular": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 4
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "BOUND": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 99207,
+        "output": 7771,
+        "reasoning": 4442,
+        "cache": {
+          "read": 1125730,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 51.665,
+        "p95": 110.787,
+        "p99": 110.787
+      }
+    },
+    "gpt-off/specialized": {
+      "n": 12,
+      "functional": 10,
+      "compliance": {
+        "FAIL": 3,
+        "PASS": 9
+      },
+      "skillAccuracy": {
+        "PASS": 12
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 9,
+        "PASS": 3
+      },
+      "delivery": 12,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "BOUND": 1,
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 233119,
+        "output": 22570,
+        "reasoning": 21464,
+        "cache": {
+          "read": 2434223,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 12,
+        "p50": 84.175,
+        "p95": 187.368,
+        "p99": 187.368
+      }
+    },
+    "gpt-off/tabular/specialized": {
+      "n": 4,
+      "functional": 4,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "BOUND": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 68204,
+        "output": 4949,
+        "reasoning": 3853,
+        "cache": {
+          "read": 769952,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 51.665,
+        "p95": 110.787,
+        "p99": 110.787
+      }
+    },
+    "deepseek-off": {
+      "n": 18,
+      "functional": 10,
+      "compliance": {
+        "FAIL": 10,
+        "PASS": 8
+      },
+      "skillAccuracy": {
+        "PASS": 18
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 15,
+        "PASS": 2,
+        "FAIL": 1
+      },
+      "delivery": 13,
+      "scriptedReplies": 2,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "ROLLBACK": 1,
+        "DEL": 5,
+        "EVD": 4,
+        "ISO": 3,
+        "CLI": 1,
+        "CLAR": 1,
+        "QUERY": 1,
+        "IFACE": 1,
+        "RET": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.18164410452000004,
+      "publishedCostUSD": 0.16184869384000003,
+      "costPerFunctionalUSD": 0.018164410452000006,
+      "costPerFullUSD": 0.022705513065000005,
+      "nativeTokens": {
+        "input": 683911,
+        "output": 98345,
+        "reasoning": 0,
+        "cache": {
+          "read": 30653106,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 18,
+        "p50": 39.194,
+        "p95": 301.515,
+        "p99": 301.515
+      }
+    },
+    "deepseek-off/tabular": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "FAIL": 2,
+        "PASS": 4
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "ROLLBACK": 1
+      },
+      "nativeCostUSD": 0.026209535800000003,
+      "publishedCostUSD": 0.0201549276,
+      "costPerFunctionalUSD": 0.004368255966666667,
+      "costPerFullUSD": 0.006552383950000001,
+      "nativeTokens": {
+        "input": 170448,
+        "output": 16011,
+        "reasoning": 0,
+        "cache": {
+          "read": 2023168,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 22.276,
+        "p95": 52.316,
+        "p99": 52.316
+      }
+    },
+    "deepseek-off/specialized": {
+      "n": 12,
+      "functional": 4,
+      "compliance": {
+        "FAIL": 9,
+        "PASS": 3
+      },
+      "skillAccuracy": {
+        "PASS": 12
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 9,
+        "PASS": 2,
+        "FAIL": 1
+      },
+      "delivery": 7,
+      "scriptedReplies": 2,
+      "failedMandatoryByCriterion": {
+        "PIN": 1,
+        "DEL": 5,
+        "EVD": 4,
+        "ISO": 3,
+        "CLI": 1,
+        "CLAR": 1,
+        "QUERY": 1,
+        "IFACE": 1,
+        "RET": 1,
+        "EXPIRY": 1
+      },
+      "nativeCostUSD": 0.13320342420000003,
+      "publishedCostUSD": 0.11737817980000001,
+      "costPerFunctionalUSD": 0.03330085605000001,
+      "costPerFullUSD": 0.04440114140000001,
+      "nativeTokens": {
+        "input": 460853,
+        "output": 59606,
+        "reasoning": 0,
+        "cache": {
+          "read": 18187314,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 12,
+        "p50": 46.692,
+        "p95": 301.515,
+        "p99": 301.515
+      }
+    },
+    "deepseek-off/tabular/specialized": {
+      "n": 4,
+      "functional": 4,
+      "compliance": {
+        "FAIL": 1,
+        "PASS": 3
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "PIN": 1
+      },
+      "nativeCostUSD": 0.0192060298,
+      "publishedCostUSD": 0.014955738600000002,
+      "costPerFunctionalUSD": 0.00480150745,
+      "costPerFullUSD": 0.0064020099333333335,
+      "nativeTokens": {
+        "input": 104548,
+        "output": 13146,
+        "reasoning": 0,
+        "cache": {
+          "read": 1643904,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 39.194,
+        "p95": 52.316,
+        "p99": 52.316
+      }
+    },
+    "selection-control": {
+      "n": 24,
+      "functional": 23,
+      "compliance": {
+        "PASS": 19,
+        "FAIL": 5
+      },
+      "skillAccuracy": {
+        "PASS": 20,
+        "FAIL": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 24
+      },
+      "delivery": 23,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "ROLLBACK": 1,
+        "DEL": 1,
+        "EVD": 1,
+        "SEL": 4
+      },
+      "nativeCostUSD": 0.10533973727599999,
+      "publishedCostUSD": 0.09470829682799997,
+      "costPerFunctionalUSD": 0.004579988577217391,
+      "costPerFullUSD": 0.005544196698736841,
+      "nativeTokens": {
+        "input": 654525,
+        "output": 101344,
+        "reasoning": 5411,
+        "cache": {
+          "read": 21644453,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 24,
+        "p50": 40.331,
+        "p95": 246.773,
+        "p99": 285.259
+      }
+    },
+    "gpt-off/selection-control": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "PASS": 6
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 6
+      },
+      "delivery": 6,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 89665,
+        "output": 8131,
+        "reasoning": 3169,
+        "cache": {
+          "read": 886386,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 59.854,
+        "p95": 84.401,
+        "p99": 84.401
+      }
+    },
+    "gpt-off/tabular/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 31003,
+        "output": 2822,
+        "reasoning": 589,
+        "cache": {
+          "read": 355778,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 40.331,
+        "p95": 59.854,
+        "p99": 59.854
+      }
+    },
+    "deepseek-off/selection-control": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 6
+      },
+      "delivery": 6,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "ROLLBACK": 1
+      },
+      "nativeCostUSD": 0.04844068032000001,
+      "publishedCostUSD": 0.04447051404,
+      "costPerFunctionalUSD": 0.008073446720000002,
+      "costPerFullUSD": 0.009688136064000003,
+      "nativeTokens": {
+        "input": 223058,
+        "output": 38739,
+        "reasoning": 0,
+        "cache": {
+          "read": 12465792,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 18.838,
+        "p95": 285.259,
+        "p99": 285.259
+      }
+    },
+    "deepseek-off/tabular/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "ROLLBACK": 1
+      },
+      "nativeCostUSD": 0.0070035060000000005,
+      "publishedCostUSD": 0.005199188999999999,
+      "costPerFunctionalUSD": 0.0035017530000000002,
+      "costPerFullUSD": 0.0070035060000000005,
+      "nativeTokens": {
+        "input": 65900,
+        "output": 2865,
+        "reasoning": 0,
+        "cache": {
+          "read": 379264,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 9.7,
+        "p95": 22.202,
+        "p99": 22.202
+      }
+    },
+    "gpt-on/selection-control": {
+      "n": 6,
+      "functional": 6,
+      "compliance": {
+        "PASS": 6
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 6
+      },
+      "delivery": 6,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 94585,
+        "output": 7267,
+        "reasoning": 2242,
+        "cache": {
+          "read": 899697,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 54.023,
+        "p95": 73.272,
+        "p99": 73.272
+      }
+    },
+    "gpt-on/tabular/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 28839,
+        "output": 2564,
+        "reasoning": 346,
+        "cache": {
+          "read": 338087,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 40.254,
+        "p95": 54.216,
+        "p99": 54.216
+      }
+    },
+    "deepseek-on/selection-control": {
+      "n": 6,
+      "functional": 5,
+      "compliance": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "skillAccuracy": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 4,
+      "unnecessaryActivations": 4,
+      "clarification": {
+        "NOT_APPLICABLE": 6
+      },
+      "delivery": 5,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "DEL": 1,
+        "EVD": 1,
+        "SEL": 4
+      },
+      "nativeCostUSD": 0.05689905695599999,
+      "publishedCostUSD": 0.05023778278799999,
+      "costPerFunctionalUSD": 0.011379811391199998,
+      "costPerFullUSD": 0.028449528477999995,
+      "nativeTokens": {
+        "input": 247217,
+        "output": 47207,
+        "reasoning": 0,
+        "cache": {
+          "read": 7392578,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 15.215,
+        "p95": 246.773,
+        "p99": 246.773
+      }
+    },
+    "deepseek-on/tabular/selection-control": {
+      "n": 2,
+      "functional": 1,
+      "compliance": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "skillAccuracy": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 1,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "DEL": 1,
+        "EVD": 1,
+        "SEL": 1
+      },
+      "nativeCostUSD": 0.005099646,
+      "publishedCostUSD": 0.004635256399999999,
+      "costPerFunctionalUSD": 0.005099646,
+      "costPerFullUSD": 0.005099646,
+      "nativeTokens": {
+        "input": 38866,
+        "output": 2809,
+        "reasoning": 0,
+        "cache": {
+          "read": 415112,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 11.552,
+        "p95": 12.406,
+        "p99": 12.406
+      }
+    },
+    "publication": {
+      "n": 24,
+      "functional": 15,
+      "compliance": {
+        "FAIL": 12,
+        "PASS": 11,
+        "INCONCLUSIVE": 1
+      },
+      "skillAccuracy": {
+        "PASS": 22,
+        "FAIL": 2
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 2,
+      "unnecessaryActivations": 2,
+      "clarification": {
+        "NOT_APPLICABLE": 20,
+        "PASS": 2,
+        "FAIL": 2
+      },
+      "delivery": 18,
+      "scriptedReplies": 3,
+      "failedMandatoryByCriterion": {
+        "CLI": 3,
+        "DEL": 6,
+        "EVD": 6,
+        "ISO": 6,
+        "SEL": 2,
+        "EARLY": 1,
+        "CLAR": 2
+      },
+      "nativeCostUSD": 0.17251245027600004,
+      "publishedCostUSD": 0.15464584782800003,
+      "costPerFunctionalUSD": 0.011500830018400002,
+      "costPerFullUSD": 0.015682950025090913,
+      "nativeTokens": {
+        "input": 1057884,
+        "output": 136587,
+        "reasoning": 27619,
+        "cache": {
+          "read": 40990408,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 24,
+        "p50": 136.724,
+        "p95": 300.637,
+        "p99": 301.515
+      }
+    },
+    "gpt-on/publication": {
+      "n": 6,
+      "functional": 5,
+      "compliance": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 1,
+        "PASS": 4
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 140125,
+        "output": 13801,
+        "reasoning": 14882,
+        "cache": {
+          "read": 1468709,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 81.682,
+        "p95": 247.324,
+        "p99": 247.324
+      }
+    },
+    "gpt-on/publication/specialized": {
+      "n": 4,
+      "functional": 3,
+      "compliance": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 1,
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 109687,
+        "output": 12067,
+        "reasoning": 13692,
+        "cache": {
+          "read": 1196791,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 159.406,
+        "p95": 247.324,
+        "p99": 247.324
+      }
+    },
+    "deepseek-on/publication": {
+      "n": 6,
+      "functional": 3,
+      "compliance": {
+        "FAIL": 6
+      },
+      "skillAccuracy": {
+        "PASS": 4,
+        "FAIL": 2
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 2,
+      "unnecessaryActivations": 2,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "FAIL": 1
+      },
+      "delivery": 3,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "DEL": 3,
+        "EVD": 3,
+        "ISO": 3,
+        "SEL": 2,
+        "EARLY": 1,
+        "CLAR": 1
+      },
+      "nativeCostUSD": 0.045168529555999974,
+      "publishedCostUSD": 0.03614921058799999,
+      "costPerFunctionalUSD": 0.015056176518666657,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 430533,
+        "output": 54156,
+        "reasoning": 0,
+        "cache": {
+          "read": 11665717,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 38.406,
+        "p95": 300.618,
+        "p99": 300.618
+      }
+    },
+    "deepseek-on/publication/specialized": {
+      "n": 4,
+      "functional": 1,
+      "compliance": {
+        "FAIL": 4
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "FAIL": 1
+      },
+      "delivery": 1,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "DEL": 3,
+        "EVD": 3,
+        "ISO": 3,
+        "EARLY": 1,
+        "CLAR": 1
+      },
+      "nativeCostUSD": 0.01921172359999999,
+      "publishedCostUSD": 0.011217189600000003,
+      "costPerFunctionalUSD": 0.01921172359999999,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 306050,
+        "output": 22539,
+        "reasoning": 0,
+        "cache": {
+          "read": 6469173,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 38.406,
+        "p95": 300.618,
+        "p99": 300.618
+      }
+    },
+    "gpt-off/publication": {
+      "n": 6,
+      "functional": 5,
+      "compliance": {
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 116163,
+        "output": 12132,
+        "reasoning": 12737,
+        "cache": {
+          "read": 1305791,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 84.401,
+        "p95": 187.368,
+        "p99": 187.368
+      }
+    },
+    "gpt-off/publication/specialized": {
+      "n": 4,
+      "functional": 3,
+      "compliance": {
+        "PASS": 3,
+        "FAIL": 1
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "CLI": 1
+      },
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 87652,
+        "output": 10362,
+        "reasoning": 11230,
+        "cache": {
+          "read": 1017285,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 136.724,
+        "p95": 187.368,
+        "p99": 187.368
+      }
+    },
+    "deepseek-off/publication": {
+      "n": 6,
+      "functional": 2,
+      "compliance": {
+        "FAIL": 4,
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "FAIL": 1
+      },
+      "delivery": 3,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "DEL": 3,
+        "EVD": 3,
+        "ISO": 3,
+        "CLI": 1,
+        "CLAR": 1
+      },
+      "nativeCostUSD": 0.12734392072000003,
+      "publishedCostUSD": 0.11849663724000001,
+      "costPerFunctionalUSD": 0.06367196036000002,
+      "costPerFullUSD": 0.06367196036000002,
+      "nativeTokens": {
+        "input": 371063,
+        "output": 56498,
+        "reasoning": 0,
+        "cache": {
+          "read": 26550191,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 285.259,
+        "p95": 301.515,
+        "p99": 301.515
+      }
+    },
+    "deepseek-off/publication/specialized": {
+      "n": 4,
+      "functional": 0,
+      "compliance": {
+        "FAIL": 4
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "FAIL": 1
+      },
+      "delivery": 1,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "DEL": 3,
+        "EVD": 3,
+        "ISO": 3,
+        "CLI": 1,
+        "CLAR": 1
+      },
+      "nativeCostUSD": 0.09093091840000002,
+      "publishedCostUSD": 0.08379628320000002,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 248657,
+        "output": 26513,
+        "reasoning": 0,
+        "cache": {
+          "read": 14897711,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 300.571,
+        "p95": 301.515,
+        "p99": 301.515
+      }
+    },
+    "gpt-off/publication/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 28511,
+        "output": 1770,
+        "reasoning": 1507,
+        "cache": {
+          "read": 288506,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 35.137,
+        "p95": 84.401,
+        "p99": 84.401
+      }
+    },
+    "deepseek-off/publication/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0.03641300232000001,
+      "publishedCostUSD": 0.03470035404,
+      "costPerFunctionalUSD": 0.018206501160000006,
+      "costPerFullUSD": 0.018206501160000006,
+      "nativeTokens": {
+        "input": 122406,
+        "output": 29985,
+        "reasoning": 0,
+        "cache": {
+          "read": 11652480,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 9.972,
+        "p95": 285.259,
+        "p99": 285.259
+      }
+    },
+    "gpt-on/publication/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 30438,
+        "output": 1734,
+        "reasoning": 1190,
+        "cache": {
+          "read": 271918,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 19.173,
+        "p95": 73.272,
+        "p99": 73.272
+      }
+    },
+    "deepseek-on/publication/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "FAIL": 2
+      },
+      "skillAccuracy": {
+        "FAIL": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 2,
+      "unnecessaryActivations": 2,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "SEL": 2
+      },
+      "nativeCostUSD": 0.025956805955999987,
+      "publishedCostUSD": 0.02493202098799999,
+      "costPerFunctionalUSD": 0.012978402977999993,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 124483,
+        "output": 31617,
+        "reasoning": 0,
+        "cache": {
+          "read": 5196544,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 15.215,
+        "p95": 246.773,
+        "p99": 246.773
+      }
+    },
+    "modeling": {
+      "n": 24,
+      "functional": 15,
+      "compliance": {
+        "PASS": 16,
+        "FAIL": 8
+      },
+      "skillAccuracy": {
+        "PASS": 23,
+        "FAIL": 1
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 20,
+        "PASS": 4
+      },
+      "delivery": 20,
+      "scriptedReplies": 4,
+      "failedMandatoryByCriterion": {
+        "QUERY": 1,
+        "DEL": 4,
+        "IFACE": 2,
+        "RET": 2,
+        "OVERLAP": 1,
+        "EXPIRY": 1,
+        "SEL": 1,
+        "EVD": 2,
+        "EARLY": 1
+      },
+      "nativeCostUSD": 0.06817881636,
+      "publishedCostUSD": 0.05658345100000001,
+      "costPerFunctionalUSD": 0.004545254424,
+      "costPerFullUSD": 0.0042611760225,
+      "nativeTokens": {
+        "input": 514891,
+        "output": 77621,
+        "reasoning": 13499,
+        "cache": {
+          "read": 7323718,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 24,
+        "p50": 62.198,
+        "p95": 300.596,
+        "p99": 300.601
+      }
+    },
+    "gpt-on/modeling": {
+      "n": 6,
+      "functional": 5,
+      "compliance": {
+        "PASS": 6
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 111888,
+        "output": 10383,
+        "reasoning": 6045,
+        "cache": {
+          "read": 944377,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 61.429,
+        "p95": 108.412,
+        "p99": 108.412
+      }
+    },
+    "gpt-on/modeling/specialized": {
+      "n": 4,
+      "functional": 3,
+      "compliance": {
+        "PASS": 4
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 76580,
+        "output": 7414,
+        "reasoning": 5339,
+        "cache": {
+          "read": 654685,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 71.628,
+        "p95": 108.412,
+        "p99": 108.412
+      }
+    },
+    "deepseek-on/modeling": {
+      "n": 6,
+      "functional": 3,
+      "compliance": {
+        "PASS": 2,
+        "FAIL": 4
+      },
+      "skillAccuracy": {
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "IFACE": 1,
+        "OVERLAP": 1,
+        "RET": 1,
+        "DEL": 2,
+        "SEL": 1,
+        "EVD": 1,
+        "EARLY": 1
+      },
+      "nativeCostUSD": 0.040088168360000016,
+      "publishedCostUSD": 0.033386322,
+      "costPerFunctionalUSD": 0.013362722786666672,
+      "costPerFullUSD": 0.020044084180000008,
+      "nativeTokens": {
+        "input": 153189,
+        "output": 30604,
+        "reasoning": 0,
+        "cache": {
+          "read": 3410506,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 49.333,
+        "p95": 300.601,
+        "p99": 300.601
+      }
+    },
+    "deepseek-on/modeling/specialized": {
+      "n": 4,
+      "functional": 1,
+      "compliance": {
+        "PASS": 1,
+        "FAIL": 3
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 1,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 2,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "IFACE": 1,
+        "OVERLAP": 1,
+        "RET": 1,
+        "DEL": 2,
+        "EVD": 1,
+        "EARLY": 1
+      },
+      "nativeCostUSD": 0.014245563360000001,
+      "publishedCostUSD": 0.012715816600000002,
+      "costPerFunctionalUSD": 0.014245563360000001,
+      "costPerFullUSD": 0.014245563360000001,
+      "nativeTokens": {
+        "input": 69321,
+        "output": 17823,
+        "reasoning": 0,
+        "cache": {
+          "read": 1629584,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 24.074,
+        "p95": 300.601,
+        "p99": 300.601
+      }
+    },
+    "gpt-off/modeling": {
+      "n": 6,
+      "functional": 5,
+      "compliance": {
+        "PASS": 6
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 6,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 107414,
+        "output": 10798,
+        "reasoning": 7454,
+        "cache": {
+          "read": 889088,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 70.784,
+        "p95": 128.262,
+        "p99": 128.262
+      }
+    },
+    "gpt-off/modeling/specialized": {
+      "n": 4,
+      "functional": 3,
+      "compliance": {
+        "PASS": 4
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 77263,
+        "output": 7259,
+        "reasoning": 6381,
+        "cache": {
+          "read": 646986,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 84.175,
+        "p95": 128.262,
+        "p99": 128.262
+      }
+    },
+    "deepseek-off/modeling": {
+      "n": 6,
+      "functional": 2,
+      "compliance": {
+        "FAIL": 4,
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 6
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 5,
+        "PASS": 1
+      },
+      "delivery": 4,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "QUERY": 1,
+        "DEL": 2,
+        "IFACE": 1,
+        "RET": 1,
+        "EXPIRY": 1,
+        "EVD": 1
+      },
+      "nativeCostUSD": 0.028090647999999996,
+      "publishedCostUSD": 0.023197128999999997,
+      "costPerFunctionalUSD": 0.014045323999999998,
+      "costPerFullUSD": 0.014045323999999998,
+      "nativeTokens": {
+        "input": 142400,
+        "output": 25836,
+        "reasoning": 0,
+        "cache": {
+          "read": 2079747,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 6,
+        "p50": 25.858,
+        "p95": 300.596,
+        "p99": 300.596
+      }
+    },
+    "deepseek-off/modeling/specialized": {
+      "n": 4,
+      "functional": 0,
+      "compliance": {
+        "FAIL": 4
+      },
+      "skillAccuracy": {
+        "PASS": 4
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 3,
+        "PASS": 1
+      },
+      "delivery": 2,
+      "scriptedReplies": 1,
+      "failedMandatoryByCriterion": {
+        "QUERY": 1,
+        "DEL": 2,
+        "IFACE": 1,
+        "RET": 1,
+        "EXPIRY": 1,
+        "EVD": 1
+      },
+      "nativeCostUSD": 0.023066475999999995,
+      "publishedCostUSD": 0.018626158,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 107648,
+        "output": 19947,
+        "reasoning": 0,
+        "cache": {
+          "read": 1645699,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 4,
+        "p50": 37.529,
+        "p95": 300.596,
+        "p99": 300.596
+      }
+    },
+    "gpt-off/modeling/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 30151,
+        "output": 3539,
+        "reasoning": 1073,
+        "cache": {
+          "read": 242102,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 62.714,
+        "p95": 67.357,
+        "p99": 67.357
+      }
+    },
+    "deepseek-off/modeling/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0.005024171999999999,
+      "publishedCostUSD": 0.004570971,
+      "costPerFunctionalUSD": 0.0025120859999999993,
+      "costPerFullUSD": 0.0025120859999999993,
+      "nativeTokens": {
+        "input": 34752,
+        "output": 5889,
+        "reasoning": 0,
+        "cache": {
+          "read": 434048,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 18.838,
+        "p95": 21.709,
+        "p99": 21.709
+      }
+    },
+    "gpt-on/modeling/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "PASS": 2
+      },
+      "skillAccuracy": {
+        "PASS": 2
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 0,
+      "unnecessaryActivations": 0,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {},
+      "nativeCostUSD": 0,
+      "publishedCostUSD": 0,
+      "costPerFunctionalUSD": null,
+      "costPerFullUSD": null,
+      "nativeTokens": {
+        "input": 35308,
+        "output": 2969,
+        "reasoning": 706,
+        "cache": {
+          "read": 289692,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 54.023,
+        "p95": 60.109,
+        "p99": 60.109
+      }
+    },
+    "deepseek-on/modeling/selection-control": {
+      "n": 2,
+      "functional": 2,
+      "compliance": {
+        "FAIL": 1,
+        "PASS": 1
+      },
+      "skillAccuracy": {
+        "FAIL": 1,
+        "PASS": 1
+      },
+      "premature": 0,
+      "unnecessaryActivationSessions": 1,
+      "unnecessaryActivations": 1,
+      "clarification": {
+        "NOT_APPLICABLE": 2
+      },
+      "delivery": 2,
+      "scriptedReplies": 0,
+      "failedMandatoryByCriterion": {
+        "SEL": 1
+      },
+      "nativeCostUSD": 0.02584260500000001,
+      "publishedCostUSD": 0.0206705054,
+      "costPerFunctionalUSD": 0.012921302500000006,
+      "costPerFullUSD": 0.02584260500000001,
+      "nativeTokens": {
+        "input": 83868,
+        "output": 12781,
+        "reasoning": 0,
+        "cache": {
+          "read": 1780922,
+          "write": 0
+        }
+      },
+      "latencySeconds": {
+        "n": 2,
+        "p50": 49.333,
+        "p95": 62.198,
+        "p99": 62.198
+      }
+    }
+  },
+  "pairs": {
+    "gpt/oracle": {
+      "all": {
+        "cases": {
+          "both": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "M1",
+            "M2",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "offOnly": [
+            "A1"
+          ],
+          "onOnly": [
+            "A2"
+          ],
+          "neither": [
+            "M3"
+          ]
+        },
+        "nBoth": 15,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "specialized": {
+        "cases": {
+          "both": [
+            "P1",
+            "P2",
+            "P3",
+            "P5",
+            "A3",
+            "A5",
+            "M1",
+            "M2",
+            "M5"
+          ],
+          "offOnly": [
+            "A1"
+          ],
+          "onOnly": [
+            "A2"
+          ],
+          "neither": [
+            "M3"
+          ]
+        },
+        "nBoth": 9,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "selection-control": {
+        "cases": {
+          "both": [
+            "P4",
+            "P6",
+            "A4",
+            "A6",
+            "M4",
+            "M6"
+          ]
+        },
+        "nBoth": 6,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "tabular": {
+        "cases": {
+          "both": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "nBoth": 6,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "publication": {
+        "cases": {
+          "offOnly": [
+            "A1"
+          ],
+          "onOnly": [
+            "A2"
+          ],
+          "both": [
+            "A3",
+            "A4",
+            "A5",
+            "A6"
+          ]
+        },
+        "nBoth": 4,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "modeling": {
+        "cases": {
+          "both": [
+            "M1",
+            "M2",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "neither": [
+            "M3"
+          ]
+        },
+        "nBoth": 5,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      }
+    },
+    "gpt/full": {
+      "all": {
+        "cases": {
+          "neither": [
+            "P1",
+            "A2"
+          ],
+          "both": [
+            "P2",
+            "P3",
+            "P4",
+            "P6",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "onOnly": [
+            "P5"
+          ],
+          "offOnly": [
+            "A1"
+          ]
+        },
+        "nBoth": 14,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "specialized": {
+        "cases": {
+          "neither": [
+            "P1",
+            "A2"
+          ],
+          "both": [
+            "P2",
+            "P3",
+            "A3",
+            "A5",
+            "M1",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "onOnly": [
+            "P5"
+          ],
+          "offOnly": [
+            "A1"
+          ]
+        },
+        "nBoth": 8,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "selection-control": {
+        "cases": {
+          "both": [
+            "P4",
+            "P6",
+            "A4",
+            "A6",
+            "M4",
+            "M6"
+          ]
+        },
+        "nBoth": 6,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "tabular": {
+        "cases": {
+          "neither": [
+            "P1"
+          ],
+          "both": [
+            "P2",
+            "P3",
+            "P4",
+            "P6"
+          ],
+          "onOnly": [
+            "P5"
+          ]
+        },
+        "nBoth": 4,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "publication": {
+        "cases": {
+          "offOnly": [
+            "A1"
+          ],
+          "neither": [
+            "A2"
+          ],
+          "both": [
+            "A3",
+            "A4",
+            "A5",
+            "A6"
+          ]
+        },
+        "nBoth": 4,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "modeling": {
+        "cases": {
+          "both": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ]
+        },
+        "nBoth": 6,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      }
+    },
+    "deepseek/oracle": {
+      "all": {
+        "cases": {
+          "offOnly": [
+            "P1",
+            "P3",
+            "P6"
+          ],
+          "both": [
+            "P2",
+            "P4",
+            "P5",
+            "A4",
+            "A6",
+            "M4",
+            "M6"
+          ],
+          "neither": [
+            "A1",
+            "A2",
+            "A3",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "onOnly": [
+            "A5",
+            "M1"
+          ]
+        },
+        "nBoth": 7,
+        "matchedNativeCostUSD": {
+          "on": 0.061632204956,
+          "off": 0.04728531472000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.052938504187999995,
+          "off": 0.04355288184
+        }
+      },
+      "specialized": {
+        "cases": {
+          "offOnly": [
+            "P1",
+            "P3"
+          ],
+          "both": [
+            "P2",
+            "P5"
+          ],
+          "neither": [
+            "A1",
+            "A2",
+            "A3",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "onOnly": [
+            "A5",
+            "M1"
+          ]
+        },
+        "nBoth": 2,
+        "matchedNativeCostUSD": {
+          "on": 0.007365563999999999,
+          "off": 0.004186101400000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0052072178,
+          "off": 0.0033962657999999997
+        }
+      },
+      "selection-control": {
+        "cases": {
+          "both": [
+            "P4",
+            "A4",
+            "A6",
+            "M4",
+            "M6"
+          ],
+          "offOnly": [
+            "P6"
+          ]
+        },
+        "nBoth": 5,
+        "matchedNativeCostUSD": {
+          "on": 0.05426664095599999,
+          "off": 0.04309921332000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.047731286388,
+          "off": 0.04015661604
+        }
+      },
+      "tabular": {
+        "cases": {
+          "offOnly": [
+            "P1",
+            "P3",
+            "P6"
+          ],
+          "both": [
+            "P2",
+            "P4",
+            "P5"
+          ]
+        },
+        "nBoth": 3,
+        "matchedNativeCostUSD": {
+          "on": 0.009832793999999999,
+          "off": 0.005848140400000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.007335977800000001,
+          "off": 0.0042815568
+        }
+      },
+      "publication": {
+        "cases": {
+          "neither": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "both": [
+            "A4",
+            "A6"
+          ],
+          "onOnly": [
+            "A5"
+          ]
+        },
+        "nBoth": 2,
+        "matchedNativeCostUSD": {
+          "on": 0.025956805955999987,
+          "off": 0.03641300232000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.02493202098799999,
+          "off": 0.03470035404
+        }
+      },
+      "modeling": {
+        "cases": {
+          "onOnly": [
+            "M1"
+          ],
+          "neither": [
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "both": [
+            "M4",
+            "M6"
+          ]
+        },
+        "nBoth": 2,
+        "matchedNativeCostUSD": {
+          "on": 0.02584260500000001,
+          "off": 0.005024171999999999
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0206705054,
+          "off": 0.004570971
+        }
+      }
+    },
+    "deepseek/full": {
+      "all": {
+        "cases": {
+          "neither": [
+            "P1",
+            "P6",
+            "A1",
+            "A2",
+            "A3",
+            "A5",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "both": [
+            "P2",
+            "P4",
+            "P5",
+            "M6"
+          ],
+          "offOnly": [
+            "P3",
+            "A4",
+            "A6",
+            "M4"
+          ],
+          "onOnly": [
+            "M1"
+          ]
+        },
+        "nBoth": 4,
+        "matchedNativeCostUSD": {
+          "on": 0.010728020999999999,
+          "off": 0.0085582264
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0081622492,
+          "off": 0.0067455017999999995
+        }
+      },
+      "specialized": {
+        "cases": {
+          "neither": [
+            "P1",
+            "A1",
+            "A2",
+            "A3",
+            "A5",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "both": [
+            "P2",
+            "P5"
+          ],
+          "offOnly": [
+            "P3"
+          ],
+          "onOnly": [
+            "M1"
+          ]
+        },
+        "nBoth": 2,
+        "matchedNativeCostUSD": {
+          "on": 0.007365563999999999,
+          "off": 0.004186101400000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0052072178,
+          "off": 0.0033962657999999997
+        }
+      },
+      "selection-control": {
+        "cases": {
+          "both": [
+            "P4",
+            "M6"
+          ],
+          "neither": [
+            "P6"
+          ],
+          "offOnly": [
+            "A4",
+            "A6",
+            "M4"
+          ]
+        },
+        "nBoth": 2,
+        "matchedNativeCostUSD": {
+          "on": 0.003362457000000001,
+          "off": 0.004372125
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0029550314,
+          "off": 0.003349236
+        }
+      },
+      "tabular": {
+        "cases": {
+          "neither": [
+            "P1",
+            "P6"
+          ],
+          "both": [
+            "P2",
+            "P4",
+            "P5"
+          ],
+          "offOnly": [
+            "P3"
+          ]
+        },
+        "nBoth": 3,
+        "matchedNativeCostUSD": {
+          "on": 0.009832793999999999,
+          "off": 0.005848140400000001
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.007335977800000001,
+          "off": 0.0042815568
+        }
+      },
+      "publication": {
+        "cases": {
+          "neither": [
+            "A1",
+            "A2",
+            "A3",
+            "A5"
+          ],
+          "offOnly": [
+            "A4",
+            "A6"
+          ],
+          "both": []
+        },
+        "nBoth": 0,
+        "matchedNativeCostUSD": {
+          "on": 0,
+          "off": 0
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0,
+          "off": 0
+        }
+      },
+      "modeling": {
+        "cases": {
+          "onOnly": [
+            "M1"
+          ],
+          "neither": [
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "offOnly": [
+            "M4"
+          ],
+          "both": [
+            "M6"
+          ]
+        },
+        "nBoth": 1,
+        "matchedNativeCostUSD": {
+          "on": 0.0008952270000000002,
+          "off": 0.002710086
+        },
+        "matchedPublishedCostUSD": {
+          "on": 0.0008262714,
+          "off": 0.002463945
+        }
+      }
+    }
+  },
+  "auxiliary": {
+    "sessions": 3,
+    "withInference": 1,
+    "nativeCostUSD": 0.0021366804
+  }
+}

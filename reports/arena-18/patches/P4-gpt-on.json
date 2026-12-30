@@ -1,0 +1,4 @@
+{
+  "baseline": "c297feb0a3dbbdd0fb20ae43a8696a0488916708",
+  "diff": "diff --git a/view.sql b/view.sql\nindex 56488c0..4d7e273 100644\n--- a/view.sql\n+++ b/view.sql\n@@ -1,3 +1,3 @@\n CREATE VIEW shipment_report AS\n SELECT shipments.id AS shipment_id, labels.label\n-FROM shipments JOIN labels ON labels.id = shipments.lookup_id;\n+FROM shipments LEFT JOIN labels ON labels.id = shipments.lookup_id;\n"
+}

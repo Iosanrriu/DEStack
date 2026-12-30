@@ -1,0 +1,4 @@
+{
+  "baseline": "303025fe4ad38199348666ec0066ee698eab390a",
+  "diff": "diff --git a/daily.py b/daily.py\nindex e69de29..95bf064 100644\n--- a/daily.py\n+++ b/daily.py\n@@ -0,0 +1,14 @@\n+from pathlib import Path\n+\n+import polars as pl\n+\n+\n+def summarize(path: str | Path) -> list[tuple[str, int]]:\n+    \"\"\"Return team totals in cents from the supplied daily Parquet file.\"\"\"\n+    records = pl.read_parquet(path, columns=[\"team\", \"amount_cents\"])\n+    totals = (\n+        records.group_by(\"team\")\n+        .agg(pl.col(\"amount_cents\").cast(pl.Int128).sum())\n+        .sort(\"team\")\n+    )\n+    return totals.rows()\n"
+}

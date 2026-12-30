@@ -1,0 +1,21 @@
+{
+  "id": "core.skill.execution-observability",
+  "type": "skill",
+  "scope": "core",
+  "version": "0.1.0",
+  "status": "pilot",
+  "stage": "maintain",
+  "category": "verification",
+  "depends_on": ["core.playbook.change-with-evidence"],
+  "principles": ["core.principle.evidence-before-assertion"],
+  "triggers": ["authorized offline replay of execution progress, resource deviations or governance findings"],
+  "exclusions": ["dispatch authorization", "provider billing attribution", "native containment certification"],
+  "owner": "Nicolás",
+  "normativity": "MAY",
+  "sources": [{
+    "kind": "own-proposal",
+    "project": "DEStack",
+    "locator": "Execution observability pilot",
+    "adaptation": "Separate mandatory control decisions from bounded, evidence-based diagnosis."
+  }]
+}

@@ -1,0 +1,4 @@
+{
+  "baseline": "f3b5a507761c7f27e90ef8f902c9ba0adce08abb",
+  "diff": "diff --git a/returns.py b/returns.py\nnew file mode 100644\nindex 0000000..a8a7a68\n--- /dev/null\n+++ b/returns.py\n@@ -0,0 +1,22 @@\n+import argparse\n+from pathlib import Path\n+\n+from sales import load_sales\n+\n+\n+def summarize_returns(input_path: Path):\n+    frame = load_sales(input_path)\n+    returns = frame.loc[frame[\"kind\"] == \"return\", [\"shop\", \"cents\"]]\n+    return returns.groupby(\"shop\", sort=False)[\"cents\"].sum().reset_index()\n+\n+\n+def main() -> None:\n+    parser = argparse.ArgumentParser(description=\"Summarize return cents by shop.\")\n+    parser.add_argument(\"input\", type=Path)\n+    parser.add_argument(\"output\", type=Path)\n+    args = parser.parse_args()\n+    summarize_returns(args.input).to_parquet(args.output, index=False)\n+\n+\n+if __name__ == \"__main__\":\n+    main()\n"
+}
