@@ -108,7 +108,9 @@ class ProgressPolicy(unittest.TestCase):
         from detectors import Observation, Observer, Policy
 
         observer = Observer(Policy(stall_seconds=4, criteria=frozenset({"watermark"})))
-        rows = [(0, None), (5, frozenset()), (8, frozenset({"watermark"})),
+        self.assertEqual([(f.code, f.action) for f in observer.observe(Observation(at=0))],
+                         [("missing_progress", "inconclusive")])
+        rows = [(5, frozenset()), (8, frozenset({"watermark"})),
                 (11, frozenset({"watermark"}))]
         for at, accepted in rows:
             self.assertEqual(observer.observe(Observation(at=at, accepted=accepted)), ())
@@ -127,3 +129,77 @@ class ProgressPolicy(unittest.TestCase):
                                                accepted=frozenset({"a", "unplanned"})))
         self.assertEqual([(f.code, f.action) for f in findings],
                          [("consumption_per_criterion", "review")])
+
+
+class TelemetryPolicy(unittest.TestCase):
+    def test_missing_metric_cannot_clear_an_open_window_or_be_counted_as_persistence(self):
+        from detectors import Metric, Observation, Observer, Policy
+
+        observer = Observer(Policy(metrics={"bytes": Metric(above=100)}, window_seconds=5,
+                                   window_samples=10))
+        observer.observe(Observation(at=0, metrics={"bytes": 101}, headroom=True))
+        findings = observer.observe(Observation(at=5, headroom=True))
+        self.assertEqual([(f.code, f.action) for f in findings],
+                         [("missing_metric:bytes", "inconclusive"), ("above:bytes", "inconclusive")])
+        self.assertEqual(observer.observe(Observation(at=6, headroom=True)), ())
+
+    def test_unobserved_interval_cannot_prove_continuous_deviation(self):
+        from detectors import Metric, Observation, Observer, Policy
+
+        observer = Observer(Policy(metrics={"bytes": Metric(above=100)}, window_seconds=5,
+                                   window_samples=10))
+        observer.observe(Observation(at=0, metrics={"bytes": 101}, headroom=True))
+        observer.observe(Observation(at=2, headroom=True))
+        findings = observer.observe(Observation(at=5, metrics={"bytes": 102}, headroom=True))
+        self.assertEqual([(f.code, f.action) for f in findings], [("above:bytes", "inconclusive")])
+
+    def test_incomplete_operation_and_spend_do_not_prove_no_progress(self):
+        from detectors import Observation, Observer, Policy
+
+        observer = Observer(Policy(repeat_attempts=2, per_criterion_allowance=50))
+        findings = observer.observe(Observation(at=0, operation=("merge", None)))
+        self.assertEqual({(f.code, f.action) for f in findings},
+                         {("missing_progress", "inconclusive"), ("missing_result", "inconclusive"),
+                          ("missing_consumption", "inconclusive")})
+        findings = observer.observe(Observation(at=1, operation=("merge", "ok"),
+                                               accepted=frozenset(), consumption=100))
+        self.assertEqual([(f.code, f.action) for f in findings],
+                         [("incomplete_acceptance_history", "inconclusive")])
+
+    def test_contradictory_clock_or_consumption_is_reported_without_erasing_last_good_value(self):
+        from detectors import Observation, Observer, Policy
+
+        observer = Observer(Policy(startup_allowance=100, per_criterion_allowance=0))
+        observer.observe(Observation(at=10, consumption=20, accepted=frozenset()))
+        for at, spent, code in [(9, 100, "clock_regressed"), (11, 19, "consumption_regressed")]:
+            self.assertEqual([(f.code, f.action) for f in observer.observe(
+                Observation(at=at, consumption=spent, accepted=frozenset()))], [(code, "inconclusive")])
+        self.assertEqual(observer.observe(Observation(at=12, consumption=25, accepted=frozenset())), ())
+
+    def test_end_of_capture_and_late_recovery_do_not_verify_resolution(self):
+        from detectors import Metric, Observation, Observer, Policy
+
+        policy = Policy(metrics={"bytes": Metric(above=100)}, window_seconds=5, window_samples=10)
+        for terminal, at in [(True, 2), (False, 6)]:
+            with self.subTest(terminal=terminal):
+                observer = Observer(policy)
+                observer.observe(Observation(at=0, metrics={"bytes": 101}, headroom=True))
+                findings = observer.observe(Observation(at=at, metrics={"bytes": 80},
+                                                       headroom=True, terminal=terminal))
+                self.assertEqual([(f.code, f.action) for f in findings], [("above:bytes", "inconclusive")])
+        observer = Observer(policy)
+        observer.observe(Observation(at=0, metrics={"bytes": 101}, headroom=True))
+        self.assertEqual([(f.code, f.action) for f in observer.finish()],
+                         [("above:bytes", "inconclusive")])
+        self.assertEqual(observer.finish(), ())
+        self.assertEqual(observer.observe(Observation(at=1, provider_activity=True,
+                                                     metrics={"bytes": 80})), ())
+
+    def test_unbounded_or_incoherent_policy_is_rejected(self):
+        from detectors import Metric, Observer, Policy
+
+        for policy in (dict(window_seconds=0), dict(window_samples=-1), dict(repeat_attempts=1),
+                       dict(stall_seconds=0), dict(per_criterion_allowance=-1),
+                       dict(metrics={"latency": Metric(above=1, below=2)})):
+            with self.subTest(policy=policy), self.assertRaises(ValueError):
+                Observer(Policy(**policy))
