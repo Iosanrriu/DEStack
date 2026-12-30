@@ -76,8 +76,12 @@ def validate(event):
 def connect(path):
     db = sqlite3.connect(path, isolation_level=None)
     db.execute("PRAGMA synchronous = FULL")
-    db.execute("CREATE TABLE IF NOT EXISTS observations(id TEXT PRIMARY KEY, body TEXT NOT NULL)")
+    initialize(db)
     return db
+
+
+def initialize(db):
+    db.execute("CREATE TABLE IF NOT EXISTS observations(id TEXT PRIMARY KEY, body TEXT NOT NULL)")
 
 
 def append(db, events):
@@ -197,26 +201,31 @@ def ingest(db, events, limit):
     return transaction(db, reconcile)
 
 
-def reserve(db, event, limit):
+def reserve_locked(db, event, limit):
+    """Apply P0 admission within the caller's BEGIN IMMEDIATE transaction."""
+    if not db.in_transaction:
+        raise ValueError("reservation requires a write transaction")
     validate(event)
     if event["kind"] != "authorization" or event["max_usd"] is None:
         raise ValueError("reserve requires a verified ceiling")
-
-    def admit():
-        prior = db.execute("SELECT body FROM observations WHERE id=?", (event["id"],)).fetchone()
-        if prior is not None:
-            append(db, [event])
-            return "already reserved; reconcile before any retry"
-        summary = reports(db, limit)
-        if not summary["accept_new"] or usd(event["max_usd"]) > usd(summary["remaining_budget_usd"]):
-            raise ValueError("new spend cannot be bounded inside the remaining budget")
-        if event["session"] in summary["sessions"] or event["assignment"] in (
-                row["assignment"] for row in summary["sessions"].values()):
-            raise ValueError("session or assignment already observed")
+    prior = db.execute("SELECT 1 FROM observations WHERE id=?", (event["id"],)).fetchone()
+    if prior is not None:
         append(db, [event])
-        return "reserved; recheck inventory after dispatch"
+        return False
+    summary = reports(db, limit)
+    if not summary["accept_new"] or usd(event["max_usd"]) > usd(summary["remaining_budget_usd"]):
+        raise ValueError("new spend cannot be bounded inside the remaining budget")
+    if event["session"] in summary["sessions"] or event["assignment"] in (
+            row["assignment"] for row in summary["sessions"].values()):
+        raise ValueError("session or assignment already observed")
+    append(db, [event])
+    return True
 
-    return transaction(db, admit)
+
+def reserve(db, event, limit):
+    created = transaction(db, lambda: reserve_locked(db, event, limit))
+    return ("reserved; recheck inventory after dispatch" if created else
+            "already reserved; reconcile before any retry")
 
 
 def main():

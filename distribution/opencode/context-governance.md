@@ -4,6 +4,54 @@ Use the [local dispatch control](../../controls/context_governance.py) from a
 trusted task host. OpenCode's native warming setting applies independently.
 See the [validated boundary and limitations](../../reports/context-governance/harness-limits.md).
 
+## Cumulative run admission
+
+Create a governed run with `execution_budget=ExecutionBudget(tokens, usd)`.
+The limits are pinned when the run is created. The budgeted dispatcher and
+P0 observations use one restricted SQLite file; an existing unbudgeted run
+remains a legacy replay and cannot be silently upgraded or used as proof of
+budget enforcement. No live transport is configured by this integration.
+
+1. The trusted host records independently attested campaign inventory via
+   `run.ingest_accounting(key, observations)`. A fresh campaign needs an
+   attested empty inventory before its first reservation.
+2. Create the local session and call `run.reserve_session(key, local_id,
+   p0_authorization)` before establishing the corresponding execution
+   identity. The P0 authorization uses a distinct, stable accounting
+   session ID and assignment, a pinned model, and evidence of an externally
+   enforced ceiling or verified no charge. The binding is one-to-one.
+   Repeating the same successful reservation returns `False` and grants no
+   additional dispatch. An ingested authorization cannot become a binding.
+3. Reconcile the corresponding identity into inventory and record its
+   `created` or `running` state and model. `dispatch` rechecks P0 admission
+   and that state/model under the same write transaction that records
+   attempt intent. Unresolved inventory, accounting or model mismatches
+   block sends. A native backend that cannot match pre-reserved identities
+   needs an audited correlation adapter; this integration does not assume
+   that a native ID and a local ID are interchangeable.
+4. The cumulative token budget commits the verified full prompt upper bound
+   plus the enforced generation reserve for each admitted physical attempt,
+   using the existing attempt rows. Rejected, aborted, interrupted and
+   reconciled-unknown attempts keep their commitments. Blocked attempts
+   commit nothing. At exactly the remaining limit, dispatch may proceed
+   if the per-request context limits also pass. Session pickup and parallel
+   lanes share one budget, and pickup needs a new P0 binding.
+5. USD exposure comes only from P0. Unsettled sessions retain their upper
+   bound; actual charges replace it only on verified P0 settlement. Usage
+   receipts and native cost snapshots are not added to settled charges.
+   The host must continue to reconcile inventory and billing after pickup.
+
+`budget_status()` and new checkpoints expose separate `tokens` and `usd`
+snapshots, using the payload shapes in the
+[execution-event v1 contract](../../contracts/execution-event/README.md).
+They are cumulative admission measurements, not charges, receipt counters,
+or provider quota. If P0 cannot establish exposure, USD `committed` and
+`remaining` are null and governed dispatch fails closed. Write-ahead
+admission guarantees apply to the trusted local dispatcher at the admission
+transaction; a real provider ceiling and per-attempt single-send transport
+remain prerequisites. See the
+[integration evidence](../../reports/execution-integration/README.md).
+
 ## Before dispatch
 
 The hard budget is `min(floor(effective_input × role_percentage), 300000)` by

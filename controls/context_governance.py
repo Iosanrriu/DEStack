@@ -11,6 +11,8 @@ import secrets
 import sqlite3
 from uuid import uuid4
 
+from distribution.opencode.evaluation.p0 import accounting
+
 
 COUNTERS = ("input", "cache_read", "cache_write", "output", "reasoning")
 ROLES = ("worker", "coordinator")
@@ -57,6 +59,16 @@ class Policy:
         hard = min(self.ceiling, effective_input * getattr(self, role) // 100)
         require(hard > 0, "assigned budget is zero")
         return (hard * self.proactive + 99) // 100, hard
+
+
+@dataclass(frozen=True)
+class ExecutionBudget:
+    tokens: int
+    usd: str
+
+    def __post_init__(self):
+        require(natural(self.tokens) and self.tokens > 0, "invalid cumulative token limit")
+        object.__setattr__(self, "usd", format(accounting.usd(self.usd).copy_abs(), "f"))
 
 
 @dataclass(frozen=True)
@@ -128,7 +140,7 @@ class Run:
             db.close()
 
     @classmethod
-    def create(cls, database, key, objective, acceptance, tasks, policy=Policy()):
+    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *, execution_budget=None):
         require(isinstance(key, str) and len(key) >= 32, "use a host-owned random coordinator key")
         require(text(objective) and isinstance(acceptance, list) and acceptance
                 and all(map(text, acceptance)), "provide objective and acceptance criteria")
@@ -136,6 +148,11 @@ class Run:
                 "map stable task IDs to executable actions")
         plan = {"objective": objective, "acceptance": acceptance, "tasks": tasks}
         require(len(encode(plan).encode()) <= 8192, "keep the plan concise")
+        require(execution_budget is None or isinstance(execution_budget, ExecutionBudget),
+                "invalid execution budget")
+        policy_data = asdict(policy)
+        if execution_budget is not None:
+            policy_data["execution_budget"] = asdict(execution_budget)
         run = cls(database)
         # Each DDL is transactional, including when initial setup is interrupted.
         with run.transaction() as db:
@@ -158,13 +175,18 @@ class Run:
                 )""",
             ):
                 db.execute(statement)
-            values = (digest(key.encode()), encode(plan), encode(asdict(policy)))
+            values = (digest(key.encode()), encode(plan), encode(policy_data))
             prior = db.execute("SELECT key,body,policy FROM plan").fetchone()
             if prior:
                 require(tuple(prior) == values, "this run already has a different identity or plan")
             else:
                 db.execute("INSERT INTO plan VALUES (1,?,?,?,?)", (*values, '{"decisions":[],"unresolved":[]}'))
                 db.executemany("INSERT INTO work VALUES (?,?,'pending',NULL,NULL)", sorted(tasks.items()))
+            if execution_budget is not None:
+                accounting.initialize(db)
+                db.execute("""CREATE TABLE IF NOT EXISTS execution_reservations (
+                    session TEXT PRIMARY KEY, billing_session TEXT NOT NULL UNIQUE, authorization TEXT NOT NULL UNIQUE
+                )""")
         return run
 
     @staticmethod
@@ -191,6 +213,86 @@ class Run:
     def _idle(db, session):
         if db.execute("SELECT 1 FROM attempts WHERE session=? AND status='in_flight'", (session,)).fetchone():
             raise Blocked("reconcile the in-flight attempt before continuing")
+
+    @staticmethod
+    def _execution_limit(db):
+        return json.loads(db.execute("SELECT policy FROM plan").fetchone()[0]).get("execution_budget")
+
+    def reserve_session(self, key, session, authorization):
+        """Bind a fresh successful P0 reservation to exactly one local session."""
+        with self.transaction() as db:
+            self._authorize(db, key, "reserve_session", session)
+            self._active(db, session)
+            limit = self._execution_limit(db)
+            require(limit is not None, "this run has no execution budget")
+            require(authorization["kind"] == "authorization", "expected P0 authorization")
+            binding = (authorization["session"], authorization["id"])
+            prior = db.execute(
+                "SELECT billing_session,authorization FROM execution_reservations WHERE session=?", (session,)
+            ).fetchone()
+            if prior is not None and tuple(prior) != binding:
+                raise Blocked("session already bound to a different reservation")
+            if db.execute("SELECT 1 FROM execution_reservations WHERE billing_session=? AND session<>?",
+                          (binding[0], session)).fetchone():
+                raise Blocked("reservation belongs to another session")
+            try:
+                created = accounting.reserve_locked(db, authorization, accounting.usd(limit["usd"]))
+            except ValueError as exc:
+                raise Blocked(str(exc)) from exc
+            if not created:
+                if prior is None:
+                    raise Blocked("previous P0 observation is not a reservation for this session")
+                return False
+            db.execute("INSERT INTO execution_reservations VALUES (?,?,?)", (session, *binding))
+            self._event(db, "session_reserved", session, {"billing_session": binding[0], "authorization": binding[1]})
+            return True
+
+    def ingest_accounting(self, key, observations):
+        """Reconcile trusted P0 observations against the pinned run limit."""
+        with self.transaction() as db:
+            self._authorize(db, key, "ingest_accounting", None)
+            limit = self._execution_limit(db)
+            require(limit is not None, "this run has no execution budget")
+            accounting.append(db, observations)
+            return accounting.reports(db, accounting.usd(limit["usd"]))
+
+    @staticmethod
+    def _committed_tokens(db):
+        # A write-ahead attempt keeps its upper bound even when usage or outcome is unknown.
+        return sum(json.loads(row[0])["occupied"] for row in db.execute(
+            "SELECT occupancy FROM attempts WHERE status<>'blocked'"))
+
+    def _budget_status(self, db):
+        limit = self._execution_limit(db)
+        if limit is None:
+            return None
+        committed = self._committed_tokens(db)
+        spend = accounting.reports(db, accounting.usd(limit["usd"]))
+        return {
+            "tokens": {"unit": "tokens", "basis": "admitted_prompt_plus_generation_reserve",
+                       "limit": limit["tokens"], "committed": committed, "remaining": limit["tokens"] - committed},
+            "usd": {"unit": "USD", "basis": "p0_bounded_exposure", "limit": limit["usd"],
+                    "committed": spend["reserved_upper_usd"], "remaining": spend["remaining_budget_usd"]},
+        }
+
+    def budget_status(self):
+        """Return cumulative admission snapshots, separate from receipt consumption."""
+        with self.transaction() as db:
+            return self._budget_status(db)
+
+    def _budget_blocker(self, db, session, model, occupied, limit):
+        if occupied > limit["tokens"] - self._committed_tokens(db):
+            return "cumulative token budget exceeded"
+        binding = db.execute("SELECT billing_session FROM execution_reservations WHERE session=?", (session,)).fetchone()
+        if binding is None:
+            return "no P0 reservation for session"
+        spend = accounting.reports(db, accounting.usd(limit["usd"]))
+        if not spend["accept_new"]:
+            return "P0 accounting unresolved"
+        row = spend["sessions"][binding["billing_session"]]
+        if row["state"] not in {"created", "running"} or row["model"] != model:
+            return "P0 session is terminal or route differs from reservation"
+        return None
 
     def open_session(self, key, role, *, lane="root", replace=None):
         """Create an isolated local identity, or return the existing creation on retry."""
@@ -347,6 +449,9 @@ class Run:
                                 next(iter(pending.values()), "Verify and close remaining work")),
                 "allocation": allocation, "session_consumption": self._consumption(db, session),
                 "run_consumption": self._consumption(db)}
+        budget = self._budget_status(db)
+        if budget is not None:
+            body["execution_budget"] = budget
         serialized = encode(body)
         cursor = db.execute("INSERT INTO checkpoints(session,body) VALUES (?,?)", (session, serialized))
         self._event(db, "checkpoint", session, {"reason": reason, "checkpoint": cursor.lastrowid})
@@ -365,11 +470,12 @@ class Run:
         fields = ("version", "session", "reason", "objective", "acceptance", "decisions", "unresolved",
                   "completed", "pending", "running", "running_requires_reconciliation", "in_flight_attempts",
                   "next_action", "allocation", "session_consumption", "run_consumption", "checkpoint")
-        serialized = encode({key: handoff[key] for key in fields})
+        optional = {"execution_budget": handoff["execution_budget"]} if "execution_budget" in handoff else {}
+        serialized = encode({**{key: handoff[key] for key in fields}, **optional})
         if len(serialized.encode()) <= CHECKPOINT_BYTES:
             return serialized
-        return encode({key: handoff[key] for key in
-                       ("checkpoint", "objective", "acceptance", "next_action", "allocation", "run_consumption")})
+        fields = ("checkpoint", "objective", "acceptance", "next_action", "allocation", "run_consumption")
+        return encode({**{key: handoff[key] for key in fields}, **optional})
 
     def record_artifact(self, data):
         require(isinstance(data, bytes), "artifact must be bytes")
@@ -439,10 +545,13 @@ class Run:
                 require(prior and tuple(prior) == (session, sha, kind, "rejected"), "retry requires a known rejection")
                 if db.execute("SELECT 1 FROM attempts WHERE retry_of=?", (retry_of,)).fetchone():
                     raise Blocked("retry already recorded for this attempt")
-            policy = Policy(**json.loads(db.execute("SELECT policy FROM plan").fetchone()[0]))
+            stored_policy = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            limit = stored_policy.pop("execution_budget", None)
+            policy = Policy(**stored_policy)
             proactive, hard = policy.limits(actor["role"], window.effective_input)
             allocation = {"model": asdict(window), "hard": hard, "proactive": proactive, "measurement": None}
             reason = None
+            checkpoint_after_admission = False
             if kind == "cache_maintenance":
                 reason = "cache warming disabled"
             else:
@@ -455,13 +564,21 @@ class Run:
                     reason = "context or model limit"
                     db.execute("UPDATE sessions SET status='limited' WHERE id=?", (session,))
                     self._checkpoint(db, session, "hard_limit", allocation)
-                elif total >= proactive:
-                    self._checkpoint(db, session, "proactive", allocation)
+                else:
+                    if limit is not None:
+                        reason = self._budget_blocker(db, session, window.model, total, limit)
+                    if reason is None and total >= proactive:
+                        if limit is None:
+                            self._checkpoint(db, session, "proactive", allocation)
+                        else:
+                            checkpoint_after_admission = True
             status = "blocked" if reason else "in_flight"
             db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?)",
                        (attempt, session, sha, kind, retry_of, encode(allocation), status, None, reason))
             if reason:
                 self._event(db, "dispatch_blocked", session, {"attempt": attempt, "reason": reason, "kind": kind})
+            if checkpoint_after_admission:
+                self._checkpoint(db, session, "proactive", allocation)
         if reason:
             raise Blocked(reason)
         # Write-ahead intent is committed before crossing into the transport.
