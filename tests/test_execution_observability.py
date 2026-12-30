@@ -256,3 +256,25 @@ class HistoricalReplay(unittest.TestCase):
         self.assertEqual(coordinator["exact_repeat_links"], 15)
         self.assertEqual(coordinator["unresolved_repeat_links"], 0)
         self.assertEqual(coordinator["retry_findings"], {})
+
+
+class SyntheticEvaluation(unittest.TestCase):
+    def test_labeled_workloads_have_no_misses_or_unnecessary_interventions(self):
+        from synthetic_controls import evaluate
+
+        report = evaluate()
+        self.assertEqual(len(report["cases"]), 11)
+        self.assertEqual(report["false_positive_findings"], 0)
+        self.assertEqual(report["missed_findings"], 0)
+        self.assertEqual(report["unnecessary_interventions"], 0)
+        self.assertEqual(report["max_containment_latency_seconds"], 0)
+        self.assertEqual(report["max_review_latency_seconds"], 5)
+
+    def test_scoring_notices_a_late_response_and_an_unnecessary_intervention(self):
+        from synthetic_controls import compare
+
+        expected = [("hard_context_budget", "contain", 2)]
+        observed = [("hard_context_budget", "contain", 3), ("stalled_progress", "review", 4)]
+        self.assertEqual(compare(expected, observed),
+                         {"false_positive_findings": 1, "missed_findings": 0,
+                          "unnecessary_interventions": 1, "timing_errors": 1})
