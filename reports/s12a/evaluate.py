@@ -1,0 +1,56 @@
+"""Compare observations to the separately frozen oracle; execute twice."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def check(ci_path, export):
+    ci = read(ci_path)
+    cases = read(HERE / "oracle.json")
+    assert ci["commit"] == "98971b53e10f0ca83bdee437b98956d1f2b00192"
+    red, green = ci["red"], ci["green"]
+    assert red["suite_exit"] == red["validator_exit_after"] == 1
+    assert green["suite_exit"] == green["validator_exit_after"] == 0
+    assert red["first_write"] == "opencode_history.cpython-311.pyc"
+    assert red["cache_exists"] and red["validator_rejected_cache_path"]
+    assert green["first_write"] is None and not green["cache_exists"]
+    assert not green["failures"]
+    for arm in (red, green):
+        assert arm["suite_summary"] == "Ran 66 tests"
+        assert arm["expected_guard_passed"]
+    assert ci["negative_cache_rejected"]
+
+    command = [sys.executable, "-B", str(HERE / "diagnose.py"), str(ci_path), str(export)]
+    if not (HERE / "diagnose.py").exists():
+        raise AssertionError("diagnostic findings unavailable: experimental workflow is absent")
+    first = subprocess.check_output(command, timeout=30)
+    second = subprocess.check_output(command, timeout=30)
+    assert first == second, "same immutable input produced different output bytes"
+    actual = json.loads(first)
+    for name, expected in cases.items():
+        findings = actual[name]
+        if name == "activity":
+            assert findings["classification"] == expected
+            findings = findings["evidence_review"]
+        else:
+            projection = [{key: f[key] for key in ("candidate", "executions", "verdict")} for f in findings]
+            assert projection == (expected if isinstance(expected, list) else [expected]), (name, projection)
+        for finding in findings:
+            assert all(finding[key] for key in (
+                "executions", "symptoms", "dependencies", "candidate", "competing_explanations",
+                "discriminating_test", "references", "correction_location", "verdict",
+            )), finding
+    print(first.decode("utf-8"), end="")
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1]), Path(sys.argv[2]))

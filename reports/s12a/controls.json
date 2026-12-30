@@ -1,0 +1,46 @@
+{
+  "independent": {
+    "ind-1": {
+      "symptom": "input rejected",
+      "dependencies": {
+        "fixture/shared-runner": ["untraced", "unchanged", "runner substitution did not recover ind-1"],
+        "fixture/missing-column": ["traced", "recovered", "restoring the column recovers ind-1 only"]
+      }
+    },
+    "ind-2": {
+      "symptom": "input rejected",
+      "dependencies": {
+        "fixture/shared-runner": ["untraced", "unchanged", "runner substitution did not recover ind-2"],
+        "fixture/wrong-sentinel": ["traced", "recovered", "supplying the valid sentinel recovers ind-2 only"]
+      }
+    }
+  },
+  "different": {
+    "diff-1": {
+      "symptom": "query times out",
+      "dependencies": {
+        "fixture/absent-index": ["traced", "untested", "plan records full scan in lookup"]
+      }
+    },
+    "diff-2": {
+      "symptom": "reader serves stale data",
+      "dependencies": {
+        "fixture/absent-index": ["traced", "untested", "refresh retained prior result after same unindexed lookup timed out"]
+      }
+    }
+  },
+  "uncertain": {
+    "gap-1": {
+      "symptom": "no terminal result",
+      "dependencies": {
+        "fixture/common-adapter": ["missing", "untested", "no trace spanning adapter to result"]
+      }
+    },
+    "gap-2": {
+      "symptom": "no terminal result",
+      "dependencies": {
+        "fixture/common-adapter": ["conflicting_event", "untested", "canonical event identity has contradictory payloads"]
+      }
+    }
+  }
+}
