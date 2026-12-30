@@ -205,6 +205,9 @@ class Run:
                 db.execute("""CREATE TABLE IF NOT EXISTS execution_reservations (
                     session TEXT PRIMARY KEY, billing_session TEXT NOT NULL UNIQUE, authorization TEXT NOT NULL UNIQUE
                 )""")
+            if require_observability:
+                db.execute("CREATE INDEX IF NOT EXISTS containment_receipt ON events(sequence) "
+                           "WHERE kind='execution_contained'")
         return run
 
     @staticmethod
@@ -307,7 +310,7 @@ class Run:
     def _observe_execution(self, db, observe, *, session=None, attempt=None, occupied=0):
         if not callable(observe):
             raise Blocked("required observation unavailable")
-        budget = self._budget_status(db)
+        budget = self._budget_status(db) if occupied is not None else None
         headroom = (budget is not None and budget["tokens"]["remaining"] > occupied
                     and budget["usd"]["remaining"] is not None)
         try:
@@ -603,6 +606,8 @@ class Run:
                 self._authorize(db, key, "dispatch_observation", session)
                 if not callable(observe):
                     raise Blocked("required observation unavailable")
+                if not callable(measure) or not callable(send):
+                    raise Blocked("required measurement or transport unavailable")
             actor = self._active(db, session)
             if db.execute("SELECT 1 FROM attempts WHERE id=?", (attempt,)).fetchone():
                 raise Blocked("attempt already recorded")
@@ -639,12 +644,19 @@ class Run:
                             self._checkpoint(db, session, "proactive", allocation)
                         else:
                             checkpoint_after_admission = True
-            if protected and reason is None:
-                receipt = self._observe_execution(db, observe, session=session, attempt=attempt, occupied=total)
-                if receipt is not None:
-                    # Commit the admission seal and receipt before returning the refusal.
-                    db.commit()
-                    raise Blocked("execution contained")
+            if protected:
+                try:
+                    receipt = self._observe_execution(db, observe, session=session, attempt=attempt,
+                                                      occupied=total if reason is None else None)
+                except Blocked:
+                    # A telemetry gap must not erase an independent preflight refusal.
+                    if reason is None:
+                        raise
+                else:
+                    if receipt is not None:
+                        # Commit the admission seal and receipt before returning the refusal.
+                        db.commit()
+                        raise Blocked("execution contained")
             status = "blocked" if reason else "in_flight"
             db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?)",
                        (attempt, session, sha, kind, retry_of, encode(allocation), status, None, reason))

@@ -212,6 +212,42 @@ class ProtectedDispatchTests(unittest.TestCase):
             self.assertEqual([(f.action, f.detected_at) for f in findings],
                              [("observe", 0), ("review", 1)])
 
+    def test_mandatory_signal_still_seals_run_when_budget_would_already_deny_attempt(self):
+        from detectors import Violation
+
+        with TemporaryDirectory() as tmp:
+            run, key = self.create_run(tmp, tokens=30)
+            session, _ = run.open_session(key, "coordinator")
+            self.reserve(run, key, session, 1, ["root"])
+            observer, findings, sent = Observer(METRICS), [], []
+            mandatory = self.assessment(
+                observer, metric_sample(0, violations=(Violation.EXECUTION_BUDGET,)), findings,
+            )
+            with self.assertRaises(Blocked):
+                self.dispatch(run, session, "too-large", sent, tokens=31, key=key, observe=mandatory)
+            receipt, = [row for row in run.audit() if row["kind"] == "execution_contained"]
+            self.assertEqual(receipt["detail"], {
+                "reasons": ["execution_budget_exhausted"], "attempt": "too-large",
+            })
+            with self.assertRaises(Blocked):
+                self.dispatch(run, session, "would-fit", sent, key=key, observe=self.assessment(
+                    observer, metric_sample(1), findings,
+                ))
+            self.assertEqual(sent, [])
+            self.assertEqual(run.budget_status()["tokens"]["committed"], 0)
+
+    def test_missing_transport_cannot_commit_a_protected_admission(self):
+        with TemporaryDirectory() as tmp:
+            run, key = self.create_run(tmp)
+            session, _ = run.open_session(key, "coordinator")
+            self.reserve(run, key, session, 1, ["root"])
+            assess = self.assessment(Observer(METRICS), metric_sample(0), [])
+            with self.assertRaises(Blocked):
+                run.dispatch(session, "no-transport", "task", b"fixture", self.model,
+                             key=key, observe=assess, send=None,
+                             measure=lambda *_: Occupancy(20, 10, "exact", "fixture counter"))
+            self.assertEqual(run.budget_status()["tokens"]["committed"], 0)
+
 
 class ObservabilityIntegrationTests(unittest.TestCase):
     def test_all_11_labeled_controls_use_trusted_sample_time(self):
