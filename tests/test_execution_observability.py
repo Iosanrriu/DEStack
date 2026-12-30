@@ -1,4 +1,7 @@
+import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -203,3 +206,53 @@ class TelemetryPolicy(unittest.TestCase):
                        dict(metrics={"latency": Metric(above=1, below=2)})):
             with self.subTest(policy=policy), self.assertRaises(ValueError):
                 Observer(Policy(**policy))
+
+
+class HistoricalReplay(unittest.TestCase):
+    def test_historical_adapter_distinguishes_schedule_start_and_rejection(self):
+        from opencode_history import replay
+
+        idle = "2026-12-29T17:00:00+00:00"
+        last = "2026-12-29T16:00:00+00:00"
+        sessions = {"target_session_id": "coordinator", "sessions": [
+            {"id": "coordinator", "outcome": "succeeded", "time": {"idle": idle},
+             "last_inference": last, "primary_scope": "coordinator"},
+            {"id": "unplanned", "primary_scope": "arena18_auxiliary"},
+        ]}
+        events = [
+            {"type": kind, "session_id": "coordinator", "started": at, "tokens": None}
+            for kind, at in [("cache_warming_scheduled", "2026-12-29T18:00:00+00:00"),
+                             ("cache_warming_started", idle),
+                             ("cache_warming_started", "2026-12-29T18:00:01+00:00"),
+                             ("cache_warming_failed", "2026-12-29T18:00:02+00:00")]
+        ]
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "sessions.json").write_text(json.dumps(sessions), encoding="utf-8")
+            (root / "inference_events.jsonl").write_text(
+                "\n".join(map(json.dumps, events)), encoding="utf-8")
+            result = replay(root)
+        self.assertEqual(result["event_count"], 4)
+        self.assertEqual(result["post_terminal_warming_rows"], {"started": 1, "failed": 1})
+        self.assertEqual(result["unexpected_session_findings"], 1)
+        self.assertEqual(result["provider_billing"], "unverified")
+
+    @unittest.skipUnless(os.environ.get("DESTACK_CONSUMPTION_AUDIT"), "private export unavailable")
+    def test_frozen_export_matches_independent_counts_and_productive_negative_control(self):
+        from opencode_history import replay
+
+        result = replay(Path(os.environ["DESTACK_CONSUMPTION_AUDIT"]))
+        self.assertEqual(result["event_count"], 2337)
+        self.assertEqual(result["post_terminal_warming_rows"], {"started": 476, "failed": 70})
+        self.assertEqual(result["unexpected_session_findings"], 3)
+        coordinator = result["coordinator"]
+        self.assertEqual(coordinator["inference_steps"], 250)
+        self.assertEqual(coordinator["steps_without_prompt"], 3)
+        self.assertEqual(coordinator["first_simulated_hard_step"], 53)
+        self.assertEqual(coordinator["last_measured_prompt_tokens"], 401500)
+        self.assertEqual(coordinator["last_tool_context_estimate_tokens"], 264398)
+        self.assertEqual(coordinator["verified_milestone_steps"], [166, 219])
+        self.assertEqual(coordinator["tool_operations"], 328)
+        self.assertEqual(coordinator["exact_repeat_links"], 15)
+        self.assertEqual(coordinator["unresolved_repeat_links"], 0)
+        self.assertEqual(coordinator["retry_findings"], {})
