@@ -1,0 +1,4 @@
+{
+  "baseline": "f11f84ea7eb2f43984da9bb92e748b1b10f5550b",
+  "diff": "diff --git a/stock.py b/stock.py\nnew file mode 100644\nindex 0000000..d4e5c95\n--- /dev/null\n+++ b/stock.py\n@@ -0,0 +1,30 @@\n+import argparse\n+import os\n+\n+import polars as pl\n+\n+from exporter import export\n+\n+\n+def read_stock(input_path: str) -> pl.DataFrame:\n+    return (\n+        pl.scan_parquet(input_path)\n+        .filter(pl.col(\"active\"))\n+        .select(\"sku\", \"units\")\n+        .collect()\n+    )\n+\n+\n+def main() -> None:\n+    parser = argparse.ArgumentParser(description=\"Export active stock to Excel.\")\n+    parser.add_argument(\"input\", metavar=\"INPUT\")\n+    parser.add_argument(\"output\", metavar=\"OUTPUT\")\n+    args = parser.parse_args()\n+\n+    frame = read_stock(args.input)\n+    os.environ[\"STOCK_OUTPUT\"] = args.output\n+    export(frame)\n+\n+\n+if __name__ == \"__main__\":\n+    main()\n"
+}

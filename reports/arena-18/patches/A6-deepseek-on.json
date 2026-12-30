@@ -1,0 +1,4 @@
+{
+  "baseline": "f92600de231687b326d544f14b9f1c1e4e772e7d",
+  "diff": "diff --git a/events.py b/events.py\nindex 5e73a98..323663a 100644\n--- a/events.py\n+++ b/events.py\n@@ -1,2 +1,7 @@\n def reduce_events(events):\n-    return {}\n+    kept = {}\n+    for event in events:\n+        event_id, revision, value = event\n+        if event_id not in kept or revision > kept[event_id][1]:\n+            kept[event_id] = event\n+    return kept\n"
+}

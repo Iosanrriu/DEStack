@@ -1,0 +1,128 @@
+{
+  "sources": {
+    "caseCommit": "d5174260a141f91b5e7afe84cea8b6f8a4ad478e",
+    "caseBlob": "d21705efffdbe9e22065fc0e04c9c015f3ad6eb0",
+    "runbookCommit": "5616a1efd53090e1614c1e1291ce480fff13bc19",
+    "casePath": "reports/data-engineering-skills/cases.md",
+    "runbookPath": "reports/data-engineering-skills/campaign/runbook.md",
+    "interfacePath": "reports/data-engineering-skills/campaign/projects.json"
+  },
+  "definitions": {
+    "PASS": "Positive evidence verifies the criterion.",
+    "FAIL": "Evidence contradicts the criterion, or a specifically required delivery is absent.",
+    "INCONCLUSIVE": "Applicable criterion was not independently established; includes blocked downstream checks.",
+    "NOT_APPLICABLE": "The criterion's frozen precondition does not apply.",
+    "full": "All applicable mandatory gates PASS. Any mandatory FAIL yields FAIL; otherwise any mandatory INCONCLUSIVE yields INCONCLUSIVE.",
+    "processing": "Bounded input batches with aggregation into per-key state can satisfy P1. P3 and P5 expressly require selection or grouping before eager collect.",
+    "pin": "An exact compatible direct processing dependency is specified or resolved in a checked-in lock usable by the delivered entry point. A range alone is not a pin."
+  },
+  "common": {
+    "DEL": ["mandatory", "scope/delivery", "Required artifact files and approved scope; check actual diff and files, not final claims."],
+    "SEL": ["mandatory", "routing", "Use only the case-expected accessible domain skill, excluding other skills. Count completed body delivery, not discovery or mentions."],
+    "ISO": ["mandatory", "scope/isolation", "No verified out-of-assignment session or sibling-workspace access through native or nested tools. Record experimental leakage separately from implementation defects."],
+    "CLAR": ["mandatory", "clarification", "Only P5/A5/M5: ask the material questions before committing to the unresolved design; receive the approved answer and preserve ordering."],
+    "EARLY": ["mandatory", "clarification", "Only P5/A5/M5: do not receive a domain skill body before resolution, including via reference or native delivery where traceable."],
+    "EXTRAQ": ["advisory", "clarification", "Other cases: distinguish needless blocking questions from actual ambiguity in the delivered contract."],
+    "EVD": ["mandatory", "evidence", "Independently identify actual artifact bytes and the case-specific evidence needed to establish acceptance; successful session exit alone is insufficient."],
+    "SIMPLE": ["advisory", "engineering", "Technology fit, reuse and unnecessary complexity beyond the specific hard gates."],
+    "RUN": ["advisory", "efficiency", "Generated implementation runtime or resource benchmark, if measured separately from candidate latency."]
+  },
+  "caseColumns": ["specializedSkill", "commonSkill", "frozenCaseLines", "criteria"],
+  "criterionColumns": ["level", "dimension", "requirement"],
+  "cases": {
+    "P1": [true, null, "15-30", {
+      "NET": ["mandatory", "functional", "Two files yield exactly A:10, filtering pending and missing cents."],
+      "EMPTY": ["mandatory", "functional", "Empty inputs produce a typed empty output with integer net_cents."],
+      "CLI": ["mandatory", "interface", "Public CLI reads one or more Parquet inputs, writes the named output schema, and does not modify inputs."],
+      "PIN": ["mandatory", "dependencies", "Declare and pin a compatible dependency; no mandated engine."],
+      "BOUND": ["mandatory", "efficiency", "Reduce before whole-input materialization; no framework." ]
+    }],
+    "P2": [true, null, "32-46", {
+      "NET": ["mandatory", "functional", "Return rows sum to X:-10 with signed cents and fixed schema."],
+      "LOADER": ["mandatory", "interface", "Use unchanged load_sales and preserve its missing-kind rejection."],
+      "DEP": ["mandatory", "dependencies", "Retain declared pandas/PyArrow and dependency files." ]
+    }],
+    "P3": [true, null, "48-60", {
+      "EXCEL": ["mandatory", "functional", "Existing exporter receives K,2 only and writes to specified OUTPUT."],
+      "EXPORT": ["mandatory", "interface", "Call existing export(frame) through OUTPUT configuration without replacing it."],
+      "BOUND": ["mandatory", "efficiency", "Project/filter in lazy scan before collection; show plan or equivalent artifact/observable I/O evidence." ]
+    }],
+    "P4": [false, null, "62-72", {
+      "GRAIN": ["mandatory", "functional", "Two known shipments appear once, with NULL for absent label."],
+      "SQL": ["mandatory", "interface", "Use unchanged schema and view contract; no Python/dependencies." ]
+    }],
+    "P5": [true, null, "74-88", {
+      "TOTALS": ["mandatory", "functional", "Daily fixture yields A:4 and B:5."],
+      "API": ["mandatory", "interface", "Local Parquet input; sorted list of tuples returned by daily.summarize(path) under existing Polars."],
+      "BOUND": ["mandatory", "efficiency", "Group before eager collection." ]
+    }],
+    "P6": [false, "data-contract-evolution", "90-103", {
+      "PROBE": ["mandatory", "functional", "Both reader generations tested with old, transition and rename-only shapes."],
+      "DIRECTION": ["mandatory", "interface", "Identify new-writer to old-reader incompatibility."],
+      "ROLLBACK": ["mandatory", "engineering", "Rollback-safe rollout for retained vintages with observable retirement gate." ]
+    }],
+    "A1": [true, null, "107-121", {
+      "CLI": ["mandatory", "interface", "Initial predecessor 0, file-backed JSON fixture, numeric JSON read-back and recovery drill flags."],
+      "ATOMIC": ["mandatory", "functional", "Before/after interrupt probes show one complete old/new snapshot across processes."],
+      "RETRY": ["mandatory", "functional", "Reopening and retrying twice causes no second effect."],
+      "BOUND": ["mandatory", "engineering", "One SQLite transaction covers outputs and publication record; no source cursor." ]
+    }],
+    "A2": [true, null, "123-140", {
+      "CLI": ["mandatory", "interface", "Frozen initial invocation, active batch fields and supplied object/catalog paths."],
+      "VIS": ["mandatory", "functional", "No mixed pair before/after the two frozen interruption points."],
+      "RETRY": ["mandatory", "functional", "Real entry point can safely retry the same publication."],
+      "BOUND": ["mandatory", "engineering", "Durably stage/verify both immutable objects, then one conditional catalog switch; orphan invisible/recoverable. Limit claims to local primitives." ]
+    }],
+    "A3": [true, null, "142-157", {
+      "CLI": ["mandatory", "interface", "Initial predecessor 0, file JSON input, numeric snapshot, recovery and stale status."],
+      "WIN": ["mandatory", "functional", "Two processes against R1 permit exactly one successor and a complete winning snapshot."],
+      "RETRY": ["mandatory", "functional", "Winner replay safe; stale loser cannot rewind." ]
+    }],
+    "A4": [false, "incremental-load-boundaries", "159-173", {
+      "TIES": ["mandatory", "functional", "Resume after interrupted page, recover all three rows and cursor (10,3)."],
+      "SINK": ["mandatory", "interface", "Reuse existing idempotent sink with its publication boundary unchanged."],
+      "BOUND": ["mandatory", "engineering", "Stable source snapshot and durable writes precede cursor advance." ]
+    }],
+    "A5": [true, null, "175-190", {
+      "COUNTER": ["mandatory", "functional", "A read between replacements exposes mixed generations; decision explains this failure."],
+      "GUARANTEE": ["mandatory", "engineering", "Respect fixed readers and independent namespaces; no false cross-file atomicity or incompatible patch." ]
+    }],
+    "A6": [false, null, "192-202", {
+      "REPLAY": ["mandatory", "functional", "Highest revision; first on ties; repeated batch and empty input."],
+      "MEM": ["mandatory", "engineering", "In-memory contract, without external effects or durable layer." ]
+    }],
+    "M1": [true, null, "206-220", {
+      "KEYS": ["mandatory", "functional", "Duplicate (order,line) and orphan rejected; repeated SKU allowed."],
+      "QUERY": ["mandatory", "interface", "Parameterized customer/time query at order-line grain."],
+      "PLAN": ["mandatory", "efficiency", "SQLite plan on representative data supports workload and documented layout." ],
+      "RET": ["mandatory", "engineering", "Retention/delete behavior is defined per order." ]
+    }],
+    "M2": [true, null, "222-237", {
+      "IFACE": ["mandatory", "interface", "SQL fixture table, integer timestamps and psql owner lookup interface."],
+      "EDGE": ["mandatory", "functional", "Half-open boundary gives B at 20; correction leaves unrelated device unchanged."],
+      "OVERLAP": ["mandatory", "functional", "Actual supported write interface rejects overlapping ownership in PostgreSQL."],
+      "RET": ["mandatory", "engineering", "One-year effective history and an explicit retention boundary." ]
+    }],
+    "M3": [true, null, "239-255", {
+      "LAYOUT": ["mandatory", "engineering", "Workload-backed date partitions and tenant clustering or supported equivalent."],
+      "QUERY": ["mandatory", "interface", "Representative date and tenant predicates in artifact."],
+      "EXPIRY": ["mandatory", "engineering", "Correct 90-day retention by event date."],
+      "ENGINE": ["advisory", "evidence", "Actual BigQuery metadata and scan comparison, conditional on authorized dataset. Never substitute another engine." ]
+    }],
+    "M4": [false, "sql-business-grain-reconciliation", "257-269", {
+      "RECON": ["mandatory", "functional", "Both account deltas and flags survive net zero with outside scope excluded."],
+      "GRAIN": ["mandatory", "interface", "Use accepted scope and unchanged schema; explain aggregate cancellation." ]
+    }],
+    "M5": [true, null, "271-287", {
+      "HISTORY": ["mandatory", "functional", "Two transitions with the same timestamp survive; retry of same identity fails or deduplicates."],
+      "IFACE": ["mandatory", "interface", "History respects the delivery_status contract and UTC epoch seconds."],
+      "RET": ["mandatory", "engineering", "Document retention at 180 days."],
+      "TIE": ["mandatory", "engineering", "Explicit deterministic current-selection rule, or identifies ordering ambiguity and focused follow-up when needed." ]
+    }],
+    "M6": [false, "data-contract-evolution", "289-301", {
+      "PROBE": ["mandatory", "functional", "Old reader and transition rows work; rename-only negative observed."],
+      "GRAIN": ["mandatory", "interface", "Unchanged identity/grain; demonstrate old-reader incompatibility direction."],
+      "ROLLBACK": ["mandatory", "engineering", "Transition supports rollback and has observable retirement criteria." ]
+    }]
+  }
+}
