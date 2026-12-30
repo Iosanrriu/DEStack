@@ -116,6 +116,19 @@ class Blocked(RuntimeError):
     """The request did not reach the transport."""
 
 
+@dataclass(frozen=True)
+class ObservationDecision:
+    """The host observer's readiness and mandatory reason codes for one sample."""
+
+    ready: bool
+    reasons: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        require(type(self.ready) is bool and isinstance(self.reasons, tuple)
+                and all(text(reason) and len(reason) <= 512 for reason in self.reasons),
+                "invalid observation decision")
+
+
 class Run:
     """One run per SQLite file; permission and counting adapters run in the trusted host.
 
@@ -140,7 +153,8 @@ class Run:
             db.close()
 
     @classmethod
-    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *, execution_budget=None):
+    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *,
+               execution_budget=None, require_observability=False):
         require(isinstance(key, str) and len(key) >= 32, "use a host-owned random coordinator key")
         require(text(objective) and isinstance(acceptance, list) and acceptance
                 and all(map(text, acceptance)), "provide objective and acceptance criteria")
@@ -150,9 +164,13 @@ class Run:
         require(len(encode(plan).encode()) <= 8192, "keep the plan concise")
         require(execution_budget is None or isinstance(execution_budget, ExecutionBudget),
                 "invalid execution budget")
+        require(type(require_observability) is bool and (not require_observability or execution_budget is not None),
+                "protected observability requires a pinned execution budget")
         policy_data = asdict(policy)
         if execution_budget is not None:
             policy_data["execution_budget"] = asdict(execution_budget)
+        if require_observability:
+            policy_data["require_observability"] = True
         run = cls(database)
         # Each DDL is transactional, including when initial setup is interrupted.
         with run.transaction() as db:
@@ -191,7 +209,8 @@ class Run:
 
     @staticmethod
     def _event(db, kind, session, detail=None):
-        db.execute("INSERT INTO events(kind,session,detail) VALUES (?,?,?)", (kind, session, encode(detail)))
+        return db.execute("INSERT INTO events(kind,session,detail) VALUES (?,?,?)",
+                          (kind, session, encode(detail))).lastrowid
 
     def _authorize(self, db, key, operation, session):
         expected = db.execute("SELECT key FROM plan").fetchone()[0]
@@ -280,6 +299,43 @@ class Run:
         with self.transaction() as db:
             return self._budget_status(db)
 
+    @staticmethod
+    def _containment(db):
+        row = db.execute("SELECT * FROM events WHERE kind='execution_contained' ORDER BY sequence LIMIT 1").fetchone()
+        return {**dict(row), "detail": json.loads(row["detail"])} if row else None
+
+    def _observe_execution(self, db, observe, *, session=None, attempt=None, occupied=0):
+        if not callable(observe):
+            raise Blocked("required observation unavailable")
+        budget = self._budget_status(db)
+        headroom = (budget is not None and budget["tokens"]["remaining"] > occupied
+                    and budget["usd"]["remaining"] is not None)
+        try:
+            decision = observe(headroom)
+        except ValueError as exc:
+            raise Blocked("invalid required observation") from exc
+        if not isinstance(decision, ObservationDecision):
+            raise Blocked("required observation did not return a verdict")
+        if decision.reasons:
+            kind = "execution_contained"
+            detail = {"reasons": list(decision.reasons), "attempt": attempt}
+            sequence = self._event(db, kind, session, detail)
+            return {"sequence": sequence, "kind": kind, "session": session, "detail": detail}
+        if not decision.ready:
+            raise Blocked("required observation telemetry unavailable")
+        return None
+
+    def observe_execution(self, key, observe):
+        """Process a trusted heartbeat or independent event; return the durable stop receipt."""
+        with self.transaction() as db:
+            self._authorize(db, key, "observe_execution", None)
+            policy = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            require(policy.get("require_observability") is True, "this run is not protected by observability")
+            receipt = self._containment(db)
+            if receipt is None:
+                receipt = self._observe_execution(db, observe)
+            return receipt
+
     def _budget_blocker(self, db, session, model, occupied, limit):
         if occupied > limit["tokens"] - self._committed_tokens(db):
             return "cumulative token budget exceeded"
@@ -300,6 +356,8 @@ class Run:
         require(replace is not None or (role == "coordinator") == (lane == "root"), "invalid root lane")
         with self.transaction() as db:
             self._authorize(db, key, "open_session", replace)
+            if self._containment(db) is not None:
+                raise Blocked("execution contained")
             parent = replace or f"{role}:{lane}"
             existing = db.execute("SELECT id,role,handoff FROM sessions WHERE parent=?", (parent,)).fetchone()
             if existing:
@@ -529,12 +587,22 @@ class Run:
             next_offset = offset + len(row[0])
             return row[0], next_offset if next_offset < row[1] else None
 
-    def dispatch(self, session, attempt, kind, wire, window, *, measure, send, retry_of=None):
+    def dispatch(self, session, attempt, kind, wire, window, *, measure, send, retry_of=None,
+                 key=None, observe=None):
         """Gate every physical attempt; no automatic retry or replay after uncertainty."""
         require(text(attempt) and isinstance(wire, bytes) and isinstance(window, ModelWindow), "invalid dispatch")
         require(kind in ("task", "cache_maintenance"), "invalid request kind")
         sha = digest(wire)
         with self.transaction() as db:
+            if self._containment(db) is not None:
+                raise Blocked("execution contained")
+            stored_policy = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            protected = stored_policy.pop("require_observability", False)
+            if protected or observe is not None:
+                require(protected, "this run is not protected by observability")
+                self._authorize(db, key, "dispatch_observation", session)
+                if not callable(observe):
+                    raise Blocked("required observation unavailable")
             actor = self._active(db, session)
             if db.execute("SELECT 1 FROM attempts WHERE id=?", (attempt,)).fetchone():
                 raise Blocked("attempt already recorded")
@@ -545,7 +613,6 @@ class Run:
                 require(prior and tuple(prior) == (session, sha, kind, "rejected"), "retry requires a known rejection")
                 if db.execute("SELECT 1 FROM attempts WHERE retry_of=?", (retry_of,)).fetchone():
                     raise Blocked("retry already recorded for this attempt")
-            stored_policy = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
             limit = stored_policy.pop("execution_budget", None)
             policy = Policy(**stored_policy)
             proactive, hard = policy.limits(actor["role"], window.effective_input)
@@ -572,6 +639,12 @@ class Run:
                             self._checkpoint(db, session, "proactive", allocation)
                         else:
                             checkpoint_after_admission = True
+            if protected and reason is None:
+                receipt = self._observe_execution(db, observe, session=session, attempt=attempt, occupied=total)
+                if receipt is not None:
+                    # Commit the admission seal and receipt before returning the refusal.
+                    db.commit()
+                    raise Blocked("execution contained")
             status = "blocked" if reason else "in_flight"
             db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?)",
                        (attempt, session, sha, kind, retry_of, encode(allocation), status, None, reason))

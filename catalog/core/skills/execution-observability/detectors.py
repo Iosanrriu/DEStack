@@ -101,6 +101,11 @@ class Observer:
         self._windows.clear()
         return findings
 
+    @property
+    def telemetry_available(self) -> bool:
+        """A deduplicated finding does not make the underlying evidence gap disappear."""
+        return not self._telemetry_issues
+
     def observe(self, sample: Observation) -> tuple[Finding, ...]:
         mandatory = [violation.value for violation in sample.violations]
         if self._terminal and sample.provider_activity:

@@ -2,6 +2,8 @@
 
 from dataclasses import replace
 
+from controls.context_governance import ObservationDecision
+
 
 def observe_step(observer, sample, *, clock, trusted_headroom):
     """Use host time and independently verified headroom for a detector sample."""
@@ -11,6 +13,14 @@ def observe_step(observer, sample, *, clock, trusted_headroom):
     return observer.observe(replace(
         sample, at=now, headroom=sample.headroom and trusted_headroom is True,
     ))
+
+
+def assess_step(observer, sample, *, clock, trusted_headroom):
+    """Pass the pilot's mandatory decisions and evidence readiness to governance."""
+    findings = observe_step(observer, sample, clock=clock, trusted_headroom=trusted_headroom)
+    ready = observer.telemetry_available and all(finding.action != "inconclusive" for finding in findings)
+    reasons = tuple(finding.code for finding in findings if finding.action == "contain")
+    return findings, ObservationDecision(ready, reasons)
 
 
 DISPATCH_REASONS = {
@@ -25,15 +35,18 @@ DISPATCH_REASONS = {
 
 def dispatch_block_event(row, *, run_id, evidence):
     """Project a persisted dispatcher decision; a blocked attempt has no send receipt."""
-    if row["kind"] != "dispatch_blocked":
-        raise ValueError("expected a dispatcher block")
     detail = row["detail"]
+    if row["kind"] == "execution_contained":
+        reason = detail["reasons"][0]
+    elif row["kind"] == "dispatch_blocked":
+        reason = DISPATCH_REASONS[detail["reason"]]
+    else:
+        raise ValueError("expected a dispatcher block")
     identity = f"decision/{row['sequence']}"
     return {
         "version": 1, "producer": "context/dispatcher", "run_id": run_id,
         "event_id": identity, "kind": "governance_decision", "subject_id": identity,
         "session_id": row["session"], "revision": 0, "occurred_at": None,
         "observed_at": None, "evidence": [evidence],
-        "data": {"decision": "blocked", "reason_code": DISPATCH_REASONS[detail["reason"]],
-                 "target_id": detail["attempt"]},
+        "data": {"decision": "blocked", "reason_code": reason, "target_id": detail["attempt"]},
     }
