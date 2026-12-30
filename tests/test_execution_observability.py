@@ -80,3 +80,50 @@ class SoftPolicy(unittest.TestCase):
             Observation(at=1, metrics={"result_bytes": 102}, headroom=True,
                         violations=(Violation.HARD_CONTEXT,)))],
             [("hard_context_budget", "contain")])
+
+
+class ProgressPolicy(unittest.TestCase):
+    def test_same_operation_and_result_without_progress_is_a_candidate_loop(self):
+        from detectors import Observation, Observer, Policy
+
+        observer = Observer(Policy(repeat_attempts=3, criteria=frozenset({"partition"}),
+                                   window_seconds=10, window_samples=2))
+        controls = [
+            (("merge", "empty"), frozenset()),
+            (("merge", "updated"), frozenset()),
+            (("merge", "updated"), frozenset()),
+            (("merge", "updated"), frozenset({"partition"})),
+            (("merge", "updated"), frozenset()),
+            (("merge", "updated"), frozenset({"partition"})),
+        ]
+        for at, (operation, accepted) in enumerate(controls):
+            self.assertEqual(observer.observe(Observation(
+                at=at, operation=operation, accepted=accepted, headroom=True)), ())
+        findings = observer.observe(Observation(
+            at=6, operation=("merge", "updated"), accepted=frozenset(), headroom=True))
+        self.assertEqual([(f.code, f.action, f.first_at) for f in findings],
+                         [("repeated_operation", "observe", 6)])
+
+    def test_stall_requires_observed_coverage_and_new_verified_work_resets_it(self):
+        from detectors import Observation, Observer, Policy
+
+        observer = Observer(Policy(stall_seconds=4, criteria=frozenset({"watermark"})))
+        rows = [(0, None), (5, frozenset()), (8, frozenset({"watermark"})),
+                (11, frozenset({"watermark"}))]
+        for at, accepted in rows:
+            self.assertEqual(observer.observe(Observation(at=at, accepted=accepted)), ())
+        findings = observer.observe(Observation(at=12, accepted=frozenset()))
+        self.assertEqual([(f.code, f.action) for f in findings], [("stalled_progress", "review")])
+
+    def test_consumption_is_judged_against_distinct_verified_criteria(self):
+        from detectors import Observation, Observer, Policy
+
+        observer = Observer(Policy(criteria=frozenset({"a", "b"}), startup_allowance=100,
+                                   per_criterion_allowance=50))
+        for at, spent, accepted in [(0, 0, []), (1, 100, []), (2, 150, ["a"])]:
+            self.assertEqual(observer.observe(Observation(
+                at=at, consumption=spent, accepted=frozenset(accepted))), ())
+        findings = observer.observe(Observation(at=3, consumption=151,
+                                               accepted=frozenset({"a", "unplanned"})))
+        self.assertEqual([(f.code, f.action) for f in findings],
+                         [("consumption_per_criterion", "review")])

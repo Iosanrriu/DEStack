@@ -22,6 +22,9 @@ class Observation:
     provider_activity: bool = False
     metrics: Mapping[str, int] = field(default_factory=dict)
     headroom: bool = False
+    accepted: frozenset[str] | None = None
+    operation: tuple[str, str | None] | None = None
+    consumption: int | None = None
 
 
 @dataclass(frozen=True)
@@ -44,6 +47,11 @@ class Policy:
     metrics: Mapping[str, Metric] = field(default_factory=dict)
     window_seconds: int = 1
     window_samples: int = 1
+    criteria: frozenset[str] = frozenset()
+    repeat_attempts: int | None = None
+    stall_seconds: int | None = None
+    startup_allowance: int = 0
+    per_criterion_allowance: int | None = None
 
 
 @dataclass
@@ -62,6 +70,10 @@ class Observer:
         self._samples = 0
         self._windows: dict[str, Window] = {}
         self._previous_metrics: Mapping[str, int] = {}
+        self._accepted: set[str] = set()
+        self._last_progress: int | None = None
+        self._previous_operation: tuple[str, str | None] | None = None
+        self._repeat_count = 0
 
     def observe(self, sample: Observation) -> tuple[Finding, ...]:
         mandatory = [violation.value for violation in sample.violations]
@@ -85,7 +97,40 @@ class Observer:
                 signals[f"growth:{name}"] = (None if value is None or previous is None
                                             else value - previous > limit.max_increase)
         self._previous_metrics = dict(sample.metrics)
+        signals.update(self._progress_signals(sample))
         return self._findings(signals, sample)
+
+    def _progress_signals(self, sample):
+        policy = self._policy
+        covered = sample.accepted is not None
+        new = (sample.accepted & policy.criteria) - self._accepted if covered else set()
+        self._accepted.update(new)
+        if not covered:
+            self._last_progress = None
+        elif new or self._last_progress is None:
+            self._last_progress = sample.at
+
+        incomplete_operation = sample.operation is not None and sample.operation[1] is None
+        if new or not covered or incomplete_operation:
+            self._previous_operation = None
+            self._repeat_count = 0
+        elif sample.operation is not None:
+            self._repeat_count = (self._repeat_count + 1
+                                  if sample.operation == self._previous_operation else 1)
+            self._previous_operation = sample.operation
+
+        signals = {}
+        if policy.repeat_attempts is not None:
+            signals["repeated_operation"] = (None if not covered or incomplete_operation
+                                             else self._repeat_count >= policy.repeat_attempts)
+        if policy.stall_seconds is not None:
+            signals["stalled_progress"] = (None if self._last_progress is None
+                                           else sample.at - self._last_progress >= policy.stall_seconds)
+        if policy.per_criterion_allowance is not None:
+            allowance = policy.startup_allowance + policy.per_criterion_allowance * len(self._accepted)
+            signals["consumption_per_criterion"] = (None if sample.consumption is None or not covered
+                                                    else sample.consumption > allowance)
+        return signals
 
     def _findings(self, signals, sample):
         findings = []
