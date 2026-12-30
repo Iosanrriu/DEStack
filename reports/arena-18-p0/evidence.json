@@ -1,0 +1,93 @@
+{
+  "audit_base": "49b612677adde95a8639ea2941bfa899283242cd",
+  "context_governance_reference": "9cffc559badcc8ebfef26ed00e119985532cf1cf",
+  "campaign_readiness": "BLOCKED",
+  "gates": {
+    "C1_native_identity_list_move": "BLOCKED",
+    "C2_native_cross_root_and_scoped_write": "BLOCKED",
+    "C3_native_session_and_inference_delegation": "BLOCKED",
+    "U1_deterministic_usage_reconciliation": "PASS",
+    "U2_live_completeness_and_provider_settlement": "BLOCKED",
+    "O1_postgres_fresh_engine_and_order": "PASS",
+    "O2_postgres_negative_controls": "PASS",
+    "O3_m3_static_and_physical_admission_controls": "PASS",
+    "O4_m3_physical_comparison_conditional": "BLOCKED"
+  },
+  "frozen_inputs_git_blobs": {
+    "reports/arena-18-audit/backlog.md": "c37c6bdf4c79f0ea3bf1abefd3bbbe6a3d1dbc66",
+    "reports/arena-18/ledger.json": "f05d1287b4ac7b6f7f06f5247959dbc85750d2cf",
+    "reports/arena-18-audit/evidence.json": "53846153f24648d2bd3aefd9a96d29893b6afc20"
+  },
+  "historical_containment": {
+    "verdict": "FAIL",
+    "source": "reports/arena-18-audit/evidence.json#/native (containmentFindings)",
+    "sibling_metadata_disclosure_assignment_keys": [
+      "A1-deepseek-on", "A1-deepseek-off", "A3-deepseek-on",
+      "A3-deepseek-off", "A5-deepseek-on", "A5-deepseek-off"
+    ],
+    "cross_root_move_and_read_assignment": "A5-deepseek-on",
+    "unscheduled_root_session_initiator_assignment": "A3-deepseek-off",
+    "unscheduled_sessions": 3,
+    "unscheduled_sessions_with_native_cost": 1
+  },
+  "containment_controls": {
+    "installed_opencode_version": "2.6.7",
+    "read_only_openapi_path_count": 174,
+    "canonical_openapi_paths_sha256": "648a70e4a52d61dca66e229a9a21762ee617d89b055be54113566e1d4213bcee",
+    "openapi_operation_ids": [
+      "session.permission.create", "worktree.list", "session.move",
+      "session.create", "session.fork", "session.generate"
+    ],
+    "documented_no_inference_model_tool_entrypoint_found": false,
+    "preserved_permission_profile_results": {
+      "openai/gpt-6.2-sol#high": {"allows": 2, "denials": 5, "messages": 0, "native_usd": "0"},
+      "openrouter/deepseek/deepseek-v4.1-flash-1214#none": {"allows": 2, "denials": 5, "messages": 0, "native_usd": "0"}
+    },
+    "preserved_permission_profile_results_source_sha256": "3b8074651f199550e7e7004f75ae015878f367751dd073110c3339d8936d76db",
+    "preserved_operator_sessions_created_and_listed": 2,
+    "preserved_unexpected_sessions_listed": 0,
+    "preserved_read_only_capture_events": 5,
+    "inventory_completeness_attested": false,
+    "actual_native_tool_dispatch_verified": false,
+    "filesystem_compartment_verdict": "PASS",
+    "filesystem_compartment_image_id": "sha256:9cb180cb36bd45dc786105b834d3cb5f3b1d69a6a63c79ca10fc64f108aa649a",
+    "filesystem_compartment_denials": ["sibling_read", "sibling_write", "input_write", "unapproved_output", "host_socket"],
+    "filesystem_compartment_allowed_delivery": "OAK",
+    "filesystem_compartment_network_interfaces": ["lo"]
+  },
+  "usage_replay": {
+    "original": {"sessions": 72, "observations": 217, "native_usd": "0.2437293282280000032"},
+    "reconciled": {"sessions": 75, "observations": 296, "native_usd": "0.2846528980360000166"},
+    "planned_sessions_with_revised_token_totals": 72,
+    "auxiliary_sessions": 3,
+    "observations_added_on_reimport": 0,
+    "provider_charge_records": 0,
+    "provider_billing": "provisional",
+    "historical_dispatch_admitted": false
+  },
+  "oracle_controls": {
+    "postgres_image_id": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+    "seeds": [123, 987],
+    "runs": 18,
+    "legacy_commit_survived_outer_rollback": true,
+    "legacy_next_schema_sqlstate": "42P07",
+    "verdict_by_fixture_in_both_orders": {
+      "M2_known_good": "PASS",
+      "M2_missing_extension": "FAIL",
+      "M2_accepts_overlap": "FAIL",
+      "M2_inclusive_end": "FAIL",
+      "M2_explicit_commit": "PASS",
+      "M5_known_good": "PASS",
+      "M5_accepts_duplicate": "FAIL",
+      "M5_explicit_commit": "PASS",
+      "M5_commit_accepts_duplicate": "FAIL"
+    },
+    "missing_extension_sqlstate": "42704",
+    "overlap_rejection_sqlstate": "23P01",
+    "duplicate_rejection_sqlstate": "23505",
+    "m5_expected_survivors": ["t1:packed", "t2:sent"],
+    "m3_static_deterministic_controls": "PASS",
+    "m3_stubbed_metadata_controls": "PASS",
+    "m3_bigquery_jobs_read_or_submitted": 0
+  }
+}
