@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from collections import Counter
 
 
 HERE = Path(__file__).resolve().parent
@@ -11,6 +12,10 @@ HERE = Path(__file__).resolve().parent
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def finding_keys(findings):
+    return Counter((f["candidate"], tuple(sorted(f["executions"])), f["verdict"]) for f in findings)
 
 
 def check(ci_path, export):
@@ -42,8 +47,10 @@ def check(ci_path, export):
             assert findings["classification"] == expected
             findings = findings["evidence_review"]
         else:
-            projection = [{key: f[key] for key in ("candidate", "executions", "verdict")} for f in findings]
-            assert projection == (expected if isinstance(expected, list) else [expected]), (name, projection)
+            expected_findings = expected if isinstance(expected, list) else [expected]
+            observed = finding_keys(findings)
+            expected_keys = finding_keys(expected_findings)
+            assert observed == expected_keys, (name, expected_keys - observed, observed - expected_keys)
         for finding in findings:
             assert all(finding[key] for key in (
                 "executions", "symptoms", "dependencies", "candidate", "competing_explanations",
