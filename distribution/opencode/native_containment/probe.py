@@ -12,7 +12,7 @@ import secrets
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Event, Thread
 import time
 import unittest
 from urllib.error import HTTPError, URLError
@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 
 RUNTIME = "/opt/opencode"
 RUNTIME_SHA = "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f"
+ROOT = Path(__file__).resolve().parents[3]
 UID = 65534
 MODEL = "fixture/script"
 UNIT = 16_384
@@ -91,6 +92,7 @@ class Fixture:
         self.password = secrets.token_urlsafe(24)
         self.provider_key = secrets.token_urlsafe(24)
         self.arrivals, self.sends, self.scripts = [], [], {}
+        self.delayed = {}
         self.boundary = None if RED else Boundary(self.root / "run.db", units, effective_input)
         self.provider = ThreadingHTTPServer(("127.0.0.1", 0), self.handler())
         Thread(target=self.provider.serve_forever, daemon=True).start()
@@ -174,6 +176,11 @@ class Fixture:
 
                 def send():
                     fixture.sends.append((sid, kind))
+                    if sid in fixture.delayed:
+                        admitted, release = fixture.delayed[sid]
+                        admitted.set()
+                        if not release.wait(timeout=20):
+                            raise TimeoutError("test did not release the mock response")
                     script = fixture.scripts.get(sid, [])
                     return completion(script.pop(0) if script else ())
 
@@ -188,8 +195,8 @@ class Fixture:
                 self.send_response(status)
                 self.send_header("Content-Type", "text/event-stream" if status == 200 else "application/json")
                 self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
                 with suppress(BrokenPipeError, ConnectionResetError):
+                    self.end_headers()
                     self.wfile.write(body)
 
         return Handler
@@ -233,6 +240,14 @@ class Fixture:
 
     def turn(self, sid, script=(), **kwargs):
         return self.done(sid, self.prompt(sid, script, **kwargs))
+
+    def interrupt(self, sid, prompt):
+        status, result = self.api(f"/api/session/{sid}/interrupt?resume=false", {})
+        assert status == 200, (status, result)
+        messages = self.done(sid, prompt)
+        if result["interrupted"] and messages[0]["outcome"] == "interrupted":
+            self.boundary.record_interruption(sid)
+        return result, messages
 
 
 class Acceptance(unittest.TestCase):
@@ -292,6 +307,118 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(f.turn(sid)[0]["outcome"], "failed")
         self.assertEqual(f.sends, [(sid, "primary")])
         self.assertEqual(f.arrivals, [(sid, "primary"), (sid, "primary")])
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_authorized_delivery(self):
+        f = self.fixture()
+        sid = f.session()
+        messages = f.turn(sid, [[
+            ("read", {"path": str(f.input)}),
+            ("write", {"path": str(f.delivery), "content": OUTPUT.decode()}),
+        ]])
+        self.assertEqual(messages[0]["outcome"], "succeeded")
+        self.assertIn(INPUT.decode().strip(), json.dumps(messages))
+        self.assertEqual(f.input.read_bytes(), INPUT)
+        self.assertEqual(f.delivery.read_bytes(), OUTPUT)
+        self.assertEqual(f.inventory(), {sid: str(f.project)})
+        self.assertEqual(f.arrivals, [(sid, "primary")] * 2)
+        self.assertEqual(f.sends, f.arrivals)
+        self.assertEqual(f.boundary.run.consumption()["attempts_without_usage"], 2)
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_seal_receipt_reopens_and_validates(self):
+        from functools import partial
+        from controls.context_governance import Run
+        from controls.execution_observability import dispatch_block_event
+        from detectors import Observation, Violation
+
+        f = self.fixture()
+        sid = f.session()
+        self.assertEqual(f.turn(sid, text="First lifecycle check")[0]["outcome"], "succeeded")
+        boundary = f.boundary
+        seal = boundary.run.observe_execution(boundary.key, partial(
+            boundary._observe, Observation(at=0, violations=(Violation.STATE,)),
+        ))
+        self.assertEqual(f.turn(sid, text="Second lifecycle check")[0]["outcome"], "failed")
+        self.assertEqual(f.arrivals, [(sid, "primary")] * 2)
+        self.assertEqual(f.sends, [(sid, "primary")])
+        reopened = Run(boundary.run.database)
+        self.assertEqual([row for row in reopened.audit() if row["kind"] == "execution_contained"], [seal])
+        self.assertEqual(reopened.budget_status()["tokens"]["committed"], UNIT)
+        evidence = f"fixture:decision/{seal['sequence']}"
+        original = dispatch_block_event(seal, run_id="native-lifecycle", evidence=evidence)
+        persisted = reopened.audit(after=seal["sequence"] - 1)[0]
+        projected = dispatch_block_event(persisted, run_id="native-lifecycle", evidence=evidence)
+        self.assertEqual(projected, original)
+        self.assertEqual(projected["kind"], "governance_decision")
+        self.assertEqual(projected["evidence"], [evidence])
+        for field in ("session_id", "occurred_at", "observed_at"):
+            self.assertIsNone(projected[field])
+        self.assertEqual(projected["data"], {
+            "decision": "blocked", "reason_code": "invalid_execution_state", "target_id": None,
+        })
+        validation = subprocess.run(
+            [sys.executable, "-B", ROOT / "contracts/execution-event/validate.py", "-"],
+            input=f"{json.dumps(original)}\n{json.dumps(projected)}\n", text=True,
+            capture_output=True, timeout=10,
+        )
+        self.assertEqual(validation.returncode, 0, validation.stderr)
+        self.assertEqual(validation.stdout.strip(), "valid execution events: 1")
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_interrupt_preserves_admission_and_unsettled_accounting(self):
+        from controls.context_governance import Run
+
+        f = self.fixture()
+        sid = f.session()
+        admitted, release = f.delayed[sid] = Event(), Event()
+        self.addCleanup(release.set)
+        first = f.prompt(sid, text="Wait for the fixture response")
+        self.assertTrue(admitted.wait(timeout=10), "mock did not observe an admitted request")
+        result, messages = f.interrupt(sid, first)
+        self.assertEqual(result, {"interrupted": True})
+        self.assertEqual(messages[0]["outcome"], "interrupted")
+        self.assertFalse(release.is_set())
+        self.assertEqual(f.sends, [(sid, "primary")])
+
+        boundary = f.boundary
+        reopened = Run(boundary.run.database)
+        local = boundary.sessions[sid]
+
+        def attempts():
+            with reopened.transaction() as db:
+                return [tuple(row) for row in db.execute(
+                    "SELECT status, usage, reason FROM attempts WHERE session=? ORDER BY rowid", (local,),
+                )]
+
+        self.assertEqual(attempts(), [("in_flight", None, None)])
+        self.assertEqual(reopened.budget_status()["tokens"]["committed"], UNIT)
+        accounting = reopened.ingest_accounting(boundary.key, [])
+        account = accounting["sessions"][sid]
+        self.assertEqual(account["state"], "interrupted")
+        self.assertEqual(account["assignment"], f"fixture/{sid}")
+        self.assertEqual(accounting["reserved_upper_usd"], "0")
+        self.assertEqual(accounting["billing"], "provisional")
+        self.assertFalse(account["provider_final"])
+        for field in ("tokens", "native_usd", "provider_charges_usd"):
+            self.assertIsNone(account[field])
+        self.assertEqual(account["charge_ids"], [])
+
+        self.assertEqual(f.turn(sid, text="New turn while the fixture is held")[0]["outcome"], "failed")
+        self.assertEqual(f.arrivals, [(sid, "primary")] * 2)
+        self.assertEqual(f.sends, [(sid, "primary")])
+        self.assertEqual(attempts(), [("in_flight", None, None)])
+        release.set()
+        eventually(lambda: attempts() == [("completed", None, None)])
+        self.assertEqual(f.turn(sid, text="New turn after interrupt")[0]["outcome"], "failed")
+        self.assertEqual(f.arrivals, [(sid, "primary")] * 3)
+        self.assertEqual(f.sends, [(sid, "primary")])
+        self.assertEqual(attempts(), [
+            ("completed", None, None), ("blocked", None, "P0 session is terminal or route differs from reservation"),
+        ])
+        self.assertEqual(reopened.budget_status()["tokens"]["committed"], UNIT)
+        self.assertEqual(reopened.consumption()["attempts_without_usage"], 1)
+        self.assertEqual(reopened.ingest_accounting(boundary.key, []), accounting)
 
 
 if __name__ == "__main__":

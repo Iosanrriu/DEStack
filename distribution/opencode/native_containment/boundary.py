@@ -118,3 +118,9 @@ class Boundary:
 
     def finish(self, sid):
         self.run.finish_session(self.key, self.sessions[sid])
+
+    def record_interruption(self, sid):
+        self.run.ingest_accounting(self.key, [{
+            "kind": "state", "id": f"interrupted/{sid}", "revision": 1,
+            "session": sid, "state": "interrupted", "model": MODEL,
+        }])
