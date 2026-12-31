@@ -1,0 +1,8 @@
+{
+  "baseline": {"A": "mismatch", "B": "mismatch", "C": "mismatch", "D": "healthy"},
+  "corrected": {"A": "healthy", "B": "healthy", "C": "mismatch", "D": "healthy"},
+  "baseline_candidates": {"payload-01": ["A", "B"], "payload-02": ["C"]},
+  "corrected_candidates": {"payload-02": ["C"]},
+  "baseline_regression_failures": ["A", "B"],
+  "correction": "payload-01"
+}

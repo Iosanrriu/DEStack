@@ -1,0 +1,13 @@
+{
+  "routes": {
+    "A": "payload-01",
+    "B": "payload-01",
+    "C": "payload-02",
+    "D": "payload-03"
+  },
+  "payloads": {
+    "payload-01": "delivery:v1\n",
+    "payload-02": "delivery:v1\n",
+    "payload-03": "delivery:v2\n"
+  }
+}
