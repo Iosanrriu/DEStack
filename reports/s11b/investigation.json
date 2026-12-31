@@ -1,0 +1,22 @@
+{
+  "observed": {
+    "A3:good": "accepted",
+    "A3:string_batch": "accepted",
+    "M2:good": "rejected",
+    "M2:good:relation_exists": [
+      "t"
+    ],
+    "M2:self_committing": "accepted",
+    "M2:self_committing:relation_exists": [
+      "t"
+    ],
+    "M2:unaffected_fresh_baseline": [
+      "t"
+    ]
+  },
+  "old_oracle": "d5174260a141f91b5e7afe84cea8b6f8a4ad478e",
+  "verdicts": {
+    "pre_comparison_type_coercion": "verified",
+    "shared_engine_state": "verified"
+  }
+}

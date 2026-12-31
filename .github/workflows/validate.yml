@@ -25,3 +25,19 @@ jobs:
         run: |
           python -B reports/s12a/evaluate.py reports/s12a/ci-observations.json
           python -B reports/s12b/evaluate.py verify reports/s12b/evidence
+      - name: Verify S11B offline benchmark controls
+        run: |
+          git fetch --no-tags origin \
+            a3a274b6f77dba768aec16600a9f5e1654b30c34 \
+            d5174260a141f91b5e7afe84cea8b6f8a4ad478e \
+            5616a1efd53090e1614c1e1291ce480fff13bc19 \
+            5c6b9f2cfffc54df795247c626e887ac4b7bfe4d \
+            f4e02800ab1c2d94a254a50827dfbf9c96a35f2b
+          python -B -m unittest discover -s reports/s11b
+          python -B reports/s11b/freeze.py verify
+          docker pull --platform linux/amd64 postgres@sha256:f57a3bdbf044f0b213fdc99f35a0d21c401608bf41f063176ec00c51df9655f7
+          docker build --platform linux/amd64 -t destack-s11b-grader:offline reports/s11b
+          python -B reports/s11b/grade.py replay > "$RUNNER_TEMP/s11b-replay.json"
+          cmp reports/s11b/evidence.json "$RUNNER_TEMP/s11b-replay.json"
+          python -B reports/s11b/investigate.py --green "$RUNNER_TEMP/s11b-replay.json" > "$RUNNER_TEMP/s11b-investigation.json"
+          cmp reports/s11b/investigation.json "$RUNNER_TEMP/s11b-investigation.json"
