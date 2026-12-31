@@ -2,9 +2,13 @@ param(
     [Parameter(Mandatory = $true)][string]$Binary,
     [switch]$Red,
     [string[]]$Test,
-    [string]$Wheelhouse
+    [string]$Wheelhouse,
+    [switch]$S17A
 )
 $ErrorActionPreference = 'Stop'
+if ($S17A -and ($Red -or $Test -or -not $Wheelhouse)) {
+    throw 'S17A requires the local contract wheelhouse and runs its frozen schedule.'
+}
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $runtime = (Resolve-Path $Binary).Path
 $image = 'sha256:461c834c0e2b2160e06463add8de63158c04018dcb94a285c90e92d49816a3d2'
@@ -30,12 +34,18 @@ $isolation = @(
 )
 $pythonPath = '/src'
 if ($Wheelhouse) { $pythonPath += ':/src/contract-deps' }
+$entry = 'distribution/opencode/native_containment/probe.py'
+if ($S17A) {
+    $entry = 'reports/s17a-capacity/measure.py'
+    $files += $entry
+}
 $arguments = $isolation + @(
     '--mount', "type=bind,source=$runtime,target=/opt/opencode,readonly",
     '--mount', "type=bind,source=$stage,target=/src,readonly",
     '--env', "PYTHONPATH=$pythonPath", $image,
-    'python', '-B', '/src/distribution/opencode/native_containment/probe.py', '-v'
+    'python', '-B', "/src/$entry"
 )
+if (-not $S17A) { $arguments += '-v' }
 if ($Red) { $arguments += '--red' }
 if ($Test) { $arguments += $Test }
 try {
