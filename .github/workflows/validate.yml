@@ -21,3 +21,7 @@ jobs:
       - run: python -B -m distribution.opencode.evaluation.reconciliation.v2.checks
       - run: python -B -m unittest discover -s distribution/opencode/evaluation/p0
       - run: python -B -m unittest discover -s contracts/execution-event
+      - name: Replay public cross-session evidence
+        run: |
+          python -B reports/s12a/evaluate.py reports/s12a/ci-observations.json
+          python -B reports/s12b/evaluate.py verify reports/s12b/evidence
