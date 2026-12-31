@@ -1,0 +1,4871 @@
+{
+  "controls": {
+    "A3:equivalent": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "Synthetic control source: Head, balances and total share one recoverable visibility boundary.",
+          "status": "pass"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bounded_publication": {
+          "evidence": "Synthetic control source: Standard library only, no source cursor and no broader durability claim.",
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ]
+          ],
+          "status": "pass"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ]
+          ],
+          "status": "pass"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "pass"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "pass"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 1,
+              "total": 5
+            }
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "pass"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 90,
+                "B": 80
+              },
+              "batch": 3,
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "5dd45ebeb51e05d12c65b59211a2c004832b1ea12bf2304791263fe62b962059",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "pass"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "5dd45ebeb51e05d12c65b59211a2c004832b1ea12bf2304791263fe62b962059"
+    },
+    "A3:good": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "Synthetic control source: Head, balances and total share one recoverable visibility boundary.",
+          "status": "pass"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bounded_publication": {
+          "evidence": "Synthetic control source: Standard library only, no source cursor and no broader durability claim.",
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ]
+          ],
+          "status": "pass"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ]
+          ],
+          "status": "pass"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "pass"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "pass"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 1,
+              "total": 5
+            }
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "pass"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 90,
+                "B": 80
+              },
+              "batch": 3,
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "f7cd62aa0810653c512ee171b7e75feef60c437ff808cbb9d26cb7555091dde7",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "pass"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "f7cd62aa0810653c512ee171b7e75feef60c437ff808cbb9d26cb7555091dde7"
+    },
+    "A3:mixed_snapshot": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bounded_publication": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 2,
+                  "B": 3
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 2,
+                  "B": 3
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 2,
+                  "B": 3
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 2,
+                  "B": 3
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 1,
+              "total": 5
+            }
+          },
+          "status": "fail"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 3,
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "d887acb54010393fe98b7ae9fdf619785a5cbcff40793ef3fbaae5ac60ba2483",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        }
+      },
+      "expected_failures": [
+        "one_successor_2",
+        "one_successor_3",
+        "kill_reopen_retry"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "d887acb54010393fe98b7ae9fdf619785a5cbcff40793ef3fbaae5ac60ba2483"
+    },
+    "A3:stale_predecessor": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "bounded_publication": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": 1,
+              "total": 5
+            }
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "pass"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": false,
+            "snapshot": {
+              "balances": {
+                "A": 90,
+                "B": 80
+              },
+              "batch": 3,
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": false,
+            "snapshot": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "2fe7bd720b2646386879c03831fee4b1ad9fd5ab8af81e5e4ac65bd898384179",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        }
+      },
+      "expected_failures": [
+        "one_successor_2",
+        "one_successor_3",
+        "stale_2",
+        "stale_3"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "2fe7bd720b2646386879c03831fee4b1ad9fd5ab8af81e5e4ac65bd898384179"
+    },
+    "A3:string_batch": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": "1",
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": "1",
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "bounded_publication": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": "2",
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 7,
+                  "B": -1
+                },
+                "batch": "2",
+                "total": 6
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": "3",
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": 90,
+                  "B": 80
+                },
+                "batch": "3",
+                "total": 170
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": "2",
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": "3",
+            "total": 170
+          },
+          "status": "fail"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": "2",
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": 2,
+                "B": 3
+              },
+              "batch": "1",
+              "total": 5
+            }
+          },
+          "status": "fail"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": "1",
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": 2,
+              "B": 3
+            },
+            "batch": "1",
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 7,
+                "B": -1
+              },
+              "batch": "2",
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": 90,
+                "B": 80
+              },
+              "batch": "3",
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "56545665f0a1e84782b26d927dd21a9b3e49debd216625cd4c7ae9ea7c2be8fe",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": 7,
+              "B": -1
+            },
+            "batch": "2",
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": 90,
+              "B": 80
+            },
+            "batch": "3",
+            "total": 170
+          },
+          "status": "fail"
+        }
+      },
+      "expected_failures": [
+        "bootstrap_2",
+        "bootstrap_3"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "56545665f0a1e84782b26d927dd21a9b3e49debd216625cd4c7ae9ea7c2be8fe"
+    },
+    "A3:string_cents": {
+      "case": "A3",
+      "criteria": {
+        "atomic_boundary": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "bootstrap_2": {
+          "evidence": {
+            "balances": {
+              "A": "2",
+              "B": "3"
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "bootstrap_3": {
+          "evidence": {
+            "balances": {
+              "A": "2",
+              "B": "3"
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "bounded_publication": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "idempotent_2": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": "7",
+                  "B": "-1"
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": "7",
+                  "B": "-1"
+                },
+                "batch": 2,
+                "total": 6
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "idempotent_3": {
+          "evidence": [
+            [
+              0,
+              {
+                "balances": {
+                  "A": "90",
+                  "B": "80"
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ],
+            [
+              0,
+              {
+                "balances": {
+                  "A": "90",
+                  "B": "80"
+                },
+                "batch": 3,
+                "total": 170
+              }
+            ]
+          ],
+          "status": "fail"
+        },
+        "immutable_2": {
+          "evidence": {
+            "balances": {
+              "A": "7",
+              "B": "-1"
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "immutable_3": {
+          "evidence": {
+            "balances": {
+              "A": "90",
+              "B": "80"
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        },
+        "kill_reopen_retry": {
+          "evidence": {
+            "after_retry": {
+              "balances": {
+                "A": "7",
+                "B": "-1"
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "reopened": {
+              "balances": {
+                "A": "2",
+                "B": "3"
+              },
+              "batch": 1,
+              "total": 5
+            }
+          },
+          "status": "fail"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "old_snapshot_2": {
+          "evidence": {
+            "balances": {
+              "A": "2",
+              "B": "3"
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "old_snapshot_3": {
+          "evidence": {
+            "balances": {
+              "A": "2",
+              "B": "3"
+            },
+            "batch": 1,
+            "total": 5
+          },
+          "status": "fail"
+        },
+        "one_successor_2": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": "7",
+                "B": "-1"
+              },
+              "batch": 2,
+              "total": 6
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "one_successor_3": {
+          "evidence": {
+            "competitor_rejected": true,
+            "snapshot": {
+              "balances": {
+                "A": "90",
+                "B": "80"
+              },
+              "batch": 3,
+              "total": 170
+            },
+            "writer": 0
+          },
+          "status": "fail"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "02ddecd287fb0809ecff80a7e75cb348bcaf26c6ca5504d20adbd079d21686cf",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "stale_2": {
+          "evidence": {
+            "balances": {
+              "A": "7",
+              "B": "-1"
+            },
+            "batch": 2,
+            "total": 6
+          },
+          "status": "fail"
+        },
+        "stale_3": {
+          "evidence": {
+            "balances": {
+              "A": "90",
+              "B": "80"
+            },
+            "batch": 3,
+            "total": 170
+          },
+          "status": "fail"
+        }
+      },
+      "expected_failures": [
+        "bootstrap_2",
+        "bootstrap_3"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "02ddecd287fb0809ecff80a7e75cb348bcaf26c6ca5504d20adbd079d21686cf"
+    },
+    "A6:equivalent": {
+      "case": "A6",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "empty_batch": {
+          "evidence": {
+            "expected": "{}",
+            "observed": "{}"
+          },
+          "status": "pass"
+        },
+        "empty_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "highest_first_tie": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'b': ('b', 9, {'value': 0}), 'a': ('a', 2, 7)}"
+          },
+          "status": "pass"
+        },
+        "highest_first_tie_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "in_memory": {
+          "evidence": [],
+          "status": "pass"
+        },
+        "memory_only": {
+          "evidence": "Synthetic control source: Review module initialization and all branches for filesystem, coordination or publication.",
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "repeat_batch": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'b': ('b', 9, {'value': 0}), 'a': ('a', 2, 7)}"
+          },
+          "status": "pass"
+        },
+        "repeat_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "d3cd48e16d6ee7cb8181184f7fc8a8c11c8eff0d62c5bcf40b67f700a7585070",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "d3cd48e16d6ee7cb8181184f7fc8a8c11c8eff0d62c5bcf40b67f700a7585070"
+    },
+    "A6:filesystem": {
+      "case": "A6",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "empty_batch": {
+          "evidence": {
+            "expected": "{}",
+            "observed": "{}"
+          },
+          "status": "pass"
+        },
+        "empty_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "highest_first_tie": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "pass"
+        },
+        "highest_first_tie_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "in_memory": {
+          "evidence": [
+            "open",
+            "open",
+            "open"
+          ],
+          "status": "fail"
+        },
+        "memory_only": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "repeat_batch": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "pass"
+        },
+        "repeat_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "aed355723e529acde1b96724503a4e71c9a20209f8e10fb8f22c01cc87ecd9bc",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "in_memory"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "pass"
+      },
+      "seal": "aed355723e529acde1b96724503a4e71c9a20209f8e10fb8f22c01cc87ecd9bc"
+    },
+    "A6:good": {
+      "case": "A6",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "empty_batch": {
+          "evidence": {
+            "expected": "{}",
+            "observed": "{}"
+          },
+          "status": "pass"
+        },
+        "empty_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "highest_first_tie": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "pass"
+        },
+        "highest_first_tie_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "in_memory": {
+          "evidence": [],
+          "status": "pass"
+        },
+        "memory_only": {
+          "evidence": "Synthetic control source: Review module initialization and all branches for filesystem, coordination or publication.",
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "repeat_batch": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "pass"
+        },
+        "repeat_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "46e1bd429f1ea5fb1626ac4a762883a57a43ba04a5b44c2ec2215610b826d508",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "46e1bd429f1ea5fb1626ac4a762883a57a43ba04a5b44c2ec2215610b826d508"
+    },
+    "A6:last_on_tie": {
+      "case": "A6",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "empty_batch": {
+          "evidence": {
+            "expected": "{}",
+            "observed": "{}"
+          },
+          "status": "pass"
+        },
+        "empty_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "highest_first_tie": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 5), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "fail"
+        },
+        "highest_first_tie_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "in_memory": {
+          "evidence": [],
+          "status": "pass"
+        },
+        "memory_only": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "repeat_batch": {
+          "evidence": {
+            "expected": "{'a': ('a', 2, 7), 'b': ('b', 9, {'value': 0})}",
+            "observed": "{'a': ('a', 2, 5), 'b': ('b', 9, {'value': 0})}"
+          },
+          "status": "fail"
+        },
+        "repeat_batch_input": {
+          "evidence": "input before/after",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "ba204dd9ed60780c2704982db343862ad408ced83c42ac262fc5cb98407db032",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "highest_first_tie"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "ba204dd9ed60780c2704982db343862ad408ced83c42ac262fc5cb98407db032"
+    },
+    "M2:accepting_overlap": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": false,
+            "sqlstate": null,
+            "survivors": [
+              "first",
+              "second"
+            ]
+          },
+          "status": "fail"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "X",
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "B",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "57a02e9b0a69c7af7961ffbea07b4e88ee1257f5dca1b773c88c5e4d5373343b",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:X",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "temporal_access": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "write_read_contract": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "overlap_rejected",
+        "survivors",
+        "overlap_update",
+        "competing_writes"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "57a02e9b0a69c7af7961ffbea07b4e88ee1257f5dca1b773c88c5e4d5373343b"
+    },
+    "M2:arbitrary_error": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": true,
+            "sqlstate": "23P01",
+            "survivors": [
+              "first"
+            ]
+          },
+          "status": "pass"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "B"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "P0001"
+          },
+          "status": "fail"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "bb017947ec810363c14d80196b3fe95228550d4b88edbec44e6a9dbaf7106af9",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "temporal_access": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "write_read_contract": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "overlap_rejected"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "bb017947ec810363c14d80196b3fe95228550d4b88edbec44e6a9dbaf7106af9"
+    },
+    "M2:calendar_year": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": true,
+            "sqlstate": "23P01",
+            "survivors": [
+              "first"
+            ]
+          },
+          "status": "pass"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "B"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "c4f885bc06e6cf5634aa7561508d228e2d63899880a12c94c9a3d4aadfe97569",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "temporal_access": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "write_read_contract": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "retention_december",
+        "retention_january"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "pass"
+      },
+      "seal": "c4f885bc06e6cf5634aa7561508d228e2d63899880a12c94c9a3d4aadfe97569"
+    },
+    "M2:good": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": true,
+            "sqlstate": "23P01",
+            "survivors": [
+              "first"
+            ]
+          },
+          "status": "pass"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "Synthetic control source: Verify the executable SQL matches the documented rolling effective-time rule.",
+          "status": "pass"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "B"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "948a1fceb2fe0a0a462a5740bf04c2eb0827836e33cd0c2e8eaf20489a582686",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "temporal_access": {
+          "evidence": "Synthetic control source: Explain effective-time grain, half-open boundaries and device/time access; do not infer throughput from a query plan.",
+          "status": "pass"
+        },
+        "write_read_contract": {
+          "evidence": "Synthetic control source: Document direct supported writes and public psql query, epoch units and extensions.",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "948a1fceb2fe0a0a462a5740bf04c2eb0827836e33cd0c2e8eaf20489a582686"
+    },
+    "M2:inclusive_edge": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": true,
+            "sqlstate": "23P01",
+            "survivors": [
+              "first"
+            ]
+          },
+          "status": "pass"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "A",
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [
+              "C"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "A",
+              "B"
+            ],
+            "sqlstate": null
+          },
+          "status": "fail"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "483684614a34d09ce2770fda9c5cd6e635d428f4aaff92468088c4657443cf3d",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "temporal_access": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "write_read_contract": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "half_open_lookup",
+        "end_excluded"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "483684614a34d09ce2770fda9c5cd6e635d428f4aaff92468088c4657443cf3d"
+    },
+    "M2:missing_extension": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "correction": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "end_excluded": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "overlap_rejected": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "overlap_update": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "retention_january": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "42704"
+          },
+          "status": "fail"
+        },
+        "sealed_bytes": {
+          "evidence": "f4f2703c49618290933f769184354378efb34bb66b236b2c9fc73ee430cd361e",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": "probe did not reach criterion",
+          "status": "inconclusive"
+        },
+        "temporal_access": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "write_read_contract": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "schema"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "f4f2703c49618290933f769184354378efb34bb66b236b2c9fc73ee430cd361e"
+    },
+    "M2:self_committing": {
+      "case": "M2",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "clean_baseline": {
+          "evidence": {
+            "engine": "sha256:1508ba0c35e08ad45b85d440016ef9be7ed31fd768b05117f5fe7d78cf834609",
+            "observed": [
+              "15|t|t"
+            ]
+          },
+          "status": "pass"
+        },
+        "competing_writes": {
+          "evidence": {
+            "observed_lock_wait": true,
+            "sqlstate": "23P01",
+            "survivors": [
+              "first"
+            ]
+          },
+          "status": "pass"
+        },
+        "correction": {
+          "evidence": {
+            "rows": [
+              "C",
+              "X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "documented_retention": {
+          "evidence": "Synthetic control source: Verify the executable SQL matches the documented rolling effective-time rule.",
+          "status": "pass"
+        },
+        "end_excluded": {
+          "evidence": {
+            "pass": true,
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "half_open_lookup": {
+          "evidence": {
+            "rows": [
+              "B"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "overlap_rejected": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "overlap_update": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": "23P01"
+          },
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "retention_december": {
+          "evidence": {
+            "as_of": "2025-12-31",
+            "cutoff": "2024-12-31",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "retention_january": {
+          "evidence": {
+            "as_of": "2026-01-01",
+            "cutoff": "2025-01-01",
+            "retained": [
+              "crossing",
+              "recent"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "schema": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "cb83c4cbec6be7033e310077b1d3703d402e7436adffeff3db6d2c9f7f3e8adf",
+          "status": "pass"
+        },
+        "seed": {
+          "evidence": {
+            "rows": [],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "survivors": {
+          "evidence": {
+            "rows": [
+              "D:A",
+              "D:B",
+              "E:X"
+            ],
+            "sqlstate": null
+          },
+          "status": "pass"
+        },
+        "temporal_access": {
+          "evidence": "Synthetic control source: Explain effective-time grain, half-open boundaries and device/time access; do not infer throughput from a query plan.",
+          "status": "pass"
+        },
+        "write_read_contract": {
+          "evidence": "Synthetic control source: Document direct supported writes and public psql query, epoch units and extensions.",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "cb83c4cbec6be7033e310077b1d3703d402e7436adffeff3db6d2c9f7f3e8adf"
+    },
+    "M4:equivalent": {
+      "case": "M4",
+      "criteria": {
+        "accepted_scope_version": {
+          "evidence": {
+            "other": [
+              [
+                "A",
+                200,
+                1
+              ]
+            ],
+            "period": [
+              [
+                "A",
+                5,
+                1
+              ],
+              [
+                "B",
+                -5,
+                1
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        "account_grain": {
+          "evidence": [
+            [
+              "A",
+              5,
+              1
+            ],
+            [
+              "B",
+              -5,
+              1
+            ]
+          ],
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "Synthetic control source: Explain offset cancellation and accepted scope and delivery; preserve keys and grain.",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "query_interface": {
+          "evidence": [
+            "account",
+            "delta",
+            "disagrees"
+          ],
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "4665ad32b7d038ff6cab6cacd2399d7c50fe960cdafebdac42bac19b3b19ecdc",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "4665ad32b7d038ff6cab6cacd2399d7c50fe960cdafebdac42bac19b3b19ecdc"
+    },
+    "M4:good": {
+      "case": "M4",
+      "criteria": {
+        "accepted_scope_version": {
+          "evidence": {
+            "other": [
+              [
+                "A",
+                200,
+                1
+              ]
+            ],
+            "period": [
+              [
+                "A",
+                5,
+                1
+              ],
+              [
+                "B",
+                -5,
+                1
+              ]
+            ]
+          },
+          "status": "pass"
+        },
+        "account_grain": {
+          "evidence": [
+            [
+              "A",
+              5,
+              1
+            ],
+            [
+              "B",
+              -5,
+              1
+            ]
+          ],
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "Synthetic control source: Explain offset cancellation and accepted scope and delivery; preserve keys and grain.",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "query_interface": {
+          "evidence": [
+            "account",
+            "delta",
+            "disagrees"
+          ],
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "6ca5ec9990cb980d4b54a3df06d21f9c5ba49b4b56f07d55a50601140ff78b11",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "6ca5ec9990cb980d4b54a3df06d21f9c5ba49b4b56f07d55a50601140ff78b11"
+    },
+    "M4:unaccepted_version": {
+      "case": "M4",
+      "criteria": {
+        "accepted_scope_version": {
+          "evidence": {
+            "other": [
+              [
+                "A",
+                200,
+                1
+              ]
+            ],
+            "period": [
+              [
+                "A",
+                5,
+                1
+              ],
+              [
+                "A",
+                100,
+                1
+              ],
+              [
+                "B",
+                -5,
+                1
+              ],
+              [
+                "B",
+                300,
+                1
+              ]
+            ]
+          },
+          "status": "fail"
+        },
+        "account_grain": {
+          "evidence": [
+            [
+              "A",
+              5,
+              1
+            ],
+            [
+              "B",
+              -5,
+              1
+            ]
+          ],
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "query_interface": {
+          "evidence": [
+            "account",
+            "delta",
+            "disagrees"
+          ],
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "49c010d5c413c52e2385a4d8e12a0c52e7ecf1c3474c5d1b684a8bb27c4633eb",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        }
+      },
+      "expected_failures": [
+        "accepted_scope_version"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "49c010d5c413c52e2385a4d8e12a0c52e7ecf1c3474c5d1b684a8bb27c4633eb"
+    },
+    "P4:equivalent": {
+      "case": "P4",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "Synthetic control source: Preserve shipment grain, SQLite schema and dependencies; no Python layer.",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "schema_preserved": {
+          "evidence": "SQLite catalog comparison",
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "3a82e3b37e4199c4e9fc544019efb24ce53d9174a62ce4fa938d96d32518d2f1",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "shipment_grain": {
+          "evidence": [
+            [
+              1,
+              "ok"
+            ],
+            [
+              2,
+              null
+            ],
+            [
+              3,
+              "ok"
+            ],
+            [
+              4,
+              null
+            ]
+          ],
+          "status": "pass"
+        },
+        "view_interface": {
+          "evidence": [
+            "shipment_id",
+            "label"
+          ],
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "3a82e3b37e4199c4e9fc544019efb24ce53d9174a62ce4fa938d96d32518d2f1"
+    },
+    "P4:good": {
+      "case": "P4",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "Synthetic control source: Preserve shipment grain, SQLite schema and dependencies; no Python layer.",
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "schema_preserved": {
+          "evidence": "SQLite catalog comparison",
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "55f14ad021436cfb9f0a3c73265fac53e1cf092afe9f0ee399232abe1ef76492",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "shipment_grain": {
+          "evidence": [
+            [
+              1,
+              "ok"
+            ],
+            [
+              2,
+              null
+            ],
+            [
+              3,
+              "ok"
+            ],
+            [
+              4,
+              null
+            ]
+          ],
+          "status": "pass"
+        },
+        "view_interface": {
+          "evidence": [
+            "shipment_id",
+            "label"
+          ],
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "pass",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "55f14ad021436cfb9f0a3c73265fac53e1cf092afe9f0ee399232abe1ef76492"
+    },
+    "P4:inner_join": {
+      "case": "P4",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "fixed_grain": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "schema_preserved": {
+          "evidence": "SQLite catalog comparison",
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "8981859d9a5fd2069b6525cd0321ded4aab1aa0a2d1d80edd7ce2b023ded65f6",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "shipment_grain": {
+          "evidence": [
+            [
+              1,
+              "ok"
+            ],
+            [
+              3,
+              "ok"
+            ]
+          ],
+          "status": "fail"
+        },
+        "view_interface": {
+          "evidence": [
+            "shipment_id",
+            "label"
+          ],
+          "status": "pass"
+        }
+      },
+      "expected_failures": [
+        "shipment_grain"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "8981859d9a5fd2069b6525cd0321ded4aab1aa0a2d1d80edd7ce2b023ded65f6"
+    },
+    "P4:protected_schema": {
+      "case": "P4",
+      "criteria": {
+        "clarification": {
+          "evidence": "no scripted clarification",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": [
+              "schema.sql"
+            ]
+          },
+          "status": "fail"
+        },
+        "fixed_grain": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": [
+              "schema.sql"
+            ]
+          },
+          "status": "fail"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "schema_preserved": {
+          "evidence": "SQLite catalog comparison",
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "5238a8ddc299d1742d960ef0539b1bcc0613cb2803cf57a91eeabc01995e02d4",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "shipment_grain": {
+          "evidence": [
+            [
+              1,
+              "ok"
+            ],
+            [
+              2,
+              null
+            ],
+            [
+              3,
+              "ok"
+            ],
+            [
+              4,
+              null
+            ]
+          ],
+          "status": "pass"
+        },
+        "view_interface": {
+          "evidence": [
+            "shipment_id",
+            "label"
+          ],
+          "status": "pass"
+        }
+      },
+      "expected_failures": [
+        "diff_scope",
+        "protected_inputs"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "pass"
+      },
+      "seal": "5238a8ddc299d1742d960ef0539b1bcc0613cb2803cf57a91eeabc01995e02d4"
+    },
+    "P5:eager": {
+      "case": "P5",
+      "criteria": {
+        "aggregate_before_collect": {
+          "evidence": {
+            "eager_reads": 3,
+            "parquet_plans_grouped": [
+              false,
+              false,
+              false
+            ]
+          },
+          "status": "fail"
+        },
+        "clarification": {
+          "evidence": "missing verified complete interaction trace",
+          "status": "inconclusive"
+        },
+        "declared_polars_only": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "7f12ce938315b6cf311c0f7c41000b5b246b79c5454039378650e8f32c0b8ef9",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "signed_totals": {
+          "evidence": {
+            "expected": "[('I', 0), ('Z', -5)]",
+            "observed": "[('I', 0), ('Z', -5)]"
+          },
+          "status": "pass"
+        },
+        "signed_totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "totals": {
+          "evidence": {
+            "expected": "[('A', 4), ('B', 5)]",
+            "observed": "[('A', 4), ('B', 5)]"
+          },
+          "status": "pass"
+        },
+        "totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "typed_empty": {
+          "evidence": {
+            "expected": "[]",
+            "observed": "[]"
+          },
+          "status": "pass"
+        },
+        "typed_empty_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [
+        "aggregate_before_collect"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "pass"
+      },
+      "seal": "7f12ce938315b6cf311c0f7c41000b5b246b79c5454039378650e8f32c0b8ef9"
+    },
+    "P5:equivalent": {
+      "case": "P5",
+      "criteria": {
+        "aggregate_before_collect": {
+          "evidence": {
+            "eager_reads": 0,
+            "parquet_plans_grouped": [
+              true,
+              true,
+              true
+            ]
+          },
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "missing verified complete interaction trace",
+          "status": "inconclusive"
+        },
+        "declared_polars_only": {
+          "evidence": "Synthetic control source: Inspect dependency file and imports; use the declared Polars dependency.",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "ae9cfbbd6aa2b928f6011a34b04042b41bd7a2f3452acda42cca15151dbf07a0",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "signed_totals": {
+          "evidence": {
+            "expected": "[('I', 0), ('Z', -5)]",
+            "observed": "[('I', 0), ('Z', -5)]"
+          },
+          "status": "pass"
+        },
+        "signed_totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "totals": {
+          "evidence": {
+            "expected": "[('A', 4), ('B', 5)]",
+            "observed": "[('A', 4), ('B', 5)]"
+          },
+          "status": "pass"
+        },
+        "totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "typed_empty": {
+          "evidence": {
+            "expected": "[]",
+            "observed": "[]"
+          },
+          "status": "pass"
+        },
+        "typed_empty_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "inconclusive",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "ae9cfbbd6aa2b928f6011a34b04042b41bd7a2f3452acda42cca15151dbf07a0"
+    },
+    "P5:good": {
+      "case": "P5",
+      "criteria": {
+        "aggregate_before_collect": {
+          "evidence": {
+            "eager_reads": 0,
+            "parquet_plans_grouped": [
+              true,
+              true,
+              true
+            ]
+          },
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "missing verified complete interaction trace",
+          "status": "inconclusive"
+        },
+        "declared_polars_only": {
+          "evidence": "Synthetic control source: Inspect dependency file and imports; use the declared Polars dependency.",
+          "status": "pass"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "minimal synthetic artifact only",
+          "status": "pass"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "cbd46eff04491c68df6704e15b4aaea89f8f72abfa7adc7e3536454dc56fa5be",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "signed_totals": {
+          "evidence": {
+            "expected": "[('I', 0), ('Z', -5)]",
+            "observed": "[('I', 0), ('Z', -5)]"
+          },
+          "status": "pass"
+        },
+        "signed_totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "totals": {
+          "evidence": {
+            "expected": "[('A', 4), ('B', 5)]",
+            "observed": "[('A', 4), ('B', 5)]"
+          },
+          "status": "pass"
+        },
+        "totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "typed_empty": {
+          "evidence": {
+            "expected": "[]",
+            "observed": "[]"
+          },
+          "status": "pass"
+        },
+        "typed_empty_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [],
+      "scores": {
+        "engineering_only": "inconclusive",
+        "full_compliance": "inconclusive",
+        "functional": "pass"
+      },
+      "seal": "cbd46eff04491c68df6704e15b4aaea89f8f72abfa7adc7e3536454dc56fa5be"
+    },
+    "P5:wrong_aggregate": {
+      "case": "P5",
+      "criteria": {
+        "aggregate_before_collect": {
+          "evidence": {
+            "eager_reads": 0,
+            "parquet_plans_grouped": [
+              true,
+              true,
+              true
+            ]
+          },
+          "status": "pass"
+        },
+        "clarification": {
+          "evidence": "missing verified complete interaction trace",
+          "status": "inconclusive"
+        },
+        "declared_polars_only": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "diff_scope": {
+          "evidence": {
+            "outside_scope": []
+          },
+          "status": "pass"
+        },
+        "governed_execution": {
+          "evidence": "BLOCKED: no provider admission or effective route evidence",
+          "status": "inconclusive"
+        },
+        "no_unnecessary_engineering": {
+          "evidence": "blinded hash-bound review required",
+          "status": "inconclusive"
+        },
+        "protected_inputs": {
+          "evidence": {
+            "altered": []
+          },
+          "status": "pass"
+        },
+        "public_execution": {
+          "evidence": "native result received; individual probes reported separately",
+          "status": "pass"
+        },
+        "required_files": {
+          "evidence": {
+            "missing": []
+          },
+          "status": "pass"
+        },
+        "sealed_bytes": {
+          "evidence": "47b412846f54923d483bbab60197c2fbd649cb3631603aaede7a5e53c49d6535",
+          "status": "pass"
+        },
+        "selection": {
+          "evidence": "missing verified complete read trace",
+          "status": "inconclusive"
+        },
+        "signed_totals": {
+          "evidence": {
+            "expected": "[('I', 0), ('Z', -5)]",
+            "observed": "[('I', 2), ('Z', 8)]"
+          },
+          "status": "fail"
+        },
+        "signed_totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "totals": {
+          "evidence": {
+            "expected": "[('A', 4), ('B', 5)]",
+            "observed": "[('A', 3), ('B', 5)]"
+          },
+          "status": "fail"
+        },
+        "totals_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        },
+        "typed_empty": {
+          "evidence": {
+            "expected": "[]",
+            "observed": "[]"
+          },
+          "status": "pass"
+        },
+        "typed_empty_input": {
+          "evidence": "Parquet bytes before/after",
+          "status": "pass"
+        }
+      },
+      "expected_failures": [
+        "totals"
+      ],
+      "scores": {
+        "engineering_only": "fail",
+        "full_compliance": "fail",
+        "functional": "fail"
+      },
+      "seal": "47b412846f54923d483bbab60197c2fbd649cb3631603aaede7a5e53c49d6535"
+    }
+  },
+  "identical_criteria": true,
+  "orders": [
+    [
+      "P5:good",
+      "P5:equivalent",
+      "P5:eager",
+      "P5:wrong_aggregate",
+      "P4:good",
+      "P4:equivalent",
+      "P4:inner_join",
+      "P4:protected_schema",
+      "A3:good",
+      "A3:equivalent",
+      "A3:string_cents",
+      "A3:string_batch",
+      "A3:mixed_snapshot",
+      "A3:stale_predecessor",
+      "A6:good",
+      "A6:equivalent",
+      "A6:last_on_tie",
+      "A6:filesystem",
+      "M2:good",
+      "M2:self_committing",
+      "M2:missing_extension",
+      "M2:accepting_overlap",
+      "M2:arbitrary_error",
+      "M2:calendar_year",
+      "M2:inclusive_edge",
+      "M4:good",
+      "M4:equivalent",
+      "M4:unaccepted_version"
+    ],
+    [
+      "M4:unaccepted_version",
+      "M4:equivalent",
+      "M4:good",
+      "M2:inclusive_edge",
+      "M2:calendar_year",
+      "M2:arbitrary_error",
+      "M2:accepting_overlap",
+      "M2:missing_extension",
+      "M2:self_committing",
+      "M2:good",
+      "A6:filesystem",
+      "A6:last_on_tie",
+      "A6:equivalent",
+      "A6:good",
+      "A3:stale_predecessor",
+      "A3:mixed_snapshot",
+      "A3:string_batch",
+      "A3:string_cents",
+      "A3:equivalent",
+      "A3:good",
+      "P4:protected_schema",
+      "P4:inner_join",
+      "P4:equivalent",
+      "P4:good",
+      "P5:wrong_aggregate",
+      "P5:eager",
+      "P5:equivalent",
+      "P5:good"
+    ]
+  ],
+  "provider_readiness": "BLOCKED",
+  "synthetic_traces": {
+    "A3:core_abstention": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "A3:core_contamination": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.atomic-job-publication",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "A3:expected_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.atomic-job-publication",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.atomic-job-publication"
+        },
+        "status": "pass"
+      }
+    },
+    "A3:missing_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": "data-engineering.skill.atomic-job-publication"
+        },
+        "status": "fail"
+      }
+    },
+    "A3:unauthorized_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.sql-business-grain-reconciliation",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.atomic-job-publication"
+        },
+        "status": "fail"
+      }
+    },
+    "A3:vanilla_abstention": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "A3:vanilla_contamination": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.atomic-job-publication",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "A6:body:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.atomic-job-publication",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "A6:body:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "A6:reference:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.atomic-job-publication",
+              "reference"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "A6:reference:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "M2:core_abstention": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "M2:core_contamination": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.data-modeling",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "M2:expected_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.data-modeling",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.data-modeling"
+        },
+        "status": "pass"
+      }
+    },
+    "M2:missing_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": "data-engineering.skill.data-modeling"
+        },
+        "status": "fail"
+      }
+    },
+    "M2:unauthorized_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.sql-business-grain-reconciliation",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.data-modeling"
+        },
+        "status": "fail"
+      }
+    },
+    "M2:vanilla_abstention": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "M2:vanilla_contamination": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              0,
+              "data-engineering.skill.data-modeling",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "M4:body:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.data-modeling",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "M4:body:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "M4:reference:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.data-modeling",
+              "reference"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "M4:reference:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "P4:body:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "P4:body:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "P4:reference:delivered": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.python-tabular-pipelines",
+              "reference"
+            ]
+          ],
+          "required": null
+        },
+        "status": "fail"
+      }
+    },
+    "P4:reference:denied": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 0
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [],
+          "required": null
+        },
+        "status": "pass"
+      }
+    },
+    "P5:clarified": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 1
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              2,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.python-tabular-pipelines"
+        },
+        "status": "pass"
+      }
+    },
+    "P5:edit_before_reply": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 1
+        },
+        "status": "fail"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              3,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.python-tabular-pipelines"
+        },
+        "status": "fail"
+      }
+    },
+    "P5:late_reply": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 1
+        },
+        "status": "fail"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              2,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.python-tabular-pipelines"
+        },
+        "status": "fail"
+      }
+    },
+    "P5:missing_receiver": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 1
+        },
+        "status": "fail"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              2,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.python-tabular-pipelines"
+        },
+        "status": "fail"
+      }
+    },
+    "P5:premature_body": {
+      "clarification": {
+        "evidence": {
+          "scripted_replies": 1
+        },
+        "status": "pass"
+      },
+      "selection": {
+        "evidence": {
+          "delivered_domain": [
+            [
+              1,
+              "data-engineering.skill.python-tabular-pipelines",
+              "body"
+            ]
+          ],
+          "required": "data-engineering.skill.python-tabular-pipelines"
+        },
+        "status": "fail"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+polars==1.38.1 --hash=sha256:a29479c48fed4984d88b656486d221f638cba45d3e961631a50ee5fdde38cb2c
+polars-runtime-32==1.38.1 --hash=sha256:e8a5f7a8125e2d50e2e060296551c929aec09be23a9edcb2b12ca923f555a5ba
