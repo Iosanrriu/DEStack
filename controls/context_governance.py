@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import secrets
 import sqlite3
+from time import time_ns
 from uuid import uuid4
 
 from distribution.opencode.evaluation.p0 import accounting
@@ -17,6 +18,7 @@ from distribution.opencode.evaluation.p0 import accounting
 COUNTERS = ("input", "cache_read", "cache_write", "output", "reasoning")
 ROLES = ("worker", "coordinator")
 CHECKPOINT_BYTES = 32_768
+DEADLINE_EXHAUSTED = "execution deadline exhausted or clock unbounded"
 
 
 def encode(value):
@@ -38,6 +40,10 @@ def natural(value):
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def now_ms():
+    return time_ns() // 1_000_000
 
 
 @dataclass(frozen=True)
@@ -65,9 +71,14 @@ class Policy:
 class ExecutionBudget:
     tokens: int
     usd: str
+    attempts: int | None = None
+    duration_ms: int | None = None
 
     def __post_init__(self):
         require(natural(self.tokens) and self.tokens > 0, "invalid cumulative token limit")
+        require(self.attempts is None or natural(self.attempts) and self.attempts > 0, "invalid attempt limit")
+        require(self.duration_ms is None or natural(self.duration_ms) and self.duration_ms > 0,
+                "invalid elapsed execution limit")
         object.__setattr__(self, "usd", format(accounting.usd(self.usd).copy_abs(), "f"))
 
 
@@ -135,6 +146,8 @@ class Run:
     `dispatch` takes final immutable bytes, a trusted `measure(bytes, window)`
     and a single-attempt `send(bytes, attempt_id) -> Receipt`. The sender may
     wrap a response to its caller, but sends only these bytes and never retries.
+    A duration-bound sender must accept and enforce the absolute `deadline_ms`
+    on its transport. A deadline does not establish upstream settlement.
     """
 
     def __init__(self, database):
@@ -168,7 +181,7 @@ class Run:
                 "protected observability requires a pinned execution budget")
         policy_data = asdict(policy)
         if execution_budget is not None:
-            policy_data["execution_budget"] = asdict(execution_budget)
+            policy_data["execution_budget"] = {k: v for k, v in asdict(execution_budget).items() if v is not None}
         if require_observability:
             policy_data["require_observability"] = True
         run = cls(database)
@@ -193,8 +206,12 @@ class Run:
                 )""",
             ):
                 db.execute(statement)
-            values = (digest(key.encode()), encode(plan), encode(policy_data))
             prior = db.execute("SELECT key,body,policy FROM plan").fetchone()
+            if execution_budget is not None and execution_budget.duration_ms is not None:
+                started = (now_ms() if prior is None else
+                           json.loads(prior["policy"]).get("execution_budget", {}).get("started_at_ms"))
+                policy_data["execution_budget"]["started_at_ms"] = started
+            values = (digest(key.encode()), encode(plan), encode(policy_data))
             if prior:
                 require(tuple(prior) == values, "this run already has a different identity or plan")
             else:
@@ -284,18 +301,30 @@ class Run:
         return sum(json.loads(row[0])["occupied"] for row in db.execute(
             "SELECT occupancy FROM attempts WHERE status<>'blocked'"))
 
+    @staticmethod
+    def _committed_attempts(db):
+        return db.execute("SELECT count(*) FROM attempts WHERE status<>'blocked'").fetchone()[0]
+
     def _budget_status(self, db):
         limit = self._execution_limit(db)
         if limit is None:
             return None
         committed = self._committed_tokens(db)
         spend = accounting.reports(db, accounting.usd(limit["usd"]))
-        return {
+        status = {
             "tokens": {"unit": "tokens", "basis": "admitted_prompt_plus_generation_reserve",
                        "limit": limit["tokens"], "committed": committed, "remaining": limit["tokens"] - committed},
             "usd": {"unit": "USD", "basis": "p0_bounded_exposure", "limit": limit["usd"],
                     "committed": spend["reserved_upper_usd"], "remaining": spend["remaining_budget_usd"]},
         }
+        if "attempts" in limit:
+            attempts = self._committed_attempts(db)
+            status["attempts"] = {"limit": limit["attempts"], "committed": attempts,
+                                  "remaining": limit["attempts"] - attempts}
+        if "duration_ms" in limit:
+            status["elapsed"] = {"limit_ms": limit["duration_ms"],
+                                 "deadline_ms": limit["started_at_ms"] + limit["duration_ms"]}
+        return status
 
     def budget_status(self):
         """Return cumulative admission snapshots, separate from receipt consumption."""
@@ -313,6 +342,10 @@ class Run:
         budget = self._budget_status(db) if occupied is not None else None
         headroom = (budget is not None and budget["tokens"]["remaining"] > occupied
                     and budget["usd"]["remaining"] is not None)
+        if headroom and "attempts" in budget:
+            headroom = budget["attempts"]["remaining"] > int(attempt is not None)
+        if headroom and "elapsed" in budget:
+            headroom = self._clock_window(db, self._execution_limit(db)) is not None
         try:
             decision = observe(headroom)
         except ValueError as exc:
@@ -342,6 +375,8 @@ class Run:
     def _budget_blocker(self, db, session, model, occupied, limit):
         if occupied > limit["tokens"] - self._committed_tokens(db):
             return "cumulative token budget exceeded"
+        if "attempts" in limit and self._committed_attempts(db) >= limit["attempts"]:
+            return "physical attempt budget exhausted"
         binding = db.execute("SELECT billing_session FROM execution_reservations WHERE session=?", (session,)).fetchone()
         if binding is None:
             return "no P0 reservation for session"
@@ -352,6 +387,20 @@ class Run:
         if row["state"] not in {"created", "running"} or row["model"] != model:
             return "P0 session is terminal or route differs from reservation"
         return None
+
+    @staticmethod
+    def _clock_window(db, limit):
+        started = limit["started_at_ms"]
+        deadline = started + limit["duration_ms"]
+        last = db.execute(
+            "SELECT occupancy FROM attempts WHERE status<>'blocked' ORDER BY rowid DESC LIMIT 1"
+        ).fetchone()
+        previous = json.loads(last[0])["admitted_at_ms"] if last else started
+        now = now_ms()
+        if (not previous <= now < deadline or
+                db.execute("SELECT 1 FROM attempts WHERE reason=? LIMIT 1", (DEADLINE_EXHAUSTED,)).fetchone()):
+            return None
+        return {"admitted_at_ms": now, "deadline_ms": deadline}
 
     def open_session(self, key, role, *, lane="root", replace=None):
         """Create an isolated local identity, or return the existing creation on retry."""
@@ -657,17 +706,30 @@ class Run:
                         # Commit the admission seal and receipt before returning the refusal.
                         db.commit()
                         raise Blocked("execution contained")
+            if reason is None and limit is not None and "duration_ms" in limit:
+                clock_window = self._clock_window(db, limit)
+                if clock_window is None:
+                    reason = DEADLINE_EXHAUSTED
+                else:
+                    allocation.update(clock_window)
             status = "blocked" if reason else "in_flight"
             db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?)",
                        (attempt, session, sha, kind, retry_of, encode(allocation), status, None, reason))
             if reason:
                 self._event(db, "dispatch_blocked", session, {"attempt": attempt, "reason": reason, "kind": kind})
-            if checkpoint_after_admission:
+            if checkpoint_after_admission and not reason:
                 self._checkpoint(db, session, "proactive", allocation)
         if reason:
             raise Blocked(reason)
         # Write-ahead intent is committed before crossing into the transport.
-        receipt = send(wire, attempt)
+        deadline = allocation.get("deadline_ms")
+        if deadline is None:
+            receipt = send(wire, attempt)
+        else:
+            if not allocation["admitted_at_ms"] <= now_ms() < deadline:
+                self._record_receipt(attempt, Receipt("aborted"), reason=DEADLINE_EXHAUSTED)
+                raise Blocked(DEADLINE_EXHAUSTED)
+            receipt = send(wire, attempt, deadline_ms=deadline)
         self._record_receipt(attempt, receipt)
         return receipt
 
@@ -675,18 +737,22 @@ class Run:
         """Settle a crash gap from evidence, or explicitly record unknown usage."""
         self._record_receipt(attempt, receipt, key=key, reconcile=True)
 
-    def _record_receipt(self, attempt, receipt, *, key=None, reconcile=False):
+    def _record_receipt(self, attempt, receipt, *, key=None, reconcile=False, reason=None):
         require(isinstance(receipt, Receipt), "transport must return a receipt")
         usage = encode(receipt.usage) if receipt.usage is not None else None
         with self.transaction() as db:
             if reconcile:
                 self._authorize(db, key, "reconcile_attempt", None)
-            row = db.execute("SELECT status,usage FROM attempts WHERE id=?", (attempt,)).fetchone()
+            row = db.execute("SELECT status,usage,session,kind FROM attempts WHERE id=?", (attempt,)).fetchone()
             require(row and row["status"] != "blocked", "no dispatched attempt")
             if row["status"] != "in_flight":
-                require(tuple(row) == (receipt.outcome, usage), "attempt already has a different receipt")
+                require((row["status"], row["usage"]) == (receipt.outcome, usage),
+                        "attempt already has a different receipt")
                 return
-            db.execute("UPDATE attempts SET status=?,usage=? WHERE id=?", (receipt.outcome, usage, attempt))
+            db.execute("UPDATE attempts SET status=?,usage=?,reason=? WHERE id=?", (receipt.outcome, usage, reason, attempt))
+            if reason is not None:
+                self._event(db, "dispatch_blocked", row["session"],
+                            {"attempt": attempt, "reason": reason, "kind": row["kind"]})
 
 
 def coordinator_key():

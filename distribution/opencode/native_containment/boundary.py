@@ -4,6 +4,7 @@ from functools import partial
 import json
 from pathlib import Path
 import sys
+from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
@@ -24,16 +25,21 @@ MODEL = "fixture/script"
 
 
 class Boundary:
-    def __init__(self, database, units, effective_input):
-        self.key = coordinator_key()
+    def __init__(self, database, units, effective_input, *, key=None):
+        self.key = coordinator_key() if key is None else key
         self.run = Run.create(database, self.key, "Offline native containment",
                               ["Verify delivery bytes and transport admission"], {"fixture": "Run probe"},
                               execution_budget=ExecutionBudget(units * UNIT, "0"),
                               require_observability=True)
         self.window = ModelWindow(MODEL, effective_input, effective_input + 4096, 4096, "fixture model window")
         self.observer = Observer()
-        self.sessions = {}
-        self._inventory()
+        # The private runtime has one coordinator. Serialize its management
+        # calls while the run ledger separately serializes wire admissions.
+        self.lifecycle = Lock()
+        if self.run.ingest_accounting(self.key, [])["inventory_revision"] is None:
+            self.run.ingest_accounting(self.key, [{
+                "kind": "inventory", "id": "inventory/0", "revision": 0, "sessions": [], "complete": True,
+            }])
 
     def configure(self, config):
         config["permissions"] = [
@@ -58,27 +64,73 @@ class Boundary:
   await ctx.session.hook("retry", e => {{ e.decision = {{retry: false}} }})
 """
 
-    def _inventory(self, new_session=None):
-        revision = len(self.sessions)
-        observations = [{"kind": "inventory", "id": f"inventory/{revision}", "revision": revision,
-                         "sessions": list(self.sessions), "complete": True}]
-        if new_session:
-            observations.append({"kind": "state", "id": f"state/{new_session}", "revision": 0,
-                                 "session": new_session, "state": "created", "model": MODEL})
-        self.run.ingest_accounting(self.key, observations)
+    @property
+    def sessions(self):
+        accounts = self.run.ingest_accounting(self.key, [])["sessions"]
+        return {sid: sid.removeprefix("ses_") for sid, row in accounts.items()
+                if row["assignment"] == f"fixture/{sid}" and row["state"] is not None}
 
-    def register(self, sid, role, replace):
-        if replace:
-            self.run.checkpoint(self.key, self.sessions[replace])
-        local, _ = self.run.open_session(self.key, role, lane="root" if role == "coordinator" else sid,
-                                         replace=self.sessions[replace] if replace else None)
-        self.run.reserve_session(self.key, local, {
-            "kind": "authorization", "id": f"authorization/{sid}", "revision": 0,
-            "session": sid, "assignment": f"fixture/{sid}", "model": MODEL, "max_usd": "0",
-            "bound_type": "isolated_provider_ceiling", "bound_evidence": "fixture:no-provider-egress",
-        })
-        self.sessions[sid] = local
-        self._inventory(sid)
+    def open(self, request, directory, role, *, lane, replace=None):
+        """Recover a stable native root and optional seed before allowing any send."""
+        with self.lifecycle:
+            source = self.sessions.get(replace)
+            if replace is not None:
+                if source is None:
+                    raise Blocked("unregistered native session")
+                if self.run.latest_checkpoint(source) is None:
+                    self.run.checkpoint(self.key, source)
+            local, handoff = self.run.open_session(self.key, role, lane=lane, replace=source)
+            sid = "ses_" + local
+            path = f"/api/session/{sid}"
+            expected = {"id": sid, "title": "native fixture", "location": {"directory": directory},
+                        "metadata": {"destackSession": local}}
+            registered = sid in self.sessions
+            if not registered and replace is not None:
+                self._archive(request, replace)
+            native = request(path) if registered else request("/api/session", expected)
+            if (any(native.get(field) != value for field, value in expected.items())
+                    or native.get("parentID") is not None or native.get("fork") is not None
+                    or native["time"].get("archived") is not None):
+                raise Blocked("native session differs from the authorized fresh root")
+            if registered:
+                return sid
+
+            inbox = []
+            if handoff is not None:
+                seed = {"id": "msg_" + local, "text": self.run.handoff_text(handoff),
+                        "resume": False, "delivery": "queue"}
+                item = request(path + "/synthetic", seed)
+                if (item.get("id"), item.get("sessionID"), item.get("type"), item.get("delivery"),
+                        item.get("payload", {}).get("text")) != (seed["id"], sid, "synthetic", "queue", seed["text"]):
+                    raise Blocked("native seed differs from the durable checkpoint")
+                inbox.append(item)
+            if request(path + "/context") or request(path + "/inbox") != inbox:
+                raise Blocked("fresh native session has unexpected context or input")
+
+            self.run.reserve_session(self.key, local, {
+                "kind": "authorization", "id": f"authorization/{sid}", "revision": 0,
+                "session": sid, "assignment": f"fixture/{sid}", "model": MODEL, "max_usd": "0",
+                "bound_type": "isolated_provider_ceiling", "bound_evidence": "fixture:no-provider-egress",
+            })
+            # Record the reservation's native state and inventory together.
+            # An interrupted reservation can be replayed before either is visible.
+            prior = self.run.ingest_accounting(self.key, [])
+            revision = prior["inventory_revision"] + 1
+            self.run.ingest_accounting(self.key, [
+                {"kind": "inventory", "id": f"inventory/{revision}", "revision": revision,
+                 "sessions": sorted(prior["sessions"]), "complete": True},
+                {"kind": "state", "id": f"state/{sid}", "revision": 0, "session": sid,
+                 "state": "created", "model": MODEL},
+            ])
+            return sid
+
+    @staticmethod
+    def _archive(request, sid):
+        path = f"/api/session/{sid}"
+        request(path, {"archived": True}, method="PATCH")
+        session = request(path)
+        if session.get("id") != sid or session["time"].get("archived") is None:
+            raise Blocked("OpenCode did not confirm archive")
 
     def _observe(self, sample, headroom):
         # Run serializes the callback in its ledger transaction.
@@ -116,8 +168,10 @@ class Boundary:
     def status(self):
         return self.run.budget_status()
 
-    def finish(self, sid):
-        self.run.finish_session(self.key, self.sessions[sid])
+    def finish(self, request, sid):
+        with self.lifecycle:
+            self.run.finish_session(self.key, self.sessions[sid])
+            self._archive(request, sid)
 
     def record_interruption(self, sid):
         self.run.ingest_accounting(self.key, [{
