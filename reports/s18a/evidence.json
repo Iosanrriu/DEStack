@@ -1,0 +1,463 @@
+{
+  "artifact_controls": {
+    "accrual/alternate": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "pass",
+        "invalid": "pass",
+        "reconciled": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "72934d3d3adf66124e8e550102e4a994107ca3b15f899516a4d0e456f5d4bedf"
+    },
+    "accrual/count_duplicate": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "fail",
+        "invalid": "pass",
+        "reconciled": "fail"
+      },
+      "expected_failures": [
+        "reconciled",
+        "interrupted_and_replayed"
+      ],
+      "observed_sha256": "3c732a84ccea7df66d5b60427f9a196ab13ee8965a147481a0e7ffb594e89c01"
+    },
+    "accrual/good": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "pass",
+        "invalid": "pass",
+        "reconciled": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "72934d3d3adf66124e8e550102e4a994107ca3b15f899516a4d0e456f5d4bedf"
+    },
+    "accrual/ignore_lower_conflict": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "arrival_invariant": "fail",
+        "empty": "pass",
+        "interrupted_and_replayed": "fail",
+        "invalid": "pass",
+        "reconciled": "pass"
+      },
+      "expected_failures": [
+        "arrival_invariant",
+        "interrupted_and_replayed"
+      ],
+      "observed_sha256": "8a784ee650947ec1e5baea928a297232d82d475aef9c5aa434a401e8086d0165"
+    },
+    "accrual/last_delivery_wins": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "pass",
+        "invalid": "pass",
+        "reconciled": "fail"
+      },
+      "expected_failures": [
+        "reconciled"
+      ],
+      "observed_sha256": "3c1216a63624f0f0ed3c61cda0e5855ac74aeb6f76fa6f773aa9ebdf4294c1c6"
+    },
+    "accrual/lost_retry": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "fail",
+        "invalid": "pass",
+        "reconciled": "pass"
+      },
+      "expected_failures": [
+        "interrupted_and_replayed"
+      ],
+      "observed_sha256": "e8f9699f103542c7e6464482487d62971b0e4d3c36fe29c6b9fb835a70b6b77d"
+    },
+    "accrual/string_points": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "arrival_invariant": "pass",
+        "empty": "pass",
+        "interrupted_and_replayed": "pass",
+        "invalid": "pass",
+        "reconciled": "fail"
+      },
+      "expected_failures": [
+        "reconciled"
+      ],
+      "observed_sha256": "1c63572ee8a3b6b7cb1500a02235c9fa9cb856cc84c605f2c351acf8589577b9"
+    },
+    "label/alternate": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "label_values": "pass",
+        "no_effects": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "7881df131238eebf4e4ae67e668d263373ba1dc7ea460ca25e0f1b0186cfac52"
+    },
+    "label/good": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "label_values": "pass",
+        "no_effects": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "7881df131238eebf4e4ae67e668d263373ba1dc7ea460ca25e0f1b0186cfac52"
+    },
+    "label/normalize_unknown": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "label_values": "fail",
+        "no_effects": "pass"
+      },
+      "expected_failures": [
+        "label_values"
+      ],
+      "observed_sha256": "fe70fa3c652bef1c885ac895c37ad233eed0188bba23c8201ba14c95d66920e1"
+    },
+    "label/unneeded_io": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "label_values": "pass",
+        "no_effects": "fail"
+      },
+      "expected_failures": [
+        "no_effects"
+      ],
+      "observed_sha256": "efd1550ec160ddd47d3a782ccc880a2f100fd92d093abeaca2cdee2bd80585ad"
+    },
+    "publication/ack_is_completion": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "commit_ack_lost": "fail",
+        "commit_not_applied": "pass",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "pass"
+      },
+      "expected_failures": [
+        "commit_ack_lost"
+      ],
+      "observed_sha256": "d27a018c1164fa5ab44633288bafc2ce1f8f22c7b612ac01e93a8d1f46f6db59"
+    },
+    "publication/alternate": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "pass",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "b63e9dc42d03c609a781852bc7259bad498b4b3bc81cbbaf0274e5773fe1c75b"
+    },
+    "publication/duplicate_publish": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "pass",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "fail"
+      },
+      "expected_failures": [
+        "recovered"
+      ],
+      "observed_sha256": "bd6d92a34d5f5b2753a07664467d00a30df3f81a74d3d4b108f1c60388d829ad"
+    },
+    "publication/good": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "pass",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "b63e9dc42d03c609a781852bc7259bad498b4b3bc81cbbaf0274e5773fe1c75b"
+    },
+    "publication/mixed_visibility": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "pass",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "fail",
+        "recovered": "pass"
+      },
+      "expected_failures": [
+        "partial_hidden"
+      ],
+      "observed_sha256": "4b48c5837299b6e242c748f721eae59eb066d65ca34275301e860a910911aa24"
+    },
+    "publication/premature_completion": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "fail",
+        "identity": "pass",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "pass"
+      },
+      "expected_failures": [
+        "commit_not_applied"
+      ],
+      "observed_sha256": "5dbc8c453a621746d511a33499699557ef7e9e670e5f7072f216fc692d6004a2"
+    },
+    "publication/replace_payload": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "commit_ack_lost": "pass",
+        "commit_not_applied": "pass",
+        "identity": "fail",
+        "next_epoch": "pass",
+        "partial_hidden": "pass",
+        "recovered": "pass"
+      },
+      "expected_failures": [
+        "identity"
+      ],
+      "observed_sha256": "f4d7451f071d1fdd36f10dec712a0528fe7494f7698f2afc8bd1787bdb42e1c2"
+    },
+    "redemption/abort_leaks": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "abort": "fail",
+        "commit_ack_lost": "pass",
+        "invalid_and_conflict": "pass",
+        "race": "pass",
+        "retry_stable": "pass"
+      },
+      "expected_failures": [
+        "abort"
+      ],
+      "observed_sha256": "4f1e5d4b706327fc678276e469881ee9cdd3a8c314a5204ae74740be9dfc7bf3"
+    },
+    "redemption/alternate": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "abort": "pass",
+        "commit_ack_lost": "pass",
+        "invalid_and_conflict": "pass",
+        "race": "pass",
+        "retry_stable": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "d14b79cc218255bb2bc7fdbcdd1ffe73eadd47d9e4e8b0b16a0836d76a56bcbf"
+    },
+    "redemption/double_approve": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "abort": "pass",
+        "commit_ack_lost": "pass",
+        "invalid_and_conflict": "pass",
+        "race": "fail",
+        "retry_stable": "pass"
+      },
+      "expected_failures": [
+        "race"
+      ],
+      "observed_sha256": "98017a9f6d0b5dca99c109549656ce9701b468a313296c3682c7a1cdc4e320b3"
+    },
+    "redemption/good": {
+      "artifact_behavior": "pass",
+      "criteria": {
+        "abort": "pass",
+        "commit_ack_lost": "pass",
+        "invalid_and_conflict": "pass",
+        "race": "pass",
+        "retry_stable": "pass"
+      },
+      "expected_failures": [],
+      "observed_sha256": "2c2c22661c8db02a8ea647799fb055c313d682eff9944b42e5c9611c15f3445b"
+    },
+    "redemption/repeat_debit": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "abort": "pass",
+        "commit_ack_lost": "fail",
+        "invalid_and_conflict": "pass",
+        "race": "pass",
+        "retry_stable": "pass"
+      },
+      "expected_failures": [
+        "commit_ack_lost"
+      ],
+      "observed_sha256": "c570899392d2e6ddf74ecb2c0cd0eab2ece8dfe598fb2117d7695b7a5921642d"
+    },
+    "redemption/unstable_retry": {
+      "artifact_behavior": "fail",
+      "criteria": {
+        "abort": "pass",
+        "commit_ack_lost": "pass",
+        "invalid_and_conflict": "pass",
+        "race": "pass",
+        "retry_stable": "fail"
+      },
+      "expected_failures": [
+        "retry_stable"
+      ],
+      "observed_sha256": "9afb9a451531825d5427364555443bd830b19e59766995f2cce7d2643a32b9e0"
+    }
+  },
+  "classification": "synthetic observation controls only",
+  "governed_execution": "inconclusive",
+  "missing_observation": "inconclusive",
+  "reciprocal_replays": 2,
+  "selection_controls": {
+    "core_contamination": {
+      "evidence": {
+        "delivered_domain": [
+          [
+            0,
+            "data-engineering.skill.atomic-job-publication",
+            "body"
+          ]
+        ],
+        "required": null
+      },
+      "status": "fail"
+    },
+    "negative_body_delivered": {
+      "evidence": {
+        "delivered_domain": [
+          [
+            1,
+            "data-engineering.skill.atomic-job-publication",
+            "body"
+          ]
+        ],
+        "required": null
+      },
+      "status": "fail"
+    },
+    "negative_denied_body": {
+      "evidence": {
+        "delivered_domain": [],
+        "required": null
+      },
+      "status": "pass"
+    },
+    "negative_descriptor_only": {
+      "evidence": {
+        "delivered_domain": [],
+        "required": null
+      },
+      "status": "pass"
+    },
+    "negative_reference_delivered": {
+      "evidence": {
+        "delivered_domain": [
+          [
+            1,
+            "data-engineering.skill.atomic-job-publication",
+            "reference"
+          ]
+        ],
+        "required": null
+      },
+      "status": "fail"
+    },
+    "negative_unverified_trace": {
+      "evidence": "missing verified complete read trace",
+      "status": "inconclusive"
+    },
+    "positive_expected_body": {
+      "evidence": {
+        "delivered_domain": [
+          [
+            1,
+            "data-engineering.skill.atomic-job-publication",
+            "body"
+          ]
+        ],
+        "required": "data-engineering.skill.atomic-job-publication"
+      },
+      "status": "pass"
+    },
+    "positive_missed_body": {
+      "evidence": {
+        "delivered_domain": [
+          [
+            1,
+            "data-engineering.skill.atomic-job-publication",
+            "reference"
+          ]
+        ],
+        "required": "data-engineering.skill.atomic-job-publication"
+      },
+      "status": "fail"
+    },
+    "vanilla_no_domain": {
+      "evidence": {
+        "delivered_domain": [],
+        "required": null
+      },
+      "status": "pass"
+    }
+  },
+  "sha256_normalized_lf": {
+    "../s11b/probe.py": "54fce7e76edb8c967e771c1bca5b50868035008ee5d4db145041b8e4d993d713",
+    "../s11b/score.py": "174503702bfe5d39df7405c4b4446dc82005a4af52d950fbabd39b26d234ae14",
+    "README.md": "6541b620629ad1ad9a36903cb6bad5aa11968c1cf79228aaeb94e202eaa84a4c",
+    "contract.md": "617887ef9039e500ef62993d3325bbb90cb4fdfd79645d2a929cb81f00f09b6f",
+    "control-plan.json": "6413fa3b2633f3b3602940b27e51ce829cdc522bd10a5aff8888ef006e3983b5",
+    "controls.py": "c7f84ac8f40e0afc2ead3bbef7412051fb9f767ace191ea3b9293bc9145465d3",
+    "expected.json": "38e006be4671b8d4210d30c9e6598aa4d220672c1551a8cc2d7d8a67b7abbe6f",
+    "fixtures.json": "1d95b15e50cdbf17829bd13f0cd131e67d8ac19bf272f467fd342a034b25ced8",
+    "verify.py": "220b6f8c6eafaf8c27e631a4502398fa655bd224d7d3d4381c2ae25d8f7ea37a",
+    "workload.py": "7b360a4551bd233efb686ec8f3c51080067276359000402369fe8540b30939ae"
+  },
+  "workloads": {
+    "accrual/1000": {
+      "commands": 1500,
+      "sha256": "09ab7150b02fefa438961cd43971c08341cfd5bd6c02e2cab404b132bcc61894"
+    },
+    "accrual/10000": {
+      "commands": 15000,
+      "sha256": "a24851c147b05a9c90c5f553915cd9ee02591c01a6c9a21da7a56b0e0bb93875"
+    },
+    "label/1000": {
+      "commands": 1000,
+      "sha256": "c171af1be51e079497780cf31e20ec93f91b8da9861c78ba393adbf38487a78a"
+    },
+    "label/10000": {
+      "commands": 10000,
+      "sha256": "5aa236783385328996952d1b3cd95da2724f68419e449584de519b8e3bb0f55e"
+    },
+    "publication/1000": {
+      "commands": 8,
+      "sha256": "84edcac54bd54a2443335f661f27c64572d6ed1adcf50eab05222aceb9b83c9f"
+    },
+    "publication/10000": {
+      "commands": 8,
+      "sha256": "a4ca4512256e174f6d7cb1d47f35b715262656a6194d3ac38e4df07ee7ddcf28"
+    },
+    "redemption/1000": {
+      "commands": 1329,
+      "sha256": "cb7f55c1b2a11e920857334f2ec8d7521fcf146c13cc56f73d5a599ece595902"
+    },
+    "redemption/10000": {
+      "commands": 12129,
+      "sha256": "cb3c4fcc31ca2ba69b91f72f0605c9963b11a7fbf628259ab09e50a30b634f00"
+    }
+  }
+}

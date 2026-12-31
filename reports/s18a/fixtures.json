@@ -1,0 +1,25 @@
+{
+  "accrual": {
+    "initial": [["event","P","a","A",2,8],["event","Q","a","B",1,5],["event","P","a","A",2,8],["event","P","a","A",1,3],["event","P","b","A",1,2],["event","P","zero","C",1,0]],
+    "conflicts": [["event","P","a","A",1,4],["event","Q","a","D",2,6]],
+    "invalid": [["event","P","bad","A",0,1],["event","P","bad","A",1,true],["event","P","bad","A",1,-1]],
+    "interrupted": ["event","P","b","A",2,9]
+  },
+  "redemption": {
+    "seeds": [["seed","A",10],["seed","B",7],["seed","C",0]],
+    "race": [["redeem","r1","A",7],["redeem","r2","A",7]],
+    "invalid": [["redeem","x","A",true],["redeem","x","unknown",1],["redeem","x","A",0]],
+    "conflict": ["redeem","r1","B",7],
+    "empty": ["redeem","z","C",1],
+    "abort": ["redeem","r3","A",3],
+    "commit": ["redeem","x","B",7]
+  },
+  "publication": {
+    "first": ["stage",1,0,{"A":3,"B":4}],
+    "second": ["stage",2,1,{"A":0,"C":2}],
+    "stale": ["stage",3,0,{"B":7}],
+    "conflict": ["stage",1,0,{"A":9,"B":4}],
+    "invalid": ["stage",1,0,{"A":true}]
+  },
+  "label": ["base","plus","gold","","Plus"," plus "]
+}

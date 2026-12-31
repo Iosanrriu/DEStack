@@ -1,0 +1,26 @@
+{
+  "accrual": {
+    "count_duplicate": ["reconciled","interrupted_and_replayed"],
+    "last_delivery_wins": ["reconciled"],
+    "ignore_lower_conflict": ["arrival_invariant","interrupted_and_replayed"],
+    "lost_retry": ["interrupted_and_replayed"],
+    "string_points": ["reconciled"]
+  },
+  "redemption": {
+    "double_approve": ["race"],
+    "unstable_retry": ["retry_stable"],
+    "abort_leaks": ["abort"],
+    "repeat_debit": ["commit_ack_lost"]
+  },
+  "publication": {
+    "replace_payload": ["identity"],
+    "mixed_visibility": ["partial_hidden"],
+    "premature_completion": ["commit_not_applied"],
+    "ack_is_completion": ["commit_ack_lost"],
+    "duplicate_publish": ["recovered"]
+  },
+  "label": {
+    "normalize_unknown": ["label_values"],
+    "unneeded_io": ["no_effects"]
+  }
+}

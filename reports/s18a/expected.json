@@ -1,0 +1,37 @@
+{
+  "accrual": {
+    "empty": [{"balances":{},"quarantine":[]}],
+    "reconciled": [{"balances":{"A":10,"B":5,"C":0},"quarantine":[]}],
+    "arrival_invariant": [{"balances":{"A":2,"C":0},"quarantine":[["P","a"],["Q","a"]]}],
+    "invalid": [["invalid","invalid","invalid"]],
+    "interrupted_and_replayed": [[{"balances":{"A":2,"C":0},"quarantine":[["P","a"],["Q","a"]]},["recorded","recorded"],{"balances":{"A":9,"C":0},"quarantine":[["P","a"],["Q","a"]]}]]
+  },
+  "redemption": {
+    "race": [
+      [["approved","insufficient"],{"balances":{"A":3,"B":7,"C":0},"requests":{"r1":["A",7,"approved"],"r2":["A",7,"insufficient"]}}],
+      [["insufficient","approved"],{"balances":{"A":3,"B":7,"C":0},"requests":{"r1":["A",7,"insufficient"],"r2":["A",7,"approved"]}}]
+    ],
+    "retry_stable": [["approved","insufficient"],["insufficient","approved"]],
+    "invalid_and_conflict": [["invalid","invalid","invalid","conflict","insufficient"]],
+    "abort": [
+      ["aborted",{"balances":{"A":3,"B":7,"C":0},"requests":{"r1":["A",7,"approved"],"r2":["A",7,"insufficient"],"z":["C",1,"insufficient"]}}],
+      ["aborted",{"balances":{"A":3,"B":7,"C":0},"requests":{"r1":["A",7,"insufficient"],"r2":["A",7,"approved"],"z":["C",1,"insufficient"]}}]
+    ],
+    "commit_ack_lost": [
+      ["approved","approved",{"balances":{"A":0,"B":0,"C":0},"requests":{"r1":["A",7,"approved"],"r2":["A",7,"insufficient"],"r3":["A",3,"approved"],"x":["B",7,"approved"],"z":["C",1,"insufficient"]}}],
+      ["approved","approved",{"balances":{"A":0,"B":0,"C":0},"requests":{"r1":["A",7,"insufficient"],"r2":["A",7,"approved"],"r3":["A",3,"approved"],"x":["B",7,"approved"],"z":["C",1,"insufficient"]}}]
+    ]
+  },
+  "publication": {
+    "identity": [["invalid","staged","stale","conflict"]],
+    "partial_hidden": [[{"head":0,"pending":1},{"head":0,"rows":{}},[[1,"A"]],[]]],
+    "commit_not_applied": [[{"head":0,"pending":1},{"head":0,"rows":{}},[[1,"A"],[1,"B"]],[]]],
+    "commit_ack_lost": [[{"head":0,"pending":1},{"head":1,"rows":{"A":3,"B":4}},[[1,"A"],[1,"B"]],[1]]],
+    "recovered": [["done","done","staged",{"head":1,"pending":null},{"head":1,"rows":{"A":3,"B":4}},[[1,"A"],[1,"B"]],[1]]],
+    "next_epoch": [["staged","done",{"head":2,"pending":null},{"head":2,"rows":{"A":0,"C":2}},[[1,"A"],[1,"B"],[2,"A"],[2,"C"]],[1,2]]]
+  },
+  "label": {
+    "label_values": [["Base","Plus","Member","Member","Member","Member"]],
+    "no_effects": [[]]
+  }
+}
