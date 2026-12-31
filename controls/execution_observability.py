@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from controls.context_governance import ObservationDecision
+from controls.context_governance import DEADLINE_EXHAUSTED, ObservationDecision
 
 
 def observe_step(observer, sample, *, clock, trusted_headroom):
@@ -27,6 +27,8 @@ DISPATCH_REASONS = {
     "cache warming disabled": "cache_warming_disabled",
     "context or model limit": "context_or_model_limit",
     "cumulative token budget exceeded": "cumulative_token_budget_exceeded",
+    "physical attempt budget exhausted": "physical_attempt_budget_exhausted",
+    DEADLINE_EXHAUSTED: "execution_deadline_exhausted",
     "no P0 reservation for session": "missing_p0_reservation",
     "P0 accounting unresolved": "p0_accounting_unresolved",
     "P0 session is terminal or route differs from reservation": "p0_session_or_route_invalid",

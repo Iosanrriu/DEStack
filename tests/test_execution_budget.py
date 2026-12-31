@@ -4,9 +4,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Barrier, Lock
 import unittest
+from unittest.mock import patch
 
 from controls import context_governance as governance
 from controls.context_governance import Blocked, ModelWindow, Occupancy, Receipt, Run, coordinator_key
+from controls.execution_observability import dispatch_block_event
 
 
 WINDOW = ModelWindow("synthetic/byte", 1000, 1100, 100, "fixture window")
@@ -188,3 +190,82 @@ class ExecutionBudgetTests(unittest.TestCase):
         run = Run.create(path, *self.plan[1:], execution_budget=governance.ExecutionBudget(220, "-0.00"))
         run.ingest_accounting(self.key, [self.inventory(0)])
         self.assertEqual(run.budget_status()["usd"]["limit"], "0.00")
+
+    def test_attempt_ceiling_counts_retry_and_survives_pickup(self):
+        path = self.path.with_name("attempt-ceiling.db")
+        self.run = Run.create(path, *self.plan[1:],
+                              execution_budget=governance.ExecutionBudget(1000, "0.10", attempts=2))
+        self.session, _ = self.run.open_session(self.key, "coordinator")
+        self.ingest(self.inventory(0))
+        self.reserve(self.session, "bill-a", "0.05")
+        self.ingest(self.inventory(1, "bill-a"), self.state("bill-a"))
+        self.dispatch(self.session, "original", send=lambda *_: Receipt("rejected"))
+        self.dispatch(self.session, "retry", retry_of="original")
+        replacement, _ = self.pickup()
+        self.run = Run(path)
+        self.reserve(replacement, "bill-b", "0.05")
+        self.ingest(self.inventory(2, "bill-a", "bill-b"), self.state("bill-b"))
+        with self.assertRaisesRegex(Blocked, "physical attempt budget exhausted"):
+            self.dispatch(replacement, "over")
+        self.assertEqual(self.sent, ["retry"])
+        self.assertEqual(self.run.budget_status()["attempts"], {"limit": 2, "committed": 2, "remaining": 0})
+        row = [row for row in self.run.audit() if row["kind"] == "dispatch_blocked"][-1]
+        event = dispatch_block_event(row, run_id="fixture", evidence="fixture:attempt-ceiling")
+        self.assertEqual(event["data"], {
+            "decision": "blocked", "reason_code": "physical_attempt_budget_exhausted", "target_id": "over",
+        })
+
+    def test_elapsed_deadline_survives_pickup_restart_and_rollback(self):
+        path = self.path.with_name("elapsed.db")
+        clock = self.enterContext(patch.object(governance, "now_ms", return_value=1000, create=True))
+        budget = governance.ExecutionBudget(1000, "0.10", duration_ms=50)
+        self.run = Run.create(path, *self.plan[1:], execution_budget=budget)
+        self.session, _ = self.run.open_session(self.key, "coordinator")
+        self.ingest(self.inventory(0))
+        self.reserve(self.session, "bill-a", "0.05")
+        self.ingest(self.inventory(1, "bill-a"), self.state("bill-a"))
+        deadlines = []
+
+        def send(wire, attempt, *, deadline_ms):
+            deadlines.append(deadline_ms)
+            return self.send(wire, attempt)
+
+        clock.return_value = 1049
+        self.dispatch(self.session, "before", send=send)
+        replacement, _ = self.pickup()
+        clock.return_value = 1050
+        self.run = Run.create(path, *self.plan[1:], execution_budget=budget)
+        self.reserve(replacement, "bill-b", "0.05")
+        self.ingest(self.inventory(2, "bill-a", "bill-b"), self.state("bill-b"))
+        for attempt, now in (("at-deadline", 1050), ("rolled-back", 1049)):
+            clock.return_value = now
+            with self.assertRaisesRegex(Blocked, "execution deadline exhausted or clock unbounded"):
+                self.dispatch(replacement, attempt, send=send)
+        self.assertEqual(self.sent, ["before"])
+        self.assertEqual(deadlines, [1050])
+        self.assertEqual(self.run.budget_status()["elapsed"]["deadline_ms"], 1050)
+
+    def test_observability_headroom_requires_both_attempt_and_elapsed_capacity(self):
+        clock = self.enterContext(patch.object(governance, "now_ms", return_value=1000))
+        for name, attempts, sample_at in (("last-slot", 1, 1049), ("expired", 2, 1050), ("healthy", 2, 1049)):
+            with self.subTest(name=name):
+                clock.return_value = 1000
+                self.run = Run.create(self.path.with_name(name), *self.plan[1:], require_observability=True,
+                                      execution_budget=governance.ExecutionBudget(1000, "0", attempts, 50))
+                session, _ = self.run.open_session(self.key, "coordinator")
+                self.ingest(self.inventory(0))
+                self.reserve(session, "bill-a", "0")
+                self.ingest(self.inventory(1, "bill-a"), self.state("bill-a"))
+                seen = []
+
+                def observe(headroom):
+                    seen.append(headroom)
+                    return governance.ObservationDecision(ready=True)
+
+                self.run.dispatch(session, "first", "task", b"x", WINDOW,
+                                  measure=lambda *_: Occupancy(1, 10, "exact", "fixture"),
+                                  send=lambda *_, deadline_ms: Receipt("completed"),
+                                  key=self.key, observe=observe)
+                clock.return_value = sample_at
+                self.run.observe_execution(self.key, observe)
+                self.assertEqual(seen, [attempts > 1, name == "healthy"])

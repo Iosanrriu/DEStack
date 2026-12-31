@@ -15,8 +15,10 @@ from tempfile import TemporaryDirectory
 from threading import Event, Thread
 import time
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 
 RUNTIME = "/opt/opencode"
@@ -91,7 +93,7 @@ class Fixture:
         os.chown(home, UID, UID)
         self.password = secrets.token_urlsafe(24)
         self.provider_key = secrets.token_urlsafe(24)
-        self.arrivals, self.sends, self.scripts = [], [], {}
+        self.arrivals, self.sends, self.wires, self.scripts = [], [], [], {}
         self.delayed = {}
         self.boundary = None if RED else Boundary(self.root / "run.db", units, effective_input)
         self.provider = ThreadingHTTPServer(("127.0.0.1", 0), self.handler())
@@ -176,6 +178,7 @@ class Fixture:
 
                 def send():
                     fixture.sends.append((sid, kind))
+                    fixture.wires.append(wire)
                     if sid in fixture.delayed:
                         admitted, release = fixture.delayed[sid]
                         admitted.set()
@@ -201,35 +204,42 @@ class Fixture:
 
         return Handler
 
-    def api(self, path, data=None):
+    def api(self, path, data=None, *, method=None):
         token = base64.b64encode(f"opencode:{self.password}".encode()).decode()
         headers = {"content-type": "application/json", "x-opencode-directory": str(self.project),
                    "authorization": "Basic " + token}
         request = Request(f"http://127.0.0.1:{self.port}{path}", headers=headers,
-                          data=json.dumps(data).encode() if data is not None else None)
+                          data=json.dumps(data).encode() if data is not None else None, method=method)
         try:
             with urlopen(request, timeout=10) as response:
+                if response.status == 204:
+                    return 204, None
                 return response.status, json.loads(response.read(512_000))
         except HTTPError as error:
             return error.code, error.read(1000).decode()
 
-    def data(self, path, data=None):
-        status, body = self.api(path, data)
+    def data(self, path, data=None, *, method=None):
+        status, body = self.api(path, data, method=method)
+        if method == "PATCH" and status == 204:
+            return None
         assert status == 200, (status, str(body)[:250])
         return body["data"]
 
     def session(self, *, role="worker", replace=None):
-        sid = self.data("/api/session", {"title": "native fixture"})["id"]
-        if self.boundary:
-            self.boundary.register(sid, role, replace)
-        return sid
+        if not self.boundary:
+            return self.data("/api/session", {"title": "native fixture"})["id"]
+        return self.boundary.open(self.data, str(self.project), role,
+                                  lane="root" if role == "coordinator" else uuid4().hex, replace=replace)
 
     def inventory(self):
         return {row["id"]: row["location"]["directory"] for row in self.data("/api/session")}
 
-    def prompt(self, sid, script=(), *, text="fixture"):
+    def prompt(self, sid, script=(), *, text="fixture", delivery=None):
         self.scripts[sid] = list(script)
-        return self.data(f"/api/session/{sid}/prompt", {"text": text})
+        body = {"text": text}
+        if delivery is not None:
+            body["delivery"] = delivery
+        return self.data(f"/api/session/{sid}/prompt", body)
 
     def done(self, sid, prompt):
         def idle():
@@ -285,9 +295,15 @@ class Acceptance(unittest.TestCase):
         replacement = f.session(role="coordinator", replace=old)
         worker = f.session()
         with ThreadPoolExecutor(max_workers=2) as pool:
-            turns = list(pool.map(f.turn, (replacement, worker)))
-        self.assertCountEqual([turn[0]["outcome"] for turn in turns], ["succeeded", "failed"])
+            pickup = pool.submit(f.turn, replacement, delivery="queue")
+            competing = pool.submit(f.turn, worker)
+        # The pickup needs one admission for the seed and another for the
+        # operator input. Winning the sole remaining slot cannot finish it.
+        self.assertEqual(pickup.result()[0]["outcome"], "failed")
         self.assertEqual(len(f.sends), 2)
+        winner = f.sends[-1][0]
+        self.assertIn(winner, (replacement, worker))
+        self.assertEqual(competing.result()[0]["outcome"], "succeeded" if winner == worker else "failed")
         self.assertEqual(f.boundary.status()["tokens"]["committed"], 2 * UNIT)
 
     def test_worker_and_coordinator_context(self):
@@ -303,10 +319,75 @@ class Acceptance(unittest.TestCase):
         sid = f.session()
         self.assertEqual(f.turn(sid)[0]["outcome"], "succeeded")
         if f.boundary:
-            f.boundary.finish(sid)
+            f.boundary.finish(f.data, sid)
         self.assertEqual(f.turn(sid)[0]["outcome"], "failed")
         self.assertEqual(f.sends, [(sid, "primary")])
         self.assertEqual(f.arrivals, [(sid, "primary"), (sid, "primary")])
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_native_create_recovers_after_response_loss(self):
+        f = self.fixture()
+        data = f.data
+
+        def lose_create(path, body=None):
+            result = data(path, body)
+            if path == "/api/session" and body is not None:
+                raise ConnectionError("lost native create acknowledgement")
+            return result
+
+        with patch.object(f, "data", side_effect=lose_create), self.assertRaises(ConnectionError):
+            f.session(role="coordinator")
+        created, = f.inventory()
+        self.assertEqual(f.session(role="coordinator"), created)
+        self.assertEqual(f.inventory(), {created: str(f.project)})
+        self.assertEqual(f.arrivals, [])
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_rotation_recovers_seed_and_accounts_for_handoff_and_continuation(self):
+        f = self.fixture(units=3)
+        old = f.session(role="coordinator")
+        old_prompt = "old-transcript-canary"
+        artifact = b"raw-artifact-canary"
+        self.assertEqual(f.turn(old, text=old_prompt)[0]["outcome"], "succeeded")
+        boundary = f.boundary
+        local = boundary.sessions[old]
+        reference = boundary.run.record_artifact(artifact)
+        boundary.run.claim(local, "fixture")
+        boundary.run.complete(local, "fixture", reference, verification="fixture evidence checked",
+                              coordinator_key=boundary.key)
+        data = f.data
+
+        def lose_seed(path, body=None, *, method=None):
+            result = data(path, body, method=method)
+            if path.endswith("/synthetic") and body is not None:
+                raise ConnectionError("lost native seed acknowledgement")
+            return result
+
+        with patch.object(f, "data", side_effect=lose_seed), self.assertRaises(ConnectionError):
+            f.session(role="coordinator", replace=old)
+        # Reopen the durable owner after losing the response; keep the same isolated runtime.
+        boundary = f.boundary = Boundary(boundary.run.database, 3, 200_000, key=boundary.key)
+        new = f.session(role="coordinator", replace=old)
+        self.assertEqual(f.session(role="coordinator", replace=old), new)
+        self.assertEqual(f.arrivals, [(old, "primary")])
+        self.assertEqual(f.data(f"/api/session/{new}/context"), [])
+        self.assertIsNotNone(f.data(f"/api/session/{old}")["time"].get("archived"))
+        seed, = f.data(f"/api/session/{new}/inbox")
+        handoff = json.loads(seed["payload"]["text"])
+        self.assertEqual(handoff["completed"]["fixture"]["artifact"], reference)
+        self.assertEqual(handoff["execution_budget"]["tokens"]["committed"], UNIT)
+        self.assertEqual(f.turn(new, text="verify fresh pickup", delivery="queue")[0]["outcome"], "succeeded")
+        self.assertEqual(f.sends, [(old, "primary"), (new, "primary"), (new, "primary")])
+        self.assertIn(reference.encode(), f.wires[1])
+        self.assertNotIn(b"verify fresh pickup", f.wires[1])
+        self.assertIn(b"verify fresh pickup", f.wires[2])
+        for wire in f.wires[1:]:
+            self.assertNotIn(old_prompt.encode(), wire)
+            self.assertNotIn(artifact, wire)
+        self.assertEqual(f.turn(new)[0]["outcome"], "failed")
+        self.assertEqual(f.arrivals[-1], (new, "primary"))
+        self.assertEqual(len(f.sends), 3)
+        self.assertEqual(boundary.status()["tokens"]["committed"], 3 * UNIT)
 
     @unittest.skipIf(RED, "requires the protected fixture")
     def test_authorized_delivery(self):
