@@ -18,7 +18,7 @@ def finding_keys(findings):
     return Counter((f["candidate"], tuple(sorted(f["executions"])), f["verdict"]) for f in findings)
 
 
-def check(ci_path, export):
+def check(ci_path, export=None):
     ci = read(ci_path)
     cases = read(HERE / "oracle.json")
     assert ci["commit"] == "98971b53e10f0ca83bdee437b98956d1f2b00192"
@@ -34,7 +34,9 @@ def check(ci_path, export):
         assert arm["expected_guard_passed"]
     assert ci["negative_cache_rejected"]
 
-    command = [sys.executable, "-B", str(HERE / "diagnose.py"), str(ci_path), str(export)]
+    command = [sys.executable, "-B", str(HERE / "diagnose.py"), str(ci_path)]
+    if export is not None:
+        command.append(str(export))
     if not (HERE / "diagnose.py").exists():
         raise AssertionError("diagnostic findings unavailable: experimental workflow is absent")
     first = subprocess.check_output(command, timeout=30)
@@ -42,11 +44,15 @@ def check(ci_path, export):
     assert first == second, "same immutable input produced different output bytes"
     actual = json.loads(first)
     for name, expected in cases.items():
-        findings = actual[name]
         if name == "activity":
+            if export is None:
+                assert name not in actual
+                continue
+            findings = actual[name]
             assert findings["classification"] == expected
             findings = findings["evidence_review"]
         else:
+            findings = actual[name]
             expected_findings = expected if isinstance(expected, list) else [expected]
             observed = finding_keys(findings)
             expected_keys = finding_keys(expected_findings)
@@ -60,4 +66,4 @@ def check(ci_path, export):
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]), Path(sys.argv[2]))
+    check(*map(Path, sys.argv[1:]))

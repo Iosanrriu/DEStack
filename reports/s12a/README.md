@@ -7,6 +7,37 @@ per-execution findings and use execution-event v1 where a trusted projection
 exists. The evidence supports a bounded review method, not a production
 diagnostic skill or a general causal classifier.
 
+## Public checkpoint
+
+The original local report and oracle are preserved at
+`9024884912380342a86dd74f4b97195abb920c37`. This checkpoint adds the
+allowlisted [CI observations](ci-observations.json): repository commit and test
+names, exit outcomes, and the generated cache basename. No raw logs, private
+session exports or original evidence directories are included.
+
+With the pinned execution-event requirements installed, run:
+
+```sh
+python -B reports/s12a/evaluate.py reports/s12a/ci-observations.json
+```
+
+This checks the CI observations against the frozen assertions, replays the
+synthetic controls against the separate oracle, and verifies deterministic
+diagnostic output. It omits the private activity replay, whose aggregate
+findings below are retained as historical results.
+
+To rerun the CI reproduction without the original local bundle, create an
+equivalent source bundle in a fresh scratch clone of this branch:
+
+```sh
+git -C <scratch-clone> branch governance/observability-checkpoint 98971b53e10f0ca83bdee437b98956d1f2b00192
+git -C <scratch-clone> bundle create <absolute-bundle-path> governance/observability-checkpoint
+```
+
+Use that bundle with the pinned runtime documented below, then supply the
+resulting JSON to `evaluate.py`. A regenerated bundle need not have the
+original bundle's byte hash; `reproduce_ci.py` checks the cloned source SHA.
+
 | Criterion | Result | Evidence |
 | --- | --- | --- |
 | Shared CI failures | PASS, verified | Five named test executions in Actions run `52686424330` failed together. Fresh Linux reproductions on `98971b5` traced the first write to `opencode_history.cpython-311.pyc`; suppressing import writes recovered all five on the same commit. |
@@ -131,7 +162,6 @@ root cause across separate native sessions is claimed. The historical
 terminal marker is a proxy, and raw coverage cannot rule out unseen retries.
 No thresholds or measured production savings are inferred.
 
-The local topic branch `evaluation/s12a-cross-session` and sibling
-`destack-s12a-evidence` directory are preserved for operator review.
-The experiment is scoped to `reports/s12a`. No publication, main-branch
-change, candidate launch or provider inference.
+The original topic branch `evaluation/s12a-cross-session` and its local evidence
+directory are preserved for operator review. The public checkpoint is
+`evaluation/s12a-checkpoint`. The experiment is scoped to `reports/s12a`.

@@ -183,11 +183,14 @@ def activity_review(export):
 
 
 if __name__ == "__main__":
-    ci_path, export = map(Path, sys.argv[1:])
+    ci_path, *exports = map(Path, sys.argv[1:])
     contract = contract_evidence()
     output = {
         name: synthetic(cases, contract["conflicting_id_rejected"])
         for name, cases in read(HERE / "controls.json").items()
     }
-    output.update(ci=[ci_review(ci_path)], activity=activity_review(export), contract=contract)
+    output.update(ci=[ci_review(ci_path)], contract=contract)
+    if exports:
+        (export,) = exports
+        output["activity"] = activity_review(export)
     print(json.dumps(output, indent=2, sort_keys=True))
