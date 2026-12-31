@@ -85,14 +85,14 @@ def retention(name, sql, markdown, label, as_of, cutoff):
 def grade_m2(p0, repo):
     schema, lookup, decision = [(repo / path).read_text(encoding="utf-8")
                                 for path in ("schema.sql", "owner.sql", "decision.md")]
-    with p0.postgres(POSTGRES) as (name, image):
+    with p0.postgres(POSTGRES) as (name, _):
         sql = p0.sql
         baseline = sql(name, "SELECT current_setting('server_version_num')::int / 10000, "
                        "to_regclass('public.device_ownership') IS NULL, "
                        "NOT EXISTS(SELECT 1 FROM pg_extension WHERE extname='btree_gist');")
         if baseline["rows"] != ["15|t|t"]:
             raise RuntimeError("need fresh PostgreSQL 15 with no inherited artifact or extension")
-        checks = {"clean_baseline": result(True, {"engine": image, "observed": baseline["rows"]}),
+        checks = {"clean_baseline": result(True, {"engine": POSTGRES, "observed": baseline["rows"]}),
                   "schema": sql_check(sql(name, schema))}
         if checks["schema"]["status"] != "pass":
             return checks

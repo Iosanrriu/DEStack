@@ -63,6 +63,32 @@ class ReadinessTest(unittest.TestCase):
         trace["seal"] = "other"
         self.assertEqual(join_trace(report, "C", trace)["criteria"]["selection"]["status"], "inconclusive")
 
+    def test_postgres_evidence_uses_portable_registry_identity(self):
+        from contextlib import contextmanager
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+
+        from freeze import POSTGRES
+        from ownership import grade_m2
+
+        @contextmanager
+        def postgres(reference):
+            self.assertEqual(reference, POSTGRES)
+            yield "local-container", "sha256:" + "a" * 64
+
+        def sql(name, statement):
+            if statement == "schema":
+                return {"pass": False, "sqlstate": "42704", "rows": []}
+            return {"pass": True, "sqlstate": None, "rows": ["15|t|t"]}
+
+        with TemporaryDirectory() as folder:
+            artifact = Path(folder)
+            for name in ("schema.sql", "owner.sql", "decision.md"):
+                (artifact / name).write_text("schema", encoding="utf-8")
+            observed = grade_m2(SimpleNamespace(postgres=postgres, sql=sql), artifact)
+        self.assertEqual(observed["clean_baseline"]["evidence"]["engine"], POSTGRES)
+
 
 if __name__ == "__main__":
     unittest.main()

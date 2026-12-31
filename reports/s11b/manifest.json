@@ -364,11 +364,11 @@
     "freeze.py": "34929de374db1958013061879b3f3bc5a9f95c08ba6bd8e3cce63eabb49ea6de",
     "grade.py": "9e76be81a2d72c0d5dd7e36a09ae858ac527a9d36098e98b976de75c12ffa7d8",
     "investigate.py": "34be4c03385743288cd226a91c0549834a7a79a5e46391159cc1ebfc0f7aa7f9",
-    "ownership.py": "31152b71a09eda18d62614a852769983fddb5fe129d5d8ccf7b602f4ad1339ce",
+    "ownership.py": "c8aefa358847449897804559c5236b92712e0f56d898ff0d85749beea438a827",
     "probe.py": "54fce7e76edb8c967e771c1bca5b50868035008ee5d4db145041b8e4d993d713",
     "requirements.txt": "37bb48c4b354440cfd358cf362d135fa7442ce8a2de7717c4d4622ef21be9632",
     "score.py": "174503702bfe5d39df7405c4b4446dc82005a4af52d950fbabd39b26d234ae14",
-    "test_readiness.py": "4634f51931af16ccef6565a3d659cf52bdfb556312268a87ff8791f4e4c9f36b"
+    "test_readiness.py": "c0f2e3efd6b63e2e8dca2cc1759fa0f809581a4272e4955fd6362b8b96c76397"
   },
   "governance": "5c6b9f2cfffc54df795247c626e887ac4b7bfe4d",
   "governance_bytes": {

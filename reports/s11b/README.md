@@ -72,6 +72,11 @@ boundaries live in the shared fixture, comparison, scoring and isolation paths.
 Pinned Batch 2 and P0 files were kept intact. P0's existing accounting unit
 suite covers delayed/duplicate usage, inventory and collector interruption.
 
+The first remote replay passed the control assertions and failed the evidence
+comparison at the PostgreSQL daemon-local image ID. A RED/GREEN regression
+now binds portable evidence to the immutable registry reference that P0
+resolves before each launch. The fresh-engine and version checks are unchanged.
+
 Local routing consulted the repository's `destack-mode`, change-with-evidence,
 the pinned Investigation and TDD originals and the applicable PStack
 planning, root-cause, verification and evaluation principles. No specialized
