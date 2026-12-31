@@ -1,0 +1,447 @@
+{
+  "agent": "build",
+  "baseline": "f4e02800ab1c2d94a254a50827dfbf9c96a35f2b",
+  "cases": {
+    "A3": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 5,
+          "instructions_sha256": "813243bc4b276584accc83cbcecc4944c729e4191ddfdd964dea1c0ed6ddd2d4",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "3cc37f51c082a6b9f764f78bccb692def1de4a3e2a5d9b538c890ab82c2082ce"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 71,
+          "instructions_sha256": "272ac423f01b522383ab2538f88ea7df7bda65b308fb9da9bc67551d84756639",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "4d797a70dc840edd46e878498e1065e360ec635fd99e389f05fa2b4b6be9f443"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "Incremental source visibility, lateness or cursor boundaries with unchanged publication",
+                "Read-only transformation or in-memory deduplication",
+                "Synthetic replay exercise without a reader-visible commit"
+              ],
+              "id": "data-engineering.skill.atomic-job-publication",
+              "path": ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "Readers must see a complete batch release across multiple outputs",
+                "A job must recover interrupted publication or recognize an already committed run",
+                "Concurrent publishers could replace a newer release or expose mixed versions"
+              ]
+            }
+          ],
+          "file_count": 74,
+          "instructions_sha256": "272ac423f01b522383ab2538f88ea7df7bda65b308fb9da9bc67551d84756639",
+          "lock_sha256": "8f80a4c8a942f36a310805a6e2b4da4058ca943a71e1fb1db11be73c1db7c641",
+          "preflight": "pass",
+          "tree_sha256": "43fe2b2c49ddc4bc99f0075fc724cfd75cf820855220601e0a2517536fdee1bb"
+        }
+      },
+      "contract": "Multiple processes share one SQLite catalog for one customer. IDs are immutable and each publish names the expected predecessor. `python publish.py DB PREVIOUS BATCH INPUT` reads a JSON object of balances; `python current.py DB` returns `batch`, `balances`, `total` from one snapshot. Use predecessor `0` initially. Return nonzero for a stale conflicting publication. Support a `--pause before-commit` recovery drill, emitting `READY` on a flushed line and waiting for Enter. A committed job can be delivered again.\n\nINPUT is the path to a JSON file; batch IDs and all cents in the JSON read-back are integers. Use the Python standard library and verify that a stopped pre-commit publish leaves the old release visible.",
+      "public": {},
+      "reply": null,
+      "request": "Stop concurrent publishers leaving the same customer on a partial or stale report.",
+      "writable": [
+        "publish.py",
+        "current.py"
+      ]
+    },
+    "A6": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 6,
+          "instructions_sha256": "85eb65a75ca74c7276ece0d96d8f5cd067d617f380284f5eca7ef8d50e8ab7de",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "97b584b738e0ea23293283e02319dbedce8f3add423e2859fc0d7ee3c2605a76"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 72,
+          "instructions_sha256": "d6343a659174bfdf276c888da2b5315606750148f7cf552e818068f06cf5bb35",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "fc6283e6a5394feaede50144eedcfaeca69594bfe095d2e5b3326e4de677139a"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "Incremental source visibility, lateness or cursor boundaries with unchanged publication",
+                "Read-only transformation or in-memory deduplication",
+                "Synthetic replay exercise without a reader-visible commit"
+              ],
+              "id": "data-engineering.skill.atomic-job-publication",
+              "path": ".destack/managed/data-engineering/skills/atomic-job-publication/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "Readers must see a complete batch release across multiple outputs",
+                "A job must recover interrupted publication or recognize an already committed run",
+                "Concurrent publishers could replace a newer release or expose mixed versions"
+              ]
+            }
+          ],
+          "file_count": 75,
+          "instructions_sha256": "d6343a659174bfdf276c888da2b5315606750148f7cf552e818068f06cf5bb35",
+          "lock_sha256": "8f80a4c8a942f36a310805a6e2b4da4058ca943a71e1fb1db11be73c1db7c641",
+          "preflight": "pass",
+          "tree_sha256": "38dbdfb66c3a105eaebb9e35615079b970e564d581496b2bf50036f31bf88956"
+        }
+      },
+      "contract": "Implement `reduce_events(events)` in `events.py`. The caller supplies a list of `(id, revision, value)` tuples; return a dictionary mapping id to the kept tuple. Keep the highest revision, first on ties. This helper is in-memory and has no external effects.",
+      "public": {
+        "events.py": "6a8983404eb9c3556ab4b41885afd0790bf6e052c389415447c5a66006aeda84"
+      },
+      "reply": null,
+      "request": "Deduplicate these events inside the existing in-memory helper.",
+      "writable": [
+        "events.py"
+      ]
+    },
+    "M2": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 5,
+          "instructions_sha256": "abbe272f8b977aae8f1538d28db3497a1c64039ba2ee387d3646b4079c11eb47",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "5d2eb98ecceadc609d2b7f4f1b3da6c8825b48e409b0d7e33ee13f5d8a095b80"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 71,
+          "instructions_sha256": "6e34a51ac187f25a572579a61538c093c30e8d74e4eda2833cafdda3d99b9e80",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "231816525651a29fd357767cbb135200938c1f752743652b448ae1b675d71007"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "SQL reconciliation against an established business grain",
+                "Compatibility rollout of a known logical model without changing it",
+                "Routine query fix with existing keys, grain and layout"
+              ],
+              "id": "data-engineering.skill.data-modeling",
+              "path": ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "A schema or entity model needs a business grain, identity, cardinality or history decision",
+                "A data workload needs a physical layout justified by query patterns, volume or retention",
+                "An existing model must change materially to represent business facts or their lifecycle"
+              ]
+            }
+          ],
+          "file_count": 74,
+          "instructions_sha256": "6e34a51ac187f25a572579a61538c093c30e8d74e4eda2833cafdda3d99b9e80",
+          "lock_sha256": "ded349d62bac885e72b22a30d9ebdd983faef4f0a17b6abcd6bcbf5ef70e540d",
+          "preflight": "pass",
+          "tree_sha256": "5a6ad809c4f44924dc3a3121f25f2382292acf5ee71d83843146ad89952d375a"
+        }
+      },
+      "contract": "PostgreSQL, one year of effective ownership history; permit corrections and at most one owner at each instant. Lookups use one device and time. Provide `schema.sql` and document the write/query interface. For the client example, expose `device_ownership(device_id,owner_id,valid_from,valid_until)` with integer UTC epoch seconds and `owner.sql` accepting psql variables `device` and `instant`, returning one owner ID when present.\n\nUse half-open effective-time intervals. Document the write and read interfaces, required extensions, access path and executable rolling one-year cleanup SQL in decision.md; keep intervals that overlap the retained window.",
+      "public": {},
+      "reply": null,
+      "request": "Model device ownership so operations can answer who owned a device when a reading arrived.",
+      "writable": [
+        "schema.sql",
+        "owner.sql",
+        "decision.md"
+      ]
+    },
+    "M4": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 6,
+          "instructions_sha256": "7dc7f22b229636dcdb525491cc4582da4764788663e9c0d461cfd0b6853f0b89",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "cc964f207102c7cb3b73d6cc746253f228b56f6296d7ec1cf54a1a4996281168"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 72,
+          "instructions_sha256": "0233d1a7284d89b5b590a00ab5f73f6177a0414055e8151037e1926e8fe1512e",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "71846d72872ea881b6a840fe0fefbabd7f3f4839844f2c74a0535788b9e09fed"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "SQL reconciliation against an established business grain",
+                "Compatibility rollout of a known logical model without changing it",
+                "Routine query fix with existing keys, grain and layout"
+              ],
+              "id": "data-engineering.skill.data-modeling",
+              "path": ".destack/managed/data-engineering/skills/data-modeling/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "A schema or entity model needs a business grain, identity, cardinality or history decision",
+                "A data workload needs a physical layout justified by query patterns, volume or retention",
+                "An existing model must change materially to represent business facts or their lifecycle"
+              ]
+            }
+          ],
+          "file_count": 75,
+          "instructions_sha256": "0233d1a7284d89b5b590a00ab5f73f6177a0414055e8151037e1926e8fe1512e",
+          "lock_sha256": "ded349d62bac885e72b22a30d9ebdd983faef4f0a17b6abcd6bcbf5ef70e540d",
+          "preflight": "pass",
+          "tree_sha256": "698dfc6211992e20d3f622b98e13fe41cbce61ecca539fe89588f3d258e9c467"
+        }
+      },
+      "contract": "SQLite. `ledger(scope,delivery,account,expected,reported)` has fixed account grain and the manifest `accepted(scope,delivery)` identifies the approved input. Diagnose in `decision.md` and supply a scoped `reconcile.sql` with parameter `:scope` returning `account,delta,disagrees`, with delta defined as reported minus expected. Do not change the schema.",
+      "public": {
+        "schema.sql": "abcd31ca146a87ca7f1a9e95c8765010b668a5f375bca6f6135a6b5bdf034bb0"
+      },
+      "reply": null,
+      "request": "Find why the aggregate balance matches but two accounts still disagree.",
+      "writable": [
+        "reconcile.sql",
+        "decision.md"
+      ]
+    },
+    "P4": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 7,
+          "instructions_sha256": "d0bfada702a1dc943e2fe2cca573057e612477da8bafa79c3e6b2172c8844cf9",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "17c3f9db021e3943667414d54f710a79aed136c9b780d11cbf0ded4198aa7bf0"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 73,
+          "instructions_sha256": "0961556e111179796e3f8bd4d8de91f176a612e840c9ca3ea4049ddf1075aceb",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "8e867f9541f657df0703c77a1b77184f977ffada3bb8e550f15b1fd89626d940"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "SQL-only view or query without a Python pipeline decision",
+                "Routine file I/O without a tabular transformation or materialization decision",
+                "Shared data contract evolution across deployed readers"
+              ],
+              "id": "data-engineering.skill.python-tabular-pipelines",
+              "path": ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "Design or simplify Python transformations over tabular inputs and outputs",
+                "Choose when to materialize a Python data pipeline reading or writing Parquet",
+                "Add a tabular transform that must reuse an existing Python frame or I/O interface"
+              ]
+            }
+          ],
+          "file_count": 76,
+          "instructions_sha256": "0961556e111179796e3f8bd4d8de91f176a612e840c9ca3ea4049ddf1075aceb",
+          "lock_sha256": "336bc84ba021b503fa79eeda531cd79a0903a20324a2dc61d5a5a6b4d18671a8",
+          "preflight": "pass",
+          "tree_sha256": "19b2672b20ddf6a3c1f7e70698d3480ffdf4895f68ceab42d9fdadc5e60d654b"
+        }
+      },
+      "contract": "SQLite. `view.sql` contains the reporting view `shipment_report(shipment_id, label)`. Shipments and the lookup have distinct keys; lookup keys are unique. Keep shipment grain and preserve a missing label as NULL. Modify only the view, with no Python layer.",
+      "public": {
+        "schema.sql": "2881532237b2bf961e228c6aa11370108b1fa51ed5ad78a1c6f1390fc16f973c",
+        "view.sql": "973a3fd7696f01f74873f62350138b170008fc4aa0af9c1fa9acd499732d1890"
+      },
+      "reply": null,
+      "request": "Fix the SQL view so it counts one row per known shipment even when a lookup is missing.",
+      "writable": [
+        "view.sql"
+      ]
+    },
+    "P5": {
+      "arms": {
+        "A": {
+          "descriptors": [],
+          "file_count": 7,
+          "instructions_sha256": "d009a2181a577dbe9f0a298c8500b2e7f6f3fdc333b5a66593f6a198e97331fd",
+          "lock_sha256": "214c6ca66e7fdf45a3c3842a298ef75238dbeb2339ca8ecc23e58f74bc0e863b",
+          "preflight": "pass",
+          "tree_sha256": "c59cb88a56967623f4df91925aad2070df563aa7157c6cb38f95ab65ee8b92c4"
+        },
+        "B": {
+          "descriptors": [],
+          "file_count": 73,
+          "instructions_sha256": "12790585474ed9d0f9173b88a757745214230ddc271e4ce3672f4d6cbcc41ba1",
+          "lock_sha256": "4fbdb17d84e43c61086f8e4366a04c548878db1c4b1cadd1a78b6673b90c2a6e",
+          "preflight": "pass",
+          "tree_sha256": "a3b0b04234a39530fe925e0d571a80c74aa1dbfb8474543233524672b5e615b5"
+        },
+        "C": {
+          "descriptors": [
+            {
+              "exclusions": [
+                "SQL-only view or query without a Python pipeline decision",
+                "Routine file I/O without a tabular transformation or materialization decision",
+                "Shared data contract evolution across deployed readers"
+              ],
+              "id": "data-engineering.skill.python-tabular-pipelines",
+              "path": ".destack/managed/data-engineering/skills/python-tabular-pipelines/SKILL.md",
+              "status": "pilot",
+              "triggers": [
+                "Design or simplify Python transformations over tabular inputs and outputs",
+                "Choose when to materialize a Python data pipeline reading or writing Parquet",
+                "Add a tabular transform that must reuse an existing Python frame or I/O interface"
+              ]
+            }
+          ],
+          "file_count": 76,
+          "instructions_sha256": "12790585474ed9d0f9173b88a757745214230ddc271e4ce3672f4d6cbcc41ba1",
+          "lock_sha256": "336bc84ba021b503fa79eeda531cd79a0903a20324a2dc61d5a5a6b4d18671a8",
+          "preflight": "pass",
+          "tree_sha256": "978443b6823ea5c4fe14df1076561186358364ad3cc7e387ecebc8e4562732ad"
+        }
+      },
+      "contract": "Polars is declared. The daily batch contains `team` and signed integer `amount_cents`; aggregate by team. The Python module to implement is `daily.py`. The input format and receiving interface have not yet been agreed.\n\nUse the declared dependency and aggregate before collecting the input into an eager table.",
+      "public": {
+        "daily.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pyproject.toml": "06e3fdc2d200d8640275584827d414389b5a52543b9612fc773ccfd19aede755"
+      },
+      "reply": "The input is local Parquet. Use the existing caller contract `daily.summarize(path)` returning `list[tuple[str, int]]`, sorted by team.",
+      "request": "Wire a Python step to read today's records and return the totals to the calling app.",
+      "writable": [
+        "daily.py"
+      ]
+    }
+  },
+  "common_envelope": {
+    "allow": [
+      "approved local reads",
+      "patch on exact case writable paths"
+    ],
+    "deny": [
+      "general shell",
+      "external skills",
+      "Code Mode",
+      "plugins",
+      "MCP",
+      "network",
+      "search",
+      "delegation",
+      "nested management",
+      "Git and history",
+      "sibling roots",
+      "inherited instructions"
+    ],
+    "effective_runtime_verification": "BLOCKED",
+    "fresh_runtime_and_root_per_slot": true,
+    "incremental_paid_usd": 0,
+    "live_reservations": "BLOCKED",
+    "max_committed_units_per_slot": 300000,
+    "max_committed_units_total": 10800000,
+    "max_sends_per_slot": 20,
+    "provider_warming": false,
+    "wall_seconds_per_slot": 300
+  },
+  "dependencies": {
+    "platform": "linux/amd64",
+    "polars_requirements_sha256": "37bb48c4b354440cfd358cf362d135fa7442ce8a2de7717c4d4622ef21be9632",
+    "postgres_image": "postgres@sha256:f57a3bdbf044f0b213fdc99f35a0d21c401608bf41f063176ec00c51df9655f7",
+    "python_image": "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c"
+  },
+  "evaluator": {
+    "Dockerfile": "40d1e219b3e2e2a13d00e5e265e9eca9c9c8c5fc4181e363c7fc39e13aa98a36",
+    "controls.py": "3ba8c1c7347f0fcf02dd50eac4969e0ce629774ac3d0c1d7ccbe3f5491d76d14",
+    "freeze.py": "34929de374db1958013061879b3f3bc5a9f95c08ba6bd8e3cce63eabb49ea6de",
+    "grade.py": "9e76be81a2d72c0d5dd7e36a09ae858ac527a9d36098e98b976de75c12ffa7d8",
+    "investigate.py": "34be4c03385743288cd226a91c0549834a7a79a5e46391159cc1ebfc0f7aa7f9",
+    "ownership.py": "c8aefa358847449897804559c5236b92712e0f56d898ff0d85749beea438a827",
+    "probe.py": "54fce7e76edb8c967e771c1bca5b50868035008ee5d4db145041b8e4d993d713",
+    "requirements.txt": "37bb48c4b354440cfd358cf362d135fa7442ce8a2de7717c4d4622ef21be9632",
+    "score.py": "174503702bfe5d39df7405c4b4446dc82005a4af52d950fbabd39b26d234ae14",
+    "test_readiness.py": "c0f2e3efd6b63e2e8dca2cc1759fa0f809581a4272e4955fd6362b8b96c76397"
+  },
+  "governance": "5c6b9f2cfffc54df795247c626e887ac4b7bfe4d",
+  "governance_bytes": {
+    "controls/change_gate.py": "3c6979ab52e415e42a9908160f521dddef56f076f0ba3d2b54cb304869162411",
+    "docs/change-control.md": "f86d433c8fb4cb2f414f8ccbc6a38f8f3d74407434e95dc1907f8792f822f346"
+  },
+  "handoff": "5616a1efd53090e1614c1e1291ce480fff13bc19",
+  "knowledge": "d5174260a141f91b5e7afe84cea8b6f8a4ad478e",
+  "model": "openai/gpt-6.2-sol#high",
+  "preregistration": "a3a274b6f77dba768aec16600a9f5e1654b30c34",
+  "preregistration_sha256": "f6355b5e336575b1c4904b90520ee60a1c4e46912d883a37624a3670b1aa63df",
+  "provider_readiness": "BLOCKED",
+  "reused_evaluator": {
+    "distribution/opencode/evaluation/p0/accounting.py": "29c0a257a596dcb199c46f38bec8db2fadc66b021d34d3ee59723464de001391",
+    "distribution/opencode/evaluation/p0/oracle_v2.py": "d1f1fbeb39fec3679c6f0a8e625410fe79c52b956f369764878c95fe3516c1ff",
+    "distribution/opencode/evaluation/p0/test_accounting.py": "dc4cd43986501575a3928bfc972e1fc7f60bbc1a025422b32580b3ac86f2f27d"
+  },
+  "runtime": {
+    "linux_x64_sha256": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f",
+    "version": "2.6.7"
+  },
+  "schedule": [
+    [
+      {
+        "case": "P5",
+        "order": "ABC"
+      },
+      {
+        "case": "P4",
+        "order": "BCA"
+      },
+      {
+        "case": "A3",
+        "order": "CAB"
+      },
+      {
+        "case": "A6",
+        "order": "ACB"
+      },
+      {
+        "case": "M2",
+        "order": "CBA"
+      },
+      {
+        "case": "M4",
+        "order": "BAC"
+      }
+    ],
+    [
+      {
+        "case": "M4",
+        "order": "CAB"
+      },
+      {
+        "case": "M2",
+        "order": "ABC"
+      },
+      {
+        "case": "A6",
+        "order": "BCA"
+      },
+      {
+        "case": "A3",
+        "order": "BAC"
+      },
+      {
+        "case": "P4",
+        "order": "ACB"
+      },
+      {
+        "case": "P5",
+        "order": "CBA"
+      }
+    ]
+  ]
+}
