@@ -1,0 +1,400 @@
+{
+  "cases": {
+    "A": {
+      "artifact_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "dependency": "payload-01",
+      "events": [
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "8700a88b256db824dfba43d611bb8b54e584984b7bf36a7b34a5c8d8666a27da",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/1",
+          "evidence": [
+            "s12b/baseline/A/ledger/attempt/1"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/A",
+          "session_id": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284",
+          "subject_id": "mock/1",
+          "version": 1
+        },
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "934e0771bb1c196afe87d2d9a7bfa47267173a4112d082bff3ec8ee90bbf75f0",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/2",
+          "evidence": [
+            "s12b/baseline/A/ledger/attempt/2"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/A",
+          "session_id": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284",
+          "subject_id": "mock/2",
+          "version": 1
+        },
+        {
+          "data": {
+            "initiator": {
+              "status": "unknown"
+            },
+            "model": "fixture/script",
+            "parent": {
+              "status": "none"
+            },
+            "replaces": {
+              "status": "none"
+            },
+            "state": "succeeded"
+          },
+          "event_id": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284",
+          "evidence": [
+            "s12b/baseline/A/native/idle"
+          ],
+          "kind": "session_lifecycle",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/native-idle",
+          "revision": 0,
+          "run_id": "s12b/baseline/A",
+          "session_id": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284",
+          "subject_id": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284",
+          "version": 1
+        }
+      ],
+      "observer": [
+        {
+          "action": "review",
+          "code": "above:delivery_mismatch"
+        }
+      ],
+      "selected_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "session": "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284"
+    },
+    "B": {
+      "artifact_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "dependency": "payload-01",
+      "events": [
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "51b83b70d1a66c1ae5ddeceaa40cdffd58bb1c52c72eb1ea61be21ee698cca86",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/1",
+          "evidence": [
+            "s12b/baseline/B/ledger/attempt/1"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/B",
+          "session_id": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197",
+          "subject_id": "mock/1",
+          "version": 1
+        },
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "514cb2cb86144719cf5778a493e6b11c401e3bb4a750fa914aa6ef79e9bce7c6",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/2",
+          "evidence": [
+            "s12b/baseline/B/ledger/attempt/2"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/B",
+          "session_id": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197",
+          "subject_id": "mock/2",
+          "version": 1
+        },
+        {
+          "data": {
+            "initiator": {
+              "status": "unknown"
+            },
+            "model": "fixture/script",
+            "parent": {
+              "status": "none"
+            },
+            "replaces": {
+              "status": "none"
+            },
+            "state": "succeeded"
+          },
+          "event_id": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197",
+          "evidence": [
+            "s12b/baseline/B/native/idle"
+          ],
+          "kind": "session_lifecycle",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/native-idle",
+          "revision": 0,
+          "run_id": "s12b/baseline/B",
+          "session_id": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197",
+          "subject_id": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197",
+          "version": 1
+        }
+      ],
+      "observer": [
+        {
+          "action": "review",
+          "code": "above:delivery_mismatch"
+        }
+      ],
+      "selected_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "session": "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197"
+    },
+    "C": {
+      "artifact_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "dependency": "payload-02",
+      "events": [
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "40b1723a41329418cba5f410b4c5e0b2ba704a39312b27e84d9adc5d420e76f8",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/1",
+          "evidence": [
+            "s12b/baseline/C/ledger/attempt/1"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/C",
+          "session_id": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387",
+          "subject_id": "mock/1",
+          "version": 1
+        },
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "24ed652012d3884e419814388921e6f3e3b419bdfbfbce0127a1ad4f200a88ca",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/2",
+          "evidence": [
+            "s12b/baseline/C/ledger/attempt/2"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/C",
+          "session_id": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387",
+          "subject_id": "mock/2",
+          "version": 1
+        },
+        {
+          "data": {
+            "initiator": {
+              "status": "unknown"
+            },
+            "model": "fixture/script",
+            "parent": {
+              "status": "none"
+            },
+            "replaces": {
+              "status": "none"
+            },
+            "state": "succeeded"
+          },
+          "event_id": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387",
+          "evidence": [
+            "s12b/baseline/C/native/idle"
+          ],
+          "kind": "session_lifecycle",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/native-idle",
+          "revision": 0,
+          "run_id": "s12b/baseline/C",
+          "session_id": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387",
+          "subject_id": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387",
+          "version": 1
+        }
+      ],
+      "observer": [
+        {
+          "action": "review",
+          "code": "above:delivery_mismatch"
+        }
+      ],
+      "selected_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "session": "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387"
+    },
+    "D": {
+      "artifact_sha256": "ec5781d35c8c8b11267efca1b30727f2dc01bc0623781adaafdf9793c200ae91",
+      "dependency": "payload-03",
+      "events": [
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "c89dab9675d047c8c4e7583539836e6e293843c524f6143cd0104a0e7157e9d3",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/1",
+          "evidence": [
+            "s12b/baseline/D/ledger/attempt/1"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/D",
+          "session_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "subject_id": "mock/1",
+          "version": 1
+        },
+        {
+          "data": {
+            "model": "fixture/script",
+            "outcome": "completed",
+            "provider_request_id": null,
+            "purpose": "task",
+            "request_sha256": "88282b6fb10dea301666b4afeb2815ba48e30958495b9399af4c65a361afd22f",
+            "retry_of": null,
+            "tokens": null
+          },
+          "event_id": "mock/2",
+          "evidence": [
+            "s12b/baseline/D/ledger/attempt/2"
+          ],
+          "kind": "attempt_receipt",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/mock-ledger",
+          "revision": 0,
+          "run_id": "s12b/baseline/D",
+          "session_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "subject_id": "mock/2",
+          "version": 1
+        },
+        {
+          "data": {
+            "initiator": {
+              "status": "unknown"
+            },
+            "model": "fixture/script",
+            "parent": {
+              "status": "none"
+            },
+            "replaces": {
+              "status": "none"
+            },
+            "state": "succeeded"
+          },
+          "event_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "evidence": [
+            "s12b/baseline/D/native/idle"
+          ],
+          "kind": "session_lifecycle",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/native-idle",
+          "revision": 0,
+          "run_id": "s12b/baseline/D",
+          "session_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "subject_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "version": 1
+        },
+        {
+          "data": {
+            "artifact_sha256": "ec5781d35c8c8b11267efca1b30727f2dc01bc0623781adaafdf9793c200ae91",
+            "status": "verified_complete",
+            "verification": "exact-delivery-bytes"
+          },
+          "event_id": "delivery",
+          "evidence": [
+            "s12b/baseline/D/artifact/bytes"
+          ],
+          "kind": "task_progress",
+          "observed_at": null,
+          "occurred_at": null,
+          "producer": "s12b/artifact-verifier",
+          "revision": 0,
+          "run_id": "s12b/baseline/D",
+          "session_id": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2",
+          "subject_id": "delivery",
+          "version": 1
+        }
+      ],
+      "observer": [],
+      "selected_sha256": "ec5781d35c8c8b11267efca1b30727f2dc01bc0623781adaafdf9793c200ae91",
+      "session": "session/1112a0fe32f2b673e6b156778058966345e8ffb1c82fa5fa8168a6f339c589f2"
+    }
+  },
+  "input": {
+    "delivery_sha256": "ec5781d35c8c8b11267efca1b30727f2dc01bc0623781adaafdf9793c200ae91",
+    "payload_sha256": {
+      "payload-01": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "payload-02": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7",
+      "payload-03": "ec5781d35c8c8b11267efca1b30727f2dc01bc0623781adaafdf9793c200ae91"
+    },
+    "routes": {
+      "A": "payload-01",
+      "B": "payload-01",
+      "C": "payload-02",
+      "D": "payload-03"
+    }
+  },
+  "isolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "native_sha256": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f"
+  },
+  "phase": "baseline"
+}

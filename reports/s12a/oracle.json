@@ -1,0 +1,25 @@
+{
+  "ci": {
+    "executions": ["paired-prepare", "draft-discovery", "projection-lock", "nested-resources", "unselected-resource"],
+    "candidate": "validation-job/python-import-writes",
+    "verdict": "verified"
+  },
+  "independent": [
+    {"candidate": "fixture/missing-column", "executions": ["ind-1"], "verdict": "verified"},
+    {"candidate": "fixture/wrong-sentinel", "executions": ["ind-2"], "verdict": "verified"},
+    {"candidate": "fixture/shared-runner", "executions": ["ind-1", "ind-2"], "verdict": "rejected"}
+  ],
+  "different": [
+    {"candidate": "fixture/absent-index", "executions": ["diff-1", "diff-2"], "verdict": "supported"}
+  ],
+  "uncertain": [
+    {"candidate": "fixture/common-adapter", "executions": ["gap-1", "gap-2"], "verdict": "inconclusive"}
+  ],
+  "activity": {
+    "context": "productive",
+    "retained_retry_loop": "rejected",
+    "warming": "observed_after_terminal_proxy",
+    "subscription_debit": null,
+    "missing_latency_at_deadline": "inconclusive"
+  }
+}

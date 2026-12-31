@@ -1,0 +1,68 @@
+{
+  "candidates": {
+    "payload-01": {
+      "cases": [
+        "A",
+        "B"
+      ],
+      "competing_explanations": [
+        "independent sources serving the same bytes",
+        "downstream write changed the bytes"
+      ],
+      "correction_location": "fixture payload payload-01",
+      "discriminating_test": "Correct this source only; compare delivery outcomes and unrelated controls.",
+      "references": {
+        "A": {
+          "events": [
+            "mock/1",
+            "mock/2",
+            "session/49f7a3f80f85e50fbac8de6c107e082dbca084249234d13b3dd6d3ecd20a6284"
+          ],
+          "run": "s12b/baseline/A",
+          "served_and_written_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7"
+        },
+        "B": {
+          "events": [
+            "mock/1",
+            "mock/2",
+            "session/d21457a92e36d7b9158deca5884178423b718da23eee6dbc414c0b4403a8f197"
+          ],
+          "run": "s12b/baseline/B",
+          "served_and_written_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7"
+        }
+      },
+      "symptom": "wrong delivery bytes after a successful native turn",
+      "verdict": "supported"
+    },
+    "payload-02": {
+      "cases": [
+        "C"
+      ],
+      "competing_explanations": [
+        "independent sources serving the same bytes",
+        "downstream write changed the bytes"
+      ],
+      "correction_location": "fixture payload payload-02",
+      "discriminating_test": "Correct this source only; compare delivery outcomes and unrelated controls.",
+      "references": {
+        "C": {
+          "events": [
+            "mock/1",
+            "mock/2",
+            "session/2afeacf36ab0888a65714927b4d4ae528b3984cce954d5e9551ff028c9f16387"
+          ],
+          "run": "s12b/baseline/C",
+          "served_and_written_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7"
+        }
+      },
+      "symptom": "wrong delivery bytes after a successful native turn",
+      "verdict": "supported"
+    }
+  },
+  "cases": {
+    "A": "mismatch",
+    "B": "mismatch",
+    "C": "mismatch",
+    "D": "healthy"
+  }
+}
