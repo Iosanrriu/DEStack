@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,14 +35,14 @@ class ExecutionBudgetTests(unittest.TestCase):
         return {"kind": "inventory", "id": f"inventory/{revision}", "revision": revision,
                 "sessions": list(sessions), "complete": complete}
 
-    def authorization(self, billing_session, maximum):
+    def authorization(self, billing_session, maximum, *, model=WINDOW.model):
         return {"kind": "authorization", "id": f"auth/{billing_session}", "revision": 0,
-                "session": billing_session, "assignment": f"assignment/{billing_session}", "model": WINDOW.model,
+                "session": billing_session, "assignment": f"assignment/{billing_session}", "model": model,
                 "max_usd": maximum, "bound_type": "isolated_provider_ceiling", "bound_evidence": "synthetic:ceiling"}
 
-    def state(self, billing_session, revision=0, state="created"):
+    def state(self, billing_session, revision=0, state="created", *, model=WINDOW.model):
         return {"kind": "state", "id": f"{billing_session}/state/{revision}", "revision": revision,
-                "session": billing_session, "state": state, "model": WINDOW.model}
+                "session": billing_session, "state": state, "model": model}
 
     def reserve(self, session, billing_session, maximum):
         return self.run.reserve_session(self.key, session, self.authorization(billing_session, maximum))
@@ -175,6 +176,85 @@ class ExecutionBudgetTests(unittest.TestCase):
             self.assertCountEqual([coordinator.result(), worker.result()], ["blocked", "sent"])
         self.assertEqual(len(self.sent), 1)
         self.assertEqual(self.run.budget_status()["tokens"]["remaining"], 100)
+
+    def test_pinned_workers_share_commitments_and_keep_independent_context(self):
+        clock = self.enterContext(patch.object(governance, "now_ms", return_value=1000))
+        self.run = Run.create(self.path.with_name("mixed.db"), *self.plan[1:],
+                              execution_budget=governance.ExecutionBudget(500, "0.10", 3, 50))
+        self.ingest(self.inventory(0))
+        small, small_handoff = self.run.open_session(self.key, "worker", lane="small")
+        large, large_handoff = self.run.open_session(self.key, "worker", lane="large")
+        self.assertNotEqual(small, large)
+        self.assertIsNone(small_handoff)
+        self.assertIsNone(large_handoff)
+
+        narrow = replace(WINDOW, variant="fast", evidence="fixture:small-capacity")
+        wide = ModelWindow("synthetic/wide", 2000, 2100, 100, "fixture:large-capacity", variant="deep")
+        first = self.authorization("small", "0.04", model=narrow.model)
+        self.assertTrue(self.run.reserve_session(self.key, small, first, window=narrow))
+        self.assertFalse(self.run.reserve_session(self.key, small, first, window=narrow))
+        inflated = replace(narrow, effective_input=1100)
+        with self.assertRaises(Blocked):
+            self.run.reserve_session(self.key, small, first, window=inflated)
+        self.ingest(self.inventory(1, "small"), self.state("small", model=narrow.model))
+        with self.assertRaises(Blocked):
+            self.run.reserve_session(self.key, large, self.authorization("large", "0.07", model=wide.model),
+                                     window=wide)
+        self.run.reserve_session(self.key, large, self.authorization("large", "0.06", model=wide.model),
+                                 window=wide)
+        self.ingest(self.inventory(2, "small", "large"), self.state("large", model=wide.model))
+        self.run = Run(self.run.database)
+        deadlines = []
+
+        def send(wire, attempt, *, deadline_ms):
+            deadlines.append(deadline_ms)
+            return self.send(wire, attempt)
+
+        for attempt, window in (("model", replace(narrow, model=wide.model)),
+                                ("variant", replace(narrow, variant=wide.variant)),
+                                ("capacity", inflated), ("evidence", replace(narrow, evidence=wide.evidence))):
+            with self.subTest(attempt=attempt), self.assertRaisesRegex(Blocked, "model window differs"):
+                self.dispatch(small, attempt, 120, window=window, send=send)
+        self.assertEqual(self.sent, [])
+        self.assertIsNone(self.run.latest_checkpoint(small))
+        self.assertIsNone(self.run.latest_checkpoint(large))
+        clock.return_value = 1010
+        self.dispatch(small, "small-first", 120, window=narrow, send=send)
+        clock.return_value = 1020
+        self.dispatch(large, "large-first", 120, window=wide, send=send)
+        checkpoint = self.run.latest_checkpoint(small)
+        self.assertEqual(checkpoint["reason"], "proactive")
+        self.assertEqual(checkpoint["allocation"]["hard"], 150)
+        self.assertEqual(checkpoint["allocation"]["occupied"], 120)
+        self.assertEqual(checkpoint["allocation"]["model"]["variant"], "fast")
+        self.assertIsNone(self.run.latest_checkpoint(large))
+        start = Barrier(2)
+
+        def race(session, attempt, window):
+            start.wait(timeout=5)
+            try:
+                self.dispatch(session, attempt, 120, window=window, send=send)
+            except Blocked as error:
+                return str(error)
+            return "sent"
+
+        with ThreadPoolExecutor(2) as pool:
+            contenders = (pool.submit(race, small, "small-race", narrow),
+                          pool.submit(race, large, "large-race", wide))
+            self.assertCountEqual([result.result() for result in contenders],
+                                  ["sent", "physical attempt budget exhausted"])
+        self.assertEqual(self.sent[:2], ["small-first", "large-first"])
+        self.assertEqual(len(self.sent), 3)
+        self.assertEqual(deadlines, [1050, 1050, 1050])
+        status = self.run.budget_status()
+        self.assertEqual(status["tokens"]["committed"], 360)
+        self.assertEqual(status["attempts"], {"limit": 3, "committed": 3, "remaining": 0})
+        self.assertEqual(status["elapsed"], {"limit_ms": 50, "deadline_ms": 1050})
+        self.assertEqual(status["usd"]["committed"], "0.10")
+        wide_allocation = self.run.checkpoint(self.key, large)["allocation"]
+        self.assertEqual(wide_allocation["hard"], 300)
+        self.assertEqual(wide_allocation["proactive"], 240)
+        self.assertEqual(wide_allocation["model"]["evidence"], "fixture:large-capacity")
 
     def test_policy_cannot_be_removed_or_replaced_and_tool_results_remain_bounded(self):
         for budget in (None, governance.ExecutionBudget(221, "0.10")):
