@@ -1,0 +1,734 @@
+{
+  "stages": {
+    "1": {
+      "verdict": "PASS",
+      "replicates_observed": 5,
+      "replicates_passed": 5,
+      "synthetic_prompt_units": {
+        "mean": 110,
+        "max": 110
+      },
+      "synthetic_allocation_utilization_percent": {
+        "n": 5,
+        "p50": 80.0,
+        "p95": null,
+        "p99": null
+      },
+      "per_replicate": {
+        "registered": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "ever_active": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "completed": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "failed": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "interrupted": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "peak_active": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "peak_physical_sends": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "arrivals": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "physical_attempts": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "blocked_admissions": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "completed_receipts": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "receipts_without_usage": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "synthetic_prompt_committed": {
+          "n": 5,
+          "min": 110,
+          "median": 110,
+          "max": 110
+        },
+        "synthetic_generation_reserve": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "batch_ms": {
+          "n": 5,
+          "min": 850.424152,
+          "median": 940.274034,
+          "max": 2032.314035
+        },
+        "completed_per_second": {
+          "n": 5,
+          "min": 0.4920499405004601,
+          "median": 1.063519744074949,
+          "max": 1.1758838194426067
+        },
+        "peak_sampled_cgroup_memory_bytes": {
+          "n": 5,
+          "min": 370294784,
+          "median": 382152704,
+          "max": 389840896
+        },
+        "peak_sampled_tmpfs_bytes": {
+          "n": 5,
+          "min": 23289856,
+          "median": 23302144,
+          "max": 23306240
+        },
+        "sampled_cgroup_cpu_ms": {
+          "n": 5,
+          "min": 2442.3034,
+          "median": 2710.7928,
+          "max": 3465.667
+        },
+        "checkpoint_count": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "duration_ms": {
+        "active": {
+          "n": 5,
+          "min": 840.417442,
+          "median": 931.634625,
+          "max": 2025.309027
+        },
+        "creation": {
+          "n": 5,
+          "min": 36.443836,
+          "median": 41.128941,
+          "max": 61.823262
+        },
+        "admission": {
+          "n": 5,
+          "min": 1.906802,
+          "median": 2.171202,
+          "max": 4.216605
+        },
+        "transport": {
+          "n": 5,
+          "min": 0.1783,
+          "median": 0.2451,
+          "max": 0.3214
+        },
+        "verify": {
+          "n": 5,
+          "min": 0.0647,
+          "median": 0.0956,
+          "max": 0.1483
+        },
+        "terminal": {
+          "n": 5,
+          "min": 6.535207,
+          "median": 9.42751,
+          "max": 10.27931
+        },
+        "checkpoint": {
+          "n": 5,
+          "min": 0.4186,
+          "median": 0.676201,
+          "max": 1.174801
+        }
+      }
+    },
+    "2": {
+      "verdict": "PASS",
+      "replicates_observed": 5,
+      "replicates_passed": 5,
+      "synthetic_prompt_units": {
+        "mean": 110,
+        "max": 110
+      },
+      "synthetic_allocation_utilization_percent": {
+        "n": 10,
+        "p50": 40.0,
+        "p95": null,
+        "p99": null
+      },
+      "per_replicate": {
+        "registered": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "ever_active": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "completed": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "failed": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "interrupted": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "peak_active": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "peak_physical_sends": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "arrivals": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "physical_attempts": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "blocked_admissions": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "completed_receipts": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "receipts_without_usage": {
+          "n": 5,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "synthetic_prompt_committed": {
+          "n": 5,
+          "min": 220,
+          "median": 220,
+          "max": 220
+        },
+        "synthetic_generation_reserve": {
+          "n": 5,
+          "min": 20,
+          "median": 20,
+          "max": 20
+        },
+        "batch_ms": {
+          "n": 5,
+          "min": 844.460999,
+          "median": 867.765162,
+          "max": 1029.42753
+        },
+        "completed_per_second": {
+          "n": 5,
+          "min": 1.9428273887332312,
+          "median": 2.3047710228311744,
+          "max": 2.368374622828496
+        },
+        "peak_sampled_cgroup_memory_bytes": {
+          "n": 5,
+          "min": 374259712,
+          "median": 395767808,
+          "max": 400736256
+        },
+        "peak_sampled_tmpfs_bytes": {
+          "n": 5,
+          "min": 23588864,
+          "median": 23588864,
+          "max": 23592960
+        },
+        "sampled_cgroup_cpu_ms": {
+          "n": 5,
+          "min": 2460.0635,
+          "median": 2792.1215,
+          "max": 2845.3558
+        },
+        "checkpoint_count": {
+          "n": 5,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "duration_ms": {
+        "active": {
+          "n": 10,
+          "min": 829.015988,
+          "median": 854.401199,
+          "max": 1016.327621
+        },
+        "creation": {
+          "n": 10,
+          "min": 16.754917,
+          "median": 26.748719,
+          "max": 62.359244
+        },
+        "admission": {
+          "n": 10,
+          "min": 1.397801,
+          "median": 1.7880015,
+          "max": 2.235302
+        },
+        "transport": {
+          "n": 10,
+          "min": 0.193401,
+          "median": 9.436406499999999,
+          "max": 24.810817
+        },
+        "verify": {
+          "n": 10,
+          "min": 0.0658,
+          "median": 0.0763,
+          "max": 0.1848
+        },
+        "terminal": {
+          "n": 10,
+          "min": 5.464405,
+          "median": 6.432955,
+          "max": 11.698609
+        },
+        "checkpoint": {
+          "n": 5,
+          "min": 0.3766,
+          "median": 0.411401,
+          "max": 0.453601
+        }
+      }
+    },
+    "5": {
+      "verdict": "PASS",
+      "replicates_observed": 5,
+      "replicates_passed": 5,
+      "synthetic_prompt_units": {
+        "mean": 110,
+        "max": 110
+      },
+      "synthetic_allocation_utilization_percent": {
+        "n": 25,
+        "p50": 80.0,
+        "p95": 80.0,
+        "p99": null
+      },
+      "per_replicate": {
+        "registered": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "ever_active": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "completed": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "failed": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "interrupted": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "peak_active": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "peak_physical_sends": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "arrivals": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "physical_attempts": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "blocked_admissions": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "completed_receipts": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "receipts_without_usage": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "synthetic_prompt_committed": {
+          "n": 5,
+          "min": 550,
+          "median": 550,
+          "max": 550
+        },
+        "synthetic_generation_reserve": {
+          "n": 5,
+          "min": 50,
+          "median": 50,
+          "max": 50
+        },
+        "batch_ms": {
+          "n": 5,
+          "min": 1105.798738,
+          "median": 1162.71739,
+          "max": 1532.571774
+        },
+        "completed_per_second": {
+          "n": 5,
+          "min": 3.2624899432605625,
+          "median": 4.30027110887195,
+          "max": 4.521618471950182
+        },
+        "peak_sampled_cgroup_memory_bytes": {
+          "n": 5,
+          "min": 405172224,
+          "median": 407474176,
+          "max": 412332032
+        },
+        "peak_sampled_tmpfs_bytes": {
+          "n": 5,
+          "min": 24342528,
+          "median": 24436736,
+          "max": 24461312
+        },
+        "sampled_cgroup_cpu_ms": {
+          "n": 5,
+          "min": 2978.2594,
+          "median": 3286.7977,
+          "max": 3961.8211
+        },
+        "checkpoint_count": {
+          "n": 5,
+          "min": 3,
+          "median": 3,
+          "max": 3
+        }
+      },
+      "duration_ms": {
+        "active": {
+          "n": 25,
+          "min": 999.504858,
+          "median": 1083.568801,
+          "max": 1493.142644
+        },
+        "creation": {
+          "n": 25,
+          "min": 12.58171,
+          "median": 18.278514,
+          "max": 56.35264
+        },
+        "admission": {
+          "n": 25,
+          "min": 1.785702,
+          "median": 2.625202,
+          "max": 5.675804
+        },
+        "transport": {
+          "n": 25,
+          "min": 0.774701,
+          "median": 56.914643,
+          "max": 219.594768
+        },
+        "verify": {
+          "n": 25,
+          "min": 0.0691,
+          "median": 0.090301,
+          "max": 0.1549
+        },
+        "terminal": {
+          "n": 25,
+          "min": 4.889704,
+          "median": 6.791205,
+          "max": 34.323327
+        },
+        "checkpoint": {
+          "n": 15,
+          "min": 0.4487,
+          "median": 0.569801,
+          "max": 2.243001
+        }
+      }
+    },
+    "10": {
+      "verdict": "PASS",
+      "replicates_observed": 5,
+      "replicates_passed": 5,
+      "synthetic_prompt_units": {
+        "mean": 110,
+        "max": 110
+      },
+      "synthetic_allocation_utilization_percent": {
+        "n": 50,
+        "p50": 40.0,
+        "p95": 80.0,
+        "p99": null
+      },
+      "per_replicate": {
+        "registered": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "ever_active": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "completed": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "failed": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "interrupted": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "peak_active": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "peak_physical_sends": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "arrivals": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "physical_attempts": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "blocked_admissions": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "completed_receipts": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "receipts_without_usage": {
+          "n": 5,
+          "min": 10,
+          "median": 10,
+          "max": 10
+        },
+        "synthetic_prompt_committed": {
+          "n": 5,
+          "min": 1100,
+          "median": 1100,
+          "max": 1100
+        },
+        "synthetic_generation_reserve": {
+          "n": 5,
+          "min": 100,
+          "median": 100,
+          "max": 100
+        },
+        "batch_ms": {
+          "n": 5,
+          "min": 1191.699979,
+          "median": 1346.59702,
+          "max": 1692.789583
+        },
+        "completed_per_second": {
+          "n": 5,
+          "min": 5.907408753235457,
+          "median": 7.426126637351389,
+          "max": 8.391373815741252
+        },
+        "peak_sampled_cgroup_memory_bytes": {
+          "n": 5,
+          "min": 418308096,
+          "median": 421900288,
+          "max": 427638784
+        },
+        "peak_sampled_tmpfs_bytes": {
+          "n": 5,
+          "min": 25899008,
+          "median": 25911296,
+          "max": 25960448
+        },
+        "sampled_cgroup_cpu_ms": {
+          "n": 5,
+          "min": 3649.0254,
+          "median": 3845.9035,
+          "max": 4647.8439
+        },
+        "checkpoint_count": {
+          "n": 5,
+          "min": 5,
+          "median": 5,
+          "max": 5
+        }
+      },
+      "duration_ms": {
+        "active": {
+          "n": 50,
+          "min": 1128.095932,
+          "median": 1231.1422335,
+          "max": 1622.43553
+        },
+        "creation": {
+          "n": 50,
+          "min": 12.712609,
+          "median": 17.8923135,
+          "max": 56.138142
+        },
+        "admission": {
+          "n": 50,
+          "min": 1.971502,
+          "median": 2.7361519999999997,
+          "max": 6.732005
+        },
+        "transport": {
+          "n": 50,
+          "min": 1.190101,
+          "median": 83.13686150000001,
+          "max": 243.344385
+        },
+        "verify": {
+          "n": 50,
+          "min": 0.0797,
+          "median": 0.0917,
+          "max": 0.188101
+        },
+        "terminal": {
+          "n": 50,
+          "min": 4.328903,
+          "median": 5.3884039999999995,
+          "max": 18.258214
+        },
+        "checkpoint": {
+          "n": 25,
+          "min": 0.5555,
+          "median": 0.677501,
+          "max": 1.288701
+        }
+      }
+    }
+  },
+  "controls": {
+    "test_mixed_model_roots_share_one_remaining_slot": "PASS",
+    "test_interrupt_preserves_admission_and_unsettled_accounting": "PASS",
+    "test_unregistered_and_reopen": "PASS",
+    "test_rotation_recovers_seed_and_accounts_for_handoff_and_continuation": "PASS"
+  }
+}
