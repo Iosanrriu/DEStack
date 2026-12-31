@@ -2,7 +2,8 @@
 
 Use the [local dispatch control](../../controls/context_governance.py) from a
 trusted task host. OpenCode's native warming setting applies independently.
-See the [validated boundary and limitations](../../reports/context-governance/harness-limits.md).
+See the [OpenCode integration evidence](../../reports/context-governance/integration.md)
+and the [original boundary](../../reports/context-governance/harness-limits.md).
 
 ## Before dispatch
 
@@ -88,6 +89,84 @@ additive. Unknown or unavailable usage is counted separately; none of these
 totals are subscription quota. The checkpoint records occupancy and allocation
 separately from receipt totals. `audit` pages the local decision trail without
 returning raw request payloads.
+
+## Cumulative execution budgets
+
+Set `budget=ExecutionBudget(prompt_tokens=…, attempts=…, duration_ms=…,
+spend_microusd=…)` when calling `Run.create`. Each ceiling is optional; `None`
+means that dimension has no ceiling. The ledger pins authorization at creation
+and keeps it across lanes, rotations and restarts. Existing runs retain their
+original policy; an old run cannot be retroactively given a fresh balance.
+
+- **Prompt volume:** Each admitted attempt reserves the verified full-prompt
+  count or upper bound, including cached input. A complete receipt replaces
+  that commitment with observed input plus disjoint cache counters. Missing
+  usage keeps its prior bound and is reported separately. Output reserve is
+  used for context admission, not charged as processed prompt volume.
+- **Attempts:** One slot per write-ahead intent, including explicit retries
+  and attempts whose send or outcome could not be recovered. An admission
+  refusal uses no slot. Counting the intent is deliberately conservative.
+- **Duration:** This is total run wall-clock time from creation, including
+  pauses and the gaps between sessions. A timed sender must accept the
+  absolute UTC `deadline_ms` and use it to bound the complete transport.
+  Admission denies an expired or unbounded clock; a deadline violation seals
+  the run. The coordinator must supply a reliable host clock. A local
+  transport timeout does not establish provider-side cancellation.
+- **Spend:** Optional upper bounds and observed charges are integers in
+  millionths of a US dollar. The trusted measurement attaches a worst-case
+  `Occupancy.spend_limit_microusd` for the same wire, including applicable
+  input, generation, tool or other charges. Missing or in-flight receipts
+  retain the bound. A spending-limited run denies dispatch when a bound is
+  missing; an observed charge above the bound seals further admission.
+
+`execution_accounting()` shows known usage, attempts with unknown usage,
+committed totals (`None` when unbounded), elapsed time where configured, and
+ceilings. The budget comparison and write-ahead intent use one SQLite
+transaction, so competing lanes cannot spend the same remaining balance.
+
+## OpenCode V2 integration
+
+The [coordinator bridge](../../controls/opencode_governance.py) uses a private
+loopback OpenCode management API. Create `OpenCodeAPI(port, project_directory,
+password)` and pin its `scope` with `Run.create(..., native_scope=api.scope)`.
+The ledger and the native state store must survive together. Keep the API
+credential, ledger, bridge and any upstream credential out of model/tool reach.
+Provisioning and archiving work without a measurement or sender configured.
+
+1. `OpenCodeGovernance.open(key, role)` provisions a fresh native root at the
+   repository location. For rotation, use `open(key, role, replace=old_native_id)`
+   after a durable checkpoint. This retires the idle local identity, archives
+   the old native session and reserves a deterministic new identity. It verifies
+   the fresh context and queues a single compact structured handoff with
+   `resume:false`. Session and message IDs are stable for recovery after an
+   uncertain response. The replacement cannot dispatch until verified.
+2. The native seed carries the objective, acceptance, decisions, unresolved
+   issues, next action and completed-work references. Large seeds fall back to
+   a checkpoint reference and essentials. The coordinator can retrieve the
+   full structured record with `Run.checkpoint_at()` and page artifacts with
+   `Run.evidence()`. Raw history and artifact bytes are never copied. The new
+   session still gets the repository and runtime instructions independently.
+3. Use the coordinator bridge's `prompt(key, native_id, message_id, text)`
+   for authorized input. It uses queued delivery so that the handoff precedes
+   the next operator input. OpenCode may process them in separate attempts;
+   each must go through provider admission. `finish` closes local admission
+   before archiving native state. Retry a failed archive with the same ID.
+4. For a contained OpenAI-compatible HTTP route, point `settings.baseURL` at
+   a coordinator-owned ingress and set HTTP transport. Bind session identity
+   and request kind at the native HTTP hook inside the trusted runtime so
+   the ingress can call `dispatch(native_id, attempt_id, kind, path, wire)`.
+   This bridge admits only `primary` on `/v1/chat/completions` with an
+   unambiguous, positive final `max_completion_tokens` and the pinned wire
+   model. It checks that the trusted measurement uses that exact cap, then
+   delegates the final bytes and every admission to the ledger. Supply a
+   verified provider-specific measurement and single-attempt sender before
+   enabling any provider egress. The checked-in ingress is a mock fixture.
+
+Running a plugin or setting a `baseURL` alone does not contain native
+execution. A deployment must restrict alternate provider/protocol egress,
+management API access, configuration changes and tools capable of bypassing
+the ingress. The native test proves a bounded HTTP path; it does not enable
+an unrestricted OpenCode installation.
 
 The workflow adapts Guard the Context Window (references, not bulk context),
 Show Me Your Work (one append-only decision trail), Session Pickup/Pause Safely

@@ -187,14 +187,11 @@ export default {{id: "offline-governance-fixture", async setup(ctx) {{
         self.assertEqual(model["limit"], {"context": 510_000, "input": 500_000, "output": 10_000})
         with self.assertRaises(PermissionError):
             bridge.open(coordinator_key(), "coordinator")
-        connection = HTTPConnection("127.0.0.1", api.port, timeout=5)
-        try:
-            connection.request("POST", "/api/session", b"{}", {"Content-Type": "application/json"})
-            self.assertEqual(connection.getresponse().status, 401)
-        finally:
-            connection.close()
+        self.assertEqual(self.unauthenticated_post(api, "/api/session"), 401)
         self.assertEqual(api.request("GET", "/api/session"), [])
         old = bridge.open(operator, "coordinator")
+        self.assertEqual(self.unauthenticated_post(api, f"/api/session/{old}/fork"), 401)
+        self.assertEqual([item["id"] for item in api.request("GET", "/api/session")], [old])
         local = old.removeprefix("ses_")
         self.assertEqual(self.turn(api, old, PREVIOUS_HISTORY * 100, bridge=bridge, key=operator), "succeeded",
                          (arrivals, denials, errors))
@@ -243,16 +240,30 @@ export default {{id: "offline-governance-fixture", async setup(ctx) {{
         bridge.finish(operator, new)
         self.assertTrue(api.request("GET", f"/api/session/{new}")["time"]["archived"])
         self.assertEqual(self.turn(api, new, "Terminal"), "failed", errors)
-        self.assertEqual(len(arrivals), 7)
+        unbound = "ses_" + uuid4().hex
+        api.request("POST", "/api/session", {"id": unbound, "title": "operator-only bypass fixture"})
+        self.assertEqual(self.turn(api, unbound, "Unbound"), "failed", errors)
+        self.assertEqual(arrivals[-1], (unbound, "primary"))
+        self.assertEqual(len(arrivals), 8)
         self.assertEqual(len(sends), 4)
         self.assertEqual(run.execution_accounting()["attempts"], 4)
         self.assertEqual(run.consumption()["attempts_without_usage"], 4)
         self.assertEqual([entry[0] for entry in denials],
                          ["execution budget exhausted: attempts", "unsupported OpenCode request kind or HTTP route",
+                          "session is unknown, at its hard limit, or terminal",
                           "session is unknown, at its hard limit, or terminal"])
         self.assertEqual(errors, [])
-        print("Native: 6 primary and 1 transient loopback arrivals; 4 admitted mock sends; cap 128 on each send; "
+        print("Native: 7 primary and 1 transient loopback arrivals; 4 admitted mock sends; cap 128 on each send; "
               "one seed after recovery; no provider usage claims.")
+
+    @staticmethod
+    def unauthenticated_post(api, path):
+        connection = HTTPConnection("127.0.0.1", api.port, timeout=5)
+        try:
+            connection.request("POST", path, b"{}", {"Content-Type": "application/json"})
+            return connection.getresponse().status
+        finally:
+            connection.close()
 
     @staticmethod
     def server_info(api):
