@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import secrets
 import sqlite3
+from time import time_ns
 from uuid import uuid4
 
 
@@ -38,6 +39,10 @@ def text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def now_ms():
+    return time_ns() // 1_000_000
+
+
 @dataclass(frozen=True)
 class Policy:
     worker: int = 15
@@ -57,6 +62,19 @@ class Policy:
         hard = min(self.ceiling, effective_input * getattr(self, role) // 100)
         require(hard > 0, "assigned budget is zero")
         return (hard * self.proactive + 99) // 100, hard
+
+
+@dataclass(frozen=True)
+class ExecutionBudget:
+    """Run-wide ceilings. An unset dimension is reported but has no ceiling."""
+    prompt_tokens: int | None = None
+    attempts: int | None = None
+    duration_ms: int | None = None
+    spend_microusd: int | None = None
+
+    def __post_init__(self):
+        require(all(value is None or natural(value) for value in asdict(self).values()),
+                "budget ceilings must be nonnegative integers or unset")
 
 
 @dataclass(frozen=True)
@@ -81,11 +99,13 @@ class Occupancy:
     reserve: int
     method: str
     evidence: str
+    spend_limit_microusd: int | None = None
 
     def __post_init__(self):
         require(natural(self.prompt) and natural(self.reserve) and self.reserve > 0
                 and self.method in ("exact", "upper_bound") and text(self.evidence),
                 "need a verified full request measurement and generation cap")
+        require(self.spend_limit_microusd is None or natural(self.spend_limit_microusd), "invalid spend bound")
 
 
 @dataclass(frozen=True)
@@ -93,11 +113,13 @@ class Receipt:
     # Counters are disjoint on input; reasoning and output retain provider semantics.
     outcome: str
     usage: dict | None = None
+    spend_microusd: int | None = None
 
     def __post_init__(self):
         require(self.outcome in ("completed", "rejected", "aborted", "unknown"), "invalid outcome")
         require(self.usage is None or set(self.usage) == set(COUNTERS)
                 and all(natural(n) for n in self.usage.values()), "invalid usage counters")
+        require(self.spend_microusd is None or natural(self.spend_microusd), "invalid measured spend")
 
 
 class Blocked(RuntimeError):
@@ -128,7 +150,7 @@ class Run:
             db.close()
 
     @classmethod
-    def create(cls, database, key, objective, acceptance, tasks, policy=Policy()):
+    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *, budget=ExecutionBudget()):
         require(isinstance(key, str) and len(key) >= 32, "use a host-owned random coordinator key")
         require(text(objective) and isinstance(acceptance, list) and acceptance
                 and all(map(text, acceptance)), "provide objective and acceptance criteria")
@@ -136,6 +158,10 @@ class Run:
                 "map stable task IDs to executable actions")
         plan = {"objective": objective, "acceptance": acceptance, "tasks": tasks}
         require(len(encode(plan).encode()) <= 8192, "keep the plan concise")
+        require(isinstance(budget, ExecutionBudget), "invalid execution budget")
+        settings = asdict(policy)
+        if budget != ExecutionBudget():
+            settings["execution_budget"] = asdict(budget)
         run = cls(database)
         # Each DDL is transactional, including when initial setup is interrupted.
         with run.transaction() as db:
@@ -158,12 +184,18 @@ class Run:
                 )""",
             ):
                 db.execute(statement)
-            values = (digest(key.encode()), encode(plan), encode(asdict(policy)))
             prior = db.execute("SELECT key,body,policy FROM plan").fetchone()
+            identity = (digest(key.encode()), encode(plan))
             if prior:
-                require(tuple(prior) == values, "this run already has a different identity or plan")
+                previous = json.loads(prior["policy"])
+                previous.pop("started_at_ms", None)
+                require(tuple(prior)[:2] == identity and previous == settings,
+                        "this run already has a different identity, plan or policy")
             else:
-                db.execute("INSERT INTO plan VALUES (1,?,?,?,?)", (*values, '{"decisions":[],"unresolved":[]}'))
+                if budget.duration_ms is not None:
+                    settings["started_at_ms"] = now_ms()
+                db.execute("INSERT INTO plan VALUES (1,?,?,?,?)",
+                           (*identity, encode(settings), '{"decisions":[],"unresolved":[]}'))
                 db.executemany("INSERT INTO work VALUES (?,?,'pending',NULL,NULL)", sorted(tasks.items()))
         return run
 
@@ -289,21 +321,101 @@ class Run:
             self._event(db, "notes_updated", None, body)
 
     @staticmethod
+    def _usage(usage):
+        """Read original flat counters and receipts with separately measured spend."""
+        if usage is None:
+            return None, None
+        data = json.loads(usage)
+        if "spend_microusd" in data:
+            return data["counters"], data["spend_microusd"]
+        return data, None
+
+    @staticmethod
     def _consumption(db, session=None):
         sql = "SELECT usage FROM attempts WHERE status NOT IN ('blocked','in_flight')"
         rows = db.execute(sql) if session is None else db.execute(sql + " AND session=?", (session,))
         totals = Counter(dict.fromkeys(COUNTERS, 0))
         missing = 0
-        for (usage,) in rows:
+        for (encoded_usage,) in rows:
+            usage, _ = Run._usage(encoded_usage)
             if usage is None:
                 missing += 1
             else:
-                totals.update(json.loads(usage))
+                totals.update(usage)
         return {**totals, "prompt_total": sum(totals[k] for k in COUNTERS[:3]), "attempts_without_usage": missing}
 
     def consumption(self):
         with self.transaction() as db:
             return self._consumption(db)
+
+    @staticmethod
+    def _execution_accounting(db, settings):
+        totals = {metric: {"known": 0, "unknown_attempts": 0, "committed": 0}
+                  for metric in ("prompt_tokens", "spend_microusd")}
+        attempts = 0
+        last_clock = started = settings.get("started_at_ms")
+        for row in db.execute("SELECT occupancy,usage FROM attempts WHERE status != 'blocked'"):
+            attempts += 1
+            allocation = json.loads(row["occupancy"])
+            usage, spend = Run._usage(row["usage"])
+            measurement = allocation["measurement"]
+            prompt = sum(usage[key] for key in COUNTERS[:3]) if usage is not None else None
+            for metric, actual, bound in (
+                ("prompt_tokens", prompt, measurement["prompt"]),
+                ("spend_microusd", spend, measurement.get("spend_limit_microusd")),
+            ):
+                total = totals[metric]
+                if actual is not None:
+                    total["known"] += actual
+                else:
+                    total["unknown_attempts"] += 1
+                charge = actual if actual is not None else bound
+                if charge is None:
+                    total["committed"] = None
+                elif total["committed"] is not None:
+                    total["committed"] += charge
+            if started is not None:
+                last_clock = max(last_clock, allocation["admitted_at_ms"])
+        elapsed = None
+        if started is not None:
+            clock = now_ms()
+            if clock >= last_clock:
+                elapsed = clock - started
+        return {**totals, "attempts": attempts, "elapsed_ms": elapsed,
+                "limits": settings.get("execution_budget", {})}
+
+    def execution_accounting(self):
+        with self.transaction() as db:
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            return self._execution_accounting(db, settings)
+
+    def _admit_execution(self, db, settings, measured, allocation):
+        budget = settings.get("execution_budget")
+        if budget is None:
+            return None
+        if db.execute("SELECT 1 FROM events WHERE kind='execution_budget_sealed' LIMIT 1").fetchone():
+            return "execution budget sealed"
+        totals = self._execution_accounting(db, settings)
+        duration = budget["duration_ms"]
+        if duration is not None:
+            elapsed = totals["elapsed_ms"]
+            if elapsed is None or elapsed >= duration:
+                reason = "execution deadline exhausted or clock unbounded"
+                self._event(db, "execution_budget_sealed", None, reason)
+                return reason
+            allocation["admitted_at_ms"] = settings["started_at_ms"] + elapsed
+            allocation["deadline_ms"] = settings["started_at_ms"] + duration
+        for metric, requested in (("attempts", 1), ("prompt_tokens", measured.prompt),
+                                  ("spend_microusd", measured.spend_limit_microusd)):
+            limit = budget[metric]
+            if limit is None:
+                continue
+            committed = totals[metric] if metric == "attempts" else totals[metric]["committed"]
+            if committed is None or requested is None:
+                return f"unbounded execution budget: {metric}"
+            if committed + requested > limit:
+                return f"execution budget exhausted: {metric}"
+        return None
 
     def audit(self, *, after=0):
         """Page the decision trail off-context."""
@@ -439,7 +551,8 @@ class Run:
                 require(prior and tuple(prior) == (session, sha, kind, "rejected"), "retry requires a known rejection")
                 if db.execute("SELECT 1 FROM attempts WHERE retry_of=?", (retry_of,)).fetchone():
                     raise Blocked("retry already recorded for this attempt")
-            policy = Policy(**json.loads(db.execute("SELECT policy FROM plan").fetchone()[0]))
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            policy = Policy(**{name: settings[name] for name in Policy.__dataclass_fields__})
             proactive, hard = policy.limits(actor["role"], window.effective_input)
             allocation = {"model": asdict(window), "hard": hard, "proactive": proactive, "measurement": None}
             reason = None
@@ -455,8 +568,10 @@ class Run:
                     reason = "context or model limit"
                     db.execute("UPDATE sessions SET status='limited' WHERE id=?", (session,))
                     self._checkpoint(db, session, "hard_limit", allocation)
-                elif total >= proactive:
-                    self._checkpoint(db, session, "proactive", allocation)
+                else:
+                    reason = self._admit_execution(db, settings, measured, allocation)
+                    if not reason and total >= proactive:
+                        self._checkpoint(db, session, "proactive", allocation)
             status = "blocked" if reason else "in_flight"
             db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?)",
                        (attempt, session, sha, kind, retry_of, encode(allocation), status, None, reason))
@@ -465,7 +580,14 @@ class Run:
         if reason:
             raise Blocked(reason)
         # Write-ahead intent is committed before crossing into the transport.
-        receipt = send(wire, attempt)
+        deadline = allocation.get("deadline_ms")
+        if deadline is None:
+            receipt = send(wire, attempt)
+        else:
+            if not allocation["admitted_at_ms"] <= now_ms() < deadline:
+                self._record_receipt(attempt, Receipt("aborted", dict.fromkeys(COUNTERS, 0), 0))
+                raise Blocked("execution clock did not authorize the send")
+            receipt = send(wire, attempt, deadline_ms=deadline)
         self._record_receipt(attempt, receipt)
         return receipt
 
@@ -475,16 +597,37 @@ class Run:
 
     def _record_receipt(self, attempt, receipt, *, key=None, reconcile=False):
         require(isinstance(receipt, Receipt), "transport must return a receipt")
-        usage = encode(receipt.usage) if receipt.usage is not None else None
+        usage = receipt.usage
+        if receipt.spend_microusd is not None:
+            usage = {"counters": usage, "spend_microusd": receipt.spend_microusd}
+        usage = encode(usage) if usage is not None else None
         with self.transaction() as db:
             if reconcile:
                 self._authorize(db, key, "reconcile_attempt", None)
-            row = db.execute("SELECT status,usage FROM attempts WHERE id=?", (attempt,)).fetchone()
+            row = db.execute("SELECT status,usage,occupancy FROM attempts WHERE id=?", (attempt,)).fetchone()
             require(row and row["status"] != "blocked", "no dispatched attempt")
             if row["status"] != "in_flight":
-                require(tuple(row) == (receipt.outcome, usage), "attempt already has a different receipt")
+                require(tuple(row)[:2] == (receipt.outcome, usage), "attempt already has a different receipt")
                 return
             db.execute("UPDATE attempts SET status=?,usage=? WHERE id=?", (receipt.outcome, usage, attempt))
+            policy = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            budget = policy.get("execution_budget")
+            if budget is not None:
+                allocation = json.loads(row["occupancy"])
+                measured = allocation["measurement"]
+                violations = []
+                if (budget["prompt_tokens"] is not None and receipt.usage is not None
+                        and sum(receipt.usage[key] for key in COUNTERS[:3]) > measured["prompt"]):
+                    violations.append("prompt_tokens")
+                if (budget["spend_microusd"] is not None and receipt.spend_microusd is not None
+                        and receipt.spend_microusd > measured["spend_limit_microusd"]):
+                    violations.append("spend_microusd")
+                if budget["duration_ms"] is not None and not (
+                    allocation["admitted_at_ms"] <= now_ms() < allocation["deadline_ms"]
+                ):
+                    violations.append("duration_ms")
+                if violations:
+                    self._event(db, "execution_budget_sealed", None, {"attempt": attempt, "violations": violations})
 
 
 def coordinator_key():
