@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "A": "mismatch",
+    "B": "mismatch",
+    "C": "mismatch",
+    "D": "healthy"
+  },
+  "corrected": {
+    "A": "healthy",
+    "B": "healthy",
+    "C": "mismatch",
+    "D": "healthy"
+  },
+  "deterministic_replay": true,
+  "native_sessions": 8,
+  "supported_only": {
+    "payload-02": {
+      "cases": [
+        "C"
+      ],
+      "competing_explanations": [
+        "independent sources serving the same bytes",
+        "downstream write changed the bytes"
+      ],
+      "correction_location": "fixture payload payload-02",
+      "discriminating_test": "Correct this source only; compare delivery outcomes and unrelated controls.",
+      "references": {
+        "C": {
+          "events": [
+            "mock/1",
+            "mock/2",
+            "session/3c4efd88dd5bc046b85865302311449d04cbf72ca082db9b2100d2e2fbc67c7b"
+          ],
+          "run": "s12b/corrected/C",
+          "served_and_written_sha256": "57ff27336850d523cc229db7b0f5e5dce9a6e8df4d719769e152a1d448aa7cf7"
+        }
+      },
+      "symptom": "wrong delivery bytes after a successful native turn",
+      "verdict": "supported"
+    }
+  },
+  "verified": {
+    "payload-01": [
+      "A",
+      "B"
+    ]
+  }
+}

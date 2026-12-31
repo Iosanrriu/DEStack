@@ -1,0 +1,30 @@
+{
+  "commit": "98971b53e10f0ca83bdee437b98956d1f2b00192",
+  "green": {
+    "cache_exists": false,
+    "expected_guard_passed": true,
+    "failures": [],
+    "first_write": null,
+    "suite_exit": 0,
+    "suite_summary": "Ran 66 tests",
+    "validator_exit_after": 0,
+    "validator_rejected_cache_path": false
+  },
+  "negative_cache_rejected": true,
+  "red": {
+    "cache_exists": true,
+    "expected_guard_passed": true,
+    "failures": [
+      "test_paired_prepare_preserves_snapshot_and_governance",
+      "test_D03_D04_temporary_metadata_is_discovered_before_map_is_updated",
+      "test_D06_consumer_projection_authorization_and_local_lock",
+      "test_authorized_skill_distributes_nested_resources",
+      "test_catalogue_rejects_unsafe_and_unselected_resources"
+    ],
+    "first_write": "opencode_history.cpython-311.pyc",
+    "suite_exit": 1,
+    "suite_summary": "Ran 66 tests",
+    "validator_exit_after": 1,
+    "validator_rejected_cache_path": true
+  }
+}
