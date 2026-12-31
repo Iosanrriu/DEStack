@@ -150,7 +150,8 @@ class Run:
             db.close()
 
     @classmethod
-    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *, budget=ExecutionBudget()):
+    def create(cls, database, key, objective, acceptance, tasks, policy=Policy(), *, budget=ExecutionBudget(),
+               native_scope=None):
         require(isinstance(key, str) and len(key) >= 32, "use a host-owned random coordinator key")
         require(text(objective) and isinstance(acceptance, list) and acceptance
                 and all(map(text, acceptance)), "provide objective and acceptance criteria")
@@ -159,7 +160,10 @@ class Run:
         plan = {"objective": objective, "acceptance": acceptance, "tasks": tasks}
         require(len(encode(plan).encode()) <= 8192, "keep the plan concise")
         require(isinstance(budget, ExecutionBudget), "invalid execution budget")
+        require(native_scope is None or text(native_scope), "invalid native runtime scope")
         settings = asdict(policy)
+        if native_scope is not None:
+            settings["native_scope"] = native_scope
         if budget != ExecutionBudget():
             settings["execution_budget"] = asdict(budget)
         run = cls(database)
@@ -224,12 +228,19 @@ class Run:
         if db.execute("SELECT 1 FROM attempts WHERE session=? AND status='in_flight'", (session,)).fetchone():
             raise Blocked("reconcile the in-flight attempt before continuing")
 
-    def open_session(self, key, role, *, lane="root", replace=None):
+    @staticmethod
+    def _check_binding(settings, binding):
+        if settings.get("native_scope") != binding:
+            raise Blocked("session must use the run's pinned execution route")
+
+    def open_session(self, key, role, *, lane="root", replace=None, binding=None):
         """Create an isolated local identity, or return the existing creation on retry."""
         require(role in ROLES and text(lane) and len(lane) <= 100, "invalid session role or lane")
         require(replace is not None or (role == "coordinator") == (lane == "root"), "invalid root lane")
         with self.transaction() as db:
             self._authorize(db, key, "open_session", replace)
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            self._check_binding(settings, binding)
             parent = replace or f"{role}:{lane}"
             existing = db.execute("SELECT id,role,handoff FROM sessions WHERE parent=?", (parent,)).fetchone()
             if existing:
@@ -248,13 +259,32 @@ class Run:
                 handoff = self._checkpoint(db, replace, "pickup", prior["allocation"])
                 db.execute("UPDATE sessions SET status='retired' WHERE id=?", (replace,))
             session = uuid4().hex
-            db.execute("INSERT INTO sessions VALUES (?,?,'active',?,?)", (session, role, parent, encode(handoff)))
+            status = "provisioning" if binding is not None else "active"
+            db.execute("INSERT INTO sessions VALUES (?,?,?,?,?)", (session, role, status, parent, encode(handoff)))
             self._event(db, "session_opened", session, {"role": role, "parent": parent})
             return session, handoff
 
-    def finish_session(self, key, session):
+    def native_session(self, key, session, binding, *, activate=False):
+        """A new bound identity remains inert until the coordinator verifies its native seed."""
+        with self.transaction() as db:
+            self._authorize(db, key, "native_session", session)
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            require(text(binding), "missing native runtime scope")
+            self._check_binding(settings, binding)
+            row = db.execute("SELECT status FROM sessions WHERE id=?", (session,)).fetchone()
+            if not row or row["status"] not in ("provisioning", "active"):
+                raise Blocked("native session is not eligible for provisioning")
+            if activate and row["status"] == "provisioning":
+                db.execute("UPDATE sessions SET status='active' WHERE id=?", (session,))
+                self._event(db, "native_session_ready", session)
+                return "active"
+            return row["status"]
+
+    def finish_session(self, key, session, *, binding=None):
         with self.transaction() as db:
             self._authorize(db, key, "finish_session", session)
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            self._check_binding(settings, binding)
             row = db.execute("SELECT status FROM sessions WHERE id=?", (session,)).fetchone()
             if row and row["status"] == "completed":
                 return
@@ -430,6 +460,12 @@ class Run:
                              (session,)).fetchone()
             return {**json.loads(row["body"]), "checkpoint": row["sequence"]} if row else None
 
+    def checkpoint_at(self, sequence):
+        require(natural(sequence) and sequence > 0, "invalid checkpoint reference")
+        with self.transaction() as db:
+            row = db.execute("SELECT body FROM checkpoints WHERE sequence=?", (sequence,)).fetchone()
+            return {**json.loads(row["body"]), "checkpoint": sequence} if row else None
+
     def tool_totals(self):
         with self.transaction() as db:
             row = db.execute(
@@ -535,12 +571,14 @@ class Run:
             next_offset = offset + len(row[0])
             return row[0], next_offset if next_offset < row[1] else None
 
-    def dispatch(self, session, attempt, kind, wire, window, *, measure, send, retry_of=None):
+    def dispatch(self, session, attempt, kind, wire, window, *, measure, send, retry_of=None, binding=None):
         """Gate every physical attempt; no automatic retry or replay after uncertainty."""
         require(text(attempt) and isinstance(wire, bytes) and isinstance(window, ModelWindow), "invalid dispatch")
         require(kind in ("task", "cache_maintenance"), "invalid request kind")
         sha = digest(wire)
         with self.transaction() as db:
+            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
+            self._check_binding(settings, binding)
             actor = self._active(db, session)
             if db.execute("SELECT 1 FROM attempts WHERE id=?", (attempt,)).fetchone():
                 raise Blocked("attempt already recorded")
@@ -551,7 +589,6 @@ class Run:
                 require(prior and tuple(prior) == (session, sha, kind, "rejected"), "retry requires a known rejection")
                 if db.execute("SELECT 1 FROM attempts WHERE retry_of=?", (retry_of,)).fetchone():
                     raise Blocked("retry already recorded for this attempt")
-            settings = json.loads(db.execute("SELECT policy FROM plan").fetchone()[0])
             policy = Policy(**{name: settings[name] for name in Policy.__dataclass_fields__})
             proactive, hard = policy.limits(actor["role"], window.effective_input)
             allocation = {"model": asdict(window), "hard": hard, "proactive": proactive, "measurement": None}
