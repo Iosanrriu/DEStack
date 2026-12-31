@@ -89,9 +89,11 @@ class ModelWindow:
     combined: int
     output: int
     evidence: str
+    variant: str | None = None
 
     def __post_init__(self):
         require(text(self.model) and text(self.evidence), "model capacity needs a verification reference")
+        require(self.variant is None or text(self.variant), "invalid model variant")
         require(all(natural(n) and n > 0 for n in (self.effective_input, self.combined, self.output))
                 and max(self.effective_input, self.output) <= self.combined, "invalid model window")
 
@@ -220,7 +222,8 @@ class Run:
             if execution_budget is not None:
                 accounting.initialize(db)
                 db.execute("""CREATE TABLE IF NOT EXISTS execution_reservations (
-                    session TEXT PRIMARY KEY, billing_session TEXT NOT NULL UNIQUE, authorization TEXT NOT NULL UNIQUE
+                    session TEXT PRIMARY KEY, billing_session TEXT NOT NULL UNIQUE, authorization TEXT NOT NULL UNIQUE,
+                    model_window TEXT
                 )""")
             if require_observability:
                 db.execute("CREATE INDEX IF NOT EXISTS containment_receipt ON events(sequence) "
@@ -257,17 +260,23 @@ class Run:
     def _execution_limit(db):
         return json.loads(db.execute("SELECT policy FROM plan").fetchone()[0]).get("execution_budget")
 
-    def reserve_session(self, key, session, authorization):
-        """Bind a fresh successful P0 reservation to exactly one local session."""
+    def reserve_session(self, key, session, authorization, *, window=None):
+        """Bind a fresh P0 reservation and optional verified window to one local session."""
         with self.transaction() as db:
             self._authorize(db, key, "reserve_session", session)
             self._active(db, session)
             limit = self._execution_limit(db)
             require(limit is not None, "this run has no execution budget")
             require(authorization["kind"] == "authorization", "expected P0 authorization")
-            binding = (authorization["session"], authorization["id"])
+            require(window is None or isinstance(window, ModelWindow) and window.model == authorization["model"],
+                    "model window must match the P0 authorization")
+            columns = db.execute("PRAGMA table_info(execution_reservations)")
+            if not any(column["name"] == "model_window" for column in columns):
+                db.execute("ALTER TABLE execution_reservations ADD COLUMN model_window TEXT")
+            binding = (authorization["session"], authorization["id"], encode(asdict(window)) if window else None)
             prior = db.execute(
-                "SELECT billing_session,authorization FROM execution_reservations WHERE session=?", (session,)
+                "SELECT billing_session,authorization,model_window FROM execution_reservations WHERE session=?",
+                (session,),
             ).fetchone()
             if prior is not None and tuple(prior) != binding:
                 raise Blocked("session already bound to a different reservation")
@@ -282,7 +291,8 @@ class Run:
                 if prior is None:
                     raise Blocked("previous P0 observation is not a reservation for this session")
                 return False
-            db.execute("INSERT INTO execution_reservations VALUES (?,?,?)", (session, *binding))
+            db.execute("INSERT INTO execution_reservations (session,billing_session,authorization,model_window) "
+                       "VALUES (?,?,?,?)", (session, *binding))
             self._event(db, "session_reserved", session, {"billing_session": binding[0], "authorization": binding[1]})
             return True
 
@@ -372,12 +382,11 @@ class Run:
                 receipt = self._observe_execution(db, observe)
             return receipt
 
-    def _budget_blocker(self, db, session, model, occupied, limit):
+    def _budget_blocker(self, db, binding, model, occupied, limit):
         if occupied > limit["tokens"] - self._committed_tokens(db):
             return "cumulative token budget exceeded"
         if "attempts" in limit and self._committed_attempts(db) >= limit["attempts"]:
             return "physical attempt budget exhausted"
-        binding = db.execute("SELECT billing_session FROM execution_reservations WHERE session=?", (session,)).fetchone()
         if binding is None:
             return "no P0 reservation for session"
         spend = accounting.reports(db, accounting.usd(limit["usd"]))
@@ -668,14 +677,27 @@ class Run:
                 if db.execute("SELECT 1 FROM attempts WHERE retry_of=?", (retry_of,)).fetchone():
                     raise Blocked("retry already recorded for this attempt")
             limit = stored_policy.pop("execution_budget", None)
-            policy = Policy(**stored_policy)
-            proactive, hard = policy.limits(actor["role"], window.effective_input)
-            allocation = {"model": asdict(window), "hard": hard, "proactive": proactive, "measurement": None}
+            binding = (db.execute("SELECT * FROM execution_reservations WHERE session=?", (session,)).fetchone()
+                       if limit is not None else None)
+            # An older run can be reopened for dispatch without a reservation write.
+            pinned = binding["model_window"] if binding and "model_window" in binding.keys() else None
+            model = asdict(window)
+            mismatched = pinned is not None and pinned != encode(model)
+            if window.variant is None:
+                del model["variant"]
+            allocation = {"model": model, "measurement": None}
             reason = None
             checkpoint_after_admission = False
+            if mismatched:
+                reason = "model window differs from reservation"
+            elif limit is not None and window.variant is not None and pinned is None:
+                reason = "model variant needs a pinned reservation"
+            else:
+                proactive, hard = Policy(**stored_policy).limits(actor["role"], window.effective_input)
+                allocation.update(hard=hard, proactive=proactive)
             if kind == "cache_maintenance":
                 reason = "cache warming disabled"
-            else:
+            elif reason is None:
                 measured = measure(wire, window)
                 require(isinstance(measured, Occupancy), "no verified full request measurement")
                 total = measured.prompt + measured.reserve
@@ -687,7 +709,7 @@ class Run:
                     self._checkpoint(db, session, "hard_limit", allocation)
                 else:
                     if limit is not None:
-                        reason = self._budget_blocker(db, session, window.model, total, limit)
+                        reason = self._budget_blocker(db, binding, window.model, total, limit)
                     if reason is None and total >= proactive:
                         if limit is None:
                             self._checkpoint(db, session, "proactive", allocation)

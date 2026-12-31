@@ -25,13 +25,16 @@ MODEL = "fixture/script"
 
 
 class Boundary:
-    def __init__(self, database, units, effective_input, *, key=None):
+    def __init__(self, database, units, effective_input, *, key=None, unit=UNIT,
+                 output_reserve=OUTPUT_RESERVE, attempts=None):
         self.key = coordinator_key() if key is None else key
         self.run = Run.create(database, self.key, "Offline native containment",
                               ["Verify delivery bytes and transport admission"], {"fixture": "Run probe"},
-                              execution_budget=ExecutionBudget(units * UNIT, "0"),
+                              execution_budget=ExecutionBudget(units * unit, "0", attempts=attempts),
                               require_observability=True)
         self.window = ModelWindow(MODEL, effective_input, effective_input + 4096, 4096, "fixture model window")
+        self.unit = unit
+        self.output_reserve = output_reserve
         self.observer = Observer()
         # The private runtime has one coordinator. Serialize its management
         # calls while the run ledger separately serializes wire admissions.
@@ -54,7 +57,7 @@ class Boundary:
         config["lsp"] = False
         return f"""
   await ctx.session.hook("context", e => {{
-    e.options.maxTokens = {OUTPUT_RESERVE}
+    e.options.maxTokens = {self.output_reserve}
     for (const tool of Object.keys(e.tools))
       if (tool !== "read" && tool !== "write") delete e.tools[tool]
   }})
@@ -70,8 +73,10 @@ class Boundary:
         return {sid: sid.removeprefix("ses_") for sid, row in accounts.items()
                 if row["assignment"] == f"fixture/{sid}" and row["state"] is not None}
 
-    def open(self, request, directory, role, *, lane, replace=None):
+    def open(self, request, directory, role, *, lane, replace=None, window=None):
         """Recover a stable native root and optional seed before allowing any send."""
+        if window is not None and replace is not None:
+            raise Blocked("explicit model pins are supported for fresh fixture roots only")
         with self.lifecycle:
             source = self.sessions.get(replace)
             if replace is not None:
@@ -84,6 +89,9 @@ class Boundary:
             path = f"/api/session/{sid}"
             expected = {"id": sid, "title": "native fixture", "location": {"directory": directory},
                         "metadata": {"destackSession": local}}
+            if window is not None:
+                provider, model = window.model.split("/", 1)
+                expected["model"] = {"providerID": provider, "id": model, "variant": window.variant}
             registered = sid in self.sessions
             if not registered and replace is not None:
                 self._archive(request, replace)
@@ -92,7 +100,7 @@ class Boundary:
                     or native.get("parentID") is not None or native.get("fork") is not None
                     or native["time"].get("archived") is not None):
                 raise Blocked("native session differs from the authorized fresh root")
-            if registered:
+            if registered and window is None:
                 return sid
 
             inbox = []
@@ -104,14 +112,17 @@ class Boundary:
                         item.get("payload", {}).get("text")) != (seed["id"], sid, "synthetic", "queue", seed["text"]):
                     raise Blocked("native seed differs from the durable checkpoint")
                 inbox.append(item)
-            if request(path + "/context") or request(path + "/inbox") != inbox:
+            if not registered and (request(path + "/context") or request(path + "/inbox") != inbox):
                 raise Blocked("fresh native session has unexpected context or input")
 
+            model_id = window.model if window else MODEL
             self.run.reserve_session(self.key, local, {
                 "kind": "authorization", "id": f"authorization/{sid}", "revision": 0,
-                "session": sid, "assignment": f"fixture/{sid}", "model": MODEL, "max_usd": "0",
+                "session": sid, "assignment": f"fixture/{sid}", "model": model_id, "max_usd": "0",
                 "bound_type": "isolated_provider_ceiling", "bound_evidence": "fixture:no-provider-egress",
-            })
+            }, window=window)
+            if registered:
+                return sid
             # Record the reservation's native state and inventory together.
             # An interrupted reservation can be replayed before either is visible.
             prior = self.run.ingest_accounting(self.key, [])
@@ -120,7 +131,7 @@ class Boundary:
                 {"kind": "inventory", "id": f"inventory/{revision}", "revision": revision,
                  "sessions": sorted(prior["sessions"]), "complete": True},
                 {"kind": "state", "id": f"state/{sid}", "revision": 0, "session": sid,
-                 "state": "created", "model": MODEL},
+                 "state": "created", "model": model_id},
             ])
             return sid
 
@@ -137,7 +148,7 @@ class Boundary:
         return assess_step(self.observer, sample, clock=lambda: int(monotonic()),
                            trusted_headroom=headroom)[1]
 
-    def dispatch(self, sid, kind, wire, send):
+    def dispatch(self, sid, kind, wire, send, *, window=None):
         local = self.sessions.get(sid)
         if not local:
             self.run.observe_execution(self.key, partial(
@@ -145,15 +156,17 @@ class Boundary:
             raise Blocked("unregistered native session")
         if kind != "primary":
             raise Blocked("only the primary fixture request is supported")
+        window = self.window if window is None else window
 
         def measure(payload, _):
             body = json.loads(payload)
-            if (body.get("model") != "script" or body.get("max_completion_tokens") != OUTPUT_RESERVE
+            if (body.get("model") != window.model.split("/", 1)[1]
+                    or body.get("max_completion_tokens") != self.output_reserve
                     or len(payload) > UNIT - OUTPUT_RESERVE):
                 raise Blocked("outside the verified fixture envelope")
-            # The scripted peer defines prompt cost as wire bytes. Round up
-            # conservatively; this is not a tokenizer for a real provider.
-            return Occupancy(UNIT - OUTPUT_RESERVE, OUTPUT_RESERVE, "upper_bound", "fixture:byte-envelope")
+            # Synthetic occupancy for the bounded envelope, not provider tokenization.
+            return Occupancy(self.unit - self.output_reserve, self.output_reserve,
+                             "upper_bound", "fixture:byte-envelope")
 
         def transport(_wire, _attempt):
             nonlocal response
@@ -161,7 +174,7 @@ class Boundary:
             return Receipt("completed")
 
         response = None
-        self.run.dispatch(local, uuid4().hex, "task", wire, self.window, measure=measure, send=transport,
+        self.run.dispatch(local, uuid4().hex, "task", wire, window, measure=measure, send=transport,
                           key=self.key, observe=partial(self._observe, Observation(at=0)))
         return response
 
@@ -174,7 +187,8 @@ class Boundary:
             self._archive(request, sid)
 
     def record_interruption(self, sid):
+        model = self.run.ingest_accounting(self.key, [])["sessions"][sid]["model"]
         self.run.ingest_accounting(self.key, [{
             "kind": "state", "id": f"interrupted/{sid}", "revision": 1,
-            "session": sid, "state": "interrupted", "model": MODEL,
+            "session": sid, "state": "interrupted", "model": model,
         }])

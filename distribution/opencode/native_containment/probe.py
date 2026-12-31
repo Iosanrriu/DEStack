@@ -12,13 +12,15 @@ import secrets
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from threading import Event, Thread
+from threading import Barrier, Event, Thread
 import time
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
+
+from controls.context_governance import Blocked, ModelWindow
 
 
 RUNTIME = "/opt/opencode"
@@ -34,6 +36,9 @@ if RED:
     sys.argv.remove("--red")
 else:
     from boundary import Boundary
+
+
+RUNTIME_WINDOW = "fixture:OpenCode model registry at HTTP request"
 
 
 def eventually(check, seconds=12):
@@ -73,7 +78,7 @@ TRACE_HOOKS = """
 
 
 class Fixture:
-    def __init__(self, cleanup, *, units=30, effective_input=200_000):
+    def __init__(self, cleanup, *, units=30, effective_input=200_000, mixed=False):
         temp = TemporaryDirectory(dir="/tmp")
         cleanup(temp.cleanup)
         self.root = Path(temp.name)
@@ -94,8 +99,11 @@ class Fixture:
         self.password = secrets.token_urlsafe(24)
         self.provider_key = secrets.token_urlsafe(24)
         self.arrivals, self.sends, self.wires, self.scripts = [], [], [], {}
+        self.admission_barrier = None
         self.delayed = {}
-        self.boundary = None if RED else Boundary(self.root / "run.db", units, effective_input)
+        self.mixed = mixed
+        budget = {"unit": 120, "output_reserve": 10, "attempts": 3} if mixed else {}
+        self.boundary = None if RED else Boundary(self.root / "run.db", units, effective_input, **budget)
         self.provider = ThreadingHTTPServer(("127.0.0.1", 0), self.handler())
         Thread(target=self.provider.serve_forever, daemon=True).start()
         cleanup(self.provider.server_close)
@@ -115,6 +123,22 @@ class Fixture:
                     "limit": {"context": effective_input + 4096, "input": effective_input, "output": 4096}}}}},
         }
         hooks = TRACE_HOOKS
+        if mixed:
+            config["compaction"] = {"auto": False}
+            config["providers"]["fixture"]["models"] = {
+                name: {"name": name, "capabilities": {"tools": True},
+                       "limit": {"context": capacity + 100, "input": capacity, "output": 100},
+                       "variants": [{"id": variant, "headers": {"x-fixture-variant": variant}}]}
+                for name, capacity, variant in (("script", 1000, "fast"), ("wide", 2000, "deep"))
+            }
+            self.models = config["providers"]["fixture"]["models"]
+            hooks += """
+  await ctx.session.hook("http.request", async e => {
+    const {data} = await ctx.model.list()
+    const model = data.find(m => m.providerID === e.model.providerID && m.id === e.model.id)
+    e.request.headers.set("x-fixture-window", JSON.stringify({ref: e.model, limit: model?.limit}))
+  })
+"""
         if self.boundary:
             hooks += self.boundary.configure(config)
         plugin = 'export default {id: "fixture-trace", async setup(ctx) {\n' + hooks + "\n}}\n"
@@ -188,10 +212,17 @@ class Fixture:
                     return completion(script.pop(0) if script else ())
 
                 try:
-                    body = send() if RED else fixture.boundary.dispatch(sid, kind, wire, send)
+                    window = None
+                    if fixture.mixed:
+                        observed = json.loads(self.headers.get("x-fixture-window", "{}"))
+                        window = fixture.model_window(observed["ref"], observed["limit"])
+                        if window.variant != self.headers.get("x-fixture-variant"):
+                            raise Blocked("native variant did not reach the fixture wire")
+                    if fixture.admission_barrier is not None:
+                        fixture.admission_barrier.wait(timeout=5)
+                    body = send() if RED else fixture.boundary.dispatch(sid, kind, wire, send, window=window)
                     status = 200
                 except Exception as error:
-                    from controls.context_governance import Blocked
                     if not isinstance(error, Blocked):
                         print(f"fixture failure: {type(error).__name__}: {error}", flush=True)
                     status, body = 400, b'{"error":{"message":"fixture admission denied"}}'
@@ -225,11 +256,18 @@ class Fixture:
         assert status == 200, (status, str(body)[:250])
         return body["data"]
 
-    def session(self, *, role="worker", replace=None):
+    def session(self, *, role="worker", replace=None, model=None):
         if not self.boundary:
             return self.data("/api/session", {"title": "native fixture"})["id"]
+        window = self.model_window(model, self.models[model["id"]]["limit"]) if model else None
         return self.boundary.open(self.data, str(self.project), role,
-                                  lane="root" if role == "coordinator" else uuid4().hex, replace=replace)
+                                   lane="root" if role == "coordinator" else uuid4().hex, replace=replace,
+                                   window=window)
+
+    @staticmethod
+    def model_window(ref, limit):
+        return ModelWindow(f"{ref['providerID']}/{ref['id']}", limit["input"], limit["context"],
+                           limit["output"], RUNTIME_WINDOW, variant=ref["variant"])
 
     def inventory(self):
         return {row["id"]: row["location"]["directory"] for row in self.data("/api/session")}
@@ -263,6 +301,64 @@ class Fixture:
 class Acceptance(unittest.TestCase):
     def fixture(self, **kwargs):
         return Fixture(self.addCleanup, **kwargs)
+
+    @unittest.skipIf(RED, "requires the protected fixture")
+    def test_mixed_model_roots_share_one_remaining_slot(self):
+        small_model = {"providerID": "fixture", "id": "script", "variant": "fast"}
+        large_model = {"providerID": "fixture", "id": "wide", "variant": "deep"}
+        f = self.fixture(units=4, mixed=True)
+        small = f.session(model=small_model)
+        large = f.session(model=large_model)
+        self.assertNotEqual(small, large)
+        self.assertEqual(f.inventory(), {sid: str(f.project) for sid in (small, large)})
+        boundary = f.boundary
+        for sid, model in ((small, small_model), (large, large_model)):
+            root = f.data(f"/api/session/{sid}")
+            self.assertEqual(root["model"], model)
+            self.assertIsNone(root.get("parentID"))
+            self.assertIsNone(root.get("fork"))
+            self.assertEqual(f.data(f"/api/session/{sid}/context"), [])
+            self.assertEqual(f.data(f"/api/session/{sid}/inbox"), [])
+
+        self.assertEqual(f.turn(small, text="small-worker-canary")[0]["outcome"], "succeeded")
+        self.assertEqual(f.turn(large, text="large-worker-canary")[0]["outcome"], "succeeded")
+        self.assertIn(b"small-worker-canary", f.wires[0])
+        self.assertNotIn(b"large-worker-canary", f.wires[0])
+        self.assertIn(b"large-worker-canary", f.wires[1])
+        self.assertNotIn(b"small-worker-canary", f.wires[1])
+        small_local, large_local = (boundary.sessions[sid] for sid in (small, large))
+        checkpoint = boundary.run.latest_checkpoint(small_local)
+        self.assertEqual(checkpoint["reason"], "proactive")
+        self.assertEqual(checkpoint["allocation"]["hard"], 150)
+        self.assertEqual(checkpoint["allocation"]["occupied"], 120)
+        self.assertEqual(checkpoint["allocation"]["model"]["effective_input"], 1000)
+        self.assertEqual(checkpoint["allocation"]["model"]["variant"], "fast")
+        self.assertIsNone(boundary.run.latest_checkpoint(large_local))
+        # Read the latest admitted allocation only after checking for an automatic checkpoint.
+        allocation = boundary.run.checkpoint(boundary.key, large_local)["allocation"]
+        self.assertEqual(allocation["hard"], 300)
+        self.assertEqual(allocation["occupied"], 120)
+        self.assertEqual(allocation["model"]["effective_input"], 2000)
+        self.assertEqual(allocation["model"]["variant"], "deep")
+
+        f.admission_barrier = Barrier(2)
+
+        def compete(sid):
+            return f.turn(sid, text="compete for the last slot")[0]["outcome"]
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertCountEqual(pool.map(compete, (small, large)), ["succeeded", "failed"])
+        self.assertCountEqual(f.arrivals, [(small, "primary"), (large, "primary")] * 2)
+        self.assertEqual(len(f.sends), 3)
+        refusals = [row for row in boundary.run.audit() if row["kind"] == "dispatch_blocked"]
+        refusal, = refusals
+        self.assertEqual(refusal["detail"]["reason"], "physical attempt budget exhausted")
+        self.assertNotEqual(refusal["session"], boundary.sessions[f.sends[-1][0]])
+        status = boundary.status()
+        self.assertEqual(status["tokens"]["committed"], 360)
+        self.assertEqual(status["tokens"]["remaining"], 120)
+        self.assertEqual(status["attempts"], {"limit": 3, "committed": 3, "remaining": 0})
+        self.assertEqual(status["usd"]["committed"], "0")
 
     def test_fixture_permissions_and_delivery(self):
         f = self.fixture()

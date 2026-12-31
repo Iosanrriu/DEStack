@@ -22,6 +22,12 @@ budget enforcement. No live transport is configured by this integration.
    enforced ceiling or verified no charge. The binding is one-to-one.
    Repeating the same successful reservation returns `False` and grants no
    additional dispatch. An ingested authorization cannot become a binding.
+   For a pinned route, pass `window=ModelWindow(...)` at reservation. Its
+   model must match the P0 authorization. The dispatcher checks the complete
+   pin (including variant, limits and evidence reference) before measurement
+   or transport; a variant-bearing request requires a pin. Supply the
+   observed runtime window at dispatch. Existing model-only reservations
+   remain usable with their original model checks.
 3. Reconcile the corresponding identity into inventory and record its
    `created` or `running` state and model. `dispatch` rechecks P0 admission
    and that state/model under the same write transaction that records
