@@ -15,6 +15,7 @@ $files = @(
     'catalog/core/skills/execution-observability/detectors.py',
     'distribution/opencode/evaluation/p0/accounting.py',
     'distribution/opencode/native_containment/boundary.py',
+    'distribution/opencode/native_containment/worktree.py',
     'distribution/opencode/native_containment/probe.py',
     'contracts/execution-event/requirements.txt',
     'contracts/execution-event/validate.py',

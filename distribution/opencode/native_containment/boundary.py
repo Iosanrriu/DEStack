@@ -1,5 +1,6 @@
 """Trusted admission adapter for the offline, single-endpoint OpenCode fixture."""
 
+from contextlib import ExitStack
 from functools import partial
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from controls.context_governance import (
     Blocked, ExecutionBudget, ModelWindow, Occupancy, Receipt, Run, coordinator_key,
 )
 from controls.execution_observability import assess_step
+from distribution.opencode.native_containment.worktree import Admission
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -26,7 +28,13 @@ MODEL = "fixture/script"
 
 class Boundary:
     def __init__(self, database, units, effective_input, *, key=None, unit=UNIT,
-                 output_reserve=OUTPUT_RESERVE, attempts=None):
+                 output_reserve=OUTPUT_RESERVE, attempts=None, admission=None, scratch=None):
+        self.scratch = Path(scratch).resolve(strict=True) if scratch is not None else None
+        if self.scratch is not None and (
+            admission is not None or any((root / ".git").exists()
+                                         for root in (self.scratch, *self.scratch.parents))
+        ):
+            raise Blocked("the legacy fixture requires a non-Git scratch directory")
         self.key = coordinator_key() if key is None else key
         self.run = Run.create(database, self.key, "Offline native containment",
                               ["Verify delivery bytes and transport admission"], {"fixture": "Run probe"},
@@ -39,6 +47,8 @@ class Boundary:
         # The private runtime has one coordinator. Serialize its management
         # calls while the run ledger separately serializes wire admissions.
         self.lifecycle = Lock()
+        self.admission = None if self.scratch is not None else admission or Admission()
+        self.writable = {}
         if self.run.ingest_accounting(self.key, [])["inventory_revision"] is None:
             self.run.ingest_accounting(self.key, [{
                 "kind": "inventory", "id": "inventory/0", "revision": 0, "sessions": [], "complete": True,
@@ -73,11 +83,20 @@ class Boundary:
         return {sid: sid.removeprefix("ses_") for sid, row in accounts.items()
                 if row["assignment"] == f"fixture/{sid}" and row["state"] is not None}
 
-    def open(self, request, directory, role, *, lane, replace=None, window=None):
+    def open(self, request, directory, role, *, lane, replace=None, window=None,
+             assignment=None, previous_writer=None):
         """Recover a stable native root and optional seed before allowing any send."""
         if window is not None and replace is not None:
             raise Blocked("explicit model pins are supported for fresh fixture roots only")
-        with self.lifecycle:
+        if self.admission is None and (assignment is not None or previous_writer is not None):
+            raise Blocked("managed launch requires worktree admission")
+        if self.scratch is not None and (
+            Path(directory).resolve() != self.scratch or (self.scratch / ".git").exists()
+        ):
+            raise Blocked("legacy fixture launch must stay in its non-Git scratch directory")
+        if self.admission is not None and replace is not None:
+            raise Blocked("managed writer replacement requires explicit worktree transfer")
+        with self.lifecycle, ExitStack() as grant:
             source = self.sessions.get(replace)
             if replace is not None:
                 if source is None:
@@ -86,6 +105,11 @@ class Boundary:
                     self.run.checkpoint(self.key, source)
             local, handoff = self.run.open_session(self.key, role, lane=lane, replace=source)
             sid = "ses_" + local
+            if self.admission is not None:
+                root = grant.enter_context(
+                    self.admission.launch(directory, assignment, sid, previous=previous_writer)
+                )
+                directory = str(root)
             path = f"/api/session/{sid}"
             expected = {"id": sid, "title": "native fixture", "location": {"directory": directory},
                         "metadata": {"destackSession": local}}
@@ -133,6 +157,8 @@ class Boundary:
                 {"kind": "state", "id": f"state/{sid}", "revision": 0, "session": sid,
                  "state": "created", "model": model_id},
             ])
+            if self.admission is not None:
+                self.writable[sid] = directory
             return sid
 
     @staticmethod
@@ -156,6 +182,11 @@ class Boundary:
             raise Blocked("unregistered native session")
         if kind != "primary":
             raise Blocked("only the primary fixture request is supported")
+        if self.admission is not None:
+            directory = self.writable.get(sid)
+            if directory is None:
+                raise Blocked("native session has no active managed launch")
+            self.admission.require_writer(directory, sid)
         window = self.window if window is None else window
 
         def measure(payload, _):
