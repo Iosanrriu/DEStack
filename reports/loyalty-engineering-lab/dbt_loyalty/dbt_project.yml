@@ -1,0 +1,29 @@
+name: loyalty_vertical_slice
+version: '1.0.0'
+config-version: 2
+profile: loyalty_vertical_slice
+
+models:
+  loyalty_vertical_slice:
+    bronze:
+      +materialized: table
+    silver:
+      +materialized: view
+    gold:
+      +materialized: table
+
+seeds:
+  loyalty_vertical_slice:
+    fixture_accounts:
+      +column_types:
+        account_id: text
+    fixture_purchases:
+      +column_types:
+        purchase_id: text
+        account_id: text
+    fixture_accruals:
+      +column_types:
+        purchase_id: text
+        event_id: text
+        revision: bigint
+        points: bigint

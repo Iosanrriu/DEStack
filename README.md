@@ -24,3 +24,10 @@ without sharing repository contracts. See the [routing guide](docs/routing-guide
 [Repository First evaluation](docs/evaluation.md#repository-first-t8t9). The
 [Phase 1 evidence](reports/phase1.md) records the context and functional checks.
 `docs/map.json` and `docs/index.html` are generated from `catalog/`.
+
+## Research archive
+
+The [historical research index](reports/research-checkpoint/README.md) links
+the preserved experiments, blocked runs and measurement limits. The
+[Loyalty Engineering Lab](reports/loyalty-engineering-lab/README.md) is a
+reproducible synthetic case study with optional historical controls.

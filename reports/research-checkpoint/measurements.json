@@ -1,0 +1,581 @@
+{
+  "S14A": {
+    "event_surface": {
+      "cache_read_share": 0.972206144922162,
+      "missing_prompt_steps": 4,
+      "occupancy_by_capacity": {
+        "installed_model_catalog_context_ceiling:1048576": {
+          "occupancy_pct": {
+            "max": 9.092235565185547,
+            "n": 1077,
+            "p50": 2.8687477111816406,
+            "p95": 7.678127288818359,
+            "p99": 8.811283111572266
+          },
+          "prompt_tokens": {
+            "max": 95339,
+            "n": 1077,
+            "p50": 30081,
+            "p95": 80511,
+            "p99": 92393
+          }
+        },
+        "installed_model_catalog_input:500000": {
+          "occupancy_pct": {
+            "max": 6.5732,
+            "n": 302,
+            "p50": 2.6402,
+            "p95": 4.7214,
+            "p99": 5.6586
+          },
+          "prompt_tokens": {
+            "max": 32866,
+            "n": 302,
+            "p50": 13201,
+            "p95": 23607,
+            "p99": 28293
+          }
+        },
+        "native_session_window:1048576": {
+          "occupancy_pct": {
+            "max": 2.618694305419922,
+            "n": 29,
+            "p50": 2.1323204040527344,
+            "p95": 2.593994140625,
+            "p99": 2.618694305419922
+          },
+          "prompt_tokens": {
+            "max": 27459,
+            "n": 29,
+            "p50": 22359,
+            "p95": 27200,
+            "p99": 27459
+          }
+        },
+        "native_session_window:500000": {
+          "occupancy_pct": {
+            "max": 80.3,
+            "n": 247,
+            "p50": 39.0556,
+            "p95": 75.6266,
+            "p99": 79.5626
+          },
+          "prompt_tokens": {
+            "max": 401500,
+            "n": 247,
+            "p50": 195278,
+            "p95": 378133,
+            "p99": 397813
+          }
+        }
+      },
+      "prompt_evidence": {
+        "native_context_step": 1607,
+        "unavailable": 4,
+        "usage_counter_sum": 48
+      },
+      "prompt_tokens": {
+        "max": 401500,
+        "n": 1655,
+        "p50": 27370,
+        "p95": 236189,
+        "p99": 373658
+      },
+      "prompt_volume": 94620987,
+      "steps": 1659,
+      "steps_with_token_vector": 1655,
+      "tokens": {
+        "cache_read": 91991105,
+        "cache_write": 0,
+        "input": 2629882,
+        "output": 362089,
+        "reasoning": 79464
+      }
+    },
+    "reconciliation": {
+      "classified_event_counts": {
+        "cache_maintenance.rejected": 70,
+        "cache_maintenance.scheduled": 76,
+        "cache_maintenance.started": 532,
+        "inference.aborted": 7,
+        "inference.completed": 1649,
+        "inference.rejected": 3
+      },
+      "native_nonmatching_session_count": 74,
+      "native_tokens_all_sessions": {
+        "cache_read": 104204855,
+        "cache_write": 0,
+        "input": 2806503,
+        "output": 365293,
+        "reasoning": 79464
+      },
+      "sessions": 77,
+      "sessions_without_retained_inference": 3
+    }
+  },
+  "S19A": {
+    "cumulative_prompt": 16593101,
+    "cutoff": "2026-12-31T19:41:17.331-03:00",
+    "known_tokens": 257,
+    "start": "2026-12-31T14:41:17.331-03:00",
+    "started": 258
+  },
+  "S19B.0": {
+    "baseline": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+    "exit_code": 0,
+    "wall_seconds": 16.224490799999998
+  },
+  "S19C": {
+    "clock": {
+      "close_recorded_utc": "2027-01-01T01:31:14.214+00:00",
+      "elapsed_seconds": 189.232,
+      "start_utc": "2027-01-01T01:28:04.982+00:00"
+    },
+    "known_limitations": [
+      "no independently attested provider budget",
+      "no complete physical attempt control",
+      "no exact route/capacity attestation"
+    ],
+    "status": "blocked before worker admission",
+    "totals": {
+      "accepted": 0,
+      "accepted_by_class": {
+        "complex": 0,
+        "medium": 0,
+        "small": 0
+      },
+      "completed": 0,
+      "first_attempt_acceptance_rate": null,
+      "peak_worker_concurrency": 0,
+      "productive_throughput_baseline_per_hour": null,
+      "ready_inventory": {
+        "complex_primary": 6,
+        "includes_unreleased_pilot": true,
+        "medium_primary": 6,
+        "reserve": 6,
+        "small_primary": 6
+      },
+      "tokens_per_accepted_deliverable": null
+    }
+  },
+  "S19D": {
+    "base": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+    "candidate_workers_started_in_S19C": 0
+  },
+  "S19E": {
+    "bank_files_sha256": {
+      "verify.py": "25d8922fce758cea5f56900cec44cfe57e271226b890fe25bd71d512e6a839bf",
+      "workloads.json": "69c3d53278ada2abc0c5156b586b2df817cfd1d46844c45560cd6a9d1629a5ae"
+    },
+    "baseline": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+    "existing_context_policy_reference": {
+      "absolute_ceiling_tokens": 300000,
+      "coordinator_percent": 25,
+      "worker_percent": 15
+    },
+    "observation_window_max_minutes": 300,
+    "status": "frozen_preparation_only_live_no_go"
+  },
+  "S20_S21A": {
+    "locally_verified_deliverables": 10,
+    "peak_concurrent_retained_sessions": 3,
+    "s20b5_two_writer_overlap_seconds": 376.752,
+    "s21a1_session_span_sum_seconds": 6422.96,
+    "s21a1_session_span_union_seconds": 4252.611,
+    "transfer_preflight_to_final_failed_idle_seconds": 10979.384
+  },
+  "S21A.1": {
+    "activation_proxy_totals": {
+      "cache_read": 17183910,
+      "cache_write": 0,
+      "cumulative_prompt": 18266206,
+      "input": 1082296,
+      "known_tokens": 406,
+      "output": 208226,
+      "reasoning": 38034,
+      "sessions": 17,
+      "started": 408
+    },
+    "activation_proxy_window": {
+      "duration_ms": 9802455,
+      "end_utc": "2027-01-01T04:11:27.369Z",
+      "start_source": "Earliest S19C retained user request; proxy, exact activation unavailable",
+      "start_utc": "2027-01-01T01:28:04.914Z"
+    },
+    "activity_outcome_counts": {
+      "Blocked at preflight": 2,
+      "Blocked: runtime qualification": 1,
+      "Locally verified": 10,
+      "Qualified": 1,
+      "Quota rejected; incomplete": 2,
+      "Review complete": 1
+    },
+    "activity_rows": [
+      {
+        "cache_read": 695062,
+        "cache_write": 0,
+        "cumulative_prompt": 764010,
+        "duration_ms": 199526,
+        "input": 68948,
+        "max_prompt_context": 68903,
+        "mean_prompt_context": 47750.625,
+        "median_prompt_context": 53577.5,
+        "metered": 16,
+        "outcome": "Blocked at preflight",
+        "output": 7311,
+        "reasoning": 483,
+        "starts": 16,
+        "task": "S19C"
+      },
+      {
+        "cache_read": 624245,
+        "cache_write": 0,
+        "cumulative_prompt": 672382,
+        "duration_ms": 364837,
+        "input": 48137,
+        "max_prompt_context": 48077,
+        "mean_prompt_context": 32018.190476190477,
+        "median_prompt_context": 31975,
+        "metered": 21,
+        "outcome": "Locally verified",
+        "output": 13164,
+        "reasoning": 1985,
+        "starts": 21,
+        "task": "S20A.1"
+      },
+      {
+        "cache_read": 555470,
+        "cache_write": 0,
+        "cumulative_prompt": 607567,
+        "duration_ms": 312041,
+        "input": 52097,
+        "max_prompt_context": 52043,
+        "mean_prompt_context": 31977.21052631579,
+        "median_prompt_context": 32980,
+        "metered": 19,
+        "outcome": "Locally verified",
+        "output": 11974,
+        "reasoning": 1389,
+        "starts": 19,
+        "task": "S20A.2"
+      },
+      {
+        "cache_read": 862206,
+        "cache_write": 0,
+        "cumulative_prompt": 921831,
+        "duration_ms": 329277,
+        "input": 59625,
+        "max_prompt_context": 59556,
+        "mean_prompt_context": 38409.625,
+        "median_prompt_context": 39870.0,
+        "metered": 24,
+        "outcome": "Locally verified",
+        "output": 11741,
+        "reasoning": 1552,
+        "starts": 24,
+        "task": "S20A.3"
+      },
+      {
+        "cache_read": 483149,
+        "cache_write": 0,
+        "cumulative_prompt": 537628,
+        "duration_ms": 301245,
+        "input": 54479,
+        "max_prompt_context": 54437,
+        "mean_prompt_context": 35841.86666666667,
+        "median_prompt_context": 40017,
+        "metered": 15,
+        "outcome": "Locally verified",
+        "output": 11764,
+        "reasoning": 1178,
+        "starts": 15,
+        "task": "S20A.4"
+      },
+      {
+        "cache_read": 630070,
+        "cache_write": 0,
+        "cumulative_prompt": 681914,
+        "duration_ms": 303404,
+        "input": 51844,
+        "max_prompt_context": 51332,
+        "mean_prompt_context": 32472.095238095237,
+        "median_prompt_context": 34367,
+        "metered": 21,
+        "outcome": "Locally verified",
+        "output": 10410,
+        "reasoning": 1688,
+        "starts": 21,
+        "task": "S20A.5"
+      },
+      {
+        "cache_read": 538759,
+        "cache_write": 0,
+        "cumulative_prompt": 590025,
+        "duration_ms": 299065,
+        "input": 51266,
+        "max_prompt_context": 51215,
+        "mean_prompt_context": 32779.166666666664,
+        "median_prompt_context": 35678.5,
+        "metered": 18,
+        "outcome": "Locally verified",
+        "output": 10909,
+        "reasoning": 1667,
+        "starts": 18,
+        "task": "S20A.6"
+      },
+      {
+        "cache_read": 544026,
+        "cache_write": 0,
+        "cumulative_prompt": 591602,
+        "duration_ms": 366236,
+        "input": 47576,
+        "max_prompt_context": 47528,
+        "mean_prompt_context": 34800.117647058825,
+        "median_prompt_context": 38892,
+        "metered": 17,
+        "outcome": "Blocked: runtime qualification",
+        "output": 8528,
+        "reasoning": 500,
+        "starts": 17,
+        "task": "S20A.7"
+      },
+      {
+        "cache_read": 2224233,
+        "cache_write": 0,
+        "cumulative_prompt": 2324439,
+        "duration_ms": 562587,
+        "input": 100206,
+        "max_prompt_context": 100113,
+        "mean_prompt_context": 72638.71875,
+        "median_prompt_context": 84376.5,
+        "metered": 32,
+        "outcome": "Locally verified",
+        "output": 21036,
+        "reasoning": 2990,
+        "starts": 32,
+        "task": "S20A.8"
+      },
+      {
+        "cache_read": 1841119,
+        "cache_write": 0,
+        "cumulative_prompt": 1911146,
+        "duration_ms": 493503,
+        "input": 70027,
+        "max_prompt_context": 69916,
+        "mean_prompt_context": 50293.31578947369,
+        "median_prompt_context": 55404.5,
+        "metered": 38,
+        "outcome": "Qualified",
+        "output": 14886,
+        "reasoning": 4597,
+        "starts": 38,
+        "task": "S20A.9"
+      },
+      {
+        "cache_read": 971201,
+        "cache_write": 0,
+        "cumulative_prompt": 1034619,
+        "duration_ms": 390702,
+        "input": 63418,
+        "max_prompt_context": 63349,
+        "mean_prompt_context": 43109.125,
+        "median_prompt_context": 49236.5,
+        "metered": 24,
+        "outcome": "Locally verified",
+        "output": 14339,
+        "reasoning": 2473,
+        "starts": 24,
+        "task": "S20B.1"
+      },
+      {
+        "cache_read": 1201208,
+        "cache_write": 0,
+        "cumulative_prompt": 1276850,
+        "duration_ms": 442055,
+        "input": 75642,
+        "max_prompt_context": 75112,
+        "mean_prompt_context": 47290.74074074074,
+        "median_prompt_context": 54073,
+        "metered": 27,
+        "outcome": "Locally verified",
+        "output": 15606,
+        "reasoning": 2837,
+        "starts": 27,
+        "task": "S20B.2"
+      },
+      {
+        "cache_read": 2640476,
+        "cache_write": 0,
+        "cumulative_prompt": 2719561,
+        "duration_ms": 810974,
+        "input": 79085,
+        "max_prompt_context": 78944,
+        "mean_prompt_context": 56657.520833333336,
+        "median_prompt_context": 61536.5,
+        "metered": 48,
+        "outcome": "Locally verified",
+        "output": 21285,
+        "reasoning": 8813,
+        "starts": 48,
+        "task": "S20B.3"
+      },
+      {
+        "cache_read": 642023,
+        "cache_write": 0,
+        "cumulative_prompt": 713673,
+        "duration_ms": 292272,
+        "input": 71650,
+        "max_prompt_context": 71596,
+        "mean_prompt_context": 37561.73684210526,
+        "median_prompt_context": 29941,
+        "metered": 19,
+        "outcome": "Review complete",
+        "output": 5759,
+        "reasoning": 258,
+        "starts": 19,
+        "task": "S20B.3R"
+      },
+      {
+        "cache_read": 189226,
+        "cache_write": 0,
+        "cumulative_prompt": 215967,
+        "duration_ms": 99577,
+        "input": 26741,
+        "max_prompt_context": 26251,
+        "mean_prompt_context": 17997.25,
+        "median_prompt_context": 15268.5,
+        "metered": 12,
+        "outcome": "Blocked at preflight",
+        "output": 1617,
+        "reasoning": 484,
+        "starts": 12,
+        "task": "S20B.4"
+      },
+      {
+        "cache_read": 1199559,
+        "cache_write": 0,
+        "cumulative_prompt": 1278048,
+        "duration_ms": 431577,
+        "input": 78489,
+        "max_prompt_context": 77951,
+        "mean_prompt_context": 45644.57142857143,
+        "median_prompt_context": 55474.5,
+        "metered": 28,
+        "outcome": "Quota rejected; incomplete",
+        "output": 13694,
+        "reasoning": 2824,
+        "starts": 29,
+        "task": "S20B.5 writer 1"
+      },
+      {
+        "cache_read": 1341878,
+        "cache_write": 0,
+        "cumulative_prompt": 1424944,
+        "duration_ms": 424082,
+        "input": 83066,
+        "max_prompt_context": 82531,
+        "mean_prompt_context": 52775.7037037037,
+        "median_prompt_context": 62608,
+        "metered": 27,
+        "outcome": "Quota rejected; incomplete",
+        "output": 14203,
+        "reasoning": 2316,
+        "starts": 28,
+        "task": "S20B.5 writer 2"
+      }
+    ],
+    "boundary": "Retained inference starts and metered tokens; no provider-side admission, debit or reset observation.",
+    "context_statistics": {
+      "maximum_session_peak": 100113,
+      "p50_session_peak": 63349,
+      "p95_session_peak": 86047.4,
+      "unweighted_mean_session_context": 41765.74001817187,
+      "weighted_mean_inference_context": 44990.65517241379
+    },
+    "five_hour_lookback": {
+      "cache_read": 19565727,
+      "cache_write": 0,
+      "cumulative_prompt": 20797676,
+      "end_utc": "2027-01-01T04:11:27.370Z",
+      "input": 1231949,
+      "known_tokens": 462,
+      "output": 246652,
+      "reasoning": 42510,
+      "sessions": 19,
+      "start_utc": "2026-12-31T23:11:27.370Z",
+      "started": 464
+    }
+  },
+  "S21B.2": {
+    "approximate_replay_budget_at_failure_seconds": 41,
+    "consumption": {
+      "cache_read_tokens": 3470500,
+      "cache_write_tokens": 0,
+      "cumulative_prompt_tokens": 3552216,
+      "effective_context_capacity": null,
+      "elapsed_session_seconds": 1066.788,
+      "metered_inference_starts_observed": 58,
+      "peak_reported_prompt_tokens": 81545,
+      "uncached_input_tokens": 81716
+    },
+    "original_deadline_seconds": 300,
+    "timing": {
+      "baseline": {
+        "byte_match": true,
+        "replay_wall_seconds": 286.093,
+        "server_only_sql_seconds": null,
+        "sha256": "ceb83ae66c185dc4eacbf7e1018807376665ba94762c82d5541b1d9bc98bb2ba",
+        "synchronous_docker_seconds": 268.499
+      },
+      "candidate": {
+        "byte_match": true,
+        "replay_wall_seconds": 285.187,
+        "server_only_sql_seconds": null,
+        "sha256": "ceb83ae66c185dc4eacbf7e1018807376665ba94762c82d5541b1d9bc98bb2ba",
+        "synchronous_docker_seconds": 267.652
+      }
+    }
+  },
+  "restricted_sources": {
+    "S14A-sanitized-aggregate-source": {
+      "bytes": 306198,
+      "sha256": "4ec4d964d79882225bb9d3c71f6393dff54b060a7499ac3718a82e333fc40fb2"
+    },
+    "S19A-snapshot": {
+      "bytes": 26403,
+      "sha256": "bdd20efd93719548196e81639f3dfccb7018e140a0f8b55c51266968ee426274"
+    },
+    "S19A.1-admission-pins": {
+      "bytes": 3048,
+      "sha256": "46225c13473088d88495b03eecee3e403b9d9855713ecb290fab4b31c9e5a901"
+    },
+    "S19B.0-offline-receipt": {
+      "bytes": 947,
+      "sha256": "a30d66d35c28df0bae31eca7226ff9daa56c6f4ff8baa4b7878e197928cbc6ae"
+    },
+    "S19C-ledger": {
+      "bytes": 11832,
+      "sha256": "0df1e5180715c7b4113a1b5dadd908aba3038b2ef64e52919d4e4462e645209c"
+    },
+    "S19D-frozen-packet": {
+      "bytes": 978,
+      "sha256": "01bb18725c8ee6bf4fe95530b3b2d272460ecea7654b44ceb70eb3a695bd842e"
+    },
+    "S21A-capacity-ledger": {
+      "bytes": 79453,
+      "sha256": "34edc8e702ed881c8c4fa31027e06ddf39dc18929cde4ae585373dafd4b60745"
+    },
+    "S21A.1-reconciliation": {
+      "bytes": 15176,
+      "sha256": "958d3271b0936d75c3263bac0352269cfab26486c86580262ce504d70672e2ce"
+    },
+    "S21B.2-consumption": {
+      "bytes": 1348,
+      "sha256": "63fc3c6cdaeb59a3f26a0caf75f7bd738eb2711f2f2ac69a30a0e062535a3fa7"
+    },
+    "S21B.2-paired-replay-timing": {
+      "bytes": 1146,
+      "sha256": "1bbb6245a8c223d19456cef3c14b76f21b83c5f3224729bb9206e6e89507d387"
+    }
+  }
+}

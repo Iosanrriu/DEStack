@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: silver_purchases
+    columns:
+      - name: purchase_id
+        data_tests: [not_null, unique]
+  - name: gold_account_accrual
+    columns:
+      - name: account_id
+        data_tests: [not_null, unique]
