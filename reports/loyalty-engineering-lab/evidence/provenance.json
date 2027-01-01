@@ -2,13 +2,13 @@
   "archive_base": "62d08d6f80d29cd44ca56170186f041f75ee9b6c",
   "archive_files": {
     "README.md": {
-      "bytes": 3981,
+      "bytes": 3971,
       "original_git": {
         "blob": "bd42d495d8e4d4550f13f2ba3ae9ab2cbc3817fc",
         "commit": "22e374f415b371979267ae19df6b0db10db07376",
         "sha256": "bddade36303dd6684e9245642f4485f6f144d5413bf4da97ec0e914f766a74d8"
       },
-      "sha256": "693b9927ed840b6cbfe2611dae61317147bf3267629232b8b44306453264d988"
+      "sha256": "eea1944c733ba2ebf134bd940e65f2d029b33a2df32a30630b7db370a6f5d1bf"
     },
     "S20A2-acceptance.md": {
       "bytes": 2008,
@@ -290,12 +290,12 @@
       "sha256": "3b0ed6fed9387d613f086479ada55619f8b791f6397ef4b5ec12006dd4efa4bd"
     },
     "evidence/README.md": {
-      "bytes": 8249,
-      "sha256": "1e368df3ae47914a777041b2dc5ad637108981bf2d4ef8ebcb143f666cb3cd7f"
+      "bytes": 8287,
+      "sha256": "789d811e907179de331f07cf59b948805f1e15fc241a4c046688ec5f7f2d199f"
     },
     "evidence/cleanup.md": {
-      "bytes": 2765,
-      "sha256": "ab769e878115dbbf9390894716aa810ff5931e8493b4d763582748c4672a785c"
+      "bytes": 5250,
+      "sha256": "f0daa70651c1010f0842c747361b3e8f9642f4e5312aa221c8856b9d48662ce3"
     },
     "evidence/metrics.json": {
       "bytes": 12159,

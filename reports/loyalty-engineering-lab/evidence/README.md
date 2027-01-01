@@ -21,7 +21,7 @@ archive file digests, and identifiers for restricted inputs.
 | S20B.4R | `ffe801019d63b6e1a48ff085b70bf3aa4d913278` | Publication experiment, sibling of the trace branches. |
 | S20B.5 | `f506c916e37345d38dc6dea54ab843cc9a37cf24` | Mixed-writer tree; retained for investigation, not the attribution source for both runs. |
 | S21C | `22e374f415b371979267ae19df6b0db10db07376` | Recovery on a clean S20B.3 base. Sanitized trace and verifier in this archive. |
-| S21D | No verified ref or sign-off | Do not label this archive the final reviewed S21D snapshot. |
+| S21D | Combined integration not verified | S22B accepted the two independently verified snapshots for archival without requiring S21D. |
 
 ## Criteria and observations
 

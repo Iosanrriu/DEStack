@@ -1,10 +1,10 @@
 # Loyalty Engineering Lab — historical reference
 
-**Archive version 0.1.0 (review candidate).** Completed synthetic research
-experiment. Experimental historical reference; no active maintenance or
-production-readiness claim. No evidence of S21D completion or final review was
-found in the available refs. This preserves the latest verified S21C lineage
-and the separate S20B.4R publication experiment, both based on S20B.3.
+**Archive version 0.1.0 (operator accepted in S22B).** Completed synthetic
+research experiment; no active maintenance or production-readiness claim.
+The independently verified S21C trace recovery and S20B.4R publication
+experiment are sibling snapshots based on S20B.3. Their combined S21D
+integration was not verified and is not required for archival completion.
 See the [research evidence index](evidence/README.md).
 
 ## Reproduce locally

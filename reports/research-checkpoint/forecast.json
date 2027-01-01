@@ -1,0 +1,25 @@
+{
+  "id": "S22B-original",
+  "version": "0.1",
+  "frozen_utc": "2027-01-01T18:26:12Z",
+  "basis": "First public forecast before archive inspection; Issue #16 read only to set the rubric.",
+  "base": "62d08d6f80d29cd44ca56170186f041f75ee9b6c",
+  "archive_reference": "b6cfa2313d48f820cbd4b7ed400753721183baa9",
+  "profile": {"provider": "OpenAI", "model": "GPT-6.2 Sol", "effective_variant": null},
+  "environment": "Windows OpenCode; existing linked worktree and GitHub validation; no historical reruns.",
+  "packages": [
+    {"name": "Evidence and ref inventory", "minutes": 4, "minutes_range": [2, 5], "prompt": 800000, "prompt_range": [400000, 1100000], "reference": "S21C restricted-evidence recovery; 70 (15+20+20+7.5+7.5), insufficiently similar; estimate separately."},
+    {"name": "Archive, index and sanitized summaries", "minutes": 4, "minutes_range": [3, 5], "prompt": 800000, "prompt_range": [500000, 1100000], "reference": "S22A archive candidate; 85 (30+20+20+7.5+7.5); reusable archive, expanded evidence and publication."},
+    {"name": "Validation, publication and handoff", "minutes": 4.5, "minutes_range": [3, 5], "prompt": 900000, "prompt_range": [500000, 1300000], "reference": "S21B.2 release validation; 70 (15+20+20+7.5+7.5), different machine and publication boundaries; estimate separately."}
+  ],
+  "supervised_minutes": {"point": 12.5, "range": [8, 15]},
+  "calendar_minutes": {"point": 14, "range": [10, 20]},
+  "cumulative_prompt_tokens": {"point": 2500000, "range": [1400000, 3500000]},
+  "output_tokens": {"point": 18000, "range": [10000, 26000]},
+  "tolerance": 0.2,
+  "dependencies": "Evidence inventory then scoped commit then local gates and push, then draft PR and remote CI; CI can wait independently of supervised work.",
+  "checkpoint_minutes": 15,
+  "planned_close_reserve_minutes": 1,
+  "finish": "Sanitized index and accepted archive committed, local checks, exact remote branch and draft PR validated, CI state reported. Completed CI required for a full calendar score.",
+  "feasibility": "Conditional on evidence availability and GitHub CI latency; historical token scale is not an account limit."
+}

@@ -1,0 +1,417 @@
+{
+  "comparison_base": "62d08d6f80d29cd44ca56170186f041f75ee9b6c",
+  "refs": [
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 44,
+      "ref": "refs/heads/evaluation/arena-18-audit",
+      "remote_same_ref_tip": "49b612677adde95a8639ea2941bfa899283242cd",
+      "tip": "49b612677adde95a8639ea2941bfa899283242cd",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 43,
+      "ref": "refs/heads/evaluation/arena-18-p0",
+      "remote_same_ref_tip": "f1ff6deb99f53e124cb01174fc12d6fba4ccb0c0",
+      "tip": "f1ff6deb99f53e124cb01174fc12d6fba4ccb0c0",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 52,
+      "ref": "refs/heads/evaluation/destack-on-off",
+      "remote_same_ref_tip": "5890bb90a62d0ffc9d082a93a7248e5b0455abbc",
+      "tip": "5890bb90a62d0ffc9d082a93a7248e5b0455abbc",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 50,
+      "ref": "refs/heads/evaluation/destack-on-off-preflight",
+      "remote_same_ref_tip": "89da025538a36ddca6f864c8e7222a81ca9e7a57",
+      "tip": "89da025538a36ddca6f864c8e7222a81ca9e7a57",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 45,
+      "ref": "refs/heads/evaluation/opencode-multiprovider",
+      "remote_same_ref_tip": "2aa634a67030bc5c1fe7244ae1a1ae230c01880c",
+      "tip": "2aa634a67030bc5c1fe7244ae1a1ae230c01880c",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 49,
+      "merge_base": "e11a114982639195a7096e3988050646f52b6eaa",
+      "ref": "refs/heads/evaluation/s11a-benchmark",
+      "remote_same_ref_tip": "a3a274b6f77dba768aec16600a9f5e1654b30c34",
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/s11a-benchmark.md"
+      ],
+      "tip": "a3a274b6f77dba768aec16600a9f5e1654b30c34",
+      "tip_only_commits": 1
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 8,
+      "merge_base": "f4e02800ab1c2d94a254a50827dfbf9c96a35f2b",
+      "ref": "refs/heads/evaluation/s11b-offline-readiness",
+      "remote_same_ref_tip": "7e6875787c8f0404fb595faa1cccc7339381642d",
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/s11b/.gitattributes",
+        "reports/s11b/Dockerfile",
+        "reports/s11b/README.md",
+        "reports/s11b/controls.py",
+        "reports/s11b/evidence.json",
+        "reports/s11b/freeze.py",
+        "reports/s11b/grade.py",
+        "reports/s11b/investigate.py",
+        "reports/s11b/investigation.json",
+        "reports/s11b/manifest.json",
+        "reports/s11b/manifest.sha256",
+        "reports/s11b/ownership.py",
+        "reports/s11b/probe.py",
+        "reports/s11b/requirements.txt",
+        "reports/s11b/score.py",
+        "reports/s11b/test_readiness.py"
+      ],
+      "tip": "7e6875787c8f0404fb595faa1cccc7339381642d",
+      "tip_only_commits": 2
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 5,
+      "ref": "refs/heads/evaluation/s11c-offline-benchmark-integration",
+      "remote_same_ref_tip": "148cabc9bdda8d7c46c698022425f327d45e0c5b",
+      "tip": "148cabc9bdda8d7c46c698022425f327d45e0c5b",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 16,
+      "ref": "refs/heads/evaluation/s12a-checkpoint",
+      "remote_same_ref_tip": "98dbdf95d83f83c90b60dd810cbc222a474f492c",
+      "tip": "98dbdf95d83f83c90b60dd810cbc222a474f492c",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 17,
+      "ref": "refs/heads/evaluation/s12a-cross-session",
+      "remote_same_ref_tip": null,
+      "tip": "9024884912380342a86dd74f4b97195abb920c37",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 12,
+      "ref": "refs/heads/evaluation/s12b-cross-session",
+      "remote_same_ref_tip": "e784e59c6b5db56ad553c9a0cde89bef794460ba",
+      "tip": "e784e59c6b5db56ad553c9a0cde89bef794460ba",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 9,
+      "ref": "refs/heads/evaluation/s12c-investigation-integration",
+      "remote_same_ref_tip": "b93bf8f3bd16904f8ccfa6428ccce43e3ead9fd7",
+      "tip": "b93bf8f3bd16904f8ccfa6428ccce43e3ead9fd7",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 2,
+      "merge_base": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+      "ref": "refs/heads/evaluation/s17a-capacity",
+      "remote_same_ref_tip": "7a3d2745123669545fce42958c199a7b751eb15b",
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/s17a-capacity/README.md",
+        "reports/s17a-capacity/measure.py",
+        "reports/s17a-capacity/measurements.ndjson",
+        "reports/s17a-capacity/preregistration.md",
+        "reports/s17a-capacity/summarize.py",
+        "reports/s17a-capacity/summary.json"
+      ],
+      "tip": "7a3d2745123669545fce42958c199a7b751eb15b",
+      "tip_only_commits": 3
+    },
+    {
+      "disposition": "retain exact ref and unique objects in restricted backup; no implementation merge",
+      "main_only_commits": 2,
+      "merge_base": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+      "ref": "refs/heads/evaluation/s19e-workload-bank",
+      "remote_same_ref_tip": null,
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/s19e/README.md",
+        "reports/s19e/manifest.json",
+        "reports/s19e/verify.py",
+        "reports/s19e/workloads.json"
+      ],
+      "tip": "2eea92c596304f555d15aec436a2b10d5b36f3eb",
+      "tip_only_commits": 1
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 55,
+      "merge_base": "8167ce04def161f8d9af234cb8d9fb386089ad08",
+      "ref": "refs/heads/feature/data-engineering-skills",
+      "remote_same_ref_tip": "5616a1efd53090e1614c1e1291ce480fff13bc19",
+      "reports_and_docs_changed_since_merge_base": [
+        "docs/skill-authoring.md",
+        "reports/data-engineering-skills/README.md",
+        "reports/data-engineering-skills/campaign/batch-1/README.md",
+        "reports/data-engineering-skills/campaign/batch-1/SHA256SUMS",
+        "reports/data-engineering-skills/campaign/batch-1/diffs.json",
+        "reports/data-engineering-skills/campaign/batch-1/pairs.json",
+        "reports/data-engineering-skills/campaign/batch-1/preflight.json",
+        "reports/data-engineering-skills/campaign/batch-1/restricted-evidence-sha256.json",
+        "reports/data-engineering-skills/campaign/batch-1/results.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-001.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-002.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-005.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-006.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-009.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-010.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-013.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-014.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-017.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-018.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-021.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-022.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-025.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-026.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-029.json",
+        "reports/data-engineering-skills/campaign/batch-1/trace-030.json",
+        "reports/data-engineering-skills/campaign/batches.md",
+        "reports/data-engineering-skills/campaign/check_controls.py",
+        "reports/data-engineering-skills/campaign/oracle.py",
+        "reports/data-engineering-skills/campaign/prepare.py",
+        "reports/data-engineering-skills/campaign/projects.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1.md",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/README.md",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/SHA256SUMS",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/blind-review.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/033.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/034.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/037.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/038.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/045.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/050.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/053.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/054.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/061.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/062.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/066.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/diffs/069.diff",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/functional.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/pairs.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/preparation.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/restricted-evidence-sha256.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/results.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/033.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/034.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/037.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/038.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/041.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/042.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/045.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/046.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/049.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/050.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/053.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/054.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/057.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/058.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/061.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/062.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/065.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/066.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/069.json",
+        "reports/data-engineering-skills/campaign/resumed-batch-1/traces/070.json",
+        "reports/data-engineering-skills/campaign/runbook.md",
+        "reports/data-engineering-skills/cases.md",
+        "reports/data-engineering-skills/check_examples.py"
+      ],
+      "tip": "5616a1efd53090e1614c1e1291ce480fff13bc19",
+      "tip_only_commits": 11
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 47,
+      "ref": "refs/heads/governance/context-execution",
+      "remote_same_ref_tip": "9cffc559badcc8ebfef26ed00e119985532cf1cf",
+      "tip": "9cffc559badcc8ebfef26ed00e119985532cf1cf",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 47,
+      "merge_base": "9cffc559badcc8ebfef26ed00e119985532cf1cf",
+      "ref": "refs/heads/governance/context-governance-v2",
+      "remote_same_ref_tip": "0da53e2742e7e4198e6fa41c88e099c81a9d3b55",
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/context-governance/integration.md"
+      ],
+      "tip": "0da53e2742e7e4198e6fa41c88e099c81a9d3b55",
+      "tip_only_commits": 3
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 48,
+      "ref": "refs/heads/governance/execution-event-v1",
+      "remote_same_ref_tip": "c0db6ecdc6d6f8299dbc52f48305706f032b84a9",
+      "tip": "c0db6ecdc6d6f8299dbc52f48305706f032b84a9",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 37,
+      "ref": "refs/heads/governance/execution-integration",
+      "remote_same_ref_tip": "4450be89de436c291f7a5816e958d849fa14a45b",
+      "tip": "4450be89de436c291f7a5816e958d849fa14a45b",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 23,
+      "ref": "refs/heads/governance/native-opencode-containment",
+      "remote_same_ref_tip": "b2ae63451ce3f1449f18200ca1bac172fe32d038",
+      "tip": "b2ae63451ce3f1449f18200ca1bac172fe32d038",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 22,
+      "ref": "refs/heads/governance/native-opencode-lifecycle",
+      "remote_same_ref_tip": "5c6b9f2cfffc54df795247c626e887ac4b7bfe4d",
+      "tip": "5c6b9f2cfffc54df795247c626e887ac4b7bfe4d",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 24,
+      "ref": "refs/heads/governance/observability-checkpoint",
+      "remote_same_ref_tip": "bb7f1a9f86a4ade6aa122c46865c8db8eef1fca8",
+      "tip": "bb7f1a9f86a4ade6aa122c46865c8db8eef1fca8",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 7,
+      "ref": "refs/heads/governance/s13-native-session-rotation",
+      "remote_same_ref_tip": "f25a66bf45aadd067c0b9e1409a270f778762f8f",
+      "tip": "f25a66bf45aadd067c0b9e1409a270f778762f8f",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 3,
+      "ref": "refs/heads/governance/s16b-mixed-model",
+      "remote_same_ref_tip": "999272ee6915cc4fa380711c66ab1b990922c974",
+      "tip": "999272ee6915cc4fa380711c66ab1b990922c974",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 2,
+      "ref": "refs/heads/governance/s21b-worktree-ownership",
+      "remote_same_ref_tip": null,
+      "tip": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 1,
+      "ref": "refs/heads/governance/s21b1-shared-worktree-admission",
+      "remote_same_ref_tip": "d84338bd4a7b08008754555f1b1624b7ca171667",
+      "tip": "d84338bd4a7b08008754555f1b1624b7ca171667",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 62,
+      "ref": "refs/heads/governance/traceable-publication",
+      "remote_same_ref_tip": "c317b53e2067c81f419cb43f779133f6030c6907",
+      "tip": "c317b53e2067c81f419cb43f779133f6030c6907",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 49,
+      "ref": "refs/heads/main",
+      "remote_same_ref_tip": "62d08d6f80d29cd44ca56170186f041f75ee9b6c",
+      "tip": "e11a114982639195a7096e3988050646f52b6eaa",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 61,
+      "ref": "refs/heads/phase-3.1-data-skills",
+      "remote_same_ref_tip": "facd355ab9a360041b38ff9ad01e9d10a7da75da",
+      "tip": "facd355ab9a360041b38ff9ad01e9d10a7da75da",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 60,
+      "ref": "refs/heads/phase-3.1.1-contextual-routing",
+      "remote_same_ref_tip": "790e0775ea97d5ae95c1fdbcadcc31eb6f80a091",
+      "tip": "790e0775ea97d5ae95c1fdbcadcc31eb6f80a091",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 59,
+      "ref": "refs/heads/phase-3.1.2-contextual-evaluation",
+      "remote_same_ref_tip": "05537a8a2d5ca771ab2b9d4929734c6adc3968cc",
+      "tip": "05537a8a2d5ca771ab2b9d4929734c6adc3968cc",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 42,
+      "ref": "refs/heads/pilot/execution-observability",
+      "remote_same_ref_tip": "6d53d98164c82db7839a6201dd3cd6193ce9d53c",
+      "tip": "6d53d98164c82db7839a6201dd3cd6193ce9d53c",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "pin existing public snapshot; no implementation merge",
+      "main_only_commits": 2,
+      "merge_base": "63b40065d0e1d9aa5338b1636778379f38f1138e",
+      "ref": "refs/heads/review/s18a-loyalty-benchmark",
+      "remote_same_ref_tip": "095639b38ad1881d695b0230b12d77d060d4d6d9",
+      "reports_and_docs_changed_since_merge_base": [
+        "reports/s18a/README.md",
+        "reports/s18a/contract.md",
+        "reports/s18a/control-plan.json",
+        "reports/s18a/controls.py",
+        "reports/s18a/evidence.json",
+        "reports/s18a/expected.json",
+        "reports/s18a/fixtures.json",
+        "reports/s18a/verify.py",
+        "reports/s18a/workload.py"
+      ],
+      "tip": "095639b38ad1881d695b0230b12d77d060d4d6d9",
+      "tip_only_commits": 1
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 56,
+      "ref": "refs/heads/routing/contextual-pilot",
+      "remote_same_ref_tip": "63be265921c720ddb79f64a0be3035a1a5696809",
+      "tip": "63be265921c720ddb79f64a0be3035a1a5696809",
+      "tip_only_commits": 0
+    },
+    {
+      "disposition": "reachable from main; use integrated history",
+      "main_only_commits": 54,
+      "ref": "refs/heads/routing/efficient-clarification",
+      "remote_same_ref_tip": "322771deeb894accd31948017f65565c25eca8ee",
+      "tip": "322771deeb894accd31948017f65565c25eca8ee",
+      "tip_only_commits": 0
+    }
+  ]
+}
