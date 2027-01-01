@@ -1,0 +1,806 @@
+{
+  "historical_runner_phases_seconds": {
+    "container_launch": 1.243987,
+    "container_stop_and_removal_check": 1.756339,
+    "environment_preparation": 1.124694,
+    "port_discovery": 0.509243,
+    "readiness_poll": 0.818101,
+    "runner_total_before_final_write": 76.161213
+  },
+  "raw_sha256": {
+    "rep1/input/accounts.csv": "e41bd615c1e08031157adc402007be0445cc99ea07be77dd07be631008d9eb83",
+    "rep1/input/accruals.csv": "18b23f32bb7ca9cec100be468381f15fcf4a8dde4b570459650b38898e837df1",
+    "rep1/input/purchases.csv": "81273926ab1b02725e5131b10ffbbb8ffc4165e2bed76d29b14c379774d54165",
+    "rep1/logs/dbt.log": "fac579c4fceac8de70c328e2807faf9324a0c258c8347dac0fff0ebe8acd731a",
+    "rep1/readbacks.json": "e8bc0d552ff6d71a0b50f6895dfe7685808deefcad47ab98e1e87f9bbd1b93f9",
+    "rep1/run.json": "81ffc5dbb5eafab7060fce494eaadb836a3f082ae4bccfb7450d2a734d87b7c0",
+    "rep1/seed.json": "9b3aeab70a3f93f0d1aea92f4220a9f68dcdcd452411fa8922acac3c36b5f38a",
+    "rep1/test.json": "244a47552fc75503ebb004345745555591505fcc3aeab384bbfa8f0b2b48f572",
+    "rep2/input/accounts.csv": "e41bd615c1e08031157adc402007be0445cc99ea07be77dd07be631008d9eb83",
+    "rep2/input/accruals.csv": "18b23f32bb7ca9cec100be468381f15fcf4a8dde4b570459650b38898e837df1",
+    "rep2/input/purchases.csv": "81273926ab1b02725e5131b10ffbbb8ffc4165e2bed76d29b14c379774d54165",
+    "rep2/logs/dbt.log": "b74b972fe878b39cd9ac6effa8bf09acb1f99bbe1a30bc4c96038ebb49a1e7de",
+    "rep2/readbacks.json": "e8bc0d552ff6d71a0b50f6895dfe7685808deefcad47ab98e1e87f9bbd1b93f9",
+    "rep2/run.json": "fb9d29f25421a2ba714fdd3b8d591ed0dfd9073cc810b48ded788623315f74ca",
+    "rep2/seed.json": "9e346b45b20c9925790f002d77dfa60f0449660d083bf85af83679a43c69eb78",
+    "rep2/test.json": "0b0ede64d7c0d042fd8ed81b6d98a938aff33e817bb39b5dd297bc645ec316b5",
+    "trace.json": "eb7f68833d23bd4c3f2fb152dd5ee8c9cb7d01528458b5f3b16c4c21192748d5"
+  },
+  "replicas": [
+    {
+      "actions": {
+        "run": {
+          "artifact_verify_seconds": 0.014234,
+          "dbt_task_outside_node_sums_seconds": 0.552318,
+          "dbt_task_seconds": 1.36719,
+          "estimated_task_end_offset_seconds": 8.859494,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.368087,
+          "estimated_task_start_offset_seconds": 7.492304,
+          "first_log_to_estimated_task_start_initialization_seconds": 2.067499,
+          "launcher_to_first_dbt_log_unattributed_seconds": 5.424805,
+          "launcher_wall_seconds": 9.226955,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 6.056311
+            },
+            "command_succeeded": {
+              "offset_seconds": 8.932739
+            },
+            "connection_open_requested": {
+              "offset_seconds": 7.781347
+            },
+            "dbt_version": {
+              "offset_seconds": 5.424805
+            },
+            "parse_decision": {
+              "offset_seconds": 7.140262
+            },
+            "results_line": {
+              "offset_seconds": 8.858419
+            },
+            "results_written": {
+              "offset_seconds": 8.925617
+            },
+            "task_start_proxy": {
+              "offset_seconds": 7.490157
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": -0.000626,
+          "nodes": {
+            "model.loyalty_vertical_slice.bronze_accounts": {
+              "compile": 0.01445,
+              "execute": 0.207993,
+              "node_seconds": 0.227807,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.bronze_accruals": {
+              "compile": 0.004235,
+              "execute": 0.151379,
+              "node_seconds": 0.159882,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.bronze_purchases": {
+              "compile": 0.009506,
+              "execute": 0.081709,
+              "node_seconds": 0.097275,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.gold_account_accrual": {
+              "compile": 0.008261,
+              "execute": 0.088926,
+              "node_seconds": 0.102061,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.silver_accruals": {
+              "compile": 0.008593,
+              "execute": 0.1188,
+              "node_seconds": 0.133457,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.silver_purchases": {
+              "compile": 0.006656,
+              "execute": 0.082886,
+              "node_seconds": 0.09439,
+              "status": "success"
+            }
+          },
+          "parent_return_civil_offset_seconds": 9.227581,
+          "stage_durations": {
+            "bronze": {
+              "compile_sum_seconds": 0.028191,
+              "execute_sum_seconds": 0.441081,
+              "node_count": 3,
+              "node_seconds_sum_seconds": 0.484964
+            },
+            "gold": {
+              "compile_sum_seconds": 0.008261,
+              "execute_sum_seconds": 0.088926,
+              "node_count": 1,
+              "node_seconds_sum_seconds": 0.102061
+            },
+            "silver": {
+              "compile_sum_seconds": 0.015249,
+              "execute_sum_seconds": 0.201686,
+              "node_count": 2,
+              "node_seconds_sum_seconds": 0.227847
+            }
+          },
+          "status": "success",
+          "trace_extraction_seconds": 0.028726,
+          "wall_minus_task_seconds": 7.859765
+        },
+        "seed": {
+          "artifact_verify_seconds": 0.016654,
+          "dbt_task_outside_node_sums_seconds": 0.541572,
+          "dbt_task_seconds": 0.876137,
+          "estimated_task_end_offset_seconds": 11.302506,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.450802,
+          "estimated_task_start_offset_seconds": 10.426369,
+          "first_log_to_estimated_task_start_initialization_seconds": 5.141577,
+          "launcher_to_first_dbt_log_unattributed_seconds": 5.284792,
+          "launcher_wall_seconds": 11.753049,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 6.189634
+            },
+            "command_succeeded": {
+              "offset_seconds": 11.379417
+            },
+            "connection_open_requested": {
+              "offset_seconds": 10.689734
+            },
+            "dbt_version": {
+              "offset_seconds": 5.284792
+            },
+            "parse_decision": {
+              "offset_seconds": 6.97978
+            },
+            "results_line": {
+              "offset_seconds": 11.301446
+            },
+            "results_written": {
+              "offset_seconds": 11.371378
+            },
+            "schema_created_status": {
+              "offset_seconds": 10.775097
+            },
+            "task_start_proxy": {
+              "offset_seconds": 10.42479
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": -0.000259,
+          "nodes": {
+            "seed.loyalty_vertical_slice.fixture_accounts": {
+              "compile": 0.0,
+              "execute": 0.154216,
+              "node_seconds": 0.157962,
+              "status": "success"
+            },
+            "seed.loyalty_vertical_slice.fixture_accruals": {
+              "compile": 0.0,
+              "execute": 0.082761,
+              "node_seconds": 0.08787,
+              "status": "success"
+            },
+            "seed.loyalty_vertical_slice.fixture_purchases": {
+              "compile": 0.0,
+              "execute": 0.083949,
+              "node_seconds": 0.088733,
+              "status": "success"
+            }
+          },
+          "parent_return_civil_offset_seconds": 11.753308,
+          "stage_durations": {
+            "seed": {
+              "compile_sum_seconds": 0.0,
+              "execute_sum_seconds": 0.320926,
+              "node_count": 3,
+              "node_seconds_sum_seconds": 0.334565
+            }
+          },
+          "status": "success",
+          "trace_extraction_seconds": 0.023513,
+          "wall_minus_task_seconds": 10.876912
+        },
+        "test": {
+          "artifact_verify_seconds": 0.014116,
+          "dbt_task_outside_node_sums_seconds": 0.461174,
+          "dbt_task_seconds": 1.15098,
+          "estimated_task_end_offset_seconds": 8.290554,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.381705,
+          "estimated_task_start_offset_seconds": 7.139574,
+          "first_log_to_estimated_task_start_initialization_seconds": 2.193901,
+          "launcher_to_first_dbt_log_unattributed_seconds": 4.945673,
+          "launcher_wall_seconds": 8.672314,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 5.640475
+            },
+            "command_succeeded": {
+              "offset_seconds": 8.349556
+            },
+            "connection_open_requested": {
+              "offset_seconds": 7.413876
+            },
+            "dbt_version": {
+              "offset_seconds": 4.945673
+            },
+            "parse_decision": {
+              "offset_seconds": 6.690129
+            },
+            "results_line": {
+              "offset_seconds": 8.290024
+            },
+            "results_written": {
+              "offset_seconds": 8.345246
+            },
+            "task_start_proxy": {
+              "offset_seconds": 7.138518
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": 5.5e-05,
+          "nodes": {
+            "test.loyalty_vertical_slice.bronze_accounts_preserve_deliveries": {
+              "compile": 0.01376,
+              "execute": 0.085429,
+              "node_seconds": 0.106225,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_accruals_preserve_deliveries": {
+              "compile": 0.007016,
+              "execute": 0.055096,
+              "node_seconds": 0.06991,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_purchases_preserve_deliveries": {
+              "compile": 0.006669,
+              "execute": 0.071159,
+              "node_seconds": 0.08666,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_source_contract": {
+              "compile": 0.008393,
+              "execute": 0.116189,
+              "node_seconds": 0.133279,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.not_null_gold_account_accrual_account_id.0fb4d9cc08": {
+              "compile": 0.026899,
+              "execute": 0.043274,
+              "node_seconds": 0.078038,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.not_null_silver_purchases_purchase_id.7058566297": {
+              "compile": 0.008466,
+              "execute": 0.042592,
+              "node_seconds": 0.057697,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.silver_accrual_key": {
+              "compile": 0.005334,
+              "execute": 0.038953,
+              "node_seconds": 0.051229,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.unique_gold_account_accrual_account_id.5810b10529": {
+              "compile": 0.013158,
+              "execute": 0.036138,
+              "node_seconds": 0.055887,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.unique_silver_purchases_purchase_id.d1182b23ef": {
+              "compile": 0.008579,
+              "execute": 0.036407,
+              "node_seconds": 0.050881,
+              "status": "pass"
+            }
+          },
+          "parent_return_civil_offset_seconds": 8.672259,
+          "stage_durations": {
+            "test": {
+              "compile_sum_seconds": 0.098274,
+              "execute_sum_seconds": 0.525237,
+              "node_count": 9,
+              "node_seconds_sum_seconds": 0.689806
+            }
+          },
+          "status": "pass",
+          "trace_extraction_seconds": 0.028605,
+          "wall_minus_task_seconds": 7.521334
+        }
+      },
+      "input_sha256": {
+        "accounts.csv": "e41bd615c1e08031157adc402007be0445cc99ea07be77dd07be631008d9eb83",
+        "accruals.csv": "18b23f32bb7ca9cec100be468381f15fcf4a8dde4b570459650b38898e837df1",
+        "purchases.csv": "81273926ab1b02725e5131b10ffbbb8ffc4165e2bed76d29b14c379774d54165"
+      },
+      "lineage": {
+        "bronze_relation_counts": {
+          "parsed_accounts": 6,
+          "parsed_accruals": 16,
+          "parsed_purchases": 7
+        },
+        "bronze_revision_points_count": [
+          [
+            1,
+            100,
+            4
+          ],
+          [
+            2,
+            70,
+            4
+          ],
+          [
+            3,
+            60,
+            1
+          ],
+          [
+            4,
+            80,
+            1
+          ]
+        ],
+        "event_key": [
+          "P-501",
+          "E-1"
+        ],
+        "gold_account_contributing_events": [
+          [
+            "P-501",
+            "E-1",
+            4,
+            80
+          ],
+          [
+            "P-501",
+            "E-2",
+            1,
+            80
+          ],
+          [
+            "P-502",
+            "E-1",
+            1,
+            65
+          ]
+        ],
+        "gold_accounts": [
+          [
+            "A-101",
+            3,
+            225
+          ],
+          [
+            "A-202",
+            1,
+            40
+          ],
+          [
+            "A-303",
+            0,
+            0
+          ]
+        ],
+        "silver_current": [
+          [
+            "P-501",
+            "E-1",
+            4,
+            80
+          ]
+        ],
+        "silver_purchase_owner": "A-101"
+      },
+      "other_phases_seconds": {
+        "project_and_input_preparation": 0.0587,
+        "readback_evidence_write": 0.001652
+      },
+      "schema": "s20b5_rep1",
+      "verification_outside_launcher_seconds": {
+        "artifact_verify": 0.045004,
+        "direct_queries_and_fetch": 0.01785,
+        "readback_connection_and_cursor": 0.022422,
+        "readback_connection_close": 0.000128,
+        "sqlite_reference_build_and_read": 0.009524,
+        "typed_reconciliation": 0.001203
+      },
+      "verification_sum_seconds": 0.096131
+    },
+    {
+      "actions": {
+        "run": {
+          "artifact_verify_seconds": 0.013507,
+          "dbt_task_outside_node_sums_seconds": 0.524159,
+          "dbt_task_seconds": 1.314733,
+          "estimated_task_end_offset_seconds": 8.655044,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.356958,
+          "estimated_task_start_offset_seconds": 7.340311,
+          "first_log_to_estimated_task_start_initialization_seconds": 2.025388,
+          "launcher_to_first_dbt_log_unattributed_seconds": 5.314923,
+          "launcher_wall_seconds": 9.012359,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 5.920049
+            },
+            "command_succeeded": {
+              "offset_seconds": 8.719085
+            },
+            "connection_open_requested": {
+              "offset_seconds": 7.632116
+            },
+            "dbt_version": {
+              "offset_seconds": 5.314923
+            },
+            "parse_decision": {
+              "offset_seconds": 7.003291
+            },
+            "results_line": {
+              "offset_seconds": 8.653987
+            },
+            "results_written": {
+              "offset_seconds": 8.711084
+            },
+            "task_start_proxy": {
+              "offset_seconds": 7.339741
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": 0.000357,
+          "nodes": {
+            "model.loyalty_vertical_slice.bronze_accounts": {
+              "compile": 0.014712,
+              "execute": 0.188316,
+              "node_seconds": 0.206837,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.bronze_accruals": {
+              "compile": 0.004272,
+              "execute": 0.144187,
+              "node_seconds": 0.151753,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.bronze_purchases": {
+              "compile": 0.004817,
+              "execute": 0.089291,
+              "node_seconds": 0.099116,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.gold_account_accrual": {
+              "compile": 0.005356,
+              "execute": 0.082954,
+              "node_seconds": 0.092613,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.silver_accruals": {
+              "compile": 0.006559,
+              "execute": 0.124034,
+              "node_seconds": 0.134953,
+              "status": "success"
+            },
+            "model.loyalty_vertical_slice.silver_purchases": {
+              "compile": 0.005425,
+              "execute": 0.096084,
+              "node_seconds": 0.105302,
+              "status": "success"
+            }
+          },
+          "parent_return_civil_offset_seconds": 9.012002,
+          "stage_durations": {
+            "bronze": {
+              "compile_sum_seconds": 0.023801,
+              "execute_sum_seconds": 0.421794,
+              "node_count": 3,
+              "node_seconds_sum_seconds": 0.457706
+            },
+            "gold": {
+              "compile_sum_seconds": 0.005356,
+              "execute_sum_seconds": 0.082954,
+              "node_count": 1,
+              "node_seconds_sum_seconds": 0.092613
+            },
+            "silver": {
+              "compile_sum_seconds": 0.011984,
+              "execute_sum_seconds": 0.220118,
+              "node_count": 2,
+              "node_seconds_sum_seconds": 0.240255
+            }
+          },
+          "status": "success",
+          "trace_extraction_seconds": 0.031378,
+          "wall_minus_task_seconds": 7.697626
+        },
+        "seed": {
+          "artifact_verify_seconds": 0.017293,
+          "dbt_task_outside_node_sums_seconds": 0.571766,
+          "dbt_task_seconds": 0.953547,
+          "estimated_task_end_offset_seconds": 10.537099,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.45735,
+          "estimated_task_start_offset_seconds": 9.583552,
+          "first_log_to_estimated_task_start_initialization_seconds": 4.693697,
+          "launcher_to_first_dbt_log_unattributed_seconds": 4.889855,
+          "launcher_wall_seconds": 10.994648,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 5.49011
+            },
+            "command_succeeded": {
+              "offset_seconds": 10.614968
+            },
+            "connection_open_requested": {
+              "offset_seconds": 9.868175
+            },
+            "dbt_version": {
+              "offset_seconds": 4.889855
+            },
+            "parse_decision": {
+              "offset_seconds": 6.238305
+            },
+            "results_line": {
+              "offset_seconds": 10.536016
+            },
+            "results_written": {
+              "offset_seconds": 10.609003
+            },
+            "schema_created_status": {
+              "offset_seconds": 9.943676
+            },
+            "task_start_proxy": {
+              "offset_seconds": 9.581399
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": 0.000199,
+          "nodes": {
+            "seed.loyalty_vertical_slice.fixture_accounts": {
+              "compile": 0.0,
+              "execute": 0.181306,
+              "node_seconds": 0.186408,
+              "status": "success"
+            },
+            "seed.loyalty_vertical_slice.fixture_accruals": {
+              "compile": 0.0,
+              "execute": 0.101591,
+              "node_seconds": 0.106444,
+              "status": "success"
+            },
+            "seed.loyalty_vertical_slice.fixture_purchases": {
+              "compile": 0.0,
+              "execute": 0.084092,
+              "node_seconds": 0.088929,
+              "status": "success"
+            }
+          },
+          "parent_return_civil_offset_seconds": 10.994449,
+          "stage_durations": {
+            "seed": {
+              "compile_sum_seconds": 0.0,
+              "execute_sum_seconds": 0.366989,
+              "node_count": 3,
+              "node_seconds_sum_seconds": 0.381781
+            }
+          },
+          "status": "success",
+          "trace_extraction_seconds": 0.024643,
+          "wall_minus_task_seconds": 10.041101
+        },
+        "test": {
+          "artifact_verify_seconds": 0.015818,
+          "dbt_task_outside_node_sums_seconds": 0.488987,
+          "dbt_task_seconds": 1.198737,
+          "estimated_task_end_offset_seconds": 8.668294,
+          "estimated_task_end_to_parent_return_unattributed_seconds": 0.431267,
+          "estimated_task_start_offset_seconds": 7.469557,
+          "first_log_to_estimated_task_start_initialization_seconds": 2.315023,
+          "launcher_to_first_dbt_log_unattributed_seconds": 5.154534,
+          "launcher_wall_seconds": 9.099115,
+          "log_markers": {
+            "adapter_registered": {
+              "offset_seconds": 5.80339
+            },
+            "command_succeeded": {
+              "offset_seconds": 8.747105
+            },
+            "connection_open_requested": {
+              "offset_seconds": 7.760024
+            },
+            "dbt_version": {
+              "offset_seconds": 5.154534
+            },
+            "parse_decision": {
+              "offset_seconds": 7.049702
+            },
+            "results_line": {
+              "offset_seconds": 8.667217
+            },
+            "results_written": {
+              "offset_seconds": 8.741092
+            },
+            "task_start_proxy": {
+              "offset_seconds": 7.466872
+            }
+          },
+          "monotonic_minus_civil_clock_seconds": -0.000446,
+          "nodes": {
+            "test.loyalty_vertical_slice.bronze_accounts_preserve_deliveries": {
+              "compile": 0.017677,
+              "execute": 0.095398,
+              "node_seconds": 0.12198,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_accruals_preserve_deliveries": {
+              "compile": 0.008006,
+              "execute": 0.058721,
+              "node_seconds": 0.073762,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_purchases_preserve_deliveries": {
+              "compile": 0.007198,
+              "execute": 0.045642,
+              "node_seconds": 0.059656,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.bronze_source_contract": {
+              "compile": 0.00533,
+              "execute": 0.109253,
+              "node_seconds": 0.122335,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.not_null_gold_account_accrual_account_id.0fb4d9cc08": {
+              "compile": 0.017907,
+              "execute": 0.060718,
+              "node_seconds": 0.086174,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.not_null_silver_purchases_purchase_id.7058566297": {
+              "compile": 0.008801,
+              "execute": 0.052864,
+              "node_seconds": 0.068736,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.silver_accrual_key": {
+              "compile": 0.004225,
+              "execute": 0.034705,
+              "node_seconds": 0.044252,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.unique_gold_account_accrual_account_id.5810b10529": {
+              "compile": 0.014387,
+              "execute": 0.044415,
+              "node_seconds": 0.064764,
+              "status": "pass"
+            },
+            "test.loyalty_vertical_slice.unique_silver_purchases_purchase_id.d1182b23ef": {
+              "compile": 0.006835,
+              "execute": 0.054703,
+              "node_seconds": 0.068091,
+              "status": "pass"
+            }
+          },
+          "parent_return_civil_offset_seconds": 9.099561,
+          "stage_durations": {
+            "test": {
+              "compile_sum_seconds": 0.090366,
+              "execute_sum_seconds": 0.556419,
+              "node_count": 9,
+              "node_seconds_sum_seconds": 0.70975
+            }
+          },
+          "status": "pass",
+          "trace_extraction_seconds": 0.033825,
+          "wall_minus_task_seconds": 7.900378
+        }
+      },
+      "input_sha256": {
+        "accounts.csv": "e41bd615c1e08031157adc402007be0445cc99ea07be77dd07be631008d9eb83",
+        "accruals.csv": "18b23f32bb7ca9cec100be468381f15fcf4a8dde4b570459650b38898e837df1",
+        "purchases.csv": "81273926ab1b02725e5131b10ffbbb8ffc4165e2bed76d29b14c379774d54165"
+      },
+      "lineage": {
+        "bronze_relation_counts": {
+          "parsed_accounts": 6,
+          "parsed_accruals": 16,
+          "parsed_purchases": 7
+        },
+        "bronze_revision_points_count": [
+          [
+            1,
+            100,
+            4
+          ],
+          [
+            2,
+            70,
+            4
+          ],
+          [
+            3,
+            60,
+            1
+          ],
+          [
+            4,
+            80,
+            1
+          ]
+        ],
+        "event_key": [
+          "P-501",
+          "E-1"
+        ],
+        "gold_account_contributing_events": [
+          [
+            "P-501",
+            "E-1",
+            4,
+            80
+          ],
+          [
+            "P-501",
+            "E-2",
+            1,
+            80
+          ],
+          [
+            "P-502",
+            "E-1",
+            1,
+            65
+          ]
+        ],
+        "gold_accounts": [
+          [
+            "A-101",
+            3,
+            225
+          ],
+          [
+            "A-202",
+            1,
+            40
+          ],
+          [
+            "A-303",
+            0,
+            0
+          ]
+        ],
+        "silver_current": [
+          [
+            "P-501",
+            "E-1",
+            4,
+            80
+          ]
+        ],
+        "silver_purchase_owner": "A-101"
+      },
+      "other_phases_seconds": {
+        "project_and_input_preparation": 0.059571,
+        "readback_evidence_write": 0.001733
+      },
+      "schema": "s20b5_rep2",
+      "verification_outside_launcher_seconds": {
+        "artifact_verify": 0.046618,
+        "direct_queries_and_fetch": 0.017512,
+        "readback_connection_and_cursor": 0.021075,
+        "readback_connection_close": 0.000153,
+        "sqlite_reference_build_and_read": 0.007714,
+        "typed_reconciliation": 0.001267
+      },
+      "verification_sum_seconds": 0.094339
+    }
+  ],
+  "snapshot": "late_older",
+  "standalone_controls_seconds": [
+    {
+      "dbt_cli_import": 5.278900099918246,
+      "python_noop_wall": 0.088027,
+      "python_with_dbt_import_wall": 5.7055
+    },
+    {
+      "dbt_cli_import": 5.231994699919596,
+      "python_noop_wall": 0.079743,
+      "python_with_dbt_import_wall": 5.587214
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+loyalty_vertical_slice:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: 127.0.0.1
+      port: "{{ env_var('LOYALTY_PG_PORT') | int }}"
+      user: loyalty_fixture
+      password: "{{ env_var('DBT_ENV_SECRET_LOYALTY_PASSWORD') }}"
+      dbname: loyalty_fixture
+      schema: "{{ env_var('LOYALTY_PG_SCHEMA', 'loyalty') }}"
+      threads: 1

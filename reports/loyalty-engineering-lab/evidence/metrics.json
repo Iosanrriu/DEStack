@@ -1,0 +1,413 @@
+{
+  "S20A.9": {
+    "completed_inferences": 34,
+    "context_prompt_tokens": {
+      "effective_capacity": null,
+      "first": 12189,
+      "last": 67079,
+      "peak": 67079,
+      "percent": null,
+      "proxy": "input + cache read + cache write per completed inference"
+    },
+    "elapsed_seconds": 455.177,
+    "summed_tokens": {
+      "cache_read": 1567455,
+      "cache_write": 0,
+      "input": 67178,
+      "output": 13419,
+      "reasoning": 4533
+    }
+  },
+  "S20B.1": {
+    "completed_inferences": 22,
+    "context_prompt_tokens": {
+      "effective_capacity": null,
+      "first": 12256,
+      "last": 59426,
+      "peak": 59426,
+      "proxy": "native input + cache read + cache write per completed inference"
+    },
+    "elapsed_seconds": 372.985,
+    "summed_tokens": {
+      "cache_read": 849760,
+      "cache_write": 0,
+      "input": 59489,
+      "output": 13442,
+      "reasoning": 2426
+    }
+  },
+  "S20B.2": {
+    "elapsed_to_sample_seconds": 434.367,
+    "elapsed_to_verification_seconds": 402.367,
+    "native": {
+      "completed_inferences": 25,
+      "context_occupancy_proxy": {
+        "basis": "input plus cache read plus cache write per completed inference",
+        "effective_capacity": null,
+        "first_prompt_tokens": 12110,
+        "last_prompt_tokens": 71344,
+        "peak_prompt_tokens": 71344,
+        "percentage": null
+      },
+      "summed_tokens": {
+        "cache_read": 1056828,
+        "cache_write": 0,
+        "input": 71868,
+        "output": 14124,
+        "reasoning": 2498
+      }
+    },
+    "target_seconds": 900,
+    "test_counts": {
+      "analytics-regressions": 9,
+      "root-regressions": 24,
+      "suite": 7,
+      "workload-regressions": 6
+    }
+  },
+  "S20B.3": {
+    "native": {
+      "completed_inferences": 45,
+      "context_prompt_tokens": {
+        "basis": "native input + cache read + cache write per completed inference",
+        "effective_capacity": null,
+        "first": 12381,
+        "last": 76630,
+        "peak": 76630
+      },
+      "summed_tokens": {
+        "cache_read": 2409202,
+        "cache_write": 0,
+        "input": 76762,
+        "output": 19868,
+        "reasoning": 8680
+      }
+    },
+    "target_seconds": 900,
+    "time_seconds": {
+      "SQLite_CLI_checks": 2.0545785,
+      "dbt_reported_elapsed_sum": 64.85046744346619,
+      "dbt_subprocess_sum": 576.5590077998321,
+      "first_git_observation_to_sample": 777.268881,
+      "matched_container_cleanup_and_gate_bookkeeping": 1.7495,
+      "matched_container_setup": 4.069425,
+      "matched_verification": 228.78455849993043,
+      "original_dbt_acceptance_including_runtime": 73.59,
+      "original_dbt_red_acceptance_including_runtime": 32.617,
+      "red_matched_ready_to_check_complete": 233.085493,
+      "request_to_final_commit": 516.206,
+      "request_to_first_verifier_commit": 233.206,
+      "request_to_matched_check_complete": 765.121544,
+      "request_to_merge": 59.21711,
+      "request_to_sample": 782.08929
+    }
+  },
+  "S20B.4R": {
+    "completed_inferences": 38,
+    "deterministic_execution_wall_seconds": {
+      "cli_replay": 56.157596299999994,
+      "cross_engine": 259.3619283000007,
+      "green": 93.59497159998864,
+      "original-dbt": 31.64677089988254,
+      "red": 67.92751879990101,
+      "sqlite": 8.5178057
+    },
+    "elapsed_to_measurement_seconds": 20538.391523,
+    "engineering_elapsed_to_local_commit_seconds": 362.585,
+    "initial_equivalence_timeout_seconds": 515,
+    "peak_prompt_context_tokens": 90041,
+    "tokens": {
+      "cache_read": 2208752,
+      "cache_write": 0,
+      "input": 173536,
+      "output": 17278,
+      "reasoning": 6686
+    },
+    "verification_wall_seconds": 20147.8496679
+  },
+  "S21C": {
+    "additional_offline_check_seconds": 1.892789,
+    "clean_commit_verification_seconds": 9.634679,
+    "completed_inferences": 24,
+    "cumulative_prompt_tokens": 1438106,
+    "effective_context_capacity": null,
+    "metered_inferences": 24,
+    "native_inference_starts": 25,
+    "peak_prompt_tokens": 86801,
+    "tokens": {
+      "cache_read": 1363264,
+      "cache_write": 0,
+      "input": 74842,
+      "output": 13938,
+      "reasoning": 1528
+    },
+    "wall_elapsed_seconds": 406.902916
+  },
+  "concurrency": {
+    "s20a2_s20a3_batch": {
+      "native_assistant_interval_seconds_by_simultaneous_session_count": {
+        "0": 0.049,
+        "1": 35.634,
+        "2": 302.365
+      },
+      "receipt_to_terminal": {
+        "all_sessions_overlap_seconds": 303.294,
+        "sum_session_seconds": 641.367,
+        "wall_seconds": 338.073
+      }
+    },
+    "s20a5_s20a6_s20a7_batch": {
+      "native_assistant_interval_seconds_by_simultaneous_session_count": {
+        "0": 0.198,
+        "1": 89.07,
+        "2": 20.082,
+        "3": 278.895
+      },
+      "receipt_to_terminal": {
+        "all_sessions_overlap_seconds": 281.427,
+        "sum_session_seconds": 968.802,
+        "wall_seconds": 388.269
+      }
+    }
+  },
+  "s20a1_to_s20a8": [
+    {
+      "activity": "Synthetic accrual and account reconciliation",
+      "category": "functional",
+      "checkpoint_definition": "Native successful final gate/CLI tool completion update",
+      "original_sample": {
+        "completed_inferences": 19,
+        "peak_prompt_tokens": 44941,
+        "tokens": {
+          "cache_read": 533088,
+          "cache_write": 0,
+          "input": 44995,
+          "output": 11416,
+          "reasoning": 1872
+        }
+      },
+      "phase": "S20A.1",
+      "receipt_to_checkpoint_seconds": 297.048,
+      "receipt_to_terminal_seconds": 364.872,
+      "retained_native_totals": {
+        "completed_inferences": 21,
+        "cumulative_prompt_tokens": 672382,
+        "peak_prompt_tokens": 48077,
+        "tokens": {
+          "cache_read": 624245,
+          "cache_write": 0,
+          "input": 48137,
+          "output": 13164,
+          "reasoning": 1985
+        }
+      }
+    },
+    {
+      "activity": "Atomic incremental intake and archive replay",
+      "category": "functional",
+      "checkpoint_definition": "Original committed GREEN",
+      "original_sample": {
+        "completed_inferences": 17,
+        "peak_prompt_tokens": 48502,
+        "tokens": {
+          "cache_read": 457376,
+          "cache_write": 0,
+          "input": 48550,
+          "output": 10191,
+          "reasoning": 1278
+        }
+      },
+      "phase": "S20A.2",
+      "receipt_to_checkpoint_seconds": 270.736323,
+      "receipt_to_terminal_seconds": 312.066,
+      "retained_native_totals": {
+        "completed_inferences": 19,
+        "cumulative_prompt_tokens": 607567,
+        "peak_prompt_tokens": 52043,
+        "tokens": {
+          "cache_read": 555470,
+          "cache_write": 0,
+          "input": 52097,
+          "output": 11974,
+          "reasoning": 1389
+        }
+      }
+    },
+    {
+      "activity": "Deterministic workload generation and reconciliation evaluator",
+      "category": "functional",
+      "checkpoint_definition": "Original gates and persisted fixture cross-check",
+      "original_sample": {
+        "completed_inferences": 22,
+        "peak_prompt_tokens": 56314,
+        "tokens": {
+          "cache_read": 747990,
+          "cache_write": 0,
+          "input": 57131,
+          "output": 10000,
+          "reasoning": 1456
+        }
+      },
+      "phase": "S20A.3",
+      "receipt_to_checkpoint_seconds": 257.383397,
+      "receipt_to_terminal_seconds": 329.301,
+      "retained_native_totals": {
+        "completed_inferences": 24,
+        "cumulative_prompt_tokens": 921831,
+        "peak_prompt_tokens": 59556,
+        "tokens": {
+          "cache_read": 862206,
+          "cache_write": 0,
+          "input": 59625,
+          "output": 11741,
+          "reasoning": 1552
+        }
+      }
+    },
+    {
+      "activity": "Integrate intake and evaluator with generated bridge",
+      "category": "integration",
+      "checkpoint_definition": "Original combined verification end",
+      "original_sample": {
+        "completed_inferences": 13,
+        "peak_prompt_tokens": 48873,
+        "tokens": {
+          "cache_read": 382573,
+          "cache_write": 0,
+          "input": 48909,
+          "output": 9247,
+          "reasoning": 1125
+        }
+      },
+      "phase": "S20A.4",
+      "receipt_to_checkpoint_seconds": 186.039543,
+      "receipt_to_terminal_seconds": 301.28,
+      "retained_native_totals": {
+        "completed_inferences": 15,
+        "cumulative_prompt_tokens": 537628,
+        "peak_prompt_tokens": 54437,
+        "tokens": {
+          "cache_read": 483149,
+          "cache_write": 0,
+          "input": 54479,
+          "output": 11764,
+          "reasoning": 1178
+        }
+      }
+    },
+    {
+      "activity": "Idempotent redemption and spendable balance",
+      "category": "functional",
+      "checkpoint_definition": "Latest persisted completion update of three successful commit gate tools",
+      "original_sample": {
+        "completed_inferences": 19,
+        "peak_prompt_tokens": 46156,
+        "tokens": {
+          "cache_read": 535355,
+          "cache_write": 0,
+          "input": 46662,
+          "output": 8273,
+          "reasoning": 1490
+        }
+      },
+      "phase": "S20A.5",
+      "receipt_to_checkpoint_seconds": 252.616,
+      "receipt_to_terminal_seconds": 303.428,
+      "retained_native_totals": {
+        "completed_inferences": 21,
+        "cumulative_prompt_tokens": 681914,
+        "peak_prompt_tokens": 51332,
+        "tokens": {
+          "cache_read": 630070,
+          "cache_write": 0,
+          "input": 51844,
+          "output": 10410,
+          "reasoning": 1688
+        }
+      }
+    },
+    {
+      "activity": "Four standalone SQLite analytical models",
+      "category": "functional",
+      "checkpoint_definition": "Original verification record",
+      "original_sample": {
+        "completed_inferences": 16,
+        "peak_prompt_tokens": 47246,
+        "tokens": {
+          "cache_read": 442689,
+          "cache_write": 0,
+          "input": 47291,
+          "output": 9234,
+          "reasoning": 1573
+        }
+      },
+      "phase": "S20A.6",
+      "receipt_to_checkpoint_seconds": 259.97013,
+      "receipt_to_terminal_seconds": 299.106,
+      "retained_native_totals": {
+        "completed_inferences": 18,
+        "cumulative_prompt_tokens": 590025,
+        "peak_prompt_tokens": 51215,
+        "tokens": {
+          "cache_read": 538759,
+          "cache_write": 0,
+          "input": 51266,
+          "output": 10909,
+          "reasoning": 1667
+        }
+      }
+    },
+    {
+      "activity": "Offline dbt qualification blocked; no dbt build or functional delivery",
+      "category": "diagnostic",
+      "checkpoint_definition": "Persisted completion update of blocked diagnostic report patch",
+      "original_sample": {
+        "completed_inferences": 15,
+        "peak_prompt_tokens": 45844,
+        "tokens": {
+          "cache_read": 451103,
+          "cache_write": 0,
+          "input": 45886,
+          "output": 8020,
+          "reasoning": 500
+        }
+      },
+      "phase": "S20A.7",
+      "receipt_to_checkpoint_seconds": 352.617,
+      "receipt_to_terminal_seconds": 366.268,
+      "retained_native_totals": {
+        "completed_inferences": 17,
+        "cumulative_prompt_tokens": 591602,
+        "peak_prompt_tokens": 47528,
+        "tokens": {
+          "cache_read": 544026,
+          "cache_write": 0,
+          "input": 47576,
+          "output": 8528,
+          "reasoning": 500
+        }
+      }
+    },
+    {
+      "activity": "Integrate redemption and analytics; verify and reconcile capacity",
+      "category": "integration",
+      "checkpoint_definition": "Final integration provenance check",
+      "original_sample": null,
+      "phase": "S20A.8",
+      "receipt_to_checkpoint_seconds": 212.573677,
+      "receipt_to_terminal_seconds": null,
+      "retained_native_totals": {
+        "completed_inferences": 26,
+        "cumulative_prompt_tokens": 1732502,
+        "peak_prompt_tokens": 96749,
+        "tokens": {
+          "cache_read": 1635678,
+          "cache_write": 0,
+          "input": 96824,
+          "output": 18987,
+          "reasoning": 2482
+        }
+      }
+    }
+  ]
+}
