@@ -36,6 +36,7 @@ if RED:
     sys.argv.remove("--red")
 else:
     from boundary import Boundary
+    from distribution.opencode.native_containment.worktree import Admission
 
 
 RUNTIME_WINDOW = "fixture:OpenCode model registry at HTTP request"
@@ -78,13 +79,18 @@ TRACE_HOOKS = """
 
 
 class Fixture:
-    def __init__(self, cleanup, *, units=30, effective_input=200_000, mixed=False):
+    def __init__(self, cleanup, *, units=30, effective_input=200_000, mixed=False, managed=False):
         temp = TemporaryDirectory(dir="/tmp")
         cleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.root.chmod(0o711)
         self.project = self.root / "project"
         self.project.mkdir()
+        self.admission = Admission() if managed else None
+        if managed:
+            subprocess.run(["git", "init", "--quiet", "--separate-git-dir", str(self.root / "admin"),
+                            str(self.project)], check=True)
+            self.admission.provision(self.project)
         self.input = self.project / "input.txt"
         self.input.write_bytes(INPUT)
         self.input.chmod(0o444)
@@ -103,7 +109,9 @@ class Fixture:
         self.delayed = {}
         self.mixed = mixed
         budget = {"unit": 120, "output_reserve": 10, "attempts": 3} if mixed else {}
-        self.boundary = None if RED else Boundary(self.root / "run.db", units, effective_input, **budget)
+        self.boundary = None if RED else Boundary(
+            self.root / "run.db", units, effective_input, admission=self.admission,
+            scratch=None if managed else self.project, **budget)
         self.provider = ThreadingHTTPServer(("127.0.0.1", 0), self.handler())
         Thread(target=self.provider.serve_forever, daemon=True).start()
         cleanup(self.provider.server_close)
@@ -303,6 +311,35 @@ class Acceptance(unittest.TestCase):
         return Fixture(self.addCleanup, **kwargs)
 
     @unittest.skipIf(RED, "requires the protected fixture")
+    def test_managed_campaigns_share_write_admission(self):
+        f = self.fixture(managed=True)
+        first = f.boundary.open(f.data, str(f.project), "worker", lane="first", assignment="approved/job")
+        self.assertEqual(f.turn(first, [[
+            ("write", {"path": str(f.delivery), "content": OUTPUT.decode()}),
+        ]])[0]["outcome"], "succeeded")
+        self.assertEqual(f.admission.review(f.project, "delivery.txt"), OUTPUT)
+        contender = Boundary(f.root / "independent-run.db", 30, 200_000)
+
+        def no_native_request(*args, **kwargs):
+            self.fail("competing campaign reached native session management")
+
+        with self.assertRaises(Blocked):
+            contender.open(no_native_request, str(f.project), "worker", lane="missing-assignment")
+        for assignment in ("approved/job", "other/job"):
+            with self.assertRaises(Blocked):
+                contender.open(no_native_request, str(f.project), "worker", lane=assignment,
+                               assignment=assignment)
+        self.assertEqual(f.inventory(), {first: str(f.project)})
+        self.assertEqual(f.delivery.read_bytes(), OUTPUT)
+        self.assertFalse(f.extra.exists())
+        receipts = Admission().events(f.project)
+        self.assertEqual([receipt["kind"] for receipt in receipts], ["admitted", "denied", "denied"])
+        self.assertEqual(receipts[0]["writer"], first)
+        self.assertEqual(f.sends, [(first, "primary")] * 2)
+        print("managed: 2 independently admitted loopback sends; 2 pre-create denials; exact delivery",
+              flush=True)
+
+    @unittest.skipIf(RED, "requires the protected fixture")
     def test_mixed_model_roots_share_one_remaining_slot(self):
         small_model = {"providerID": "fixture", "id": "script", "variant": "fast"}
         large_model = {"providerID": "fixture", "id": "wide", "variant": "deep"}
@@ -462,7 +499,7 @@ class Acceptance(unittest.TestCase):
         with patch.object(f, "data", side_effect=lose_seed), self.assertRaises(ConnectionError):
             f.session(role="coordinator", replace=old)
         # Reopen the durable owner after losing the response; keep the same isolated runtime.
-        boundary = f.boundary = Boundary(boundary.run.database, 3, 200_000, key=boundary.key)
+        boundary = f.boundary = Boundary(boundary.run.database, 3, 200_000, key=boundary.key, scratch=f.project)
         new = f.session(role="coordinator", replace=old)
         self.assertEqual(f.session(role="coordinator", replace=old), new)
         self.assertEqual(f.arrivals, [(old, "primary")])
